@@ -23,7 +23,7 @@
 ## 快速开始
 
 ### 前置条件
-- 一台现代浏览器（Chromium / Firefox / Safari）。
+- 一台现代浏览器（Chromium / Firefox / Safari / Edge）。
 - 启动静态服务需要 **Python 3**（仅用于托管文件；游戏运行本身不需要 Python 或 Node）。
 
 ### 方式一：一键启动（Windows）
