@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "standard": "docs/SDD.md §10.6",
+  "sharedAssets": {
+    "icons": "icons.svg",
+    "theme": "theme.json"
+  },
+  "periods": [
+    {
+      "id": "shanggu",
+      "name": "上古时期",
+      "yearRange": [
+        null,
+        -2070
+      ],
+      "motif": "云雷纹",
+      "roofStyle": "茅茨半穴",
+      "assets": {
+        "map": "periods/shanggu/map.svg",
+        "buildings": "periods/shanggu/buildings.svg",
+        "tasks": "periods/shanggu/tasks.json",
+        "palette": "periods/shanggu/palette.json",
+        "characters": "periods/shanggu/characters.svg",
+        "charactersMeta": "periods/shanggu/characters.json"
+      },
+      "templateIds": [
+        "shanggu_origin_myth",
+        "shanggu_tribal_alliance",
+        "shanggu_reclaim_wild",
+        "shanggu_barter_salt",
+        "shanggu_flood_migration"
+      ]
+    },
+    {
+      "id": "shangzhou",
+      "name": "商周时期",
+      "yearRange": [
+        -2070,
+        -221
+      ],
+      "motif": "饕餮纹",
+      "roofStyle": "茅茨瓦顶",
+      "assets": {
+        "map": "periods/shangzhou/map.svg",
+        "buildings": "periods/shangzhou/buildings.svg",
+        "tasks": "periods/shangzhou/tasks.json",
+        "palette": "periods/shangzhou/palette.json",
+        "characters": "periods/shangzhou/characters.svg",
+        "charactersMeta": "periods/shangzhou/characters.json"
+      },
+      "templateIds": [
+        "shangzhou_enfeoffment",
+        "shangzhou_clan_ritual",
+        "shangzhou_well_field",
+        "shangzhou_bronze_tribute",
+        "shangzhou_fief_dispute"
+      ]
+    },
+    {
+      "id": "qinhan",
+      "name": "秦汉时期",
+      "yearRange": [
+        -221,
+        220
+      ],
+      "motif": "回纹",
+      "roofStyle": "高台阙楼",
+      "assets": {
+        "map": "periods/qinhan/map.svg",
+        "buildings": "periods/qinhan/buildings.svg",
+        "tasks": "periods/qinhan/tasks.json",
+        "palette": "periods/qinhan/palette.json",
+        "characters": "periods/qinhan/characters.svg",
+        "charactersMeta": "periods/qinhan/characters.json"
+      },
+      "templateIds": [
+        "qinhan_clan_relocation",
+        "qinhan_commandery_merit",
+        "qinhan_granary_build",
+        "qinhan_pass_garrison",
+        "qinhan_road_trade"
+      ]
+    },
+    {
+      "id": "weijin",
+      "name": "魏晋时期",
+      "yearRange": [
+        220,
+        589
+      ],
+      "motif": "卷草纹",
+      "roofStyle": "坞堡歇山",
+      "assets": {
+        "map": "periods/weijin/map.svg",
+        "buildings": "periods/weijin/buildings.svg",
+        "tasks": "periods/weijin/tasks.json",
+        "palette": "periods/weijin/palette.json",
+        "characters": "periods/weijin/characters.svg",
+        "charactersMeta": "periods/weijin/characters.json"
+      },
+      "templateIds": [
+        "weijin_southern_crossing",
+        "weijin_fortified_village",
+        "weijin_qingshan_estate",
+        "weijin_monastery_archive",
+        "weijin_river_merchant"
+      ]
+    },
+    {
+      "id": "suitang",
+      "name": "隋唐时期",
+      "yearRange": [
+        589,
+        907
+      ],
+      "motif": "宝相花",
+      "roofStyle": "斗拱庑殿",
+      "assets": {
+        "map": "periods/suitang/map.svg",
+        "buildings": "periods/suitang/buildings.svg",
+        "tasks": "periods/suitang/tasks.json",
+        "palette": "periods/suitang/palette.json",
+        "characters": "periods/suitang/characters.svg",
+        "charactersMeta": "periods/suitang/characters.json"
+      },
+      "templateIds": [
+        "suitang_open_frontier",
+        "suitang_canal_trade",
+        "suitang_imperial_exam",
+        "suitang_ward_gate",
+        "suitang_post_relay"
+      ]
+    },
+    {
+      "id": "songyuan",
+      "name": "宋元时期",
+      "yearRange": [
+        907,
+        1368
+      ],
+      "motif": "冰裂纹",
+      "roofStyle": "悬山歇山飞檐",
+      "assets": {
+        "map": "periods/songyuan/map.svg",
+        "buildings": "periods/songyuan/buildings.svg",
+        "tasks": "periods/songyuan/tasks.json",
+        "palette": "periods/songyuan/palette.json",
+        "characters": "periods/songyuan/characters.svg",
+        "charactersMeta": "periods/songyuan/characters.json"
+      },
+      "templateIds": [
+        "songyuan_famine_relief",
+        "songyuan_clan_verdict",
+        "songyuan_outer_estates",
+        "songyuan_imperial_division",
+        "songyuan_sea_migration"
+      ]
+    },
+    {
+      "id": "ming",
+      "name": "明朝时期",
+      "yearRange": [
+        1368,
+        1644
+      ],
+      "motif": "方胜纹",
+      "roofStyle": "砖城马头墙",
+      "assets": {
+        "map": "periods/ming/map.svg",
+        "buildings": "periods/ming/buildings.svg",
+        "tasks": "periods/ming/tasks.json",
+        "palette": "periods/ming/palette.json",
+        "characters": "periods/ming/characters.svg",
+        "charactersMeta": "periods/ming/characters.json"
+      },
+      "templateIds": [
+        "ming_hongwu_migration",
+        "ming_coastal_defense",
+        "ming_ancestral_hall_union",
+        "ming_memory_archway",
+        "ming_overseas_crossing"
+      ]
+    }
+  ],
+  "knownAnchorMapping": [
+    {
+      "year": -1046,
+      "event": "陈胡公妫满受封于陈",
+      "period": "shangzhou"
+    },
+    {
+      "year": 311,
+      "event": "永嘉南渡",
+      "period": "weijin"
+    },
+    {
+      "year": 669,
+      "event": "陈元光开漳（唐高宗时期约值）",
+      "period": "suitang"
+    },
+    {
+      "year": 990,
+      "event": "义门陈氏岁歉贷官米",
+      "period": "songyuan"
+    },
+    {
+      "year": 993,
+      "event": "太宗问对至公无私",
+      "period": "songyuan"
+    },
+    {
+      "year": 1006,
+      "event": "庄田讼案",
+      "period": "songyuan"
+    },
+    {
+      "year": 1025,
+      "event": "因仕置外庄",
+      "period": "songyuan"
+    },
+    {
+      "year": 1062,
+      "event": "奉诏分庄",
+      "period": "songyuan"
+    },
+    {
+      "year": 1380,
+      "event": "明初迁民与卫所屯戍（约值）",
+      "period": "ming"
+    }
+  ],
+  "reuseRule": "姓氏参数包仅填 acts[].period 与 acts[].template_id 及史实参数，不复制地图、建筑与任务模板",
+  "compliance": "全部地图为抽象示意，不绘行政边界、国界、历史疆界与争议地区",
+  "projection": {
+    "type": "pseudo-3d",
+    "method": "2:1 isometric SVG vector",
+    "camera": "bird-view / isometric (参照《三国群英传7》大地图视角与 2.5D Isometric 等距资产规范)",
+    "buildingSlots": 6,
+    "sharedSlotIds": [
+      "ancestral_hall",
+      "granary",
+      "market",
+      "yamen",
+      "barracks",
+      "academy"
+    ],
+    "reference": "docs/SDD.md §10.6"
+  },
+  "preview": "preview.html",
+  "worldMaps": {
+    "standard": "docs/SDD.md §10.7",
+    "basis": "谭其骧主编《中国历史地图集》及公开历史地理文献，真实经纬度等距圆柱投影",
+    "sharedGeoData": "maps/geo_data.json",
+    "preview": "maps/preview.html",
+    "generator": "tools/generate_world_maps.py",
+    "canvas": [
+      1900,
+      1800
+    ],
+    "lonRange": [
+      102.0,
+      124.0
+    ],
+    "latRange": [
+      21.0,
+      43.0
+    ],
+    "layers": [
+      "terrain",
+      "grid",
+      "mountains",
+      "water",
+      "decor",
+      "routes",
+      "settlements",
+      "landmarks",
+      "frame"
+    ],
+    "compliance": "仅绘自然地理、城邑与交通迁徙路线；不绘国界、行政边界、历史疆界与争议地区；不含中国台湾地区及南海诸岛图层",
+    "periods": {
+      "shanggu": {
+        "svg": "maps/shanggu_world.svg",
+        "json": "maps/shanggu_world.json",
+        "entities": 81
+      },
+      "shangzhou": {
+        "svg": "maps/shangzhou_world.svg",
+        "json": "maps/shangzhou_world.json",
+        "entities": 98
+      },
+      "qinhan": {
+        "svg": "maps/qinhan_world.svg",
+        "json": "maps/qinhan_world.json",
+        "entities": 147
+      },
+      "weijin": {
+        "svg": "maps/weijin_world.svg",
+        "json": "maps/weijin_world.json",
+        "entities": 152
+      },
+      "suitang": {
+        "svg": "maps/suitang_world.svg",
+        "json": "maps/suitang_world.json",
+        "entities": 184
+      },
+      "songyuan": {
+        "svg": "maps/songyuan_world.svg",
+        "json": "maps/songyuan_world.json",
+        "entities": 201
+      },
+      "ming": {
+        "svg": "maps/ming_world.svg",
+        "json": "maps/ming_world.json",
+        "entities": 203
+      }
+    }
+  },
+  "characters": {
+    "standard": "docs/SDD.md §10.8",
+    "preview": "periods/characters_preview.html",
+    "generator": "tools/generate_characters.py",
+    "artModule": "tools/char_art.py",
+    "projection": "2.5D billboard (upright figure on 2:1 ground ellipse, upper-left light, front/back views)",
+    "canvas": [
+      2000,
+      1820
+    ],
+    "grid": {
+      "cols": 5,
+      "rows": 5,
+      "cellWidth": 372,
+      "cellHeight": 386
+    },
+    "periods": {
+      "shanggu": {
+        "name": "上古时期",
+        "svg": "periods/shanggu/characters.svg",
+        "json": "periods/shanggu/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 5,
+        "children": 2,
+        "elders": 3
+      },
+      "shangzhou": {
+        "name": "商周时期",
+        "svg": "periods/shangzhou/characters.svg",
+        "json": "periods/shangzhou/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 4,
+        "children": 1,
+        "elders": 3
+      },
+      "qinhan": {
+        "name": "秦汉时期",
+        "svg": "periods/qinhan/characters.svg",
+        "json": "periods/qinhan/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 5,
+        "children": 1,
+        "elders": 3
+      },
+      "weijin": {
+        "name": "魏晋时期",
+        "svg": "periods/weijin/characters.svg",
+        "json": "periods/weijin/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 5,
+        "children": 1,
+        "elders": 5
+      },
+      "suitang": {
+        "name": "隋唐时期",
+        "svg": "periods/suitang/characters.svg",
+        "json": "periods/suitang/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 6,
+        "children": 1,
+        "elders": 3
+      },
+      "songyuan": {
+        "name": "宋元时期",
+        "svg": "periods/songyuan/characters.svg",
+        "json": "periods/songyuan/characters.json",
+        "characters": 20,
+        "sprites": 40,
+        "female": 5,
+        "children": 1,
+        "elders": 4
+      },
+      "ming": {
+        "name": "明朝时期",
+        "svg": "periods/ming/characters.svg",
+        "json": "periods/ming/characters.json",
+        "characters": 22,
+        "sprites": 44,
+        "female": 5,
+        "children": 1,
+        "elders": 4
+      }
+    },
+    "totals": {
+      "periods": 7,
+      "characters": 142,
+      "sprites": 284,
+      "female": 35
+    },
+    "reuseRule": "姓氏参数包只填 acts[].period 与角色 id／标签，不复制人物 SVG；换色仅允许 §6.2 六色板",
+    "compliance": "仅用 §6.2 六色板；无现代服饰与支付接口；不涉及疆界表达"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "period": "songyuan",
+  "name": "宋元时期",
+  "templates": [
+    {
+      "template_id": "songyuan_famine_relief",
+      "period": "songyuan",
+      "title_template": "{surname}氏·岁歉赈济",
+      "category": "岁歉",
+      "era_range": [
+        907,
+        1368
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "祖庄",
+      "building_refs": [
+        "granary",
+        "yamen"
+      ],
+      "gates_schema": [
+        "field",
+        "office",
+        "pop"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "songyuan_clan_verdict",
+      "period": "songyuan",
+      "title_template": "{surname}氏·庄田讼案",
+      "category": "讼案",
+      "era_range": [
+        907,
+        1368
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "州治",
+      "building_refs": [
+        "yamen",
+        "barracks"
+      ],
+      "gates_schema": [
+        "office",
+        "arms"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "songyuan_outer_estates",
+      "period": "songyuan",
+      "title_template": "{surname}氏·因仕置庄",
+      "category": "仕进置庄",
+      "era_range": [
+        907,
+        1368
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "外庄",
+      "building_refs": [
+        "yamen",
+        "market",
+        "granary"
+      ],
+      "gates_schema": [
+        "office",
+        "trade",
+        "susp"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "songyuan_imperial_division",
+      "period": "songyuan",
+      "title_template": "{surname}氏·奉诏分庄",
+      "category": "分庄析居",
+      "era_range": [
+        907,
+        1368
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 4
+      },
+      "map_node_type": "祖庄",
+      "building_refs": [
+        "ancestral_hall",
+        "granary",
+        "academy"
+      ],
+      "gates_schema": [
+        "arch",
+        "field",
+        "trade"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "songyuan_sea_migration",
+      "period": "songyuan",
+      "title_template": "{surname}氏·海舶南迁",
+      "category": "渡海",
+      "era_range": [
+        907,
+        1368
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "海舶",
+      "building_refs": [
+        "market",
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "trade",
+        "arms",
+        "arch"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    }
+  ]
+}

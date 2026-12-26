@@ -1,0 +1,6 @@
+{
+  "name": "xunxing-validation",
+  "private": true,
+  "type": "module",
+  "description": "寻姓：九州迁徙录 验证版（零构建静态 Web，无第三方依赖）"
+}

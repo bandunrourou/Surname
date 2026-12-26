@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "id": "liu",
+    "version": "1.0.0",
+    "surname": "刘",
+    "reading": "Liú",
+    "era": "汉—宋",
+    "place": "彭城",
+    "default_surname": "liu",
+    "title": "彭城五幕",
+    "subtitle": "寻姓：九州迁徙录 · 刘姓篇",
+    "anchorRange": [
+      -201,
+      1235
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "liu_kaiqi_ruyue",
+      "places": [
+        "宁化石壁",
+        "梅州",
+        "兴宁"
+      ],
+      "stay": [
+        "liu_guangzong_yaozu",
+        "liu_lidiao_shoupu"
+      ],
+      "showActs": [
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "彭城遗脉 · 客家刘氏",
+    "text": "五幕已终。自彭城立国，历避乱入闽、汀州立庙、开七入粤，至广传十四子分迁，彭城刘氏一支的每一次南徙都系于乱世与族运。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "liu_act1_pengcheng",
+      "title": "幕一 · 楚都彭城",
+      "era": "汉高祖六年",
+      "year": -201,
+      "yearLabel": "高祖六年（前201）",
+      "event": "高祖立少弟刘交为楚王，都彭城，以穆生、白生、申公为中大夫",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "彭城",
+      "template_id": "qinhan_kingdom_fief",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_lady_quju"
+      ],
+      "season_events": [
+        "春：天下初定，高祖论功行封，以刘交王楚。",
+        "夏：楚都彭城，修宫室、置官属，招方闻之士。",
+        "秋：楚地承战乱之后，田畴多荒，须筹休养。",
+        "冬：岁终朝贺，楚王以诗书礼乐化其民。"
+      ],
+      "routes": [
+        {
+          "id": "liu_kenhuang_fumin",
+          "name": "垦荒抚民",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支就楚地荒畴，募流民、给种粮，垦田积粟。田产既立，乡里称其「能继楚王之德」，声望亦起；而封国之富，朝廷未尝不察。"
+        },
+        {
+          "id": "liu_tongshang_fuyi",
+          "name": "通商阜邑",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以彭城四通之会，通盐铁、贩谷帛。商资渐丰，然诸侯王属而逐商贾之利，朝议已有微词，声望略损。"
+        },
+        {
+          "id": "liu_zhaoshi_zhishi",
+          "name": "招士置傅",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐楚王招致儒生，设学官、授经义。官声日显，彭城刘氏遂以经术名于诸侯，朝廷忌惮亦随而增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚国立国之初，本支既无田可垦、无资可通，又无士可荐；宗人无以自赡，散于泗上，谱牒失序，本支除名。"
+      },
+      "history": {
+        "narrative": "汉高祖六年（前201），既禽楚王韩信，高祖以同父少弟刘交为楚王，都彭城（今徐州）。刘交字游，好书多材艺，至楚后以穆生、白生、申公为中大夫，传《诗》学，是为「楚元王」；其子孙世王楚地，彭城遂为刘姓重要郡望，「彭城堂」由此而来。本幕取刘氏「彭城立国、以文教传家」之始。",
+        "quotes": [
+          {
+            "text": "高祖六年，已禽楚王韩信于陈，乃以弟交为楚王，都彭城。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十《楚元王世家》"
+          },
+          {
+            "text": "元王既至楚，以穆生、白生、申公为中大夫。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十《楚元王世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十《楚元王世家》",
+            "source_type": "正史",
+            "summary": "记高祖六年立刘交为楚王、都彭城，及元王以穆生、白生、申公为中大夫。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十六《楚元王传》",
+            "source_type": "正史",
+            "summary": "班固传楚元王刘交世家及子孙，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：高祖六年立刘交为楚王、都彭城及以穆生、白生、申公为中大夫，见《史记·楚元王世家》（正史），《汉书·楚元王传》可互证；「彭城堂」为后世刘姓堂号，非汉代已有。本幕「垦荒抚民／通商阜邑／招士置傅」及其效果属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "liu_act2_bihuang",
+      "title": "幕二 · 避乱入闽",
+      "era": "唐僖宗乾符二年",
+      "year": 875,
+      "yearLabel": "乾符二年（875）",
+      "event": "黄巢乱起，刘祥携子天锡自婺州金华徙福建宁化石壁葛藤凹",
+      "cd": 3,
+      "period": "suitang",
+      "place": "宁化石壁",
+      "template_id": "suitang_refuge_south",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_farmer_tang",
+        "suitang_noblewoman_tang",
+        "suitang_boatman_tang"
+      ],
+      "season_events": [
+        "春：黄巢军起山东，江淮驿路渐梗。",
+        "夏：婺州风声鹤唳，刘祥议携带家口南避。",
+        "秋：度武夷而西，卜居宁化石壁葛藤凹。"
+      ],
+      "routes": [
+        {
+          "id": "liu_xiepu_binan",
+          "name": "携谱避乱",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支护持谱牒、图籍南徙，沿途以谱系自别于编户。谱牒既全，声望日起，也为日后「汀州家庙」留其世系；乱世聚族，州府亦多留意。"
+        },
+        {
+          "id": "liu_kaihuang_shibi",
+          "name": "开荒石壁",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支于葛藤凹斩茅结庐，分田给种，招徕流亡。丁口渐增，乡里称其「能立」，而多占荒田亦招人言，声望略损。"
+        },
+        {
+          "id": "liu_jietuo_zhoufu",
+          "name": "结州自安",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支子弟通晓文墨，交结汀州胥吏，请给文引、占籍纳税。官声由是而起，流寓之族得以附籍安业。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "黄巢兵过，本支既无谱可凭、无田可开，又无人通州府之门；流徙道途，族众离散，谱系不续，本支除名。"
+      },
+      "history": {
+        "narrative": "唐乾符二年（875），黄巢起兵，中原板荡。据客家刘氏族谱载，刘祥（字图南，号子先，婺州金华人，官金吾卫大将军）避黄巢之乱，携子刘天锡自婺州金华徙居福建汀州宁化县石壁洞葛藤凹（今宁化县石壁镇南田村一带），为客家刘氏入闽始祖。刘祥生卒（820—902）、官爵及迁徙年份诸谱略异，均属谱载·待考；黄巢之乱则为正史大事背景。",
+        "quotes": [
+          {
+            "text": "祥公，字图南，婺州金华人，唐乾符二年避黄巢乱，携子天锡徙闽汀宁化石壁葛藤凹，为入闽始祖。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·客家刘氏源流》及宁化刘氏族谱"
+          },
+          {
+            "text": "天锡公生沐公，沐公于后晋天福间修谱，世系始可考。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·汀州世系》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《刘氏族谱·客家刘氏源流》",
+            "volume": "客家刘氏入闽世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记刘祥避黄巢乱自婺州入宁化石壁葛藤凹及世系源流。"
+          },
+          {
+            "title": "《宁化刘氏族谱》",
+            "volume": "宁化石壁刘氏谱牒",
+            "source_type": "谱载·待考",
+            "summary": "记刘祥、天锡父子入闽及后世修谱，属族谱口径。"
+          }
+        ],
+        "boundary": "史实边界：唐乾符间黄巢起兵、中原士民南徙为正史背景（可参《旧唐书》僖宗纪、编年诸书，本幕不引原文）；刘祥携子天锡自婺州入宁化石壁葛藤凹之说仅见客家刘氏族谱（谱载·待考），生卒、官爵、徙年诸谱异说，不得标作正史。本幕「携谱避乱／开荒石壁／结州自安」及其效果属本支推演。"
+      }
+    },
+    {
+      "id": "liu_act3_jiamiao",
+      "title": "幕三 · 汀州立庙",
+      "era": "宋太宗淳化三年",
+      "year": 992,
+      "yearLabel": "淳化三年（992）",
+      "event": "刘祥七世孙刘参常于汀州创建刘氏家庙，奉祥公为始祖",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "长汀",
+      "template_id": "songyuan_temple_found",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：汀州族众议立家庙，以奉祥公以下先人。",
+        "夏：参常捐资卜地于州城，鸠工建祠。",
+        "秋：祠成，置祀田、续修谱牒，岁时祭祀。"
+      ],
+      "routes": [
+        {
+          "id": "liu_jianmiao_dingpu",
+          "name": "建庙定谱",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支主持建祠、纂定世系，辨昭穆、明祀典。谱牒既备，声望愈隆，州府亦以「汀州著姓」相待，忌惮随之而增。"
+        },
+        {
+          "id": "liu_zhitian_muzu",
+          "name": "置田睦族",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支捐置祀田、义田，收恤宗族。丁口渐增，族众以「睦族」相颂，而族产之厚也招乡里物议。"
+        },
+        {
+          "id": "liu_jiaoxian_yousheng",
+          "name": "交贤有声",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支子弟交结州县、延师课士，以官声佐家庙之成。官声日显，刘氏遂列汀州衣冠之族。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "家庙议建，本支既无谱可定、无田可捐，又无子弟通州府；族人以为「无益于宗」，会商削籍，本支除名。"
+      },
+      "history": {
+        "narrative": "据客家刘氏族谱载，宋太宗淳化三年（992），刘祥七世孙刘参常于汀州（今长汀）创建刘氏家庙，奉祥公为始祖，春秋祭祀，并续修谱系；汀州刘氏家庙（今长汀县龙首山下王衙前）为福建省级重点文物保护单位。家庙创建年代、参常名讳诸谱略异，属谱载·待考。",
+        "quotes": [
+          {
+            "text": "淳化三年，七世孙参常公创建家庙于汀州，奉祥公为始祖，岁时祭祀不替。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·汀州家庙记》及今长汀刘氏家庙碑记"
+          },
+          {
+            "text": "参常公，宋初人，由宁化石壁迁长汀，倡建家庙，置祀田以赡族。",
+            "source_type": "谱载·待考",
+            "citation": "《汀州刘氏族谱》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《刘氏族谱·汀州家庙记》",
+            "volume": "汀州刘氏家庙碑记",
+            "source_type": "谱载·待考",
+            "summary": "记淳化三年刘参常创建汀州刘氏家庙、奉祥公为始祖。"
+          },
+          {
+            "title": "《汀州刘氏族谱》",
+            "volume": "长汀刘氏世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记参常迁长汀、倡建家庙、置祀田，属族谱口径。"
+          }
+        ],
+        "boundary": "史实边界：汀州刘氏家庙创于北宋淳化三年之说见刘氏族谱与今存家庙碑记（谱载·待考），家庙创建者名讳、年代诸谱略有出入，正史与宋代方志均无明文；今长汀王衙前刘氏家庙为福建省重点文物保护单位。本幕「建庙定谱／置田睦族／交贤有声」及其效果属本支推演。"
+      }
+    },
+    {
+      "id": "liu_act4_kaiqi",
+      "title": "幕四 · 开七入粤",
+      "era": "宋宁宗嘉定八年",
+      "year": 1215,
+      "yearLabel": "嘉定八年（1215）",
+      "event": "刘开七任潮州都统制，自宁化石壁徙居梅州程乡，立业兴宁，殁于营中",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "宁化",
+      "template_id": "songyuan_yue_migration",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_general_song",
+        "songyuan_farmer_song",
+        "songyuan_lady_song"
+      ],
+      "season_events": [
+        "春：潮梅之间有警，开七公奉檄率兵入粤。",
+        "夏：平乱遇害，葬于兴宁岗背黄蜂嶂。",
+        "秋：子孙留居程乡、兴宁，立祠祀之。"
+      ],
+      "routes": [
+        {
+          "id": "liu_guangzong_yaozu",
+          "name": "光宗耀祖",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不随开七公入粤，留居宁化石壁，课子弟读书应举。官声与商资并进，宁化刘氏亦以科名显；然族中老成者惜其未承开七公入粤之志。"
+        },
+        {
+          "id": "liu_kaiqi_ruyue",
+          "name": "开七入粤",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随开七公自宁化石壁入粤，立业梅州程乡、兴宁，子孙分居粤东。田产与声望俱立，后裔遂为客家刘氏巨族。"
+        },
+        {
+          "id": "liu_lidiao_shoupu",
+          "name": "立祠守谱",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以修祠、守谱为务，录开七公以下世系，立祀田于乡里。谱学既盛，声望日隆，粤东刘氏由是通谱相认。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "开七公入粤，本支既不肯随行、无声望可举，又无谱可守；子孙流散，谱系失次，本支除名。"
+      },
+      "history": {
+        "narrative": "据刘氏族谱载，刘开七（字必高，号三郎），宋宁宗嘉定间（1208—1224）官广东潮州都统制，由福建宁化石壁入粤，立业梅州程乡，后率兵至兴宁岗背平黄彦章之乱，殁于营中，葬兴宁岗背黄蜂嶂下；其子刘广传（字清淑，嘉定元年生，端平二年进士，官瑞金知县）生十四子、八十六孙，遂为客家刘氏巨族。开七公生平、官职、葬地及广传登第年份均出族谱，标为谱载·待考。",
+        "quotes": [
+          {
+            "text": "开七公，字必高，号三郎，宋嘉定间官潮州都统制，自宁化石壁入粤，立业程乡，后没于兴宁营中，葬黄蜂嶂下。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·开七公房》及梅州兴宁刘氏族谱"
+          },
+          {
+            "text": "广传公，开七公之子，嘉定元年生，端平二年进士，官瑞金知县，生十四子，八十六孙。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·广传公房》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《刘氏族谱·开七公房》",
+            "volume": "客家刘氏开七公世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记开七公名讳、官潮州都统制、入粤立业程乡及葬兴宁黄蜂嶂。"
+          },
+          {
+            "title": "《梅州兴宁刘氏族谱》",
+            "volume": "粤东刘氏开七公派",
+            "source_type": "谱载·待考",
+            "summary": "记开七公后裔居程乡、兴宁及立祠祭祀，属族谱口径。"
+          }
+        ],
+        "boundary": "史实边界：刘开七入粤、官潮州都统制、没于兴宁及刘广传生平十四子等事，均见客家刘氏族谱（谱载·待考），正史与宋代方志无载，官职、生卒、葬地诸谱异说；宋宁宗嘉定间为年代坐标。本幕「光宗耀祖／开七入粤／立祠守谱」及其结局属本支推演。"
+      }
+    },
+    {
+      "id": "liu_act5_fenqian",
+      "title": "幕五 · 十四子分迁",
+      "era": "宋理宗端平二年",
+      "year": 1235,
+      "yearLabel": "端平二年（1235）",
+      "event": "刘广传登进士第，官瑞金知县，生十四子，作《认宗诗》分遣诸子",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "梅州",
+      "template_id": "songyuan_branch_disperse",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_farmer_song",
+        "songyuan_child_song",
+        "songyuan_lady_song"
+      ],
+      "season_events": [
+        "春：广传公登第，声闻乡里，族中议分房迁居。",
+        "夏：十四子渐长，各授田宅，作诗以训。",
+        "秋：诸子分赴闽粤赣，岁暮祭祖，约以认宗诗为凭。",
+        "冬：谱牒各付一帙，后世子孙相认以诗。"
+      ],
+      "routes": [
+        {
+          "id": "liu_duhai_fenju",
+          "name": "渡海分居",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支携资斧、谱牒渡海而南，居潮汕、琼雷之间，以「卯金氏」认宗诗联族。商资与丁口俱得保全，后裔遂有渡海一支。"
+        },
+        {
+          "id": "liu_shou_chengxiang",
+          "name": "守程乡旧庄",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不赴远徙，留居梅州程乡旧庄，奉开七公祠、守祭田。田产既固，声望日起，乡里称其「能守先业」。"
+        },
+        {
+          "id": "liu_fenfang_bieji",
+          "name": "分房别籍",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支以认宗诗为凭，别籍分迁闽粤赣之交，各立小宗、各奉谱牒，虽散而不失其宗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "分迁之期已至，本支既无资斧可渡海、无田庄可守，又不能别籍自立；十四房分爨之际，本支丁口星散，谱牒中绝，是为除名。"
+      },
+      "history": {
+        "narrative": "刘广传（族谱称开七公之子）于宋理宗端平二年（1235）登进士第，官瑞金知县，生十四子、八十六孙，传《认宗诗》以训子孙：「骏马骑行各出疆，任从随地立纲常；年深外境皆吾境，日久他乡即故乡；早晚勿忘亲命语，晨昏须顾祖炉香；苍天佑我卯金氏，二七男儿共炽昌。」后十四子分迁闽、粤、赣、湘、桂诸省。登第年份、子数、诗文均属谱载，标为谱载·待考。",
+        "quotes": [
+          {
+            "text": "骏马骑行各出疆，任从随地立纲常；年深外境皆吾境，日久他乡即故乡；早晚勿忘亲命语，晨昏须顾祖炉香；苍天佑我卯金氏，二七男儿共炽昌。",
+            "source_type": "谱载·待考",
+            "citation": "刘广传《认宗诗》（刘氏族诗），见《刘氏族谱·广传公房》"
+          },
+          {
+            "text": "广传公生十四子，分迁闽、粤、赣、湘诸省，各房自为一谱。",
+            "source_type": "谱载·待考",
+            "citation": "《刘氏族谱·广传公十四子世系》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《刘氏族谱·广传公房》",
+            "volume": "客家刘氏广传公世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记广传公登第、官瑞金知县、十四子分迁及《认宗诗》。"
+          },
+          {
+            "title": "《刘氏族谱·认宗诗》",
+            "volume": "客家刘氏族诗传本",
+            "source_type": "谱载·待考",
+            "summary": "录「骏马骑行各出疆」认宗诗全文，为广传公派联宗凭据。"
+          }
+        ],
+        "boundary": "史实边界：刘广传登第、十四子分迁及《认宗诗》均出客家刘氏族谱（谱载·待考），正史无传，子名、分迁地诸谱异说，诗句亦有异文；端平二年为谱载登第年，不作正史定说。本幕「渡海分居／守程乡旧庄／分房别籍」及其结局属本支推演。"
+      }
+    }
+  ]
+}

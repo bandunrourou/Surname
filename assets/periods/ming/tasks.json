@@ -1,0 +1,200 @@
+{
+  "period": "ming",
+  "name": "明朝时期",
+  "templates": [
+    {
+      "template_id": "ming_hongwu_migration",
+      "period": "ming",
+      "title_template": "{surname}氏·奉诏迁民",
+      "category": "迁徙",
+      "era_range": [
+        1368,
+        1644
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 4
+      },
+      "map_node_type": "卫所",
+      "building_refs": [
+        "granary",
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "pop",
+        "field"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "ming_coastal_defense",
+      "period": "ming",
+      "title_template": "{surname}氏·海防屯戍",
+      "category": "从军",
+      "era_range": [
+        1368,
+        1644
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "海防",
+      "building_refs": [
+        "barracks"
+      ],
+      "gates_schema": [
+        "arms",
+        "susp"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "ming_ancestral_hall_union",
+      "period": "ming",
+      "title_template": "{surname}氏·合修宗祠",
+      "category": "联宗合流",
+      "era_range": [
+        1368,
+        1644
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "宗祠",
+      "building_refs": [
+        "ancestral_hall",
+        "academy"
+      ],
+      "gates_schema": [
+        "arch",
+        "prest"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "ming_memory_archway",
+      "period": "ming",
+      "title_template": "{surname}氏·立坊旌表",
+      "category": "旌表",
+      "era_range": [
+        1368,
+        1644
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "牌坊",
+      "building_refs": [
+        "yamen",
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "prest",
+        "office"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "ming_overseas_crossing",
+      "period": "ming",
+      "title_template": "{surname}氏·渡海开族",
+      "category": "渡海",
+      "era_range": [
+        1368,
+        1644
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "渡口",
+      "building_refs": [
+        "market",
+        "barracks"
+      ],
+      "gates_schema": [
+        "trade",
+        "arms"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    }
+  ]
+}

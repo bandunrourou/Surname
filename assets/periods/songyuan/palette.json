@@ -1,0 +1,33 @@
+{
+  "period": "songyuan",
+  "name": "宋元时期",
+  "yearRange": [
+    907,
+    1368
+  ],
+  "motif": "冰裂纹",
+  "roofStyle": "悬山歇山飞檐",
+  "baseStyle": "石砌台基",
+  "colors": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "opacity": {
+    "land": 0.22,
+    "water": 0.54,
+    "mountain": 0.18
+  },
+  "font": "STKaiti, KaiTi, SimSun, serif",
+  "buildingIds": [
+    "ancestral_hall",
+    "granary",
+    "market",
+    "yamen",
+    "barracks",
+    "academy"
+  ]
+}

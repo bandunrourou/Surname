@@ -1,0 +1,1584 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "suitang",
+  "name": "隋唐时期",
+  "yearRange": [
+    589,
+    907
+  ],
+  "motif": "宝相花",
+  "motifId": "baoxiang",
+  "tagline": "圆领袍幞头 · 齐胸襦裙 · 明光铠",
+  "basis": "《步辇图》《簪花仕女图》《捣练图》、章怀太子墓壁画、唐三彩与唐代陶俑",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 6,
+  "children": 1,
+  "elders": 3,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "entertain",
+    "faith",
+    "farmer",
+    "martial",
+    "medicine",
+    "merchant",
+    "minority",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "suitang_clan_elder",
+      "slug": "clan_elder",
+      "name": "乡望族长",
+      "caption": "幞头圆领袍·拄杖",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "软脚幞头、圆领宽袖袍、革带、长须",
+      "source": "唐墓壁画仪卫／《唐律疏议》乡里",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_soft",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_clan_elder@front",
+        "back": "suitang_clan_elder@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_official_fei",
+      "slug": "official_fei",
+      "name": "绯袍文官",
+      "caption": "幞头绯袍·执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "展脚幞头、圆领绯袍、金带、笏板",
+      "source": "阎立本《步辇图》／《旧唐书·舆服志》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_hard",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "gold"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_official_fei@front",
+        "back": "suitang_official_fei@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_official_qing",
+      "slug": "official_qing",
+      "name": "青袍文官",
+      "caption": "幞头青袍·执卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "official",
+        "scholar"
+      ],
+      "roleTags": [
+        "从政",
+        "士学"
+      ],
+      "garment": "软脚幞头、圆领青袍、革带",
+      "source": "《旧唐书·舆服志》六品七品青绿",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_soft",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_official_qing@front",
+        "back": "suitang_official_qing@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          285.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1006.8,
+          299.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_general_mingguang",
+      "slug": "general_mingguang",
+      "name": "明光铠武将",
+      "caption": "武冠明光铠·持矛",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "武冠、明光铠、袴褶、皮靴",
+      "source": "敦煌壁画天王／唐代天王俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "mingguang",
+        "belt": "leather"
+      },
+      "props": [
+        "mao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_general_mingguang@front",
+        "back": "suitang_general_mingguang@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_fubing",
+      "slug": "fubing",
+      "name": "府兵",
+      "caption": "头巾圆领·张弓负矢",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "头巾、圆领窄袖、札甲、绑腿皮靴",
+      "source": "吐鲁番阿斯塔那俑／敦煌壁画",
+      "attire": {
+        "hair": "topknot",
+        "collar": "round",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_fubing@front",
+        "back": "suitang_fubing@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_scholar_jinshi",
+      "slug": "scholar_jinshi",
+      "name": "白袍举子",
+      "caption": "幞头圆领·负笈执卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "软脚幞头、圆领白袍、革带、书笈",
+      "source": "唐代进士「白衣公卿」／雁塔题名",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_soft",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "juan",
+        "scroll"
+      ],
+      "colors": {
+        "main": "paper",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_scholar_jinshi@front",
+        "back": "suitang_scholar_jinshi@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          117.2,
+          671.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          262.8,
+          685.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_poet_libai",
+      "slug": "poet_libai",
+      "name": "诗人·李白",
+      "caption": "幞头圆领·携酒葫芦",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "scholar",
+        "entertain"
+      ],
+      "roleTags": [
+        "士学",
+        "伎乐"
+      ],
+      "garment": "软脚幞头、圆领宽袖袍、革带、酒葫芦",
+      "source": "杜甫《饮中八仙歌》／范传正《李公新墓碑》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_soft",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "jiu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_poet_libai@front",
+        "back": "suitang_poet_libai@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_noblewoman_tang",
+      "slug": "noblewoman_tang",
+      "name": "贵妇·齐胸襦裙",
+      "caption": "高髻花钿·齐胸裙披帛",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、花钿面靥、齐胸襦裙、披帛",
+      "source": "周昉《簪花仕女图》／张萱《捣练图》",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "jianse",
+        "outer": "pibo",
+        "belt": "none",
+        "waist": "high"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_noblewoman_tang@front",
+        "back": "suitang_noblewoman_tang@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          862.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1008.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_maid_tang",
+      "slug": "maid_tang",
+      "name": "仕女·捧盘",
+      "caption": "高髻齐胸裙·捧茶盘",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "common"
+      ],
+      "roleTags": [
+        "女眷",
+        "编户"
+      ],
+      "garment": "高髻、花钿、齐胸襦裙、披帛",
+      "source": "张萱《虢国夫人游春图》／唐墓壁画",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "outer": "pibo",
+        "belt": "none",
+        "waist": "high"
+      },
+      "props": [
+        "pan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_maid_tang@front",
+        "back": "suitang_maid_tang@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1233.2,
+          677.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1378.8,
+          691.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_hu_hostess",
+      "slug": "hu_hostess",
+      "name": "胡姬·当垆",
+      "caption": "胡帽翻领·间色裙披帛",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "minority"
+      ],
+      "roleTags": [
+        "女眷",
+        "胡汉"
+      ],
+      "garment": "胡帽、翻领窄袖、间色裙、披帛、酒葫芦",
+      "source": "白居易《胡旋女》／唐 胡人俑",
+      "attire": {
+        "hair": "bun_side",
+        "headwear": "hufu",
+        "collar": "lapel",
+        "sleeve": "narrow",
+        "lower": "jianse",
+        "outer": "pibo",
+        "belt": "leather",
+        "waist": "high"
+      },
+      "props": [
+        "jiu"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_hu_hostess@front",
+        "back": "suitang_hu_hostess@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1606.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1752.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_sogdian_merchant",
+      "slug": "sogdian_merchant",
+      "name": "粟特胡商",
+      "caption": "胡帽翻领袍·负囊持袋",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "minority"
+      ],
+      "roleTags": [
+        "经商",
+        "胡汉"
+      ],
+      "garment": "胡帽、翻领窄袖袍、蹀躞带、行囊",
+      "source": "粟特胡商俑／敦煌《胡商遇盗图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "hufu",
+        "collar": "lapel",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "nang",
+        "bundle"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_sogdian_merchant@front",
+        "back": "suitang_sogdian_merchant@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_monk_xuanzang",
+      "slug": "monk_xuanzang",
+      "name": "玄奘·行脚僧",
+      "caption": "剃度袈裟·负笈锡杖",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "scholar"
+      ],
+      "roleTags": [
+        "僧道",
+        "士学"
+      ],
+      "garment": "剃度、交领袈裟、经笈、锡杖",
+      "source": "《大唐西域记》／《大慈恩寺三藏法师传》",
+      "attire": {
+        "hair": "shaved",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "none"
+      },
+      "props": [
+        "xi",
+        "scroll"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_monk_xuanzang@front",
+        "back": "suitang_monk_xuanzang@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_daoist_tang",
+      "slug": "daoist_tang",
+      "name": "道士·司马承祯",
+      "caption": "道冠鹤氅·执麈尾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "道冠、交领大袖袍、鹤氅、长须",
+      "source": "《旧唐书·隐逸传》司马承祯",
+      "attire": {
+        "hair": "bun",
+        "headwear": "daoguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "suitang_daoist_tang@front",
+        "back": "suitang_daoist_tang@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.8,
+          1065.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1004.6,
+          1079.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_woman_manswear",
+      "slug": "woman_manswear",
+      "name": "男装仕女",
+      "caption": "幞头圆领袍·执马鞭",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "minority"
+      ],
+      "roleTags": [
+        "女眷",
+        "胡汉"
+      ],
+      "garment": "幞头、圆领窄袖袍、革带、皮靴、马鞭",
+      "source": "张萱《虢国夫人游春图》／唐女骑马俑",
+      "attire": {
+        "hair": "bun_side",
+        "headwear": "futou_hard",
+        "collar": "round",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "bianzi"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_woman_manswear@front",
+        "back": "suitang_woman_manswear@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1060.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1380.4,
+          1074.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_farmer_tang",
+      "slug": "farmer_tang",
+      "name": "曲辕犁农夫",
+      "caption": "斗笠短褐·扶犁",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、麻裤绑腿、跣足",
+      "source": "陆龟蒙《耒耜经》／敦煌农耕图",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lei"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "suitang_farmer_tang@front",
+        "back": "suitang_farmer_tang@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_boatman_tang",
+      "slug": "boatman_tang",
+      "name": "漕船船夫",
+      "caption": "斗笠蓑衣·撑篙",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "common",
+        "merchant"
+      ],
+      "roleTags": [
+        "编户",
+        "经商"
+      ],
+      "garment": "斗笠、蓑衣、交领短褐、麻裤",
+      "source": "唐 漕运文献／洛阳含嘉仓",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "suoyi",
+        "belt": "cloth"
+      },
+      "props": [
+        "gao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "suitang_boatman_tang@front",
+        "back": "suitang_boatman_tang@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1451.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1465.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_weaver_tang",
+      "slug": "weaver_tang",
+      "name": "织锦女",
+      "caption": "头巾窄袖·理梭织锦",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "头巾、交领窄袖襦、长裙、丝带",
+      "source": "吐鲁番阿斯塔那唐俑／联珠纹锦",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_weaver_tang@front",
+        "back": "suitang_weaver_tang@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          634.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_musician_tang",
+      "slug": "musician_tang",
+      "name": "教坊乐伎",
+      "caption": "高髻齐胸裙·抱琵琶",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "entertain",
+        "women"
+      ],
+      "roleTags": [
+        "伎乐",
+        "女眷"
+      ],
+      "garment": "高髻、花钿、齐胸襦裙、披帛、琵琶",
+      "source": "唐三彩乐俑／敦煌壁画伎乐",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "jianse",
+        "outer": "pibo",
+        "belt": "none",
+        "waist": "high"
+      },
+      "props": [
+        "pipa"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_musician_tang@front",
+        "back": "suitang_musician_tang@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          862.8,
+          1446.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1008.4,
+          1460.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_child_tang",
+      "slug": "child_tang",
+      "name": "蒙童",
+      "caption": "总角圆领袍·抱卷",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "scholar"
+      ],
+      "roleTags": [
+        "童蒙",
+        "士学"
+      ],
+      "garment": "总角、圆领小袍、革带",
+      "source": "唐代童子俑／《蒙求》",
+      "attire": {
+        "hair": "child",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "suitang_child_tang@front",
+        "back": "suitang_child_tang@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1494.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1380.4,
+          1506.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "suitang_physician_tang",
+      "slug": "physician_tang",
+      "name": "村医·药王",
+      "caption": "幞头长须·负药葫芦",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "medicine",
+        "elder"
+      ],
+      "roleTags": [
+        "医药",
+        "耆老"
+      ],
+      "garment": "软脚幞头、交领宽袖袍、药葫芦",
+      "source": "孙思邈《千金方》／敦煌医药卷子",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_soft",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "yuhan",
+        "gourd"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "suitang_physician_tang@front",
+        "back": "suitang_physician_tang@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/suitang/characters.svg"
+}

@@ -1,0 +1,1573 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "qinhan",
+  "name": "秦汉时期",
+  "yearRange": [
+    -221,
+    220
+  ],
+  "motif": "回纹",
+  "motifId": "huiwen",
+  "tagline": "曲裾深衣 · 直裾袍服 · 进贤武冠",
+  "basis": "秦始皇陵兵马俑、马王堆汉墓、汉阳陵陶俑、杨家湾汉俑与《后汉书·舆服志》",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 5,
+  "children": 1,
+  "elders": 3,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "faith",
+    "farmer",
+    "hermit",
+    "martial",
+    "medicine",
+    "merchant",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "qinhan_clan_elder",
+      "slug": "clan_elder",
+      "name": "乡三老",
+      "caption": "长须拄杖·主乡约",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "幅巾、交领宽袖袍、长须、鸠杖",
+      "source": "《汉书·百官公卿表》乡三老",
+      "attire": {
+        "hair": "bun",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_clan_elder@front",
+        "back": "qinhan_clan_elder@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_magistrate",
+      "slug": "magistrate",
+      "name": "县令·文官",
+      "caption": "进贤冠·执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "进贤冠、交领宽袖袍、革带",
+      "source": "汉阳陵陶俑／《后汉书·舆服志》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jinxian",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_magistrate@front",
+        "back": "qinhan_magistrate@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_officer",
+      "slug": "officer",
+      "name": "校尉·武官",
+      "caption": "武冠·札甲佩剑",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "武冠、札甲、绑腿、佩剑",
+      "source": "杨家湾汉俑／《后汉书·舆服志》武冠",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "jian"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_officer@front",
+        "back": "qinhan_officer@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          854.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1000.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_general_qin",
+      "slug": "general_qin",
+      "name": "将军俑",
+      "caption": "鱼鳞甲·按剑而立",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "clan"
+      ],
+      "roleTags": [
+        "从军",
+        "宗族"
+      ],
+      "garment": "小冠、鱼鳞札甲、绑腿、皮靴",
+      "source": "秦始皇帝陵兵马俑一号坑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "jian"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_general_qin@front",
+        "back": "qinhan_general_qin@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_archer_qin",
+      "slug": "archer_qin",
+      "name": "弩兵俑",
+      "caption": "偏髻短甲·张弓",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "偏髻、短甲、绑腿、皮靴",
+      "source": "秦陵兵马俑二号坑跪射俑",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_archer_qin@front",
+        "back": "qinhan_archer_qin@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_infantry",
+      "slug": "infantry",
+      "name": "材官·步卒",
+      "caption": "偏髻短甲·执矛",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "偏髻、交领短袍、扎甲、绑腿",
+      "source": "兵马俑军吏俑／汉画像砖",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "mao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_infantry@front",
+        "back": "qinhan_infantry@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_scholar",
+      "slug": "scholar",
+      "name": "太学生",
+      "caption": "进贤冠·抱经卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "进贤冠、交领宽袖袍、丝带",
+      "source": "汉代太学／熹平石经",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jinxian",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_scholar@front",
+        "back": "qinhan_scholar@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          671.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          634.8,
+          685.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_lady_quju",
+      "slug": "lady_quju",
+      "name": "曲裾贵妇",
+      "caption": "曲裾深衣·执团扇",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、交领曲裾深衣、三重衣、纨扇",
+      "source": "马王堆一号汉墓帛画／《后汉书·舆服志》",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_lady_quju@front",
+        "back": "qinhan_lady_quju@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          862.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1008.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_maid_quju",
+      "slug": "maid_quju",
+      "name": "曲裾侍女",
+      "caption": "曲裾深衣·捧托盘",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "common"
+      ],
+      "roleTags": [
+        "女眷",
+        "编户"
+      ],
+      "garment": "低髻、交领曲裾、窄袖、托盘",
+      "source": "马王堆一号汉墓着衣木俑",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "pan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_maid_quju@front",
+        "back": "qinhan_maid_quju@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1233.2,
+          677.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1378.8,
+          691.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_farmer_daitian",
+      "slug": "farmer_daitian",
+      "name": "代田农夫",
+      "caption": "戴笠扶耒·代田",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、麻裤绑腿",
+      "source": "赵过代田法／居延汉简",
+      "attire": {
+        "hair": "bun",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lei"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_farmer_daitian@front",
+        "back": "qinhan_farmer_daitian@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_weaver_han",
+      "slug": "weaver_han",
+      "name": "织女·提花",
+      "caption": "理梭织锦·长裙",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "低髻、交领襦、长裙、丝带",
+      "source": "马王堆素纱襌衣／老官山提花机模型",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_weaver_han@front",
+        "back": "qinhan_weaver_han@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          117.2,
+          1063.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          262.8,
+          1077.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_silk_merchant",
+      "slug": "silk_merchant",
+      "name": "丝路商贾",
+      "caption": "束发负囊·持钱串",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "common"
+      ],
+      "roleTags": [
+        "经商",
+        "编户"
+      ],
+      "garment": "幅巾、交领长袍、革带、行囊",
+      "source": "张骞通西域／尼雅「五星出东方」锦",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "quan",
+        "bundle"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_silk_merchant@front",
+        "back": "qinhan_silk_merchant@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          482.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          628.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_physician",
+      "slug": "physician",
+      "name": "医者·方士",
+      "caption": "负药葫芦·提药箱",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "medicine",
+        "common"
+      ],
+      "roleTags": [
+        "医药",
+        "编户"
+      ],
+      "garment": "幅巾、交领宽袖袍、药葫芦、药箱",
+      "source": "马王堆医简／《黄帝内经》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "yuhan",
+        "gourd"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_physician@front",
+        "back": "qinhan_physician@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_alchemist",
+      "slug": "alchemist",
+      "name": "方士·炼丹",
+      "caption": "竹冠长须·持罗盘",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "竹冠、交领大袖袍、长须",
+      "source": "《史记·封禅书》／汉画像石",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhu_hat",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "luopan"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "qinhan_alchemist@front",
+        "back": "qinhan_alchemist@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_recluse",
+      "slug": "recluse",
+      "name": "隐士·耕读",
+      "caption": "竹冠执杖·宽袍",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "hermit",
+        "scholar"
+      ],
+      "roleTags": [
+        "隐逸",
+        "士学"
+      ],
+      "garment": "竹冠、交领大袖袍、长须",
+      "source": "严光／梁鸿事见《后汉书·逸民列传》",
+      "attire": {
+        "hair": "bun",
+        "headwear": "zhu_hat",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_recluse@front",
+        "back": "qinhan_recluse@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          1065.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          1079.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_swordsman",
+      "slug": "swordsman",
+      "name": "游侠·剑客",
+      "caption": "头巾劲装·佩剑",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "头巾、交领窄袖短袍、革带、皮靴",
+      "source": "《史记·游侠列传》／汉画像砖",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "leather"
+      },
+      "props": [
+        "jian"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_swordsman@front",
+        "back": "qinhan_swordsman@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_frontier_soldier",
+      "slug": "frontier_soldier",
+      "name": "戍边卒",
+      "caption": "偏髻披甲·持矛负矢",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "偏髻、札甲、绑腿、皮靴、箭囊",
+      "source": "居延汉简／汉代烽燧遗址",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "mao",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_frontier_soldier@front",
+        "back": "qinhan_frontier_soldier@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_mulberry_han",
+      "slug": "mulberry_han",
+      "name": "采桑女",
+      "caption": "头巾短襦·提篮",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "farmer"
+      ],
+      "roleTags": [
+        "女眷",
+        "屯田"
+      ],
+      "garment": "头巾、交领短襦、长裙、提篮",
+      "source": "汉画像砖采桑图",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_mulberry_han@front",
+        "back": "qinhan_mulberry_han@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1006.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_child_han",
+      "slug": "child_han",
+      "name": "蒙童",
+      "caption": "总角短袍·执简",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "scholar"
+      ],
+      "roleTags": [
+        "童蒙",
+        "士学"
+      ],
+      "garment": "总角、交领小袍、丝带",
+      "source": "汉代儿童俑／《急就篇》",
+      "attire": {
+        "hair": "child",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe"
+      },
+      "props": [
+        "chujian"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "qinhan_child_han@front",
+        "back": "qinhan_child_han@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1494.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1380.4,
+          1506.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "qinhan_old_woman",
+      "slug": "old_woman",
+      "name": "老妪",
+      "caption": "头巾拄杖·提篮",
+      "gender": "f",
+      "build": "elder",
+      "tags": [
+        "women",
+        "elder"
+      ],
+      "roleTags": [
+        "女眷",
+        "耆老"
+      ],
+      "garment": "头巾、交领宽袖袍、长裙、竹杖",
+      "source": "汉阳陵陶俑／马王堆老妇俑",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "qinhan_old_woman@front",
+        "back": "qinhan_old_woman@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          1454.4,
+          121.6,
+          241.6
+        ],
+        "back": [
+          1750.8,
+          1468.4,
+          114.3,
+          227.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/qinhan/characters.svg"
+}

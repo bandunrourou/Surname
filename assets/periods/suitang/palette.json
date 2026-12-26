@@ -1,0 +1,33 @@
+{
+  "period": "suitang",
+  "name": "隋唐时期",
+  "yearRange": [
+    589,
+    907
+  ],
+  "motif": "宝相花",
+  "roofStyle": "斗拱庑殿",
+  "baseStyle": "须弥石座",
+  "colors": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "opacity": {
+    "land": 0.3,
+    "water": 0.48,
+    "mountain": 0.22
+  },
+  "font": "STKaiti, KaiTi, SimSun, serif",
+  "buildingIds": [
+    "ancestral_hall",
+    "granary",
+    "market",
+    "yamen",
+    "barracks",
+    "academy"
+  ]
+}

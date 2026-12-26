@@ -1,0 +1,1583 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "weijin",
+  "name": "魏晋时期",
+  "yearRange": [
+    220,
+    589
+  ],
+  "motif": "卷草纹",
+  "motifId": "juancao",
+  "tagline": "褒衣博带 · 笼冠纶巾 · 间色裲裆",
+  "basis": "竹林七贤砖画、顾恺之《女史箴图》《洛神赋图》、娄睿墓壁画与南北朝陶俑",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 5,
+  "children": 1,
+  "elders": 5,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "faith",
+    "farmer",
+    "hermit",
+    "martial",
+    "medicine",
+    "merchant",
+    "minority",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "weijin_clan_head",
+      "slug": "clan_head",
+      "name": "士族宗长",
+      "caption": "幅巾宽袍·执麈尾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "幅巾、交领大袖袍、丝带、麈尾",
+      "source": "竹林七贤砖画／《世说新语》",
+      "attire": {
+        "hair": "bun",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "weijin_clan_head@front",
+        "back": "weijin_clan_head@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_scholar_wei",
+      "slug": "scholar_wei",
+      "name": "竹林名士",
+      "caption": "纶巾宽袍·披鹤氅",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "纶巾、交领大袖衫、鹤氅、丝带",
+      "source": "南京西善桥竹林七贤砖画",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "lunjin",
+        "collar": "cross_open",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "daxiushan",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_scholar_wei@front",
+        "back": "weijin_scholar_wei@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          285.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          634.8,
+          299.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_official_longguan",
+      "slug": "official_longguan",
+      "name": "笼冠文官",
+      "caption": "笼冠大袖·执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "漆纱笼冠、交领大袖袍、玉带",
+      "source": "《隋书·礼仪志》笼冠／北魏陶俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "longguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_official_longguan@front",
+        "back": "weijin_official_longguan@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_general_liangdang",
+      "slug": "general_liangdang",
+      "name": "裲裆铠武将",
+      "caption": "武冠·裲裆铠·持矛",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "武冠、裲裆铠、袴褶、皮靴",
+      "source": "南京出土陶俑／《南史》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "liangdang",
+        "belt": "leather"
+      },
+      "props": [
+        "mao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_general_liangdang@front",
+        "back": "weijin_general_liangdang@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_soldier_kuzhe",
+      "slug": "soldier_kuzhe",
+      "name": "袴褶士卒",
+      "caption": "头巾袴褶·负矢张弓",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "头巾、交领窄袖、宽袴、绑腿",
+      "source": "北魏陶俑／《晋书·舆服志》",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "liangdang",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "weijin_soldier_kuzhe@front",
+        "back": "weijin_soldier_kuzhe@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_northern_warrior",
+      "slug": "northern_warrior",
+      "name": "北朝武士",
+      "caption": "毡帽狐裘·札甲环刀",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "minority"
+      ],
+      "roleTags": [
+        "从军",
+        "胡汉"
+      ],
+      "garment": "毡帽、翻领胡服、兽皮披肩、札甲",
+      "source": "娄睿墓壁画／北朝陶俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanmao",
+        "collar": "lapel",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "outer": "fur",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "dao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_northern_warrior@front",
+        "back": "weijin_northern_warrior@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          679.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          693.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_south_scholar",
+      "slug": "south_scholar",
+      "name": "南渡士人",
+      "caption": "幅巾书笈·执卷",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "幅巾、交领大袖袍、书笈",
+      "source": "永嘉南渡／《晋书·王导传》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "juan",
+        "scroll"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_south_scholar@front",
+        "back": "weijin_south_scholar@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_hermit",
+      "slug": "hermit",
+      "name": "隐士·陶潜",
+      "caption": "竹冠鹤氅·拄杖",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "hermit",
+        "elder"
+      ],
+      "roleTags": [
+        "隐逸",
+        "耆老"
+      ],
+      "garment": "竹冠、交领大袖袍、鹤氅、长须",
+      "source": "陶渊明《归去来兮辞》／《归去来图》",
+      "attire": {
+        "hair": "bun",
+        "headwear": "zhu_hat",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "weijin_hermit@front",
+        "back": "weijin_hermit@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.8,
+          679.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1004.6,
+          693.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_monk",
+      "slug": "monk",
+      "name": "译经僧人",
+      "caption": "剃度袈裟·锡杖经笈",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "scholar"
+      ],
+      "roleTags": [
+        "僧道",
+        "士学"
+      ],
+      "garment": "剃度、交领袈裟、锡杖、经笈",
+      "source": "鸠摩罗什／敦煌壁画僧人像",
+      "attire": {
+        "hair": "shaved",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "none"
+      },
+      "props": [
+        "xi",
+        "scroll"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_monk@front",
+        "back": "weijin_monk@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_daoist",
+      "slug": "daoist",
+      "name": "道士·炼丹",
+      "caption": "道冠鹤氅·执麈尾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "道冠、交领大袖袍、鹤氅、长须",
+      "source": "顾恺之《画云台山记》／北魏寇谦之",
+      "attire": {
+        "hair": "bun",
+        "headwear": "daoguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "weijin_daoist@front",
+        "back": "weijin_daoist@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          679.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          693.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_lady_ruqun",
+      "slug": "lady_ruqun",
+      "name": "士族贵妇",
+      "caption": "双环髻·间色裙·披帛",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "双环髻、交领大袖襦、间色裙、披帛",
+      "source": "顾恺之《女史箴图》《洛神赋图》",
+      "attire": {
+        "hair": "double_ring",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "jianse",
+        "outer": "pibo",
+        "belt": "silk"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_lady_ruqun@front",
+        "back": "weijin_lady_ruqun@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          118.8,
+          1060.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          264.4,
+          1074.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_village_woman",
+      "slug": "village_woman",
+      "name": "采桑村妇",
+      "caption": "头巾短襦·间色裙",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "farmer"
+      ],
+      "roleTags": [
+        "女眷",
+        "屯田"
+      ],
+      "garment": "头巾、交领短襦、间色长裙",
+      "source": "嘉峪关魏晋墓壁画采桑图",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "jianse",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_village_woman@front",
+        "back": "weijin_village_woman@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          1063.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          634.8,
+          1077.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_young_noble",
+      "slug": "young_noble",
+      "name": "士族少年",
+      "caption": "小冠宽袍·执卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "小冠、交领宽袖袍、玉佩",
+      "source": "东晋墓志俑／《世说新语》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "guan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_young_noble@front",
+        "back": "weijin_young_noble@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1057.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1006.8,
+          1071.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_general_mingguang",
+      "slug": "general_mingguang",
+      "name": "明光铠武将",
+      "caption": "武冠·明光铠·持矛",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "武冠、明光铠、袴褶、皮靴",
+      "source": "南北朝明光铠陶俑／《周书》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "mingguang",
+        "belt": "leather"
+      },
+      "props": [
+        "mao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_general_mingguang@front",
+        "back": "weijin_general_mingguang@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_river_merchant",
+      "slug": "river_merchant",
+      "name": "江船商旅",
+      "caption": "幅巾负囊·持货袋",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "common"
+      ],
+      "roleTags": [
+        "经商",
+        "编户"
+      ],
+      "garment": "幅巾、交领短袍、革带、行囊",
+      "source": "六朝建康／青瓷商旅俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "nang",
+        "bundle"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_river_merchant@front",
+        "back": "weijin_river_merchant@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1598.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1744.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_fisher_wei",
+      "slug": "fisher_wei",
+      "name": "渔父",
+      "caption": "斗笠蓑衣·撑篙",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "hermit",
+        "elder"
+      ],
+      "roleTags": [
+        "隐逸",
+        "耆老"
+      ],
+      "garment": "斗笠、蓑衣、交领短褐、长须",
+      "source": "《渔父图》／魏晋渔猎画像砖",
+      "attire": {
+        "hair": "bun",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "suoyi",
+        "belt": "cloth"
+      },
+      "props": [
+        "gao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "weijin_fisher_wei@front",
+        "back": "weijin_fisher_wei@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_weaver_wei",
+      "slug": "weaver_wei",
+      "name": "织女",
+      "caption": "头巾长裙·理梭",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "头巾、交领短襦、百褶长裙",
+      "source": "嘉峪关魏晋墓壁画",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_weaver_wei@front",
+        "back": "weijin_weaver_wei@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          634.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_physician_wei",
+      "slug": "physician_wei",
+      "name": "医者",
+      "caption": "幅巾药葫芦·提药箱",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "medicine",
+        "common"
+      ],
+      "roleTags": [
+        "医药",
+        "编户"
+      ],
+      "garment": "幅巾、交领宽袖袍、药葫芦",
+      "source": "皇甫谧《针灸甲乙经》／葛洪《肘后备急方》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "yuhan",
+        "gourd"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "weijin_physician_wei@front",
+        "back": "weijin_physician_wei@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_child_wei",
+      "slug": "child_wei",
+      "name": "双髻女童",
+      "caption": "双髻短襦·抱卷",
+      "gender": "f",
+      "build": "child",
+      "tags": [
+        "child",
+        "women"
+      ],
+      "roleTags": [
+        "童蒙",
+        "女眷"
+      ],
+      "garment": "双髻、交领小襦、及膝裙",
+      "source": "南北朝童子俑",
+      "attire": {
+        "hair": "double_ring",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_child_wei@front",
+        "back": "weijin_child_wei@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1235.6,
+          1497.6,
+          116.8,
+          198.4
+        ],
+        "back": [
+          1381.1,
+          1509.0,
+          109.8,
+          187.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "weijin_old_woman_wei",
+      "slug": "old_woman_wei",
+      "name": "老妇",
+      "caption": "头巾长袍·捧盘",
+      "gender": "f",
+      "build": "elder",
+      "tags": [
+        "women",
+        "elder"
+      ],
+      "roleTags": [
+        "女眷",
+        "耆老"
+      ],
+      "garment": "头巾、交领宽袖袍、长裙",
+      "source": "北魏陶俑",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "pan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "weijin_old_woman_wei@front",
+        "back": "weijin_old_woman_wei@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          1454.4,
+          121.6,
+          241.6
+        ],
+        "back": [
+          1750.8,
+          1468.4,
+          114.3,
+          227.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/weijin/characters.svg"
+}

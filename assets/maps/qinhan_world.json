@@ -1,0 +1,3270 @@
+{
+  "period": "qinhan",
+  "name": "秦汉时期",
+  "era": "前221 — 220",
+  "title": "秦汉 · 驰道直道与郡县关隘图",
+  "note": "据《史记》《汉书·地理志》、贾山《至言》与汉志大河故道绘",
+  "projection": {
+    "type": "lambert_conformal_conic",
+    "lonRange": [
+      45,
+      150
+    ],
+    "latRange": [
+      0,
+      74
+    ],
+    "standardParallels": [
+      25,
+      50
+    ],
+    "centralMeridian": 100,
+    "originLat": 35,
+    "canvas": [
+      2600,
+      1831
+    ],
+    "innerMargin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "兰勃特等角圆锥投影（中央经线 100°E，标准纬线 25°N／50°N；经度 45°—150°E、纬度 0°—74°N，画布 2600×1831，满幅铺展、无外框；南海诸岛按真实比例与经纬位置汇入主图，不设附图）；七时期共用同一坐标基准，城邑位置跨时期可比",
+    "n": 0.613718806622866,
+    "F": 1.947512242481974,
+    "rho0": 1.30459767519567,
+    "xmin": -1.082107977489403,
+    "ymax": 0.8189805476402694,
+    "scale": 1252.4171583466687,
+    "bounds": {
+      "xmin": -1.082107977489403,
+      "ymax": 0.8189805476402694
+    }
+  },
+  "compliance": "仅绘制自然地理要素、历史城邑点位与交通迁徙路线；不绘制国界、行政边界、历史疆界、政权部族界与争议地区界线；台湾岛、澎湖列岛、钓鱼岛及其附属岛屿、南海诸岛（东沙、西沙、中沙、南沙、曾母暗沙等）按国家标准与真实比例完整汇入主图。本图为历史策略游戏示意底图，不作行政区划或边界依据。",
+  "authority": [
+    "谭其骧主编《中国历史地图集》（中国地图出版社，1982），公开 WebGIS 参照 https://history-map.osgeo.cn/",
+    "邹逸麟《中国历史地理概述》（上海教育出版社，2007）",
+    "《中国历史时期东部平原的水系变迁》（历史地理研究/百科资料，黄河下游七期变迁、云梦泽、彭蠡泽、太湖演变）",
+    "中国大运河研究院《任见：隋炀帝与南北大运河》《诗画里的大运河》（大运河四段与元明取直）",
+    "秦始皇帝陵博物院《关于秦始皇》、中新社《古代也有高速公路》（秦驰道与直道路线）",
+    "《宋书·州郡志》《晋书·王导传》《资治通鉴》（永嘉南渡与侨置）",
+    "泉州「宋元中国的世界海洋商贸中心」申遗文本与市舶司资料",
+    "《明史·食货志》《明太祖实录》卷一九三/一九七/一九八/二三七（洪洞迁民与卫所屯戍）",
+    "中国社会科学院考古研究所《何以中国》系列（双槐树、陶寺、新砦、二里头、良渚等早期都邑）"
+  ],
+  "counts": {
+    "total": 259,
+    "settlements": 70,
+    "landmarks": 17,
+    "islands": 6,
+    "southSeaFeatures": 8,
+    "eraPlaces": 52,
+    "eraGenealogy": 40,
+    "eraForeign": 8,
+    "routes": 6,
+    "rivers": 27,
+    "lakes": 5,
+    "mountains": 68,
+    "realLandPolygons": 396,
+    "physioRegions": 153,
+    "realRivers": 114,
+    "realLakes": 80
+  },
+  "svg": "qinhan_world.svg",
+  "layers": [
+    "sea",
+    "land",
+    "terrain",
+    "grid",
+    "mountains",
+    "water",
+    "decor",
+    "routes",
+    "islands",
+    "southsea",
+    "settlements",
+    "landmarks",
+    "eratoponyms",
+    "frame"
+  ],
+  "entities": [
+    {
+      "id": "st_yuhang",
+      "name": "余杭·临安",
+      "kind": "capital",
+      "lon": 120.15,
+      "lat": 30.27,
+      "modern": "浙江杭州",
+      "source": "《中国历史地图集》第六册",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_xianyang",
+      "name": "咸阳",
+      "kind": "capital",
+      "lon": 108.71,
+      "lat": 34.33,
+      "modern": "陕西咸阳",
+      "source": "《史记·秦始皇本纪》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_daliang",
+      "name": "大梁",
+      "kind": "capital",
+      "lon": 114.31,
+      "lat": 34.8,
+      "modern": "河南开封",
+      "source": "《史记·魏世家》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_luoyang",
+      "name": "洛阳",
+      "kind": "capital",
+      "lon": 112.45,
+      "lat": 34.62,
+      "modern": "河南洛阳",
+      "source": "《中国历史地图集》第二至五册",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_zhuojun",
+      "name": "涿郡·蓟",
+      "kind": "capital",
+      "lon": 116.4,
+      "lat": 39.9,
+      "modern": "北京",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_changan",
+      "name": "长安",
+      "kind": "capital",
+      "lon": 108.94,
+      "lat": 34.34,
+      "modern": "陕西西安",
+      "source": "《汉书·地理志》《唐六典》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_hepu",
+      "name": "合浦",
+      "kind": "port",
+      "lon": 109.2,
+      "lat": 21.66,
+      "modern": "广西合浦",
+      "source": "《汉书·地理志》海上丝路始发港",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_xuwen",
+      "name": "徐闻",
+      "kind": "port",
+      "lon": 110.17,
+      "lat": 21.15,
+      "modern": "广东徐闻",
+      "source": "《中国航运史话》徐闻港远航",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_shangdang",
+      "name": "上党·潞州",
+      "kind": "city",
+      "lon": 113.11,
+      "lat": 36.2,
+      "modern": "山西长治",
+      "source": "《明太祖实录》移民源地",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_dongye",
+      "name": "东冶",
+      "kind": "city",
+      "lon": 119.3,
+      "lat": 26.08,
+      "modern": "福建福州",
+      "source": "《汉书·地理志》闽中郡治",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_qi",
+      "name": "临淄",
+      "kind": "city",
+      "lon": 118.31,
+      "lat": 36.83,
+      "modern": "山东淄博",
+      "source": "《中国历史地图集》西周·战国",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_datong",
+      "name": "云中·大同",
+      "kind": "city",
+      "lon": 113.3,
+      "lat": 40.08,
+      "modern": "山西大同",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_kuaiji",
+      "name": "会稽",
+      "kind": "city",
+      "lon": 120.58,
+      "lat": 30.0,
+      "modern": "浙江绍兴",
+      "source": "《史记·秦始皇本纪》会稽郡",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_nanyang",
+      "name": "南阳·宛",
+      "kind": "city",
+      "lon": 112.53,
+      "lat": 32.99,
+      "modern": "河南南阳",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_wu",
+      "name": "吴郡",
+      "kind": "city",
+      "lon": 120.58,
+      "lat": 31.3,
+      "modern": "江苏苏州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_gushi",
+      "name": "固始",
+      "kind": "city",
+      "lon": 115.65,
+      "lat": 32.17,
+      "modern": "河南固始",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_tianshui",
+      "name": "天水·秦州",
+      "kind": "city",
+      "lon": 105.72,
+      "lat": 34.58,
+      "modern": "甘肃天水",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_song_state",
+      "name": "宋·商丘",
+      "kind": "city",
+      "lon": 115.65,
+      "lat": 34.42,
+      "modern": "河南商丘",
+      "source": "《史记·宋微子世家》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_shouchun",
+      "name": "寿春·寿阳",
+      "kind": "city",
+      "lon": 116.78,
+      "lat": 32.58,
+      "modern": "安徽寿县",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_huaian",
+      "name": "山阳·淮安",
+      "kind": "city",
+      "lon": 119.02,
+      "lat": 33.51,
+      "modern": "江苏淮安",
+      "source": "大运河邗沟北端",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_yueyang",
+      "name": "岳州·巴陵",
+      "kind": "city",
+      "lon": 113.13,
+      "lat": 29.37,
+      "modern": "湖南岳阳",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_chongqing",
+      "name": "巴郡·重庆",
+      "kind": "city",
+      "lon": 106.55,
+      "lat": 29.56,
+      "modern": "重庆",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_pingyang",
+      "name": "平阳·临汾",
+      "kind": "city",
+      "lon": 111.52,
+      "lat": 36.09,
+      "modern": "山西临汾",
+      "source": "《明太祖实录》移民源地",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_guangling",
+      "name": "广陵",
+      "kind": "city",
+      "lon": 119.42,
+      "lat": 32.39,
+      "modern": "江苏扬州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_hefei",
+      "name": "庐州·合肥",
+      "kind": "city",
+      "lon": 117.28,
+      "lat": 31.86,
+      "modern": "安徽合肥",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_jianou",
+      "name": "建安·建宁",
+      "kind": "city",
+      "lon": 118.32,
+      "lat": 27.04,
+      "modern": "福建建瓯",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_pengcheng",
+      "name": "彭城",
+      "kind": "city",
+      "lon": 117.18,
+      "lat": 34.26,
+      "modern": "江苏徐州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_huizhou",
+      "name": "徽州·歙县",
+      "kind": "city",
+      "lon": 118.43,
+      "lat": 29.87,
+      "modern": "安徽歙县",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_shu",
+      "name": "成都",
+      "kind": "city",
+      "lon": 104.07,
+      "lat": 30.67,
+      "modern": "四川成都",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_taiyuan",
+      "name": "晋阳·太原",
+      "kind": "city",
+      "lon": 112.55,
+      "lat": 37.87,
+      "modern": "山西太原",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_lu",
+      "name": "曲阜",
+      "kind": "city",
+      "lon": 116.99,
+      "lat": 35.6,
+      "modern": "山东曲阜",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_guilin",
+      "name": "桂林·始安",
+      "kind": "city",
+      "lon": 110.29,
+      "lat": 25.27,
+      "modern": "广西桂林",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_hanzhong",
+      "name": "汉中",
+      "kind": "city",
+      "lon": 107.02,
+      "lat": 33.07,
+      "modern": "陕西汉中",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_jiujiang",
+      "name": "江州·浔阳",
+      "kind": "city",
+      "lon": 116.0,
+      "lat": 29.71,
+      "modern": "江西九江",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_jiangling",
+      "name": "江陵",
+      "kind": "city",
+      "lon": 112.24,
+      "lat": 30.33,
+      "modern": "湖北荆州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_sizhou",
+      "name": "泗州·盱眙",
+      "kind": "city",
+      "lon": 118.54,
+      "lat": 32.99,
+      "modern": "江苏盱眙",
+      "source": "通济渠入淮处",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_nanchang",
+      "name": "洪州·豫章",
+      "kind": "city",
+      "lon": 115.86,
+      "lat": 28.68,
+      "modern": "江西南昌",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_jinan",
+      "name": "济南·历城",
+      "kind": "city",
+      "lon": 117.0,
+      "lat": 36.65,
+      "modern": "山东济南",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_panyu",
+      "name": "番禺",
+      "kind": "city",
+      "lon": 113.26,
+      "lat": 23.13,
+      "modern": "广东广州",
+      "source": "《史记·南越列传》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_ankaing",
+      "name": "舒州·安庆",
+      "kind": "city",
+      "lon": 117.05,
+      "lat": 30.54,
+      "modern": "安徽安庆",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_wuzhou",
+      "name": "苍梧·梧州",
+      "kind": "city",
+      "lon": 111.3,
+      "lat": 23.48,
+      "modern": "广西梧州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_hengzhou",
+      "name": "衡州",
+      "kind": "city",
+      "lon": 112.57,
+      "lat": 26.89,
+      "modern": "湖南衡阳",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_liaoyang",
+      "name": "襄平·辽阳",
+      "kind": "city",
+      "lon": 123.17,
+      "lat": 41.27,
+      "modern": "辽宁辽阳",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_xiangyang",
+      "name": "襄阳",
+      "kind": "city",
+      "lon": 112.12,
+      "lat": 32.01,
+      "modern": "湖北襄阳",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_handan",
+      "name": "邯郸",
+      "kind": "city",
+      "lon": 114.49,
+      "lat": 36.62,
+      "modern": "河北邯郸",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_zheng_state",
+      "name": "郑·新郑",
+      "kind": "city",
+      "lon": 113.7,
+      "lat": 34.5,
+      "modern": "河南新郑",
+      "source": "《史记·郑世家》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_chu",
+      "name": "郢·纪南城",
+      "kind": "city",
+      "lon": 112.16,
+      "lat": 30.4,
+      "modern": "湖北荆州",
+      "source": "《中国历史地图集》战国时期",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_changsha",
+      "name": "长沙·潭州",
+      "kind": "city",
+      "lon": 112.94,
+      "lat": 28.23,
+      "modern": "湖南长沙",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_chen",
+      "name": "陈（淮阳）",
+      "kind": "city",
+      "lon": 114.88,
+      "lat": 33.73,
+      "modern": "河南淮阳",
+      "source": "《史记·陈杞世家》陈胡公妫满受封",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_lingling",
+      "name": "零陵",
+      "kind": "city",
+      "lon": 111.61,
+      "lat": 26.42,
+      "modern": "湖南永州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_qingzhou",
+      "name": "青州·益都",
+      "kind": "city",
+      "lon": 118.48,
+      "lat": 36.7,
+      "modern": "山东青州",
+      "source": "《中国历史地图集》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_shanggu_jun",
+      "name": "上谷",
+      "kind": "commandery",
+      "lon": 115.47,
+      "lat": 40.77,
+      "modern": "河北张家口",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_shangjun",
+      "name": "上郡",
+      "kind": "commandery",
+      "lon": 109.7,
+      "lat": 37.9,
+      "modern": "陕西榆林",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_donglai",
+      "name": "东莱",
+      "kind": "commandery",
+      "lon": 119.94,
+      "lat": 37.18,
+      "modern": "山东莱州",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_danyang",
+      "name": "丹阳",
+      "kind": "commandery",
+      "lon": 118.8,
+      "lat": 31.9,
+      "modern": "安徽当涂",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_jiuyuan",
+      "name": "九原",
+      "kind": "commandery",
+      "lon": 109.84,
+      "lat": 40.66,
+      "modern": "内蒙古包头",
+      "source": "《史记·秦始皇本纪》秦直道北端",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_daijun",
+      "name": "代郡",
+      "kind": "commandery",
+      "lon": 114.1,
+      "lat": 40.1,
+      "modern": "河北蔚县",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_beidi",
+      "name": "北地",
+      "kind": "commandery",
+      "lon": 107.9,
+      "lat": 37.0,
+      "modern": "甘肃庆阳",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_anding",
+      "name": "安定",
+      "kind": "commandery",
+      "lon": 105.7,
+      "lat": 35.9,
+      "modern": "宁夏固原",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_guanghan",
+      "name": "广汉",
+      "kind": "commandery",
+      "lon": 104.2,
+      "lat": 31.0,
+      "modern": "四川广汉",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_guiyang_jun",
+      "name": "桂阳",
+      "kind": "commandery",
+      "lon": 113.01,
+      "lat": 25.78,
+      "modern": "湖南郴州",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_wuling",
+      "name": "武陵",
+      "kind": "commandery",
+      "lon": 111.7,
+      "lat": 29.0,
+      "modern": "湖南常德",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_yuyang",
+      "name": "渔阳",
+      "kind": "commandery",
+      "lon": 117.1,
+      "lat": 40.1,
+      "modern": "北京密云",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_qianwei",
+      "name": "犍为",
+      "kind": "commandery",
+      "lon": 103.8,
+      "lat": 29.6,
+      "modern": "四川宜宾",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_langya",
+      "name": "琅琊",
+      "kind": "commandery",
+      "lon": 119.5,
+      "lat": 35.9,
+      "modern": "山东临沂",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_yulin",
+      "name": "郁林",
+      "kind": "commandery",
+      "lon": 109.6,
+      "lat": 23.1,
+      "modern": "广西贵港",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_longxi",
+      "name": "陇西",
+      "kind": "commandery",
+      "lon": 103.85,
+      "lat": 35.38,
+      "modern": "甘肃临洮",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_yanmen",
+      "name": "雁门",
+      "kind": "commandery",
+      "lon": 112.7,
+      "lat": 39.4,
+      "modern": "山西右玉",
+      "source": "《汉书·地理志》",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_yingchuan",
+      "name": "颍川·阳翟",
+      "kind": "commandery",
+      "lon": 113.12,
+      "lat": 34.14,
+      "modern": "河南禹州",
+      "source": "《汉书·地理志》颍川郡",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "st_ganshan",
+      "name": "云阳·甘泉宫",
+      "kind": "landmark",
+      "lon": 108.63,
+      "lat": 34.98,
+      "modern": "陕西淳化",
+      "source": "秦始皇帝陵博物院秦直道南端",
+      "layer": "settlements",
+      "interactive": true
+    },
+    {
+      "id": "lm_hangu",
+      "name": "函谷关",
+      "kind": "pass",
+      "lon": 110.86,
+      "lat": 34.61,
+      "source": "《史记·秦始皇本纪》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_wuguan",
+      "name": "武关",
+      "kind": "pass",
+      "lon": 110.36,
+      "lat": 33.64,
+      "source": "《史记·高祖本纪》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_jingshi",
+      "name": "井陉关",
+      "kind": "pass",
+      "lon": 113.99,
+      "lat": 38.04,
+      "source": "《史记·淮阴侯列传》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_shimen",
+      "name": "石门关",
+      "kind": "pass",
+      "lon": 108.5,
+      "lat": 35.1,
+      "source": "秦直道南段第一雄关（旬邑考古）",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_yumeng",
+      "name": "玉门关",
+      "kind": "pass",
+      "lon": 102.6,
+      "lat": 40.36,
+      "source": "《汉书·地理志》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_jianmen",
+      "name": "剑门关",
+      "kind": "pass",
+      "lon": 105.5,
+      "lat": 32.2,
+      "source": "《中国历史地图集》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_meiling",
+      "name": "梅岭关",
+      "kind": "pass",
+      "lon": 114.3,
+      "lat": 25.42,
+      "source": "秦戍五岭与梅关古道",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_hanling",
+      "name": "黄帝陵",
+      "kind": "ancestral",
+      "lon": 109.26,
+      "lat": 35.58,
+      "source": "《史记·五帝本纪》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_yanling",
+      "name": "炎帝陵",
+      "kind": "ancestral",
+      "lon": 113.5,
+      "lat": 26.54,
+      "source": "《史记》与 place-name 传统",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "st_huaiyang_imperial",
+      "name": "太昊陵·淮阳",
+      "kind": "ancestral",
+      "lon": 114.88,
+      "lat": 33.73,
+      "source": "陈地祭祀传统",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_kongmiao",
+      "name": "曲阜孔庙",
+      "kind": "ancestral",
+      "lon": 116.99,
+      "lat": 35.6,
+      "source": "《史记·孔子世家》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_qinshihuangling",
+      "name": "秦始皇陵",
+      "kind": "ancestral",
+      "lon": 109.28,
+      "lat": 34.38,
+      "source": "《史记·秦始皇本纪》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_maoling",
+      "name": "茂陵",
+      "kind": "ancestral",
+      "lon": 108.45,
+      "lat": 34.34,
+      "source": "《汉书·武帝纪》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_chenhugong",
+      "name": "陈胡公墓·淮阳",
+      "kind": "ancestral",
+      "lon": 114.88,
+      "lat": 33.72,
+      "source": "《史记·陈杞世家》与淮阳陈氏祖祀",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_daimiao",
+      "name": "岱庙·泰山祭祀",
+      "kind": "ancestral",
+      "lon": 117.1,
+      "lat": 36.19,
+      "source": "《史记·封禅书》",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_xiakou",
+      "name": "夏口渡",
+      "kind": "ferry",
+      "lon": 114.3,
+      "lat": 30.6,
+      "source": "汉水入江津要",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "lm_xiechi",
+      "name": "解池盐场",
+      "kind": "industry",
+      "lon": 111.0,
+      "lat": 34.9,
+      "source": "《史记·货殖列传》河东盐池",
+      "layer": "landmarks",
+      "interactive": true
+    },
+    {
+      "id": "isl_taiwan",
+      "name": "台湾岛",
+      "kind": "island",
+      "lon": 121.55,
+      "lat": 25.3,
+      "source": "国家标准地图·台湾岛及附属岛屿；《中国历史地图集》",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "isl_penghu",
+      "name": "澎湖列岛",
+      "kind": "islets",
+      "lon": 119.5,
+      "lat": 23.58,
+      "source": "国家标准地图·澎湖列岛",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "isl_diaoyu",
+      "name": "钓鱼岛",
+      "kind": "island",
+      "lon": 123.43,
+      "lat": 25.72,
+      "source": "国家标准地图·钓鱼岛及其附属岛屿",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "isl_chiwei",
+      "name": "赤尾屿",
+      "kind": "island",
+      "lon": 124.535,
+      "lat": 25.9,
+      "source": "国家标准地图·钓鱼岛及其附属岛屿",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "isl_zhoushan",
+      "name": "舟山岛",
+      "kind": "island",
+      "lon": 121.95,
+      "lat": 30.12,
+      "source": "国家标准地图·舟山群岛",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "isl_chongming",
+      "name": "崇明岛",
+      "kind": "island",
+      "lon": 121.15,
+      "lat": 31.78,
+      "source": "国家标准地图·长江口诸岛",
+      "layer": "islands",
+      "interactive": true
+    },
+    {
+      "id": "ss_hainan",
+      "name": "海南岛",
+      "kind": "island",
+      "lon": 110.2,
+      "lat": 20.05,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_dongsha",
+      "name": "东沙群岛",
+      "kind": "group",
+      "lon": 116.72,
+      "lat": 20.7,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_xisha",
+      "name": "西沙群岛",
+      "kind": "group",
+      "lon": 112.34,
+      "lat": 16.83,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_zhongsha",
+      "name": "中沙群岛",
+      "kind": "group",
+      "lon": 114.4,
+      "lat": 15.5,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_huangyan",
+      "name": "黄岩岛",
+      "kind": "reef",
+      "lon": 117.75,
+      "lat": 15.15,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_nansha",
+      "name": "南沙群岛",
+      "kind": "group",
+      "lon": 114.3,
+      "lat": 10.4,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_taiping",
+      "name": "太平岛",
+      "kind": "island",
+      "lon": 114.37,
+      "lat": 10.38,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "ss_zengmu",
+      "name": "曾母暗沙",
+      "kind": "reef",
+      "lon": 112.28,
+      "lat": 3.97,
+      "source": "国家标准地图·南海诸岛（按真实比例汇入主图）",
+      "layer": "southsea",
+      "interactive": true
+    },
+    {
+      "id": "rt_qin_chidao_east",
+      "name": "秦驰道·东穷燕齐",
+      "kind": "road",
+      "lon": 108.71,
+      "lat": 34.33,
+      "source": "贾山《至言》",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.71,
+          34.33
+        ],
+        [
+          112.45,
+          34.62
+        ],
+        [
+          114.31,
+          34.8
+        ],
+        [
+          116.99,
+          35.6
+        ],
+        [
+          118.48,
+          36.7
+        ],
+        [
+          116.4,
+          39.9
+        ]
+      ]
+    },
+    {
+      "id": "rt_qin_chidao_south",
+      "name": "秦驰道·南极吴楚",
+      "kind": "road",
+      "lon": 108.71,
+      "lat": 34.33,
+      "source": "贾山《至言》",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.71,
+          34.33
+        ],
+        [
+          112.24,
+          30.33
+        ],
+        [
+          114.3,
+          30.59
+        ],
+        [
+          118.78,
+          32.06
+        ],
+        [
+          120.58,
+          30.0
+        ],
+        [
+          119.3,
+          26.08
+        ],
+        [
+          113.26,
+          23.13
+        ]
+      ]
+    },
+    {
+      "id": "rt_qin_zhidao",
+      "name": "秦直道（甘泉宫—九原）",
+      "kind": "road",
+      "lon": 108.63,
+      "lat": 34.98,
+      "source": "《史记·秦始皇本纪》与秦直道考古",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.63,
+          34.98
+        ],
+        [
+          108.5,
+          35.1
+        ],
+        [
+          108.8,
+          36.0
+        ],
+        [
+          109.2,
+          37.2
+        ],
+        [
+          109.6,
+          38.6
+        ],
+        [
+          109.84,
+          40.66
+        ]
+      ]
+    },
+    {
+      "id": "rt_han_silkroad",
+      "name": "丝路东段（长安—陇西）",
+      "kind": "road",
+      "lon": 108.94,
+      "lat": 34.34,
+      "source": "《汉书·西域传》",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.94,
+          34.34
+        ],
+        [
+          105.72,
+          34.58
+        ],
+        [
+          103.85,
+          35.38
+        ],
+        [
+          102.6,
+          40.36
+        ]
+      ]
+    },
+    {
+      "id": "rt_qin_west",
+      "name": "秦驰道·西通陇北",
+      "kind": "road",
+      "lon": 108.71,
+      "lat": 34.33,
+      "source": "《史记·秦始皇本纪》",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.71,
+          34.33
+        ],
+        [
+          105.72,
+          34.58
+        ],
+        [
+          103.85,
+          35.38
+        ],
+        [
+          105.7,
+          35.9
+        ],
+        [
+          107.9,
+          37.0
+        ],
+        [
+          109.7,
+          37.9
+        ]
+      ]
+    },
+    {
+      "id": "rt_qin_bashu",
+      "name": "秦汉栈道·关中入巴蜀",
+      "kind": "road",
+      "lon": 108.94,
+      "lat": 34.34,
+      "source": "《史记·货殖列传》栈道千里",
+      "layer": "routes",
+      "interactive": true,
+      "path": [
+        [
+          108.94,
+          34.34
+        ],
+        [
+          107.02,
+          33.07
+        ],
+        [
+          105.84,
+          32.43
+        ],
+        [
+          104.2,
+          31.0
+        ],
+        [
+          104.07,
+          30.67
+        ],
+        [
+          106.55,
+          29.56
+        ]
+      ]
+    },
+    {
+      "id": "rv_yellow_up",
+      "name": "黄河（上游—中游）",
+      "kind": "river",
+      "lon": 111.2,
+      "lat": 40.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_yellow_hanzhi",
+      "name": "大河·汉志故道",
+      "kind": "river",
+      "lon": 117.6,
+      "lat": 37.7,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_yangtze",
+      "name": "长江",
+      "kind": "river",
+      "lon": 114.3,
+      "lat": 30.6,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_huai",
+      "name": "淮水",
+      "kind": "river",
+      "lon": 117.5,
+      "lat": 33.0,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_ji",
+      "name": "济水",
+      "kind": "river",
+      "lon": 115.4,
+      "lat": 36.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_wei",
+      "name": "渭水",
+      "kind": "river",
+      "lon": 108.3,
+      "lat": 34.4,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_luo",
+      "name": "洛水",
+      "kind": "river",
+      "lon": 112.6,
+      "lat": 34.8,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_fen",
+      "name": "汾水",
+      "kind": "river",
+      "lon": 111.4,
+      "lat": 35.8,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_han",
+      "name": "汉水",
+      "kind": "river",
+      "lon": 112.1,
+      "lat": 32.0,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_xiang",
+      "name": "湘江",
+      "kind": "river",
+      "lon": 112.8,
+      "lat": 28.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_zi",
+      "name": "资水",
+      "kind": "river",
+      "lon": 112.2,
+      "lat": 28.4,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_yuan",
+      "name": "沅江",
+      "kind": "river",
+      "lon": 111.4,
+      "lat": 28.6,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_gan",
+      "name": "赣江",
+      "kind": "river",
+      "lon": 115.4,
+      "lat": 28.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_min",
+      "name": "闽江",
+      "kind": "river",
+      "lon": 118.8,
+      "lat": 26.4,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_jin",
+      "name": "晋江",
+      "kind": "river",
+      "lon": 118.4,
+      "lat": 24.9,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_qiantang",
+      "name": "浙江（钱塘江）",
+      "kind": "river",
+      "lon": 120.1,
+      "lat": 30.3,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_ou",
+      "name": "瓯江",
+      "kind": "river",
+      "lon": 119.9,
+      "lat": 28.0,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_pearl",
+      "name": "西江·珠江",
+      "kind": "river",
+      "lon": 112.5,
+      "lat": 23.0,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_beijiang",
+      "name": "北江",
+      "kind": "river",
+      "lon": 113.2,
+      "lat": 24.4,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_dongjiang",
+      "name": "东江",
+      "kind": "river",
+      "lon": 114.3,
+      "lat": 24.2,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_hutuo",
+      "name": "滹沱河",
+      "kind": "river",
+      "lon": 115.0,
+      "lat": 38.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_yongding",
+      "name": "永定河·桑乾河",
+      "kind": "river",
+      "lon": 115.5,
+      "lat": 39.8,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_songhua",
+      "name": "大凌河",
+      "kind": "river",
+      "lon": 120.5,
+      "lat": 41.1,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "canal_honggou",
+      "name": "鸿沟",
+      "kind": "canal",
+      "lon": 114.4,
+      "lat": 34.5,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_ting",
+      "name": "汀江",
+      "kind": "river",
+      "lon": 116.62,
+      "lat": 24.8,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_jiulong",
+      "name": "九龙江",
+      "kind": "river",
+      "lon": 117.75,
+      "lat": 24.56,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "rv_mulan",
+      "name": "木兰溪",
+      "kind": "river",
+      "lon": 119.01,
+      "lat": 25.4,
+      "source": "《中国历史地理概述》与断代水利史",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "lk_yunmeng",
+      "name": "云梦泽",
+      "kind": "lake",
+      "lon": 112.8,
+      "lat": 30.5,
+      "source": "《中国历史时期东部平原的水系变迁》",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "lk_pengli_n",
+      "name": "彭蠡泽（江北）",
+      "kind": "lake",
+      "lon": 116.0,
+      "lat": 30.1,
+      "source": "《中国历史时期东部平原的水系变迁》",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "lk_taihu",
+      "name": "震泽·太湖",
+      "kind": "lake",
+      "lon": 120.2,
+      "lat": 31.2,
+      "source": "《中国历史时期东部平原的水系变迁》",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "lk_chaohu",
+      "name": "巢湖",
+      "kind": "lake",
+      "lon": 117.5,
+      "lat": 31.6,
+      "source": "《中国历史时期东部平原的水系变迁》",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "lk_dianchi",
+      "name": "滇池",
+      "kind": "lake",
+      "lon": 102.7,
+      "lat": 24.9,
+      "source": "《中国历史时期东部平原的水系变迁》",
+      "layer": "water",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_taihang",
+      "name": "太行山",
+      "kind": "mountain",
+      "lon": 113.6,
+      "lat": 40.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_qinling",
+      "name": "秦岭",
+      "kind": "mountain",
+      "lon": 104.5,
+      "lat": 34.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_dabie",
+      "name": "大别山",
+      "kind": "mountain",
+      "lon": 113.4,
+      "lat": 31.7,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_nanling",
+      "name": "南岭",
+      "kind": "mountain",
+      "lon": 110.3,
+      "lat": 25.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_wuyi",
+      "name": "武夷山",
+      "kind": "mountain",
+      "lon": 117.8,
+      "lat": 28.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_kuocang",
+      "name": "括苍山",
+      "kind": "mountain",
+      "lon": 120.0,
+      "lat": 28.9,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_taishan",
+      "name": "泰山",
+      "kind": "mountain",
+      "lon": 117.0,
+      "lat": 36.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_songshan",
+      "name": "嵩山",
+      "kind": "mountain",
+      "lon": 112.8,
+      "lat": 34.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_huashan",
+      "name": "华山",
+      "kind": "mountain",
+      "lon": 110.0,
+      "lat": 34.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hengshan_s",
+      "name": "衡山",
+      "kind": "mountain",
+      "lon": 112.6,
+      "lat": 27.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hengshan_n",
+      "name": "恒山",
+      "kind": "mountain",
+      "lon": 113.6,
+      "lat": 39.7,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_yinshan",
+      "name": "阴山",
+      "kind": "mountain",
+      "lon": 107.2,
+      "lat": 40.9,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_yanshan",
+      "name": "燕山",
+      "kind": "mountain",
+      "lon": 115.2,
+      "lat": 40.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_lvliang",
+      "name": "吕梁山",
+      "kind": "mountain",
+      "lon": 111.2,
+      "lat": 38.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_zhongtiao",
+      "name": "中条山",
+      "kind": "mountain",
+      "lon": 110.4,
+      "lat": 35.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_funiu",
+      "name": "伏牛山",
+      "kind": "mountain",
+      "lon": 111.4,
+      "lat": 33.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tongbai",
+      "name": "桐柏山",
+      "kind": "mountain",
+      "lon": 113.2,
+      "lat": 32.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_wushan",
+      "name": "巫山",
+      "kind": "mountain",
+      "lon": 109.6,
+      "lat": 31.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_daba",
+      "name": "大巴山",
+      "kind": "mountain",
+      "lon": 107.4,
+      "lat": 32.4,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_xuefeng",
+      "name": "雪峰山",
+      "kind": "mountain",
+      "lon": 110.3,
+      "lat": 27.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_luoxiao",
+      "name": "罗霄山",
+      "kind": "mountain",
+      "lon": 113.9,
+      "lat": 27.7,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_huangshan",
+      "name": "黄山",
+      "kind": "mountain",
+      "lon": 118.1,
+      "lat": 30.1,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tianmu",
+      "name": "天目山",
+      "kind": "mountain",
+      "lon": 119.2,
+      "lat": 30.4,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_ziwuling",
+      "name": "子午岭",
+      "kind": "mountain",
+      "lon": 108.5,
+      "lat": 36.9,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_liupan",
+      "name": "六盘山",
+      "kind": "mountain",
+      "lon": 106.0,
+      "lat": 35.9,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_qilian",
+      "name": "祁连山",
+      "kind": "mountain",
+      "lon": 102.2,
+      "lat": 38.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_taiwan",
+      "name": "台湾山脉",
+      "kind": "mountain",
+      "lon": 121.45,
+      "lat": 24.95,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_xianxia",
+      "name": "仙霞岭",
+      "kind": "mountain",
+      "lon": 118.25,
+      "lat": 28.55,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_daiyun",
+      "name": "戴云山",
+      "kind": "mountain",
+      "lon": 117.85,
+      "lat": 26.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_himalaya",
+      "name": "喜马拉雅山脉",
+      "kind": "mountain",
+      "lon": 74.5,
+      "lat": 35.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_karakoram",
+      "name": "喀喇昆仑山脉",
+      "kind": "mountain",
+      "lon": 74.6,
+      "lat": 36.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_kunlun",
+      "name": "昆仑山脉",
+      "kind": "mountain",
+      "lon": 78.0,
+      "lat": 36.4,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_altun",
+      "name": "阿尔金山脉",
+      "kind": "mountain",
+      "lon": 87.0,
+      "lat": 38.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_gangdise",
+      "name": "冈底斯山",
+      "kind": "mountain",
+      "lon": 80.5,
+      "lat": 31.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tanggula",
+      "name": "唐古拉山",
+      "kind": "mountain",
+      "lon": 90.5,
+      "lat": 33.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_nyainqentanglha",
+      "name": "念青唐古拉山",
+      "kind": "mountain",
+      "lon": 90.8,
+      "lat": 30.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hengduan",
+      "name": "横断山",
+      "kind": "mountain",
+      "lon": 98.5,
+      "lat": 31.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tianshan",
+      "name": "天山",
+      "kind": "mountain",
+      "lon": 74.5,
+      "lat": 41.3,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_altai",
+      "name": "阿尔泰山",
+      "kind": "mountain",
+      "lon": 82.5,
+      "lat": 49.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tarbagatai",
+      "name": "塔尔巴哈台山",
+      "kind": "mountain",
+      "lon": 79.5,
+      "lat": 46.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_sayan",
+      "name": "萨彦岭",
+      "kind": "mountain",
+      "lon": 89.5,
+      "lat": 52.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_tannuola",
+      "name": "唐努乌拉山",
+      "kind": "mountain",
+      "lon": 91.5,
+      "lat": 50.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_khangai",
+      "name": "杭爱山",
+      "kind": "mountain",
+      "lon": 96.0,
+      "lat": 48.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_khentii",
+      "name": "肯特山",
+      "kind": "mountain",
+      "lon": 107.5,
+      "lat": 49.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_greater_khingan",
+      "name": "大兴安岭",
+      "kind": "mountain",
+      "lon": 118.0,
+      "lat": 52.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_lesser_khingan",
+      "name": "小兴安岭",
+      "kind": "mountain",
+      "lon": 126.0,
+      "lat": 50.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_stanovoy",
+      "name": "外兴安岭",
+      "kind": "mountain",
+      "lon": 122.0,
+      "lat": 55.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_yablonovyy",
+      "name": "雅布洛诺夫山脉",
+      "kind": "mountain",
+      "lon": 112.0,
+      "lat": 51.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_verkhoyansk",
+      "name": "上扬斯克山脉",
+      "kind": "mountain",
+      "lon": 126.5,
+      "lat": 64.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_cherskiy",
+      "name": "切尔斯基山脉",
+      "kind": "mountain",
+      "lon": 138.0,
+      "lat": 64.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_sikhote",
+      "name": "锡霍特山脉",
+      "kind": "mountain",
+      "lon": 134.8,
+      "lat": 43.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_dzhugdzhur",
+      "name": "朱格朱尔山",
+      "kind": "mountain",
+      "lon": 136.0,
+      "lat": 57.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_japan_alps",
+      "name": "日本阿尔卑斯",
+      "kind": "mountain",
+      "lon": 137.0,
+      "lat": 35.4,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_ou",
+      "name": "奥羽山脉",
+      "kind": "mountain",
+      "lon": 140.2,
+      "lat": 37.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hidaka",
+      "name": "日高山脉",
+      "kind": "mountain",
+      "lon": 142.6,
+      "lat": 42.4,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hamgyong",
+      "name": "咸镜山脉",
+      "kind": "mountain",
+      "lon": 126.8,
+      "lat": 40.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_changbai",
+      "name": "长白山脉",
+      "kind": "mountain",
+      "lon": 127.5,
+      "lat": 41.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_annamite",
+      "name": "安南山脉",
+      "kind": "mountain",
+      "lon": 104.0,
+      "lat": 19.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_arakan",
+      "name": "若开山脉",
+      "kind": "mountain",
+      "lon": 93.3,
+      "lat": 21.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_zagros",
+      "name": "扎格罗斯山",
+      "kind": "mountain",
+      "lon": 47.5,
+      "lat": 35.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_elburz",
+      "name": "厄尔布尔士山",
+      "kind": "mountain",
+      "lon": 49.0,
+      "lat": 36.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_caucasus",
+      "name": "高加索山",
+      "kind": "mountain",
+      "lon": 39.5,
+      "lat": 43.5,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_ural",
+      "name": "乌拉尔山",
+      "kind": "mountain",
+      "lon": 60.5,
+      "lat": 67.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_western_ghats",
+      "name": "西高止山",
+      "kind": "mountain",
+      "lon": 73.2,
+      "lat": 19.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_eastern_ghats",
+      "name": "东高止山",
+      "kind": "mountain",
+      "lon": 79.5,
+      "lat": 16.0,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_vindhya",
+      "name": "温迪亚山",
+      "kind": "mountain",
+      "lon": 74.0,
+      "lat": 22.2,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_hindukush",
+      "name": "兴都库什山",
+      "kind": "mountain",
+      "lon": 67.0,
+      "lat": 34.8,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "mtn_mt_pamir",
+      "name": "帕米尔高原",
+      "kind": "mountain",
+      "lon": 71.5,
+      "lat": 38.6,
+      "source": "《中国历史地图集》山岭图层与自然地理地貌",
+      "layer": "mountains",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_bianliang",
+      "name": "浚仪",
+      "kind": "era_place",
+      "lon": 114.31,
+      "lat": 34.8,
+      "scope": "genealogy",
+      "modern": "河南开封市区",
+      "source": "《汉书·地理志》陈留郡浚仪",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_changan",
+      "name": "长安",
+      "kind": "era_place",
+      "lon": 108.94,
+      "lat": 34.34,
+      "scope": "genealogy",
+      "modern": "陕西西安市区",
+      "source": "《汉书·地理志》《后汉书·郡国志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_jiankang",
+      "name": "秣陵",
+      "kind": "era_place",
+      "lon": 118.78,
+      "lat": 32.06,
+      "scope": "genealogy",
+      "modern": "江苏南京市区",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        228
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_luoyang",
+      "name": "洛阳",
+      "kind": "era_place",
+      "lon": 112.45,
+      "lat": 34.62,
+      "scope": "genealogy",
+      "modern": "河南洛阳市",
+      "source": "《汉书·地理志》《后汉书·郡国志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_pengcheng",
+      "name": "彭城（楚都）",
+      "kind": "era_place",
+      "lon": 117.18,
+      "lat": 34.26,
+      "scope": "genealogy",
+      "modern": "江苏徐州市区",
+      "source": "《史记·楚元王世家》都彭城",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_yingtianfu",
+      "name": "睢阳",
+      "kind": "era_place",
+      "lon": 115.65,
+      "lat": 34.41,
+      "scope": "genealogy",
+      "modern": "河南商丘市区",
+      "source": "《汉书·地理志》梁国治睢阳",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_bingzhou",
+      "name": "晋阳·并州",
+      "kind": "era_place",
+      "lon": 112.55,
+      "lat": 37.87,
+      "scope": "genealogy",
+      "modern": "山西太原市区",
+      "source": "《汉书·地理志》并州治晋阳",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_changsha",
+      "name": "长沙",
+      "kind": "era_place",
+      "lon": 112.94,
+      "lat": 28.23,
+      "scope": "genealogy",
+      "modern": "湖南长沙市区",
+      "source": "《汉书·地理志》长沙国",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_ezhou",
+      "name": "江夏·武昌",
+      "kind": "era_place",
+      "lon": 114.31,
+      "lat": 30.4,
+      "scope": "genealogy",
+      "modern": "湖北武汉武昌区",
+      "source": "《汉书·地理志》《晋书·地理志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_fanyang",
+      "name": "涿郡",
+      "kind": "era_place",
+      "lon": 115.98,
+      "lat": 39.28,
+      "scope": "genealogy",
+      "modern": "河北涿州市",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_fuzhou",
+      "name": "冶县",
+      "kind": "era_place",
+      "lon": 119.3,
+      "lat": 26.08,
+      "scope": "genealogy",
+      "modern": "福建福州市区",
+      "source": "《汉书·地理志》闽中郡冶县",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_ganzhou",
+      "name": "赣县",
+      "kind": "era_place",
+      "lon": 114.94,
+      "lat": 25.83,
+      "scope": "genealogy",
+      "modern": "江西赣州市区",
+      "source": "《汉书·地理志》豫章郡赣县",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_guilin",
+      "name": "始安",
+      "kind": "era_place",
+      "lon": 110.29,
+      "lat": 25.27,
+      "scope": "genealogy",
+      "modern": "广西桂林市区",
+      "source": "《汉书·地理志》始安县",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_hongzhou",
+      "name": "南昌",
+      "kind": "era_place",
+      "lon": 115.86,
+      "lat": 28.68,
+      "scope": "genealogy",
+      "modern": "江西南昌市区",
+      "source": "《汉书·地理志》豫章郡南昌县",
+      "years": [
+        -221,
+        589
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_jiangxia",
+      "name": "江夏郡安陆",
+      "kind": "era_place",
+      "lon": 113.69,
+      "lat": 31.26,
+      "scope": "genealogy",
+      "modern": "湖北安陆市",
+      "source": "《后汉书·黄香传》江夏安陆人也",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_jiangzhou",
+      "name": "浔阳城",
+      "kind": "era_place",
+      "lon": 116.0,
+      "lat": 29.71,
+      "scope": "genealogy",
+      "modern": "江西九江市区",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        589
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_jinhua",
+      "name": "乌伤",
+      "kind": "era_place",
+      "lon": 119.65,
+      "lat": 29.08,
+      "scope": "genealogy",
+      "modern": "浙江金华市区",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_langya",
+      "name": "琅琊郡",
+      "kind": "era_place",
+      "lon": 118.36,
+      "lat": 35.1,
+      "scope": "genealogy",
+      "modern": "山东临沂市区",
+      "source": "《汉书·地理志》《晋书·地理志》琅琊国",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_longxi",
+      "name": "陇西郡",
+      "kind": "era_place",
+      "lon": 104.63,
+      "lat": 35.0,
+      "scope": "genealogy",
+      "modern": "甘肃陇西县",
+      "source": "《汉书·地理志》陇西郡治狄道",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_qinghe",
+      "name": "清河郡",
+      "kind": "era_place",
+      "lon": 115.67,
+      "lat": 37.06,
+      "scope": "genealogy",
+      "modern": "河北清河县",
+      "source": "《汉书·地理志》清河郡、晋清河国",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_qiongzhou",
+      "name": "珠崖",
+      "kind": "era_place",
+      "lon": 110.35,
+      "lat": 20.04,
+      "scope": "genealogy",
+      "modern": "海南海口琼山区",
+      "source": "《汉书·地理志》珠崖郡",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_shaowu",
+      "name": "昭武",
+      "kind": "era_place",
+      "lon": 117.49,
+      "lat": 27.34,
+      "scope": "genealogy",
+      "modern": "福建邵武市区",
+      "source": "《后汉书·郡国志》建安郡昭武县",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_suzhou",
+      "name": "吴县",
+      "kind": "era_place",
+      "lon": 120.58,
+      "lat": 31.3,
+      "scope": "genealogy",
+      "modern": "江苏苏州市区",
+      "source": "《汉书·地理志》吴郡治吴县",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_weijun",
+      "name": "魏郡·邺",
+      "kind": "era_place",
+      "lon": 114.39,
+      "lat": 36.13,
+      "scope": "genealogy",
+      "modern": "河北临漳县邺城",
+      "source": "《后汉书·黄香传》延平元年迁魏郡太守",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_xihe",
+      "name": "西河郡",
+      "kind": "era_place",
+      "lon": 111.14,
+      "lat": 37.43,
+      "scope": "genealogy",
+      "modern": "山西汾阳市",
+      "source": "《汉书·地理志》西河郡",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_yingyang",
+      "name": "荥阳",
+      "kind": "era_place",
+      "lon": 113.38,
+      "lat": 34.79,
+      "scope": "genealogy",
+      "modern": "河南荥阳市",
+      "source": "《汉书·地理志》河南郡荥阳县",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_yunzhou",
+      "name": "东平国",
+      "kind": "era_place",
+      "lon": 116.1,
+      "lat": 35.9,
+      "scope": "genealogy",
+      "modern": "山东东平县",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_guangling",
+      "name": "广陵",
+      "kind": "era_place",
+      "lon": 119.42,
+      "lat": 32.39,
+      "scope": "genealogy",
+      "modern": "江苏扬州市区",
+      "source": "《汉书·地理志》广陵国",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_hepu",
+      "name": "合浦郡",
+      "kind": "era_place",
+      "lon": 109.2,
+      "lat": 21.66,
+      "scope": "genealogy",
+      "modern": "广西合浦县",
+      "source": "《汉书·地理志》《晋书·地理志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_jingkou",
+      "name": "京口",
+      "kind": "era_place",
+      "lon": 119.45,
+      "lat": 32.2,
+      "scope": "genealogy",
+      "modern": "江苏镇江市区",
+      "source": "《晋书·地理志》南徐州治京口",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_quanzhou",
+      "name": "东冶",
+      "kind": "era_place",
+      "lon": 118.68,
+      "lat": 24.87,
+      "scope": "genealogy",
+      "modern": "福建泉州市区",
+      "source": "《汉书·地理志》闽中郡冶县地",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_dean",
+      "name": "柴桑",
+      "kind": "era_place",
+      "lon": 115.9,
+      "lat": 29.33,
+      "scope": "genealogy",
+      "modern": "江西九江德安县",
+      "source": "《汉书·地理志》豫章郡柴桑县",
+      "years": [
+        -221,
+        589
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_gushi",
+      "name": "固始",
+      "kind": "era_place",
+      "lon": 115.65,
+      "lat": 32.17,
+      "scope": "genealogy",
+      "modern": "河南固始县",
+      "source": "《汉书·地理志》汝南郡固始县",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_shouzhang",
+      "name": "寿张县",
+      "kind": "era_place",
+      "lon": 115.95,
+      "lat": 36.02,
+      "scope": "genealogy",
+      "modern": "山东阳谷寿张镇",
+      "source": "《旧唐书·张公艺传》郓州寿张人",
+      "years": [
+        -221,
+        1644
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_wuxi",
+      "name": "无锡县",
+      "kind": "era_place",
+      "lon": 120.3,
+      "lat": 31.57,
+      "scope": "genealogy",
+      "modern": "江苏无锡市区",
+      "source": "《汉书·地理志》《宋史·地理志》《明史·地理志》",
+      "years": [
+        -221,
+        1644
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_chenhuaiyang",
+      "name": "陈县·淮阳",
+      "kind": "era_place",
+      "lon": 114.88,
+      "lat": 33.73,
+      "scope": "genealogy",
+      "modern": "河南淮阳区",
+      "source": "《史记·楚元王世家》禽楚王韩信于陈",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_heyang",
+      "name": "河阳",
+      "kind": "era_place",
+      "lon": 112.58,
+      "lat": 34.9,
+      "scope": "genealogy",
+      "modern": "河南孟州市",
+      "source": "《汉书·地理志》河阳县、唐河阳三城、宋孟州河阳",
+      "years": [
+        -221,
+        1367
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_qixian",
+      "name": "雍丘",
+      "kind": "era_place",
+      "lon": 114.77,
+      "lat": 34.63,
+      "scope": "genealogy",
+      "modern": "河南杞县",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_xuzhou",
+      "name": "许县·许昌",
+      "kind": "era_place",
+      "lon": 113.85,
+      "lat": 34.04,
+      "scope": "genealogy",
+      "modern": "河南许昌市区",
+      "source": "《汉书·地理志》",
+      "years": [
+        -221,
+        279
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_taishan",
+      "name": "泰山",
+      "kind": "era_place",
+      "lon": 117.1,
+      "lat": 36.25,
+      "scope": "genealogy",
+      "modern": "山东泰山",
+      "source": "《史记·封禅书》《旧唐书·高宗纪》",
+      "years": [
+        -3000,
+        1644
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_bukhara",
+      "name": "粟特布哈拉",
+      "kind": "era_place",
+      "lon": 64.42,
+      "lat": 39.77,
+      "scope": "foreign",
+      "modern": "乌兹别克斯坦布哈拉",
+      "source": "《史记·大宛列传》安息东境粟特城",
+      "years": [
+        -221,
+        219
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_gyeongju",
+      "name": "新罗金城",
+      "kind": "era_place",
+      "lon": 129.22,
+      "lat": 35.85,
+      "scope": "foreign",
+      "modern": "韩国庆州",
+      "source": "《三国史记》新罗都金城",
+      "years": [
+        -57,
+        935
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_hanoi",
+      "name": "交趾",
+      "kind": "era_place",
+      "lon": 105.85,
+      "lat": 21.03,
+      "scope": "foreign",
+      "modern": "越南河内",
+      "source": "《汉书·地理志》交趾郡、交州治",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_karakorum",
+      "name": "漠北王庭",
+      "kind": "era_place",
+      "lon": 102.83,
+      "lat": 47.2,
+      "scope": "foreign",
+      "modern": "蒙古哈拉和林",
+      "source": "《史记·匈奴列传》单于庭、《旧唐书·突厥传》牙帐",
+      "years": [
+        -221,
+        1205
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_nara",
+      "name": "大和（倭国）",
+      "kind": "era_place",
+      "lon": 135.83,
+      "lat": 34.69,
+      "scope": "foreign",
+      "modern": "日本奈良",
+      "source": "《后汉书·东夷传》倭国大和；《日本书纪》飞鸟/藤原京",
+      "years": [
+        -2070,
+        709
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_pyongyang",
+      "name": "乐浪郡·朝鲜",
+      "kind": "era_place",
+      "lon": 125.76,
+      "lat": 39.03,
+      "scope": "foreign",
+      "modern": "朝鲜平壤",
+      "source": "《汉书·地理志》乐浪郡治朝鲜县",
+      "years": [
+        -221,
+        313
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_samarkand",
+      "name": "康居·撒马尔罕",
+      "kind": "era_place",
+      "lon": 66.96,
+      "lat": 39.65,
+      "scope": "foreign",
+      "modern": "乌兹别克斯坦撒马尔罕",
+      "source": "《史记·大宛列传》康居/粟特城",
+      "years": [
+        -221,
+        219
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_fx_merv",
+      "name": "木鹿",
+      "kind": "era_place",
+      "lon": 62.19,
+      "lat": 37.66,
+      "scope": "foreign",
+      "modern": "土库曼斯坦梅尔夫",
+      "source": "《史记·大宛列传》《旧唐书·西域传》呼罗珊重镇",
+      "years": [
+        -221,
+        906
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_sr_kashgar",
+      "name": "疏勒",
+      "kind": "era_place",
+      "lon": 75.99,
+      "lat": 39.47,
+      "scope": "silkroad",
+      "modern": "新疆喀什市",
+      "source": "《汉书·西域传》疏勒国，唐安西四镇之一",
+      "years": [
+        -221,
+        906
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_sr_khotan",
+      "name": "于阗",
+      "kind": "era_place",
+      "lon": 79.92,
+      "lat": 37.11,
+      "scope": "silkroad",
+      "modern": "新疆和田市",
+      "source": "《汉书·西域传》于阗国，唐安西四镇之一",
+      "years": [
+        -221,
+        906
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_sr_kucha",
+      "name": "龟兹",
+      "kind": "era_place",
+      "lon": 82.96,
+      "lat": 41.72,
+      "scope": "silkroad",
+      "modern": "新疆库车市",
+      "source": "《汉书·西域传》龟兹国，唐安西都护府治",
+      "years": [
+        -221,
+        906
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_sr_turpan",
+      "name": "车师前国·高昌壁",
+      "kind": "era_place",
+      "lon": 89.19,
+      "lat": 42.95,
+      "scope": "silkroad",
+      "modern": "新疆吐鲁番市",
+      "source": "《汉书·西域传》车师前国",
+      "years": [
+        -221,
+        219
+      ],
+      "period": "qinhan",
+      "layer": "eratoponyms",
+      "interactive": true
+    }
+  ]
+}

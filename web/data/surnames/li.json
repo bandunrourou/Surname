@@ -1,0 +1,745 @@
+{
+  "meta": {
+    "id": "li",
+    "version": "1.0.0",
+    "surname": "李",
+    "reading": "Lǐ",
+    "era": "唐—宋",
+    "place": "长安",
+    "default_surname": "li",
+    "title": "陇西五幕",
+    "subtitle": "寻姓：九州迁徙录 · 李姓篇",
+    "anchorRange": [
+      637,
+      1226
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "li_huode_qianhang",
+      "places": [
+        "宁化石壁",
+        "上杭"
+      ],
+      "stay": [
+        "li_shou_shibi",
+        "li_bieji_zili"
+      ],
+      "showActs": [
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "陇西一脉 · 江王遗泽",
+    "text": "五幕已终。自长安江王出藩，历江王遗泽、靖康守城、建炎拜相，至宁化石壁迁上杭丰朗，陇西李氏一支的每一次抉择都系于家国与族运。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "li_act1_jiangwang",
+      "title": "幕一 · 江王出藩",
+      "era": "唐太宗贞观十一年",
+      "year": 637,
+      "yearLabel": "贞观十一年（637）",
+      "event": "太宗第二十子李元祥徙封江王，授苏州刺史",
+      "cd": 4,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_princely_fief",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_fei",
+        "suitang_noblewoman_tang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：诏书将下，诸王改封，江王元祥出镇苏州。",
+        "夏：王府置官属，选陇西子弟随从赴任。",
+        "秋：苏州水乡泽国，别业田庄须早筹之。",
+        "冬：宗族议立谱牒，联宗于长安。"
+      ],
+      "routes": [
+        {
+          "id": "li_zhuang_quannong",
+          "name": "置庄劝农",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支随江王就国，置水田、劝农桑，收恤宗党。田产既立，声望渐起，州府对王府之富也多了几分留意。"
+        },
+        {
+          "id": "li_wuhui_huozhi",
+          "name": "吴会货殖",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以苏州舟车之便，贩丝米于吴会之间。商资渐丰，族议却有「王孙逐末」之讥，声望略损。"
+        },
+        {
+          "id": "li_wangfu_binshi",
+          "name": "王府宾士",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支子弟入江王府为僚属，交结刺史、延揽文士。官声日显，而宗室出藩、广树声援，也渐为朝中所闻。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "江王就国，本支既无田庄可立、无商资可通，又无子弟入幕；随行宗人无以自赡，散于吴中，谱牒失序。本支自此除名。"
+      },
+      "history": {
+        "narrative": "李元祥为唐高祖李渊第二十子（《旧唐书》称「高祖第二十子也」），贞观五年（631）封许王，十一年（637）徙封江王，授苏州刺史，赐实封八百户；永隆元年（680）薨，赠司徒、并州大都督，陪葬献陵，谥曰安。其后裔一支以「闽越江王」为号入闽，奉元祥为始祖，属谱牒传说，标为谱载·待考。本幕取「江王出藩、陇西李氏支派南移」之端。",
+        "quotes": [
+          {
+            "text": "江王元祥，高祖第二十子也。贞观五年，封许王。十一年，徙封江王，授苏州刺史，赐实封八百户。……永隆元年薨，赠司徒，并州大都督，陪葬献陵，谥曰安。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十四《高祖二十二子·江王元祥传》"
+          },
+          {
+            "text": "（贞观十一年）己巳，改封许王元祥为江王。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷三《太宗纪下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷六十四《高祖二十二子·江王元祥传》",
+            "source_type": "正史",
+            "summary": "记李元祥封许王、徙封江王、授苏州刺史、实封八百户及卒年谥号。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三《太宗纪下》",
+            "source_type": "正史",
+            "summary": "编年纪贞观十一年改封许王元祥为江王，与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：李元祥封许王、徙封江王、授苏州刺史、永隆元年薨及谥号，见《旧唐书》卷六十四本传与卷三《太宗纪》（正史）；「江王后裔入闽为闽越江王派」之说见闽地李氏族谱，属谱载·待考，非正史所载。本幕「置庄劝农／吴会货殖／王府宾士」及其效果属本支虚构推演。"
+      }
+    },
+    {
+      "id": "li_act2_yize",
+      "title": "幕二 · 江王遗泽",
+      "era": "唐高宗永隆元年",
+      "year": 680,
+      "yearLabel": "永隆元年（680）",
+      "event": "江王元祥薨于苏州，赠司徒，陪葬献陵；谱称其子孙有南迁入闽者",
+      "cd": 3,
+      "period": "suitang",
+      "place": "苏州",
+      "template_id": "suitang_clan_lineage",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_farmer_tang",
+        "suitang_child_tang"
+      ],
+      "season_events": [
+        "春：江王病笃，王府议后事与封邑继承。",
+        "夏：讣闻至京，赠官陪葬，恩礼甚厚。",
+        "秋：诸子分居，或守吴中，或谋南徙。"
+      ],
+      "routes": [
+        {
+          "id": "li_zuanpu_mingxi",
+          "name": "篆谱明系",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支录江王世系、修家谱以传后，标举陇西郡望。谱牒既备，声望愈隆，也为日后「闽越江王」之说埋下伏笔。"
+        },
+        {
+          "id": "li_shouwu_zhichan",
+          "name": "守吴置产",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留居吴中，广置水田，收恤宗党。丁口渐增，乡里称其「有江王遗风」，然族产之厚亦招物议。"
+        },
+        {
+          "id": "li_yinzi_rumu",
+          "name": "荫子入幕",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支承王荫，子弟入仕为幕职，交结州郡。官声渐起，宗室之后而广通宾客，朝廷亦不能不察。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "江王既薨，本支既无谱可传、无田可守，又无子弟可仕；吴中宗人星散，谱系不续，本支自此除名。"
+      },
+      "history": {
+        "narrative": "永隆元年（680），江王李元祥薨，赠司徒、并州大都督，陪葬献陵，谥曰安。诸子袭爵者相继，而支庶渐散。闽、浙李氏族谱称，元祥之后有南迁入闽者，堂号「陇西」，尊元祥为「闽越江王」始祖；此说不见于正史，仅见谱牒，且世系、名讳诸谱异说。本幕取江王身后「守吴中」或「谋南徙」的分岔。",
+        "quotes": [
+          {
+            "text": "永隆元年薨，赠司徒，并州大都督，陪葬献陵，谥曰安。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十四《江王元祥传》"
+          },
+          {
+            "text": "江王之后，支庶南迁，有入闽者，奉王为闽越江王始祖。",
+            "source_type": "谱载·待考",
+            "citation": "闽、浙《李氏族谱·江王派》谱序，转见今人族谱研究述"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷六十四《江王元祥传》",
+            "source_type": "正史",
+            "summary": "记元祥卒年、赠官、陪葬与谥号。"
+          },
+          {
+            "title": "《李氏族谱·江王派》",
+            "volume": "闽、浙李氏谱序",
+            "source_type": "谱载·待考",
+            "summary": "称江王之后支庶南迁入闽，奉元祥为闽越江王始祖，属谱牒传说，世系异说并存。"
+          }
+        ],
+        "boundary": "史实边界：元祥卒年、赠官、陪葬与谥号见《旧唐书》卷六十四（正史）；子孙「入闽为闽越江王」之说仅见地方族谱（谱载·待考），世系与名讳异说并存，不作正史采信。本幕「篆谱明系／守吴置产／荫子入幕」及其效果属本支推演。"
+      }
+    },
+    {
+      "id": "li_act3_jingkang",
+      "title": "幕三 · 靖康守城",
+      "era": "宋钦宗靖康元年",
+      "year": 1126,
+      "yearLabel": "靖康元年（1126）",
+      "event": "金兵围汴京，李纲为亲征行营使，力主坚守，奏称「祖宗疆土，当以死守」",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_siege_defense",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_general_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：金人渡河，汴京戒严，朝议割地求和。",
+        "夏：纲受命为亲征行营使，缮城守、募壮士。",
+        "秋：种师道等援军至，主战主和相持不下。"
+      ],
+      "routes": [
+        {
+          "id": "li_shoucheng_siyu",
+          "name": "守城死守",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支子弟佐李纲拒守，以「祖宗疆土，当以死守，不可以尺寸与人」相励。官声与声望大张，朝廷主和者却视之为异己。"
+        },
+        {
+          "id": "li_shuaizhong_fuyuan",
+          "name": "率众赴援",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支结乡兵赴援，助守城垣。武备既立，号为忠义，而聚众之名亦入台谏之耳。"
+        },
+        {
+          "id": "li_shucai_yuanjun",
+          "name": "输财援军",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支倾家资以佐军用，募乡兵、输犒赏，宁折商本而全城守。京师称其毁家纾难，声望反增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "金兵临城，本支既不肯死守、不能赴援，又不肯输财；汴京城破之日，族众四散，谱牒灰烬。本支自此除名。"
+      },
+      "history": {
+        "narrative": "李纲，字伯纪，邵武人，自其祖始居无锡，政和二年（1112）进士。《宋史》本传载其宣和元年谪监南剑州沙县税务；金人渝盟，李邺使金议割地，纲奏：「祖宗疆土，当以死守，不可以尺寸与人。」靖康元年（1126）金兵围汴京，钦宗以纲为尚书右丞、亲征行营使，以便宜从事；纲治城守、屡挫敌锋。太学生陈东等诣阙上书明纲无罪，军民不期而集者数十万。后为主和者所排，出知河阳、落职。",
+        "quotes": [
+          {
+            "text": "李纲，字伯纪，邵武人也，自其祖始居无锡。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三五八《李纲传上》"
+          },
+          {
+            "text": "李邺使金议割地，纲奏：「祖宗疆土，当以死守，不可以尺寸与人。」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三五八《李纲传上》"
+          },
+          {
+            "text": "乃以纲为尚书右丞……命纲为亲征行营使，以便宜从事。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三五八《李纲传上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十八《李纲传上》",
+            "source_type": "正史",
+            "summary": "记李纲籍贯、进士第、宣和谪沙县、靖康主战与「祖宗疆土」之语、拜尚书右丞及亲征行营使、陈东等上书事。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十九《李纲传下》",
+            "source_type": "正史",
+            "summary": "记高宗朝李纲拜相、落职居鄂州始末。"
+          }
+        ],
+        "boundary": "史实边界：李纲籍贯、进士第、宣和谪沙县、靖康主战与「祖宗疆土」之语、拜尚书右丞及亲征行营使、陈东上书等，见《宋史》卷三五八《李纲传上》原文（正史）。本幕「守城死守／率众赴援／输财援军」及其数值效果属本支虚构推演，非李纲本人战绩；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li_act4_jianyan",
+      "title": "幕四 · 建炎拜相",
+      "era": "宋高宗建炎元年",
+      "year": 1127,
+      "yearLabel": "建炎元年（1127）",
+      "event": "高宗即位，拜李纲为尚书右仆射兼中书侍郎，未几落职居鄂州",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "应天府",
+      "template_id": "songyuan_chancellor_exile",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_lady_song"
+      ],
+      "season_events": [
+        "春：高宗即位，诏李纲赴阙，拜尚书右仆射。",
+        "夏：纲条陈十事，主战守、请巡幸，朝议多阻。",
+        "秋：主和之论复起，纲落职居鄂州。"
+      ],
+      "routes": [
+        {
+          "id": "li_xiangzheng_bingheng",
+          "name": "相政秉衡",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐李纲入相，条陈时政、整饬兵财。官声与商资并进，而主和者侧目，朝廷忌惮亦随之而增。"
+        },
+        {
+          "id": "li_zhizhuang_zishou",
+          "name": "置庄自守",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预朝争，归置田庄、收恤宗族。田产既固，声望日起，虽失庙堂之势而得乡里之安。"
+        },
+        {
+          "id": "li_xiupu_chuanjia",
+          "name": "修谱传家",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支修谱牒、立家训，以忠义传家。谱学既盛，声望亦隆，李氏之名不致随党争而俱废。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "李纲罢相，本支既无政声可恃、无田产可归，又无谱学可传；党祸波及，族人避地四方，谱系中断，本支除名。"
+      },
+      "history": {
+        "narrative": "靖康二年（1127）五月，高宗即位于应天府，拜李纲为尚书右仆射兼中书侍郎，趣赴阙；既而迁尚书左仆射兼门下侍郎，纲上十议，力主修政事、攘夷狄；然为黄潜善、汪伯彦等所排，未几落职居鄂州。李纲一生历靖康、建炎两朝，数起数落，始终以主战守土为志。本幕取「入相未久、旋遭罢黜」的历史处境。",
+        "quotes": [
+          {
+            "text": "高宗即位，拜尚书右仆射兼中书侍郎，趣赴阙。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十八《李纲传上》"
+          },
+          {
+            "text": "已而迁纲尚书左仆射兼门下侍郎……后有旨，纲落职居鄂州。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十八《李纲传上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十八《李纲传上》",
+            "source_type": "正史",
+            "summary": "记高宗即位、拜李纲尚书右仆射兼中书侍郎、迁左仆射及落职居鄂州。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十九《李纲传下》",
+            "source_type": "正史",
+            "summary": "记李纲建炎以后历官与罢黜始末。"
+          }
+        ],
+        "boundary": "史实边界：高宗即位、李纲拜右仆射兼中书侍郎、迁左仆射、旋落职居鄂州，均见《宋史》卷三五八、三五九《李纲传》原文（正史）；「条陈十事」「黄潜善、汪伯彦排挤」为史传概述。本幕「相政秉衡／置庄自守／修谱传家」及其结局属本支推演。"
+      }
+    },
+    {
+      "id": "li_act5_huode",
+      "title": "幕五 · 火德开基",
+      "era": "宋理宗宝庆二年",
+      "year": 1226,
+      "yearLabel": "宝庆二年（1226）",
+      "event": "李火德自宁化石壁迁居上杭胜运里丰朗，开基立祠，后裔称「火德公派」",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "宁化石壁",
+      "template_id": "songyuan_hakka_kaiji",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_farmer_song",
+        "songyuan_lady_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：宁化石壁地狭人稠，诸姓谋徙上杭。",
+        "夏：火德与兄木德溯汀水而上，相地胜运里。",
+        "秋：结庐丰朗，垦田筑陂，立祠祀先。",
+        "冬：岁暮祭祖，定子孙字辈与迁徙之训。"
+      ],
+      "routes": [
+        {
+          "id": "li_huode_qianhang",
+          "name": "开基丰朗",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随火德公自上杭丰朗开基，垦田筑室、立祠置谱。后裔散居闽粤，称「火德公派」，李氏大宗祠香火不绝。"
+        },
+        {
+          "id": "li_shou_shibi",
+          "name": "守石壁旧居",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不徙上杭，留居宁化石壁旧村，修祖祠、守先墓，以「石壁李」自号，为南迁诸支守其祖源。"
+        },
+        {
+          "id": "li_bieji_zili",
+          "name": "别籍自立",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不依二兄，别籍析产，携家谱一卷、农具数件，就近择地而居，自为一小宗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "迁徙之期已至，本支既无资斧可徙、无田可耕，又无谱牒可凭；火德公一支迁徙之际，本支丁口星散，谱系中绝，是为除名。"
+      },
+      "history": {
+        "narrative": "李火德（1206—1292），据闽粤《李氏族谱》载，宋开禧二年生于福建宁化县石壁村，父李珠，生五子，以金木水火土为名；宝庆二年（1226）与兄木德迁上杭县胜运里丰朗村（今上杭稔田镇丰朗），娶陈氏，生三子二女，后裔称「火德公派」，为客家李氏重要支系；清道光十六年（1836）建李氏大宗祠于上杭稔田。谱载其生年、纳陈氏与卒年（1292）之说互有出入，均标谱载·待考。",
+        "quotes": [
+          {
+            "text": "火德公，字闽海，号伯庄，宋开禧二年丙寅十一月生于宁化石壁村。……宝庆二年，与兄木德迁居上杭胜运里丰朗。",
+            "source_type": "谱载·待考",
+            "citation": "《李氏族谱·火德公房》及上杭李氏大宗祠谱牒"
+          },
+          {
+            "text": "父珠公，生五子：金德、木德、水德、火德、土德。",
+            "source_type": "谱载·待考",
+            "citation": "《李氏族谱·上杭丰朗系》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《李氏族谱·火德公房》",
+            "volume": "上杭丰朗李氏世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记李火德生卒、迁上杭丰朗、娶陈氏、生三子二女及后裔分派。"
+          },
+          {
+            "title": "《上杭李氏大宗祠谱牒》",
+            "volume": "李氏大宗祠（清道光十六年建）谱系",
+            "source_type": "谱载·待考",
+            "summary": "记火德公派后裔祠祀与分房，可与族谱互证。"
+          }
+        ],
+        "boundary": "史实边界：李火德之名、生卒与迁上杭丰朗之事，仅见闽粤李氏族谱（谱载·待考），生年有开禧二年、淳祐间等多种异说，正史与宋代方志无载，不得升作正史；上杭李氏大宗祠建于清道光十六年。本幕「开基丰朗／守石壁旧居／别籍自立」及其结局属本支虚构推演，不代表任何真实房支的迁徙结论。"
+      }
+    }
+  ]
+}

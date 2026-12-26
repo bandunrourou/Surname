@@ -1,0 +1,198 @@
+{
+  "period": "suitang",
+  "name": "隋唐时期",
+  "templates": [
+    {
+      "template_id": "suitang_open_frontier",
+      "period": "suitang",
+      "title_template": "{surname}氏·开基拓土",
+      "category": "开基立业",
+      "era_range": [
+        589,
+        907
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "外庄",
+      "building_refs": [
+        "granary",
+        "barracks"
+      ],
+      "gates_schema": [
+        "field",
+        "arms"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "suitang_canal_trade",
+      "period": "suitang",
+      "title_template": "{surname}氏·漕运通商",
+      "category": "经商",
+      "era_range": [
+        589,
+        907
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "运河",
+      "building_refs": [
+        "market",
+        "granary"
+      ],
+      "gates_schema": [
+        "trade"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "suitang_imperial_exam",
+      "period": "suitang",
+      "title_template": "{surname}氏·科举取士",
+      "category": "仕进",
+      "era_range": [
+        589,
+        907
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "州城",
+      "building_refs": [
+        "yamen",
+        "academy"
+      ],
+      "gates_schema": [
+        "office",
+        "prest"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "suitang_ward_gate",
+      "period": "suitang",
+      "title_template": "{surname}氏·坊门立族",
+      "category": "宗祠",
+      "era_range": [
+        589,
+        907
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "里坊",
+      "building_refs": [
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "arch",
+        "prest"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "suitang_post_relay",
+      "period": "suitang",
+      "title_template": "{surname}氏·驿道护送",
+      "category": "从军",
+      "era_range": [
+        589,
+        907
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "驿站",
+      "building_refs": [
+        "barracks"
+      ],
+      "gates_schema": [
+        "arms",
+        "susp"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    }
+  ]
+}

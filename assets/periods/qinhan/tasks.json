@@ -1,0 +1,197 @@
+{
+  "period": "qinhan",
+  "name": "秦汉时期",
+  "templates": [
+    {
+      "template_id": "qinhan_clan_relocation",
+      "period": "qinhan",
+      "title_template": "{surname}氏·徙豪实郡",
+      "category": "迁徙",
+      "era_range": [
+        -221,
+        220
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 4
+      },
+      "map_node_type": "郡治",
+      "building_refs": [
+        "granary",
+        "yamen"
+      ],
+      "gates_schema": [
+        "pop",
+        "office"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "qinhan_commandery_merit",
+      "period": "qinhan",
+      "title_template": "{surname}氏·举孝入仕",
+      "category": "仕进",
+      "era_range": [
+        -221,
+        220
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "县邑",
+      "building_refs": [
+        "yamen",
+        "academy"
+      ],
+      "gates_schema": [
+        "office",
+        "prest"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "qinhan_granary_build",
+      "period": "qinhan",
+      "title_template": "{surname}氏·积粟实仓",
+      "category": "屯田",
+      "era_range": [
+        -221,
+        220
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "仓场",
+      "building_refs": [
+        "granary"
+      ],
+      "gates_schema": [
+        "field",
+        "pop"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "qinhan_pass_garrison",
+      "period": "qinhan",
+      "title_template": "{surname}氏·扼关护族",
+      "category": "从军",
+      "era_range": [
+        -221,
+        220
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "关隘",
+      "building_refs": [
+        "barracks"
+      ],
+      "gates_schema": [
+        "arms",
+        "susp"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "qinhan_road_trade",
+      "period": "qinhan",
+      "title_template": "{surname}氏·驰道通货",
+      "category": "经商",
+      "era_range": [
+        -221,
+        220
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "驰道",
+      "building_refs": [
+        "market"
+      ],
+      "gates_schema": [
+        "trade"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    }
+  ]
+}

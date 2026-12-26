@@ -1,0 +1,1732 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "ming",
+  "name": "明朝时期",
+  "yearRange": [
+    1368,
+    1644
+  ],
+  "motif": "方胜纹",
+  "motifId": "fangsheng",
+  "tagline": "乌纱补服 · 袄裙马面 · 曳撒罩甲",
+  "basis": "定陵出土服饰、孔府旧藏、明人肖像、《明会典》与《明史·舆服志》",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    2206
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 5,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 22,
+  "sprites": 44,
+  "female": 5,
+  "children": 1,
+  "elders": 4,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "faith",
+    "farmer",
+    "martial",
+    "medicine",
+    "merchant",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "ming_clan_head",
+      "slug": "clan_head",
+      "name": "乡绅族长",
+      "caption": "方巾道袍·拄杖主祠",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "方巾、交领宽袖道袍、丝带、长须、竹杖",
+      "source": "明 乡绅画像／《明会典》乡饮酒礼",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "fangjin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_clan_head@front",
+        "back": "ming_clan_head@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_official_ming",
+      "slug": "official_ming",
+      "name": "绯袍文官·补服",
+      "caption": "乌纱帽·圆领补服执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "乌纱帽、圆领宽袖补服、禽补、角带、笏板",
+      "source": "《明史·舆服志》／孔府旧藏明代官服",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wushamao",
+        "collar": "round",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "jade",
+        "badge": "buzi_wen"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_official_ming@front",
+        "back": "ming_official_ming@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_general_ming",
+      "slug": "general_ming",
+      "name": "武官·补服",
+      "caption": "乌纱帽·圆领兽补佩剑",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "乌纱帽、圆领宽袖补服、兽补、革带、佩剑",
+      "source": "《明会典》武官补子／明人画像",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wushamao",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather",
+        "badge": "buzi_wu"
+      },
+      "props": [
+        "jian"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_general_ming@front",
+        "back": "ming_general_ming@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          854.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1000.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_jinyiwei",
+      "slug": "jinyiwei",
+      "name": "锦衣卫·飞鱼服",
+      "caption": "乌纱帽·飞鱼服佩刀",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "乌纱帽、圆领宽袖飞鱼服、蹀躞带、绣春刀",
+      "source": "《明史·职官志》／明 飞鱼服画像",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wushamao",
+        "collar": "round",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather",
+        "badge": "feiyu"
+      },
+      "props": [
+        "dao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_jinyiwei@front",
+        "back": "ming_jinyiwei@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_scholar_ming",
+      "slug": "scholar_ming",
+      "name": "儒生",
+      "caption": "儒巾襕衫·负笈执卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "儒巾、交领宽袖襕衫、丝带、书笈",
+      "source": "《明会典》儒巾／明 儒士画像",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "rujin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "juan",
+        "scroll"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "ming_scholar_ming@front",
+        "back": "ming_scholar_ming@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          285.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1750.8,
+          299.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_daopao_scholar",
+      "slug": "daopao_scholar",
+      "name": "道袍士人",
+      "caption": "方巾道袍·执麈尾",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "方巾、交领大袖道袍、丝带、麈尾",
+      "source": "唐寅《事茗图》／文徵明画像",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "fangjin",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_daopao_scholar@front",
+        "back": "ming_daopao_scholar@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_farmer_ming",
+      "slug": "farmer_ming",
+      "name": "农夫",
+      "caption": "斗笠短褐·执锄",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、麻裤绑腿、跣足",
+      "source": "宋应星《天工开物》／《耕织图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "chu"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "ming_farmer_ming@front",
+        "back": "ming_farmer_ming@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_merchant_ming",
+      "slug": "merchant_ming",
+      "name": "商贾",
+      "caption": "小帽长袍·持算盘",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "clan"
+      ],
+      "roleTags": [
+        "经商",
+        "宗族"
+      ],
+      "garment": "小帽、交领宽袖袍、革带、算盘",
+      "source": "明《士商类要》／仇英《清明上河图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "xiaomao",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "suanpan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_merchant_ming@front",
+        "back": "ming_merchant_ming@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          854.8,
+          679.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1000.8,
+          693.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_peddler_ming",
+      "slug": "peddler_ming",
+      "name": "货郎",
+      "caption": "小帽负篓·摇拨浪鼓",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "merchant",
+        "common"
+      ],
+      "roleTags": [
+        "经商",
+        "编户"
+      ],
+      "garment": "小帽、交领短袍、背篓、拨浪鼓",
+      "source": "仇英《清明上河图》／明 货郎图",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "xiaomao",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "xiaogu",
+        "basket"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "ming_peddler_ming@front",
+        "back": "ming_peddler_ming@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_weaver_ming",
+      "slug": "weaver_ming",
+      "name": "织工",
+      "caption": "头巾短襦·马面裙理梭",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "头巾、交领短襦、马面裙、织梭",
+      "source": "《天工开物·乃服》／江宁织造",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "mamian",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_weaver_ming@front",
+        "back": "ming_weaver_ming@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          677.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1750.8,
+          691.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_lady_ming",
+      "slug": "lady_ming",
+      "name": "仕女·袄裙",
+      "caption": "狄髻头面·袄裙马面",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "狄髻头面、交领宽袖袄、马面裙、云肩",
+      "source": "定陵出土服饰／孔府旧藏／唐寅《王蜀宫妓图》",
+      "attire": {
+        "hair": "high",
+        "headwear": "diji",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "mamian",
+        "outer": "yunjian",
+        "belt": "silk"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_lady_ming@front",
+        "back": "ming_lady_ming@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          118.8,
+          1060.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          264.4,
+          1074.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_lady_beijia",
+      "slug": "lady_beijia",
+      "name": "仕女·比甲",
+      "caption": "高髻·比甲长裙执扇",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、交领宽袖襦、比甲、马面裙、折扇",
+      "source": "明 比甲俑／《金瓶梅》插图",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "mamian",
+        "outer": "beijia",
+        "belt": "silk"
+      },
+      "props": [
+        "zhe"
+      ],
+      "colors": {
+        "main": "paper",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_lady_beijia@front",
+        "back": "ming_lady_beijia@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          490.8,
+          1060.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          636.4,
+          1074.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_matron_ming",
+      "slug": "matron_ming",
+      "name": "主母·披风",
+      "caption": "狄髻披风·执折扇",
+      "gender": "f",
+      "build": "elder",
+      "tags": [
+        "women",
+        "elder"
+      ],
+      "roleTags": [
+        "女眷",
+        "耆老"
+      ],
+      "garment": "狄髻、交领宽袖袍、披风、马面裙、折扇",
+      "source": "定陵出土服饰／孔府旧藏",
+      "attire": {
+        "hair": "high",
+        "headwear": "diji",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "mamian",
+        "outer": "pifeng",
+        "belt": "silk"
+      },
+      "props": [
+        "zhe"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_matron_ming@front",
+        "back": "ming_matron_ming@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1068.4,
+          121.6,
+          241.6
+        ],
+        "back": [
+          1006.8,
+          1082.4,
+          114.3,
+          227.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_village_woman_ming",
+      "slug": "village_woman_ming",
+      "name": "农家妇",
+      "caption": "头巾短襦·马面裙",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "farmer"
+      ],
+      "roleTags": [
+        "女眷",
+        "屯田"
+      ],
+      "garment": "头巾、交领短襦、马面裙、提篮",
+      "source": "明 《耕织图》／仇英《清明上河图》",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "mamian",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_village_woman_ming@front",
+        "back": "ming_village_woman_ming@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1233.2,
+          1063.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1378.8,
+          1077.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_soldier_ming",
+      "slug": "soldier_ming",
+      "name": "红胖袄兵士",
+      "caption": "毡帽胖袄·持矛负矢",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "毡帽、红胖袄、绑腿、皮靴、箭囊",
+      "source": "《明史·兵志》／戚继光《纪效新书》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanmao",
+        "collar": "round",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "panger",
+        "belt": "leather"
+      },
+      "props": [
+        "mao",
+        "quiver"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_soldier_ming@front",
+        "back": "ming_soldier_ming@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_navy_ming",
+      "slug": "navy_ming",
+      "name": "水军·福船兵",
+      "caption": "毡笠短褐·执刀",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "毡笠、交领短褐、麻裤、皮靴、腰刀",
+      "source": "戚继光《纪效新书》／明代水军",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "dao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_navy_ming@front",
+        "back": "ming_navy_ming@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1451.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1465.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_physician_ming",
+      "slug": "physician_ming",
+      "name": "医者·李时珍",
+      "caption": "方巾长须·负药葫芦",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "medicine",
+        "elder"
+      ],
+      "roleTags": [
+        "医药",
+        "耆老"
+      ],
+      "garment": "方巾、交领宽袖袍、药葫芦、药箱",
+      "source": "李时珍《本草纲目》金陵本／明 医者画像",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "fangjin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "yuhan",
+        "gourd"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "ming_physician_ming@front",
+        "back": "ming_physician_ming@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          632.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_monk_ming",
+      "slug": "monk_ming",
+      "name": "云游僧",
+      "caption": "剃度直裰·持锡杖",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "common"
+      ],
+      "roleTags": [
+        "僧道",
+        "编户"
+      ],
+      "garment": "剃度、交领直裰、锡杖",
+      "source": "《金陵梵刹志》／明 僧像",
+      "attire": {
+        "hair": "shaved",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "none"
+      },
+      "props": [
+        "xi"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_monk_ming@front",
+        "back": "ming_monk_ming@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_daoist_ming",
+      "slug": "daoist_ming",
+      "name": "道士",
+      "caption": "道冠鹤氅·执麈尾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "道冠、交领大袖袍、鹤氅、长须",
+      "source": "《道藏》／明 道士画像",
+      "attire": {
+        "hair": "bun",
+        "headwear": "daoguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "ming_daoist_ming@front",
+        "back": "ming_daoist_ming@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1376.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_child_ming",
+      "slug": "child_ming",
+      "name": "蒙童",
+      "caption": "总角短袍·执毛笔",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "scholar"
+      ],
+      "roleTags": [
+        "童蒙",
+        "士学"
+      ],
+      "garment": "总角、交领小袍、布带",
+      "source": "明 《三字经》／村塾图",
+      "attire": {
+        "hair": "child",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "bi"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "ming_child_ming@front",
+        "back": "ming_child_ming@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1606.8,
+          1494.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1752.4,
+          1506.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_courier_ming",
+      "slug": "courier_ming",
+      "name": "急递铺驿使",
+      "caption": "小帽短袍·负文书",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "common",
+        "official"
+      ],
+      "roleTags": [
+        "编户",
+        "从政"
+      ],
+      "garment": "小帽、交领短袍、革带、行囊、文书",
+      "source": "《明会典》急递铺／明代驿使",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "xiaomao",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "juan",
+        "bundle"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "ming_courier_ming@front",
+        "back": "ming_courier_ming@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 4,
+        "x": 70,
+        "y": 1758,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          1832.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          1846.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          2074
+        ],
+        "back": [
+          320,
+          2074
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "ming_salt_worker_ming",
+      "slug": "salt_worker_ming",
+      "name": "盐工",
+      "caption": "斗笠短褐·持盐耙",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、麻裤、跣足、盐耙",
+      "source": "《天工开物·作咸》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "pa",
+        "basket"
+      ],
+      "colors": {
+        "main": "paper",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "ming_salt_worker_ming@front",
+        "back": "ming_salt_worker_ming@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 4,
+        "x": 442,
+        "y": 1758,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          482.8,
+          1837.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          628.8,
+          1851.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          2074
+        ],
+        "back": [
+          692,
+          2074
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/ming/characters.svg"
+}

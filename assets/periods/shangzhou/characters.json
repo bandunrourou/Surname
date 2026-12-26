@@ -1,0 +1,1572 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "shangzhou",
+  "name": "商周时期",
+  "yearRange": [
+    -2070,
+    -221
+  ],
+  "motif": "饕餮纹",
+  "motifId": "taotie",
+  "tagline": "上衣下裳 · 右衽蔽膝 · 冠冕佩玉",
+  "basis": "殷墟妇好墓玉人、青铜胄、西周晋侯墓玉佩、曾侯乙墓、楚墓帛画与《周礼》",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 4,
+  "children": 1,
+  "elders": 3,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "entertain",
+    "faith",
+    "farmer",
+    "martial",
+    "merchant",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "shangzhou_lord",
+      "slug": "lord",
+      "name": "诸侯国君",
+      "caption": "玄衣纁裳·冕旒执圭",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "official"
+      ],
+      "roleTags": [
+        "宗族",
+        "从政"
+      ],
+      "garment": "冕冠、玄衣纁裳、蔽膝、佩玉",
+      "source": "《周礼·春官·司服》／西周晋侯墓玉人",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "mianguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "gui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_lord@front",
+        "back": "shangzhou_lord@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          280.4,
+          126.4,
+          257.6
+        ],
+        "back": [
+          260.6,
+          295.4,
+          118.8,
+          242.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_minister",
+      "slug": "minister",
+      "name": "卿大夫",
+      "caption": "玄冠锦衣·执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "玄冠、交领宽袖袍、蔽膝、玉佩",
+      "source": "毛公鼎／《周礼》六卿",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "guan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_minister@front",
+        "back": "shangzhou_minister@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_shi",
+      "slug": "shi",
+      "name": "士人",
+      "caption": "戴巾执简·诵诗",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "scholar",
+        "common"
+      ],
+      "roleTags": [
+        "士学",
+        "编户"
+      ],
+      "garment": "巾帻、交领宽袖袍、束丝带",
+      "source": "郭店楚简／《论语》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "chujian"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shangzhou_shi@front",
+        "back": "shangzhou_shi@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_diviner",
+      "slug": "diviner",
+      "name": "贞人卜官",
+      "caption": "灼甲问卜·捧龟",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "巾帻、交领长袍、长须",
+      "source": "殷墟 YH127 卜甲／妇好墓",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "jiagui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "shangzhou_diviner@front",
+        "back": "shangzhou_diviner@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1376.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_bronze_smith",
+      "slug": "bronze_smith",
+      "name": "青铜匠",
+      "caption": "围裳执锤·铸鼎",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "craft",
+        "common"
+      ],
+      "roleTags": [
+        "百工",
+        "编户"
+      ],
+      "garment": "交领短褐、皮围裳、束发",
+      "source": "侯马铸铜遗址／曾侯乙尊盘",
+      "attire": {
+        "hair": "topknot",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "chui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_bronze_smith@front",
+        "back": "shangzhou_bronze_smith@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1598.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1744.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_field_farmer",
+      "slug": "field_farmer",
+      "name": "井田农夫",
+      "caption": "戴笠扶耒·井田",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "短褐、麻裤绑腿、斗笠、跣足",
+      "source": "井田制／《孟子·滕文公上》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lei"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shangzhou_field_farmer@front",
+        "back": "shangzhou_field_farmer@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_mulberry_girl",
+      "slug": "mulberry_girl",
+      "name": "采桑女",
+      "caption": "提篮采桑·襦裙",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "farmer"
+      ],
+      "roleTags": [
+        "女眷",
+        "屯田"
+      ],
+      "garment": "交领襦、长裙、头巾",
+      "source": "《诗经·豳风·七月》／战国采桑纹铜壶",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_mulberry_girl@front",
+        "back": "shangzhou_mulberry_girl@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          490.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          636.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_silk_weaver",
+      "slug": "silk_weaver",
+      "name": "织帛女",
+      "caption": "理梭织帛·襦裙",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "交领襦、大袖、长裙、丝带",
+      "source": "《考工记》／楚墓丝织品",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_silk_weaver@front",
+        "back": "shangzhou_silk_weaver@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          677.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1006.8,
+          691.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_noblewoman",
+      "slug": "noblewoman",
+      "name": "贵族女子",
+      "caption": "高髻长裙·执器",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、交领大袖、杂裾长裙、玉佩",
+      "source": "战国楚墓帛画／曾侯乙墓漆画",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "yisa",
+        "belt": "jade"
+      },
+      "props": [
+        "di"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_noblewoman@front",
+        "back": "shangzhou_noblewoman@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1380.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_shaman_zhou",
+      "slug": "shaman_zhou",
+      "name": "巫祝",
+      "caption": "披发执铃·降神",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "clan"
+      ],
+      "roleTags": [
+        "僧道",
+        "宗族"
+      ],
+      "garment": "披发、交领大袖袍、兽皮披肩",
+      "source": "甲骨文「巫」／《周礼·春官》",
+      "attire": {
+        "hair": "loose",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "silk"
+      },
+      "props": [
+        "ling"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_shaman_zhou@front",
+        "back": "shangzhou_shaman_zhou@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_armor_infantry",
+      "slug": "armor_infantry",
+      "name": "甲士",
+      "caption": "皮甲执戈·负箭",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "小冠、皮甲、绑腿、皮靴",
+      "source": "殷墟青铜胄／西周车马坑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "guan",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "ge"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_armor_infantry@front",
+        "back": "shangzhou_armor_infantry@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_charioteer",
+      "slug": "charioteer",
+      "name": "车右·驭手",
+      "caption": "皮甲执鞭·负箭",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "小冠、皮甲、绑腿、皮靴",
+      "source": "秦陵铜车马／西周战车",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "guan",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "bianzi",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_charioteer@front",
+        "back": "shangzhou_charioteer@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_archer",
+      "slug": "archer",
+      "name": "射士",
+      "caption": "张弓负矢·短打",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "巾帻、交领短褐、绑腿皮靴",
+      "source": "曾侯乙墓漆衣箱射猎纹／《周礼》射礼",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shangzhou_archer@front",
+        "back": "shangzhou_archer@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1057.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1006.8,
+          1071.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_musician",
+      "slug": "musician",
+      "name": "乐师",
+      "caption": "撞钟击磬·执槌",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "entertain",
+        "official"
+      ],
+      "roleTags": [
+        "伎乐",
+        "从政"
+      ],
+      "garment": "巾帻、交领宽袖袍、丝带",
+      "source": "曾侯乙编钟／《周礼·春官》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhongchui"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_musician@front",
+        "back": "shangzhou_musician@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_merchant",
+      "slug": "merchant",
+      "name": "行商",
+      "caption": "负囊持贝·贩货",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "common"
+      ],
+      "roleTags": [
+        "经商",
+        "编户"
+      ],
+      "garment": "巾帻、交领短袍、革带、行囊",
+      "source": "殷墟海贝／妇好墓货贝",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "bei",
+        "bundle"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_merchant@front",
+        "back": "shangzhou_merchant@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1598.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1744.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_potter_zhou",
+      "slug": "potter_zhou",
+      "name": "陶工",
+      "caption": "戴笠围裳·捧陶罐",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "common"
+      ],
+      "roleTags": [
+        "百工",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、围裳",
+      "source": "二里头陶窑／殷墟陶范",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "tao"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "shangzhou_potter_zhou@front",
+        "back": "shangzhou_potter_zhou@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_lady",
+      "slug": "lady",
+      "name": "诸侯夫人",
+      "caption": "高髻礼服·执圭",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、交领大袖礼服、玉佩、长裙",
+      "source": "晋侯夫人墓玉组佩／《周礼》命妇",
+      "attire": {
+        "hair": "high",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "jade"
+      },
+      "props": [
+        "gui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_lady@front",
+        "back": "shangzhou_lady@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          634.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_village_elder",
+      "slug": "village_elder",
+      "name": "乡老",
+      "caption": "长须拄杖·主乡饮",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "巾帻、交领宽袖袍、长须",
+      "source": "《诗经·豳风·七月》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shangzhou_village_elder@front",
+        "back": "shangzhou_village_elder@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1004.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_child_student",
+      "slug": "child_student",
+      "name": "童蒙",
+      "caption": "总角执简·习诵",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "scholar"
+      ],
+      "roleTags": [
+        "童蒙",
+        "士学"
+      ],
+      "garment": "总角、交领小袍、束带",
+      "source": "《礼记·内则》",
+      "attire": {
+        "hair": "child",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe"
+      },
+      "props": [
+        "chujian"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_child_student@front",
+        "back": "shangzhou_child_student@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1494.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1380.4,
+          1506.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shangzhou_garrison",
+      "slug": "garrison",
+      "name": "戍卒",
+      "caption": "皮甲执矛·戍边",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "头巾、皮甲、绑腿、皮靴",
+      "source": "《诗经·小雅·采薇》／西周戍卒",
+      "attire": {
+        "hair": "topknot",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "mao",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shangzhou_garrison@front",
+        "back": "shangzhou_garrison@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/shangzhou/characters.svg"
+}

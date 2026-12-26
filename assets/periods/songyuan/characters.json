@@ -1,0 +1,1577 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "songyuan",
+  "name": "宋元时期",
+  "yearRange": [
+    907,
+    1368
+  ],
+  "motif": "冰裂纹",
+  "motifId": "binglie",
+  "tagline": "圆领幞头 · 褙子百迭 · 质孙罟罟",
+  "basis": "《清明上河图》《耕织图》、白沙宋墓壁画、黄升墓服饰、元墓壁画与《元史·舆服志》",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 5,
+  "children": 1,
+  "elders": 4,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "entertain",
+    "faith",
+    "farmer",
+    "martial",
+    "merchant",
+    "minority",
+    "official",
+    "scholar",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "songyuan_clan_head_song",
+      "slug": "clan_head_song",
+      "name": "义门家长",
+      "caption": "幅巾长袍·拄杖主家",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "幅巾、交领宽袖袍、丝带、长须、竹杖",
+      "source": "宋 义门家法／《吕氏乡约》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "jin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_clan_head_song@front",
+        "back": "songyuan_clan_head_song@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_official_song",
+      "slug": "official_song",
+      "name": "绯袍文官",
+      "caption": "展脚幞头·圆领公服",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "clan"
+      ],
+      "roleTags": [
+        "从政",
+        "宗族"
+      ],
+      "garment": "展脚幞头、圆领宽袖公服、革带、笏板",
+      "source": "《宋史·舆服志》／宋陵石翁仲",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "futou_hard",
+        "collar": "round",
+        "sleeve": "huge",
+        "lower": "robe",
+        "belt": "gold"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_official_song@front",
+        "back": "songyuan_official_song@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_scholar_song",
+      "slug": "scholar_song",
+      "name": "东坡巾士人",
+      "caption": "方巾宽袍·负笈执卷",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "scholar",
+        "clan"
+      ],
+      "roleTags": [
+        "士学",
+        "宗族"
+      ],
+      "garment": "方巾（东坡巾）、交领宽袖袍、书笈",
+      "source": "宋 苏轼画像／李公麟《西园雅集图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "fangjin",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "juan",
+        "scroll"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_scholar_song@front",
+        "back": "songyuan_scholar_song@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          285.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1006.8,
+          299.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_neo_confucian",
+      "slug": "neo_confucian",
+      "name": "理学先生",
+      "caption": "儒巾鹤氅·抱经卷",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "scholar",
+        "elder"
+      ],
+      "roleTags": [
+        "士学",
+        "耆老"
+      ],
+      "garment": "儒巾、交领宽袖袍、鹤氅、长须",
+      "source": "朱熹《家礼》／《晦庵先生朱文公像》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "rujin",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "songyuan_neo_confucian@front",
+        "back": "songyuan_neo_confucian@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.8,
+          293.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1376.6,
+          307.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_general_song",
+      "slug": "general_song",
+      "name": "宋将·山文甲",
+      "caption": "武冠山文甲·持矛",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "official"
+      ],
+      "roleTags": [
+        "从军",
+        "从政"
+      ],
+      "garment": "武冠、山文甲、袴褶、皮靴",
+      "source": "刘松年《中兴四将图》／宋 山文甲俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "wuguan",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "armor_legs",
+        "armor": "shanwen",
+        "belt": "leather"
+      },
+      "props": [
+        "mao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_general_song@front",
+        "back": "songyuan_general_song@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1598.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1744.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_archer_song",
+      "slug": "archer_song",
+      "name": "厢军弓手",
+      "caption": "头巾短甲·张弓负矢",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "martial",
+        "common"
+      ],
+      "roleTags": [
+        "从军",
+        "编户"
+      ],
+      "garment": "头巾、交领短袍、札甲、绑腿皮靴",
+      "source": "《宋史·兵志》／《清明上河图》弓手",
+      "attire": {
+        "hair": "topknot",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "armor_legs",
+        "armor": "zha",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_archer_song@front",
+        "back": "songyuan_archer_song@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_farmer_song",
+      "slug": "farmer_song",
+      "name": "圩田农夫",
+      "caption": "斗笠短褐·执耒",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "斗笠、交领短褐、麻裤绑腿、跣足",
+      "source": "陈旉《农书》／楼璹《耕织图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "douli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lei"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "songyuan_farmer_song@front",
+        "back": "songyuan_farmer_song@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_child_song",
+      "slug": "child_song",
+      "name": "村塾蒙童",
+      "caption": "总角短袍·抱书卷",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "scholar"
+      ],
+      "roleTags": [
+        "童蒙",
+        "士学"
+      ],
+      "garment": "总角、交领小袍、布带",
+      "source": "宋代村塾／《三字经》成书前蒙书",
+      "attire": {
+        "hair": "child",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "juan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "songyuan_child_song@front",
+        "back": "songyuan_child_song@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          862.8,
+          722.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1008.4,
+          734.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_merchant_song",
+      "slug": "merchant_song",
+      "name": "交子铺商贾",
+      "caption": "小帽长袍·持算盘",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "merchant",
+        "clan"
+      ],
+      "roleTags": [
+        "经商",
+        "宗族"
+      ],
+      "garment": "小帽、交领宽袖袍、革带、算盘",
+      "source": "北宋交子／《清明上河图》商铺",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "xiaomao",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "suanpan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_merchant_song@front",
+        "back": "songyuan_merchant_song@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          679.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          693.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_peddler_song",
+      "slug": "peddler_song",
+      "name": "货郎",
+      "caption": "小帽负篓·摇拨浪鼓",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "merchant",
+        "common"
+      ],
+      "roleTags": [
+        "经商",
+        "编户"
+      ],
+      "garment": "小帽、交领短袍、背篓、拨浪鼓",
+      "source": "李嵩《货郎图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "xiaomao",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "xiaogu",
+        "basket"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "songyuan_peddler_song@front",
+        "back": "songyuan_peddler_song@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1747.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_boatman_song",
+      "slug": "boatman_song",
+      "name": "汴河船夫",
+      "caption": "毡笠短褐·撑篙",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "common",
+        "merchant"
+      ],
+      "roleTags": [
+        "编户",
+        "经商"
+      ],
+      "garment": "毡笠、交领短褐、麻裤、跣足",
+      "source": "张择端《清明上河图》",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanli",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "gao"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "songyuan_boatman_song@front",
+        "back": "songyuan_boatman_song@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1065.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1079.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_lady_song",
+      "slug": "lady_song",
+      "name": "仕女·褙子",
+      "caption": "高髻褙子·执团扇",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "clan"
+      ],
+      "roleTags": [
+        "女眷",
+        "宗族"
+      ],
+      "garment": "高髻、直领褙子、抹胸长裙、团扇",
+      "source": "《听琴图》／南宋黄升墓服饰",
+      "attire": {
+        "hair": "high",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "outer": "beizi",
+        "belt": "silk"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "paper",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_lady_song@front",
+        "back": "songyuan_lady_song@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          490.8,
+          1060.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          636.4,
+          1074.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_village_woman_song",
+      "slug": "village_woman_song",
+      "name": "村妇·百迭裙",
+      "caption": "头巾短襦·百迭裙",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "women",
+        "farmer"
+      ],
+      "roleTags": [
+        "女眷",
+        "屯田"
+      ],
+      "garment": "头巾、交领短襦、百迭裙",
+      "source": "南宋黄升墓服饰／《耕织图》",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "baidie",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_village_woman_song@front",
+        "back": "songyuan_village_woman_song@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1063.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1006.8,
+          1077.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_weaver_song",
+      "slug": "weaver_song",
+      "name": "织女",
+      "caption": "头巾窄袖·理梭织罗",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "头巾、交领窄袖襦、长裙",
+      "source": "《耕织图》／宋代罗织物",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_weaver_song@front",
+        "back": "songyuan_weaver_song@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1233.2,
+          1063.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1378.8,
+          1077.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_monk_song",
+      "slug": "monk_song",
+      "name": "禅僧",
+      "caption": "剃度直裰·捧钵",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "剃度、交领直裰、长须、钵盂",
+      "source": "宋《禅苑清规》／大足石刻僧像",
+      "attire": {
+        "hair": "shaved",
+        "collar": "straight",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "none"
+      },
+      "props": [
+        "bo"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_monk_song@front",
+        "back": "songyuan_monk_song@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          1065.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          1079.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_daoist_song",
+      "slug": "daoist_song",
+      "name": "道士",
+      "caption": "道冠鹤氅·执麈尾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "道冠、交领大袖袍、鹤氅、长须",
+      "source": "武宗元《朝元仙仗图》",
+      "attire": {
+        "hair": "bun",
+        "headwear": "daoguan",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "robe",
+        "outer": "hechang",
+        "belt": "silk"
+      },
+      "props": [
+        "fuchen"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "songyuan_daoist_song@front",
+        "back": "songyuan_daoist_song@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          260.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_mongol_warrior",
+      "slug": "mongol_warrior",
+      "name": "蒙古武士",
+      "caption": "毡帽皮裘·张弓负矢",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "minority"
+      ],
+      "roleTags": [
+        "从军",
+        "胡汉"
+      ],
+      "garment": "毡帽、交领窄袖袍、皮裘、革带、皮靴",
+      "source": "刘贯道《元世祖出猎图》／元 陶俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanmao",
+        "collar": "round",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_mongol_warrior@front",
+        "back": "songyuan_mongol_warrior@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          482.8,
+          1451.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          628.8,
+          1465.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_yuan_official",
+      "slug": "yuan_official",
+      "name": "元代官员·辫线袄",
+      "caption": "毡帽圆领·辫线袄执笏",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "official",
+        "minority"
+      ],
+      "roleTags": [
+        "从政",
+        "胡汉"
+      ],
+      "garment": "毡帽、圆领窄袖辫线袄、革带、笏板",
+      "source": "赵孟頫《浴马图》／元 辫线袄陶俑",
+      "attire": {
+        "hair": "topknot",
+        "headwear": "zhanmao",
+        "collar": "round",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "hu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_yuan_official@front",
+        "back": "songyuan_yuan_official@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_lady_yuan",
+      "slug": "lady_yuan",
+      "name": "元代贵妇·罟罟冠",
+      "caption": "罟罟冠·交领长袍",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "women",
+        "minority"
+      ],
+      "roleTags": [
+        "女眷",
+        "胡汉"
+      ],
+      "garment": "罟罟冠、交领宽袖长袍、革带",
+      "source": "元 皇后像／《元史·舆服志》罟罟冠",
+      "attire": {
+        "hair": "high",
+        "headwear": "gugu",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "tuan"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_lady_yuan@front",
+        "back": "songyuan_lady_yuan@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1446.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1380.4,
+          1460.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "songyuan_storyteller_song",
+      "slug": "storyteller_song",
+      "name": "女先生·说书",
+      "caption": "头巾长袍·击小鼓",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "entertain",
+        "women"
+      ],
+      "roleTags": [
+        "伎乐",
+        "女眷"
+      ],
+      "garment": "头巾、交领宽袖袍、说书小鼓",
+      "source": "宋元话本／《清明上河图》说书场景",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "xiaogu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "songyuan_storyteller_song@front",
+        "back": "songyuan_storyteller_song@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1750.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/songyuan/characters.svg"
+}

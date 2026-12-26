@@ -1,0 +1,33 @@
+{
+  "period": "weijin",
+  "name": "魏晋时期",
+  "yearRange": [
+    220,
+    589
+  ],
+  "motif": "卷草纹",
+  "roofStyle": "坞堡歇山",
+  "baseStyle": "石砌坞墙",
+  "colors": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "opacity": {
+    "land": 0.18,
+    "water": 0.52,
+    "mountain": 0.2
+  },
+  "font": "STKaiti, KaiTi, SimSun, serif",
+  "buildingIds": [
+    "ancestral_hall",
+    "granary",
+    "market",
+    "yamen",
+    "barracks",
+    "academy"
+  ]
+}

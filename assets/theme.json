@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "typography": {
+    "title": "STKaiti, KaiTi, SimSun, serif",
+    "body": "SimSun, FangSong, serif"
+  },
+  "buildingSlots": [
+    {
+      "id": "ancestral_hall",
+      "label": "宗祠",
+      "state": "谱牒"
+    },
+    {
+      "id": "granary",
+      "label": "田庄仓廪",
+      "state": "田产"
+    },
+    {
+      "id": "market",
+      "label": "市肆商铺",
+      "state": "商资"
+    },
+    {
+      "id": "yamen",
+      "label": "官署府衙",
+      "state": "官声"
+    },
+    {
+      "id": "barracks",
+      "label": "营寨武库",
+      "state": "武备"
+    },
+    {
+      "id": "academy",
+      "label": "书院学宫",
+      "state": "声望"
+    }
+  ],
+  "compliance": "仅允许六色板及其透明度派生；禁止行政边界、国界与争议地区图层"
+}

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="上古时期建筑资产图集（伪3D等距）">
+<title>上古时期建筑资产图集（伪3D等距）</title>
+<defs><linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7C1"/><stop offset="1" stop-color="#E8C98A" stop-opacity="0.42"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#paperGrad)"/>
+<rect x="10" y="10" width="1180" height="280" fill="none" stroke="#C99A4E" stroke-width="2.5"/>
+<rect x="17" y="17" width="1166" height="266" fill="none" stroke="#3A2C1E" stroke-width="0.8" opacity="0.55"/>
+<path d="M18 46 L18 18 L46 18 M26 36 L26 26 L36 26 M1182 46 L1182 18 L1154 18 M1174 36 L1174 26 L1164 26" fill="none" stroke="#A83424" stroke-width="1.6" opacity="0.8"/>
+<path d="M18 254 L18 282 L46 282 M26 264 L26 274 L36 274 M1182 254 L1182 282 L1154 282 M1174 264 L1174 274 L1164 274" fill="none" stroke="#A83424" stroke-width="1.6" opacity="0.8"/>
+<path d="M60 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M106 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M152 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M198 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M244 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M290 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M336 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M382 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M428 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M474 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M520 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M566 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M612 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M658 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M704 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M750 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M796 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M842 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M888 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M934 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M980 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M1026 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M1072 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<path d="M1118 22 q6 -9 12 0 q6 9 12 0" fill="none" stroke="#C99A4E" stroke-width="1" opacity="0.75"/>
+<text x="42" y="52" font-family="STKaiti, KaiTi, SimSun, serif" font-size="20" fill="#3A2C1E">上古时期 · 建筑图集（茅茨半穴 / 夯土环壕）</text>
+<text x="42" y="72" font-family="STKaiti, KaiTi, SimSun, serif" font-size="11" fill="#3A2C1E" opacity="0.7">2:1 等距伪3D · 六类建筑槽位 ID 全时期统一，供各姓氏宗族状态映射复用</text>
+<g data-building="ancestral_hall" data-state="谱牒" data-projection="isometric-2to1">
+<rect x="24" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="29" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="114" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="65.6,164.6 122.5,193.1 122.5,210.2 65.6,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="122.5,193.1 162.4,173.2 162.4,190.3 122.5,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="105.5,144.7 162.4,173.2 122.5,193.1 65.6,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M65.6 181.7 L65.6 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M94 196 L94 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M122.5 210.2 L122.5 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M162.4 190.3 L162.4 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="82,196 106,196 106,184.8 82,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="105.5,140.9 170.1,173.2 146.3,171.8 81.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="58,164.6 105.5,140.9 81.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="122.5,196.9 170.1,173.2 146.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="58,164.6 122.5,196.9 146.3,171.8 81.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M81.7 139.4 L146.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M81.7 139.4 L58 164.6 M146.3 171.8 L122.5 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M58 164.6 L122.5 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M67.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M76.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M85.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M94.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M104.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M113.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<rect x="83" y="176.3" width="22" height="7" fill="#A83424" opacity="0.85" stroke="#C99A4E" stroke-width="0.8"/>
+<ellipse cx="77" cy="204.5" rx="5" ry="2.5" fill="#A83424" opacity="0.8"/>
+<text x="114" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">宗祠</text>
+<text x="114" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">ancestral_hall · 谱牒</text>
+</g>
+<g data-building="granary" data-state="田产" data-projection="isometric-2to1">
+<rect x="228" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="233" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="318" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="269.6,164.6 326.6,193.1 326.6,210.2 269.6,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="326.6,193.1 366.4,173.2 366.4,190.3 326.6,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="309.4,144.7 366.4,173.2 326.6,193.1 269.6,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M269.6 181.7 L269.6 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M298.1 196 L298.1 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M326.6 210.2 L326.6 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M366.4 190.3 L366.4 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="286.1,196 310.1,196 310.1,184.8 286.1,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="309.4,140.9 374.1,173.2 350.3,171.8 285.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="261.9,164.6 309.4,140.9 285.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="326.6,196.9 374.1,173.2 350.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="261.9,164.6 326.6,196.9 350.3,171.8 285.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M285.7 139.4 L350.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M285.7 139.4 L261.9 164.6 M350.3 171.8 L326.6 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M261.9 164.6 L326.6 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M271.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M280.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M289.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M298.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M308.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M317.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M261.6 193.1 v-13 a8 4 0 0 1 16 0 v13 a8 4 0 0 1 -16 0 Z" fill="#E8C98A" stroke="#3A2C1E" stroke-width="0.8" opacity="0.9"/>
+<ellipse cx="269.6" cy="180.1" rx="8" ry="4" fill="#F6E7C1" stroke="#3A2C1E" stroke-width="0.7"/>
+<path d="M293.9 209.3 v-13 a8 4 0 0 1 16 0 v13 a8 4 0 0 1 -16 0 Z" fill="#E8C98A" stroke="#3A2C1E" stroke-width="0.8" opacity="0.9"/>
+<ellipse cx="301.9" cy="196.3" rx="8" ry="4" fill="#F6E7C1" stroke="#3A2C1E" stroke-width="0.7"/>
+<text x="318" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">田庄仓廪</text>
+<text x="318" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">granary · 田产</text>
+</g>
+<g data-building="market" data-state="商资" data-projection="isometric-2to1">
+<rect x="432" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="437" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="522" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="473.6,164.6 530.5,193.1 530.5,210.2 473.6,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="530.5,193.1 570.5,173.2 570.5,190.3 530.5,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="513.5,144.7 570.5,173.2 530.5,193.1 473.6,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M473.6 181.7 L473.6 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M502.1 196 L502.1 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M530.5 210.2 L530.5 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M570.5 190.3 L570.5 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="490.1,196 514,196 514,184.8 490.1,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="513.5,140.9 578,173.2 554.3,171.8 489.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="465.9,164.6 513.5,140.9 489.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="530.5,196.9 578,173.2 554.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="465.9,164.6 530.5,196.9 554.3,171.8 489.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M489.7 139.4 L554.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M489.7 139.4 L465.9 164.6 M554.3 171.8 L530.5 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M465.9 164.6 L530.5 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M475.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M484.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M493.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M502.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M512.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M521.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M476.6 195 v-20 l9 3 l-9 3" fill="#A83424" opacity="0.8" stroke="#3A2C1E" stroke-width="0.6"/>
+<path d="M505.1 209.3 v-20 l9 3 l-9 3" fill="#4E7778" opacity="0.8" stroke="#3A2C1E" stroke-width="0.6"/>
+<text x="522" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">市肆商铺</text>
+<text x="522" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">market · 商资</text>
+</g>
+<g data-building="yamen" data-state="官声" data-projection="isometric-2to1">
+<rect x="636" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="641" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="726" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="677.5,164.6 734.5,193.1 734.5,210.2 677.5,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="734.5,193.1 774.5,173.2 774.5,190.3 734.5,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="717.5,144.7 774.5,173.2 734.5,193.1 677.5,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M677.5 181.7 L677.5 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M706 196 L706 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M734.5 210.2 L734.5 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M774.5 190.3 L774.5 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="694,196 718,196 718,184.8 694,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="717.5,140.9 782,173.2 758.3,171.8 693.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="670,164.6 717.5,140.9 693.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="734.5,196.9 782,173.2 758.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="670,164.6 734.5,196.9 758.3,171.8 693.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M693.7 139.4 L758.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M693.7 139.4 L670 164.6 M758.3 171.8 L734.5 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M670 164.6 L734.5 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M679.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M688.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M697.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M706.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M716.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M725.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<rect x="692" y="175.3" width="28" height="8" fill="#A83424" stroke="#C99A4E" stroke-width="0.8"/>
+<path d="M658.5 179.8 v-34 l8 4 l-8 4" fill="#A83424"/>
+<text x="726" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">官署府衙</text>
+<text x="726" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">yamen · 官声</text>
+</g>
+<g data-building="barracks" data-state="武备" data-projection="isometric-2to1">
+<rect x="840" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="845" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="930" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="881.5,164.6 938.5,193.1 938.5,210.2 881.5,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="938.5,193.1 978.5,173.2 978.5,190.3 938.5,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="921.5,144.7 978.5,173.2 938.5,193.1 881.5,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M881.5 181.7 L881.5 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M910 196 L910 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M938.5 210.2 L938.5 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M978.5 190.3 L978.5 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="898,196 922,196 922,184.8 898,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="921.5,140.9 986,173.2 962.3,171.8 897.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="874,164.6 921.5,140.9 897.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="938.5,196.9 986,173.2 962.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="874,164.6 938.5,196.9 962.3,171.8 897.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M897.7 139.4 L962.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M897.7 139.4 L874 164.6 M962.3 171.8 L938.5 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M874 164.6 L938.5 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M883.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M892.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M901.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M910.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M920.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M929.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M862.5 188.4 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M873 193.6 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M883.5 198.8 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M893.9 204.1 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M904.4 209.3 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M914.8 214.5 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<path d="M925.2 219.7 v-11 l2 -2 l2 2 v11" fill="#3A2C1E" opacity="0.65"/>
+<text x="930" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">营寨武库</text>
+<text x="930" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">barracks · 武备</text>
+</g>
+<g data-building="academy" data-state="声望" data-projection="isometric-2to1">
+<rect x="1044" y="92" width="180" height="176" fill="#F6E7C1" stroke="#C99A4E" stroke-width="1.3"/>
+<rect x="1049" y="97" width="170" height="166" fill="none" stroke="#3A2C1E" stroke-width="0.6" opacity="0.4"/>
+<ellipse cx="1134" cy="187.9" rx="48" ry="22" fill="#3A2C1E" opacity="0.10"/>
+<polygon points="1085.5,164.6 1142.5,193.1 1142.5,210.2 1085.5,181.7" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="1142.5,193.1 1182.5,173.2 1182.5,190.3 1142.5,210.2" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<polygon points="1125.5,144.7 1182.5,173.2 1142.5,193.1 1085.5,164.6" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="1"/>
+<path d="M1085.5 181.7 L1085.5 164.6" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M1114 196 L1114 178.9" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M1142.5 210.2 L1142.5 193.1" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<path d="M1182.5 190.3 L1182.5 173.2" stroke="#3A2C1E" stroke-width="1.4" opacity="0.75"/>
+<polygon points="1102,196 1126,196 1126,184.8 1102,184.8" fill="#3A2C1E" opacity="0.62" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="1125.5,140.9 1190,173.2 1166.3,171.8 1101.7,139.4" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.8"/>
+<polygon points="1078,164.6 1125.5,140.9 1101.7,139.4" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="1142.5,196.9 1190,173.2 1166.3,171.8" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.9"/>
+<polygon points="1078,164.6 1142.5,196.9 1166.3,171.8 1101.7,139.4" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="1.2"/>
+<path d="M1101.7 139.4 L1166.3 171.8" stroke="#C99A4E" stroke-width="1.8" fill="none"/>
+<path d="M1101.7 139.4 L1078 164.6 M1166.3 171.8 L1142.5 196.9" stroke="#C99A4E" stroke-width="1.1" fill="none" opacity="0.9"/>
+<path d="M1078 164.6 L1142.5 196.9" stroke="#C99A4E" stroke-width="1.3" fill="none"/>
+<path d="M1087.2 167.2 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M1096.4 171.9 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M1105.6 176.5 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M1114.9 181.1 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M1124.1 185.7 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<path d="M1133.3 190.3 l2 -4" stroke="#E8C98A" stroke-width="0.7" opacity="0.5"/>
+<polygon points="1104,159.1 1139.3,176.7 1139.3,183.9 1104,166.2" fill="#F6E7C1" opacity="0.9" stroke="#3A2C1E" stroke-width="0.8"/>
+<polygon points="1139.3,176.7 1164,164.4 1164,171.6 1139.3,183.9" fill="#E8C98A" opacity="0.9" stroke="#3A2C1E" stroke-width="0.8"/>
+<polygon points="1128.7,144.2 1169.1,164.4 1154.2,163 1113.8,142.9" fill="#3A2C1E" opacity="0.52" stroke="#C99A4E" stroke-width="0.5"/>
+<polygon points="1098.9,159.1 1128.7,144.2 1113.8,142.9" fill="#3A2C1E" opacity="0.68" stroke="#C99A4E" stroke-width="0.6"/>
+<polygon points="1139.3,179.2 1169.1,164.4 1154.2,163" fill="#3A2C1E" opacity="0.78" stroke="#C99A4E" stroke-width="0.6"/>
+<polygon points="1098.9,159.1 1139.3,179.2 1154.2,163 1113.8,142.9" fill="#3A2C1E" opacity="0.88" stroke="#C99A4E" stroke-width="0.8"/>
+<path d="M1113.8 142.9 L1154.2 163" stroke="#C99A4E" stroke-width="1.2" fill="none"/>
+<path d="M1113.8 142.9 L1098.9 159.1 M1154.2 163 L1139.3 179.2" stroke="#C99A4E" stroke-width="0.7" fill="none" opacity="0.9"/>
+<path d="M1098.9 159.1 L1139.3 179.2" stroke="#C99A4E" stroke-width="0.9" fill="none"/>
+<path d="M1104.7 160.6 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<path d="M1110.5 163.5 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<path d="M1116.2 166.4 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<path d="M1122 169.3 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<path d="M1127.8 172.2 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<path d="M1133.5 175 l1.3 -2.6" stroke="#E8C98A" stroke-width="0.5" opacity="0.5"/>
+<text x="1134" y="250" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="14" fill="#3A2C1E">书院学宫</text>
+<text x="1134" y="265" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="10" fill="#A83424">academy · 声望</text>
+</g>
+</svg>

@@ -1,0 +1,1568 @@
+{
+  "standard": "docs/SDD.md §10.8",
+  "period": "shanggu",
+  "name": "上古时期",
+  "yearRange": [
+    null,
+    -2070
+  ],
+  "motif": "云雷纹",
+  "motifId": "yunlei",
+  "tagline": "麻布贯头 · 椎髻跣足 · 骨玉为饰",
+  "basis": "仰韶、大汶口、良渚、红山、龙山、陶寺、二里头等考古材料",
+  "projection": {
+    "type": "2.5d-billboard",
+    "ground": "2:1 ellipse",
+    "light": "upper-left",
+    "views": [
+      "front",
+      "back"
+    ]
+  },
+  "canvas": [
+    2000,
+    1820
+  ],
+  "grid": {
+    "cols": 5,
+    "rows": 4,
+    "cellWidth": 372,
+    "cellHeight": 386,
+    "origin": [
+      70,
+      214
+    ]
+  },
+  "scale": {
+    "front": 0.8,
+    "back": 0.752
+  },
+  "palette": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "count": 20,
+  "sprites": 40,
+  "female": 5,
+  "children": 2,
+  "elders": 3,
+  "tags": [
+    "child",
+    "clan",
+    "common",
+    "craft",
+    "elder",
+    "entertain",
+    "faith",
+    "farmer",
+    "martial",
+    "merchant",
+    "women"
+  ],
+  "characters": [
+    {
+      "id": "shanggu_chief",
+      "slug": "chief",
+      "name": "部落宗子",
+      "caption": "披发束带·执钺",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "麻布贯头衣、兽皮披肩、束发带",
+      "source": "良渚反山玉钺／濮阳西水坡蚌塑",
+      "attire": {
+        "hair": "topknot",
+        "collar": "flat",
+        "sleeve": "wide",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "leather"
+      },
+      "props": [
+        "yue"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_chief@front",
+        "back": "shanggu_chief@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 0,
+        "x": 70,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          293.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          307.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          530
+        ],
+        "back": [
+          320,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_shaman",
+      "slug": "shaman",
+      "name": "大巫·祭司",
+      "caption": "披发跣足·执羽",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "clan"
+      ],
+      "roleTags": [
+        "僧道",
+        "宗族"
+      ],
+      "garment": "羽饰披发、赤色麻袍、兽皮披肩",
+      "source": "红山文化女神像／良渚神徽",
+      "attire": {
+        "hair": "loose",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "silk"
+      },
+      "props": [
+        "yu"
+      ],
+      "colors": {
+        "main": "cinnabar",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_shaman@front",
+        "back": "shanggu_shaman@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 0,
+        "x": 442,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          530
+        ],
+        "back": [
+          692,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_diviner",
+      "slug": "diviner",
+      "name": "卜人",
+      "caption": "灼骨观兆·捧龟甲",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "elder"
+      ],
+      "roleTags": [
+        "僧道",
+        "耆老"
+      ],
+      "garment": "交领麻袍、椎髻、腰束丝带",
+      "source": "贾湖龟甲／二里头卜骨",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "jiagui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "shanggu_diviner@front",
+        "back": "shanggu_diviner@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 0,
+        "x": 814,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          530
+        ],
+        "back": [
+          1064,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_farmer",
+      "slug": "farmer",
+      "name": "耜农",
+      "caption": "椎髻跣足·扶耒",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "贯头短衣、麻裤绑腿、草绳束腰",
+      "source": "河姆渡骨耜／仰韶粟作遗存",
+      "attire": {
+        "hair": "bun",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lei"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shanggu_farmer@front",
+        "back": "shanggu_farmer@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 0,
+        "x": 1186,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1230.0,
+          288.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1375.8,
+          302.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          530
+        ],
+        "back": [
+          1436,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_rice_farmer",
+      "slug": "rice_farmer",
+      "name": "稻农",
+      "caption": "戴笠执锄·水田",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "farmer",
+        "common"
+      ],
+      "roleTags": [
+        "屯田",
+        "编户"
+      ],
+      "garment": "贯头短褐、麻裤、斗笠",
+      "source": "河姆渡炭化稻谷／良渚水田",
+      "attire": {
+        "hair": "bun",
+        "headwear": "douli",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "none"
+      },
+      "props": [
+        "chu"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "shanggu_rice_farmer@front",
+        "back": "shanggu_rice_farmer@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 0,
+        "x": 1558,
+        "y": 214,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          285.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1750.8,
+          299.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          530
+        ],
+        "back": [
+          1808,
+          530
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_weaver",
+      "slug": "weaver",
+      "name": "织女",
+      "caption": "纺轮系腰·理麻",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "craft",
+        "women"
+      ],
+      "roleTags": [
+        "百工",
+        "女眷"
+      ],
+      "garment": "交领麻襦、百褶麻裙、头巾",
+      "source": "仰韶陶纺轮／屈家岭陶纺轮",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "silk"
+      },
+      "props": [
+        "suo"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_weaver@front",
+        "back": "shanggu_weaver@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 1,
+        "x": 70,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          118.8,
+          674.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          264.4,
+          688.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          916
+        ],
+        "back": [
+          320,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_potter",
+      "slug": "potter",
+      "name": "制陶匠",
+      "caption": "围裳拍泥·捧陶罐",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "craft",
+        "common"
+      ],
+      "roleTags": [
+        "百工",
+        "编户"
+      ],
+      "garment": "交领短褐、围裳、头巾",
+      "source": "仰韶彩陶／龙山蛋壳黑陶",
+      "attire": {
+        "hair": "bun",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "tao"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "ochre",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "shanggu_potter@front",
+        "back": "shanggu_potter@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 1,
+        "x": 442,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          482.8,
+          679.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          628.8,
+          693.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          916
+        ],
+        "back": [
+          692,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_jade_maker",
+      "slug": "jade_maker",
+      "name": "琢玉匠",
+      "caption": "围裳执锤·琢玉",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "craft",
+        "common"
+      ],
+      "roleTags": [
+        "百工",
+        "编户"
+      ],
+      "garment": "交领短褐、皮围裳、束发",
+      "source": "良渚玉琮／红山玉龙",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "belt": "leather"
+      },
+      "props": [
+        "chui"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_jade_maker@front",
+        "back": "shanggu_jade_maker@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 1,
+        "x": 814,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          858.0,
+          674.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          1003.8,
+          688.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          916
+        ],
+        "back": [
+          1064,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_hunter",
+      "slug": "hunter",
+      "name": "猎人",
+      "caption": "披皮负箭·张弓",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "common",
+        "martial"
+      ],
+      "roleTags": [
+        "编户",
+        "从军"
+      ],
+      "garment": "兽皮披肩、交领短褐、绑腿皮靴",
+      "source": "半坡骨镞／阴山岩画围猎",
+      "attire": {
+        "hair": "loose",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "leather"
+      },
+      "props": [
+        "gong",
+        "quiver"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "shanggu_hunter@front",
+        "back": "shanggu_hunter@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 1,
+        "x": 1186,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1226.8,
+          679.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          1372.8,
+          693.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          916
+        ],
+        "back": [
+          1436,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_fisher",
+      "slug": "fisher",
+      "name": "渔父",
+      "caption": "蓑衣斗笠·撑篙",
+      "gender": "m",
+      "build": "slender",
+      "tags": [
+        "common",
+        "farmer"
+      ],
+      "roleTags": [
+        "编户",
+        "屯田"
+      ],
+      "garment": "蓑衣、斗笠、交领短褐、麻裤",
+      "source": "跨湖桥独木舟／河姆渡船桨",
+      "attire": {
+        "hair": "bun",
+        "headwear": "douli",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "suoyi",
+        "belt": "cloth"
+      },
+      "props": [
+        "gao",
+        "basket"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "shanggu_fisher@front",
+        "back": "shanggu_fisher@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 1,
+        "x": 1558,
+        "y": 600,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1605.2,
+          671.2,
+          121.6,
+          252.8
+        ],
+        "back": [
+          1750.8,
+          685.9,
+          114.3,
+          238.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          916
+        ],
+        "back": [
+          1808,
+          916
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_salt_gather",
+      "slug": "salt_gather",
+      "name": "采盐人",
+      "caption": "负筐捧盐·池畔",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "common",
+        "merchant"
+      ],
+      "roleTags": [
+        "编户",
+        "经商"
+      ],
+      "garment": "贯头短褐、麻裤、头巾",
+      "source": "山西解池盐湖／《说文》盐",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross_open",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "lan",
+        "basket"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "teal",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_salt_gather@front",
+        "back": "shanggu_salt_gather@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 2,
+        "x": 70,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          114.0,
+          1060.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          259.8,
+          1074.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1302
+        ],
+        "back": [
+          320,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_matron",
+      "slug": "matron",
+      "name": "主母",
+      "caption": "束发戴巾·提篮",
+      "gender": "f",
+      "build": "elder",
+      "tags": [
+        "women",
+        "elder"
+      ],
+      "roleTags": [
+        "女眷",
+        "耆老"
+      ],
+      "garment": "交领麻袍、头巾、长裙",
+      "source": "半坡多人合葬墓／母系家族",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_matron@front",
+        "back": "shanggu_matron@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 2,
+        "x": 442,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          489.2,
+          1068.4,
+          121.6,
+          241.6
+        ],
+        "back": [
+          634.8,
+          1082.4,
+          114.3,
+          227.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1302
+        ],
+        "back": [
+          692,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_girl",
+      "slug": "girl",
+      "name": "采集少女",
+      "caption": "双髻短裙·提篮",
+      "gender": "f",
+      "build": "child",
+      "tags": [
+        "women",
+        "child",
+        "common"
+      ],
+      "roleTags": [
+        "女眷",
+        "童蒙",
+        "编户"
+      ],
+      "garment": "交领短襦、及膝麻裙、双髻",
+      "source": "半坡儿童瓮棺葬／陶塑人像",
+      "attire": {
+        "hair": "child",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "pleat",
+        "belt": "none"
+      },
+      "props": [
+        "lan"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_girl@front",
+        "back": "shanggu_girl@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 2,
+        "x": 814,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          863.6,
+          1111.6,
+          116.8,
+          198.4
+        ],
+        "back": [
+          1009.1,
+          1123.0,
+          109.8,
+          187.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1302
+        ],
+        "back": [
+          1064,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_boy",
+      "slug": "boy",
+      "name": "牧童",
+      "caption": "总角短褐·执杖",
+      "gender": "m",
+      "build": "child",
+      "tags": [
+        "child",
+        "common"
+      ],
+      "roleTags": [
+        "童蒙",
+        "编户"
+      ],
+      "garment": "贯头短褐、麻裤、跣足",
+      "source": "姜寨聚落遗址",
+      "attire": {
+        "hair": "child",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "pants",
+        "belt": "cloth"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ochre",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_boy@front",
+        "back": "shanggu_boy@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 2,
+        "x": 1186,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1108.4,
+          118.4,
+          201.6
+        ],
+        "back": [
+          1380.4,
+          1120.0,
+          111.3,
+          190.0
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1302
+        ],
+        "back": [
+          1436,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_old_farmer",
+      "slug": "old_farmer",
+      "name": "老农",
+      "caption": "白须束发·抱禾",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "farmer",
+        "elder"
+      ],
+      "roleTags": [
+        "屯田",
+        "耆老"
+      ],
+      "garment": "交领麻袍、头巾、长须",
+      "source": "陶寺古观象台／炭化粟",
+      "attire": {
+        "hair": "bun",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "cloth"
+      },
+      "props": [
+        "shu"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "teal"
+      },
+      "views": {
+        "front": "shanggu_old_farmer@front",
+        "back": "shanggu_old_farmer@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 2,
+        "x": 1558,
+        "y": 986,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          1065.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          1079.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1302
+        ],
+        "back": [
+          1808,
+          1302
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_warrior",
+      "slug": "warrior",
+      "name": "石钺武士",
+      "caption": "皮甲束带·执钺",
+      "gender": "m",
+      "build": "stocky",
+      "tags": [
+        "martial",
+        "clan"
+      ],
+      "roleTags": [
+        "从军",
+        "宗族"
+      ],
+      "garment": "兽皮披肩、束带、绑腿皮靴",
+      "source": "濮阳西水坡蚌塑／良渚玉钺",
+      "attire": {
+        "hair": "topknot",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "fur",
+        "belt": "leather"
+      },
+      "props": [
+        "fu"
+      ],
+      "colors": {
+        "main": "ink",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_warrior@front",
+        "back": "shanggu_warrior@back"
+      },
+      "cell": {
+        "col": 0,
+        "row": 3,
+        "x": 70,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          110.8,
+          1451.2,
+          134.4,
+          244.8
+        ],
+        "back": [
+          256.8,
+          1465.4,
+          126.3,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          178,
+          1688
+        ],
+        "back": [
+          320,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_boatman",
+      "slug": "boatman",
+      "name": "舟子",
+      "caption": "蓑衣斗笠·负囊",
+      "gender": "m",
+      "build": "normal",
+      "tags": [
+        "common",
+        "merchant"
+      ],
+      "roleTags": [
+        "编户",
+        "经商"
+      ],
+      "garment": "蓑衣、斗笠、麻裤",
+      "source": "独木舟／河姆渡木桨",
+      "attire": {
+        "hair": "bun",
+        "headwear": "douli",
+        "collar": "flat",
+        "sleeve": "narrow",
+        "lower": "robe",
+        "outer": "suoyi",
+        "belt": "cloth"
+      },
+      "props": [
+        "zhang",
+        "bundle"
+      ],
+      "colors": {
+        "main": "teal",
+        "sub": "ink",
+        "accent": "ochre"
+      },
+      "views": {
+        "front": "shanggu_boatman@front",
+        "back": "shanggu_boatman@back"
+      },
+      "cell": {
+        "col": 1,
+        "row": 3,
+        "x": 442,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          486.0,
+          1446.4,
+          128.0,
+          249.6
+        ],
+        "back": [
+          631.8,
+          1460.9,
+          120.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          550,
+          1688
+        ],
+        "back": [
+          692,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_priestess",
+      "slug": "priestess",
+      "name": "巫女",
+      "caption": "披帛执羽·通神",
+      "gender": "f",
+      "build": "normal",
+      "tags": [
+        "faith",
+        "women"
+      ],
+      "roleTags": [
+        "僧道",
+        "女眷"
+      ],
+      "garment": "交领长袍、大袖、披帛羽饰",
+      "source": "红山文化女神头像／大地湾地画",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "yisa",
+        "outer": "pibo",
+        "belt": "silk"
+      },
+      "props": [
+        "yu"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_priestess@front",
+        "back": "shanggu_priestess@back"
+      },
+      "cell": {
+        "col": 2,
+        "row": 3,
+        "x": 814,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          861.2,
+          1449.6,
+          121.6,
+          246.4
+        ],
+        "back": [
+          1006.8,
+          1463.9,
+          114.3,
+          232.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          922,
+          1688
+        ],
+        "back": [
+          1064,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_dancer",
+      "slug": "dancer",
+      "name": "乐舞者",
+      "caption": "披帛长裙·吹骨笛",
+      "gender": "f",
+      "build": "slender",
+      "tags": [
+        "entertain",
+        "women"
+      ],
+      "roleTags": [
+        "伎乐",
+        "女眷"
+      ],
+      "garment": "交领长袍、大袖、间色长裙、披帛",
+      "source": "马家窑舞蹈纹彩陶盆",
+      "attire": {
+        "hair": "bun_side",
+        "collar": "cross",
+        "sleeve": "huge",
+        "lower": "pleat",
+        "outer": "pibo",
+        "belt": "silk"
+      },
+      "props": [
+        "di"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "cinnabar",
+        "accent": "gold"
+      },
+      "views": {
+        "front": "shanggu_dancer@front",
+        "back": "shanggu_dancer@back"
+      },
+      "cell": {
+        "col": 3,
+        "row": 3,
+        "x": 1186,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1234.8,
+          1446.4,
+          118.4,
+          249.6
+        ],
+        "back": [
+          1380.4,
+          1460.9,
+          111.3,
+          235.1
+        ]
+      },
+      "anchor": {
+        "front": [
+          1294,
+          1688
+        ],
+        "back": [
+          1436,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    },
+    {
+      "id": "shanggu_village_elder",
+      "slug": "village_elder",
+      "name": "族老",
+      "caption": "长须拄杖·主祭",
+      "gender": "m",
+      "build": "elder",
+      "tags": [
+        "clan",
+        "elder"
+      ],
+      "roleTags": [
+        "宗族",
+        "耆老"
+      ],
+      "garment": "交领麻袍、丝带束腰、长须",
+      "source": "良渚反山玉琮王／陶寺鼍鼓",
+      "attire": {
+        "hair": "topknot",
+        "collar": "cross",
+        "sleeve": "wide",
+        "lower": "robe",
+        "belt": "silk"
+      },
+      "props": [
+        "zhang"
+      ],
+      "colors": {
+        "main": "ochre",
+        "sub": "ink",
+        "accent": "cinnabar"
+      },
+      "views": {
+        "front": "shanggu_village_elder@front",
+        "back": "shanggu_village_elder@back"
+      },
+      "cell": {
+        "col": 4,
+        "row": 3,
+        "x": 1558,
+        "y": 1372,
+        "w": 372,
+        "h": 386
+      },
+      "atlas": {
+        "front": [
+          1602.8,
+          1451.2,
+          126.4,
+          244.8
+        ],
+        "back": [
+          1748.6,
+          1465.4,
+          118.8,
+          230.6
+        ]
+      },
+      "anchor": {
+        "front": [
+          1666,
+          1688
+        ],
+        "back": [
+          1808,
+          1688
+        ]
+      },
+      "scale": {
+        "front": 0.8,
+        "back": 0.752
+      },
+      "groundY": 3
+    }
+  ],
+  "reuseRule": "姓氏参数包按 acts[].period 与角色 id／标签引用人物立绘，不复制 SVG；换色只允许从 §6.2 六色板取值",
+  "compliance": "仅用 §6.2 六色板；无现代服饰、无支付／内购元素；不涉及疆界与争议地区表达",
+  "svg": "periods/shanggu/characters.svg"
+}

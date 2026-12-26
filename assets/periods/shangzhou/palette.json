@@ -1,0 +1,33 @@
+{
+  "period": "shangzhou",
+  "name": "商周时期",
+  "yearRange": [
+    -2070,
+    -221
+  ],
+  "motif": "饕餮纹",
+  "roofStyle": "茅茨瓦顶",
+  "baseStyle": "夯土台基",
+  "colors": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "opacity": {
+    "land": 0.26,
+    "water": 0.42,
+    "mountain": 0.24
+  },
+  "font": "STKaiti, KaiTi, SimSun, serif",
+  "buildingIds": [
+    "ancestral_hall",
+    "granary",
+    "market",
+    "yamen",
+    "barracks",
+    "academy"
+  ]
+}

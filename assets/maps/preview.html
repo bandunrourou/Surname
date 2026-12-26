@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>寻姓 · 七时期真实历史大地图总览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EFE0BD;color:#3A2C1E;font-family:SimSun,FangSong,serif}
+header{background:#F6E7C1;border-bottom:2px solid #C99A4E;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{margin:0;font-family:STKaiti,KaiTi,serif;font-size:22px;letter-spacing:2px}
+.seal{background:#A83424;color:#F6E7C1;padding:6px 8px;font-family:STKaiti,serif;letter-spacing:3px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tab{border:1px solid #C99A4E;background:#F6E7C1;color:#3A2C1E;padding:7px 13px;cursor:pointer;font-family:STKaiti,serif;font-size:14px}
+.tab.on{background:#A83424;color:#F6E7C1;border-color:#A83424}
+.layout{display:flex;gap:14px;padding:14px 24px;align-items:flex-start}
+.side{width:186px;flex:none;background:#F6E7C1;border:1px solid #C99A4E;padding:12px;font-size:11.5px}
+.side h3{margin:0 0 8px;font-family:STKaiti,serif;font-size:15px;color:#A83424}
+.side label{display:flex;gap:7px;align-items:center;margin:5px 0;cursor:pointer}
+.side .tip{margin-top:14px;line-height:1.7;color:#3A2C1E;opacity:.85;font-size:11px}
+.main{flex:1;min-width:0}
+.bar{background:#F6E7C1;border:1px solid #C99A4E;border-bottom:none;padding:9px 14px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+.bar span{font-size:11.5px;color:#A83424}
+.stage{height:76vh;border:1px solid #C99A4E;background:#F6E7C1;overflow:hidden;position:relative;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage iframe{width:100%;height:100%;display:block;border:0;transform-origin:0 0}
+.note{margin:8px 0;font-size:12px;opacity:.85}
+</style></head><body>
+<header><span class="seal">寻姓</span><h1>九州迁徙录 · 七时期真实历史大地图</h1><div class="tabs"><button class="tab on" data-p="shanggu">上古时期</button><button class="tab" data-p="shangzhou">商周时期</button><button class="tab" data-p="qinhan">秦汉时期</button><button class="tab" data-p="weijin">魏晋时期</button><button class="tab" data-p="suitang">隋唐时期</button><button class="tab" data-p="songyuan">宋元时期</button><button class="tab" data-p="ming">明朝时期</button></div></header>
+<div class="layout"><aside class="side"><h3>图层开关</h3>
+<div id="layers"></div>
+<h3 style="margin-top:16px">缩放</h3>
+<button class="tab" id="zin">放大</button> <button class="tab" id="zout">缩小</button> <button class="tab" id="zreset">复位</button>
+<div class="tip">底图海岸线、河湖与山脉高原平原沙漠盆地等图斑来自 Natural Earth 1:50m 公开领域数据，历史要素据谭其骧主编《中国历史地图集》及历史地理文献，按兰勃特等角圆锥投影（中央经线 100°E，标准纬线 25°N／50°N）构建，七时期同城同坐标。范围约 45°—150°E、0°—74°N，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛。仅绘自然地理、城邑与交通，不绘国界、行政界、历史疆界与争议地区界线；台湾岛、钓鱼岛及其附属岛屿、南海诸岛按国家标准完整表示，南海诸岛以真实比例直接汇入主图。</div>
+</aside><main class="main"><section class="pane" data-p="shanggu" style="display:block">
+          <div class="bar"><b>上古 · 九州肇源与都邑聚落图</b><span>远古 — 前2070</span><span>要素 142 · 城邑 20 · 地标 6 · 断代地名 1（族谱 1／域外 0）· 岛屿 6 · 南海 8 · 路线 2</span></div>
+          <div class="stage"><iframe id="obj-shanggu" src="shanggu_world.svg" title="上古 · 九州肇源与都邑聚落图" style="border:0"></iframe></div>
+          <p class="note">据双槐树、陶寺、新砦、二里头、良渚等考古都邑与《禹贡》大河故道绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="shangzhou" style="display:none">
+          <div class="bar"><b>商周 · 分封采邑与井田封国图</b><span>前2070 — 前221</span><span>要素 164 · 城邑 32 · 地标 9 · 断代地名 6（族谱 3／域外 3）· 岛屿 6 · 南海 8 · 路线 3</span></div>
+          <div class="stage"><iframe id="obj-shangzhou" src="shangzhou_world.svg" title="商周 · 分封采邑与井田封国图" style="border:0"></iframe></div>
+          <p class="note">据《中国历史地图集》第一册、殷墟与西周宗周—成周轴线绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="qinhan" style="display:none">
+          <div class="bar"><b>秦汉 · 驰道直道与郡县关隘图</b><span>前221 — 220</span><span>要素 259 · 城邑 70 · 地标 17 · 断代地名 52（族谱 40／域外 8）· 岛屿 6 · 南海 8 · 路线 6</span></div>
+          <div class="stage"><iframe id="obj-qinhan" src="qinhan_world.svg" title="秦汉 · 驰道直道与郡县关隘图" style="border:0"></iframe></div>
+          <p class="note">据《史记》《汉书·地理志》、贾山《至言》与汉志大河故道绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="weijin" style="display:none">
+          <div class="bar"><b>魏晋 · 永嘉南渡与坞堡江渡图</b><span>220 — 589</span><span>要素 282 · 城邑 75 · 地标 19 · 断代地名 69（族谱 49／域外 16）· 岛屿 6 · 南海 8 · 路线 5</span></div>
+          <div class="stage"><iframe id="obj-weijin" src="weijin_world.svg" title="魏晋 · 永嘉南渡与坞堡江渡图" style="border:0"></iframe></div>
+          <p class="note">据《晋书》《宋书·州郡志》侨置户口与东汉至唐黄河故道绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="suitang" style="display:none">
+          <div class="bar"><b>隋唐 · 大运河与坊市驿道图</b><span>589 — 907</span><span>要素 334 · 城邑 94 · 地标 31 · 断代地名 88（族谱 62／域外 22）· 岛屿 6 · 南海 8 · 路线 4</span></div>
+          <div class="stage"><iframe id="obj-suitang" src="suitang_world.svg" title="隋唐 · 大运河与坊市驿道图" style="border:0"></iframe></div>
+          <p class="note">据中国大运河研究院运河四段考与唐代州城体系绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="songyuan" style="display:none">
+          <div class="bar"><b>宋元 · 汴河漕运与海丝市镇图</b><span>907 — 1368</span><span>要素 380 · 城邑 99 · 地标 43 · 断代地名 113（族谱 80／域外 29）· 岛屿 6 · 南海 8 · 路线 7</span></div>
+          <div class="stage"><iframe id="obj-songyuan" src="songyuan_world.svg" title="宋元 · 汴河漕运与海丝市镇图" style="border:0"></iframe></div>
+          <p class="note">据《宋史·河渠志》、泉州申遗文本与黄河夺泗入淮故道绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section><section class="pane" data-p="ming" style="display:none">
+          <div class="bar"><b>明朝 · 洪洞迁民与卫所海防图</b><span>1368 — 1644</span><span>要素 385 · 城邑 101 · 地标 45 · 断代地名 118（族谱 85／域外 29）· 岛屿 6 · 南海 8 · 路线 5</span></div>
+          <div class="stage"><iframe id="obj-ming" src="ming_world.svg" title="明朝 · 洪洞迁民与卫所海防图" style="border:0"></iframe></div>
+          <p class="note">据《明史·食货志》《明太祖实录》、卫所建置与徐邳夺淮河道绘。范围约 45°—150°E、0°—74°N（含域外缓冲，含西伯利亚、中亚、日本、朝鲜半岛、中南半岛）；南海诸岛按真实比例直接汇入主图，不设附图；底图海岸线、河湖与地形区取自 Natural Earth 1:50m 公开领域数据。八姓族谱涉及地名与域外重要古城均按本时期当时称谓、真实经纬度标注（朱砂菱为族谱地名、青黛双环为域外古城、赭金菱为西域古城），悬停可查看当时名、今地与文献出处；右侧图层开关可切换显示。</p>
+        </section></main></div>
+<script>
+const LAYERS=[["sea","海面晕渲"],["land","海陆轮廓"],["terrain","地形区"],["grid","经纬网"],["mountains","山脉皴法"],["water","河湖水系"],["decor","风物装饰"],["routes","交通迁徙"],["islands","岛屿"],["southsea","南海诸岛"],["settlements","城邑聚落"],["landmarks","关隘寺塔"],["eratoponyms","断代地名·域外古城"],["frame","罗盘比例尺"]];
+const box=document.getElementById('layers');
+LAYERS.forEach(([k,label])=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" checked data-k="${k}"> ${label}`;l.querySelector('input').onchange=e=>{
+  document.querySelectorAll('.pane').forEach(p=>{const g=p.querySelector('iframe')?.contentDocument?.getElementById('layer-'+e.target.dataset.k);if(g)g.style.display=e.target.checked?'':'none';});
+};box.appendChild(l);});
+document.querySelectorAll('.tab[data-p]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab[data-p]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.pane').forEach(p=>p.style.display=p.dataset.p===b.dataset.p?'block':'none');
+  syncLayers();
+});
+function syncLayers(){document.querySelectorAll('#layers input').forEach(i=>{
+  const p=document.querySelector('.pane[style*="block"]');const g=p?.querySelector('iframe')?.contentDocument?.getElementById('layer-'+i.dataset.k);
+  if(g)g.style.display=i.checked?'':'none';});}
+let zoom=1,tx=0,ty=0;
+const stage=()=>document.querySelector('.pane[style*="block"] .stage');
+const frame=()=>document.querySelector('.pane[style*="block"] iframe');
+function apply(){const f=frame();if(!f||!stage())return;const r=stage().getBoundingClientRect();f.style.transform=`translate(${r.width*(1-zoom)/2+tx}px,${r.height*(1-zoom)/2+ty}px) scale(${zoom})`;}
+function setZoom(z){zoom=Math.max(1,Math.min(3.2,z));const r=stage().getBoundingClientRect();tx=Math.max(-r.width*zoom,r.width*(1-zoom)/2+tx);ty=Math.max(-r.height*zoom,r.height*(1-zoom)/2+ty);apply();}
+document.getElementById('zin').onclick=()=>setZoom(zoom*1.25);
+document.getElementById('zout').onclick=()=>setZoom(zoom/1.25);
+document.getElementById('zreset').onclick=()=>{zoom=1;tx=0;ty=0;apply();};
+document.addEventListener('wheel',e=>{const s=e.target.closest('.stage');if(!s)return;e.preventDefault();setZoom(zoom*(e.deltaY<0?1.12:0.89));},{passive:false});
+let drag=null;
+document.addEventListener('pointerdown',e=>{const s=e.target.closest('.stage');if(!s)return;drag={x:e.clientX,y:e.clientY,tx,ty,s};s.classList.add('drag');});
+document.addEventListener('pointermove',e=>{if(!drag)return;tx=drag.tx+(e.clientX-drag.x);ty=drag.ty+(e.clientY-drag.y);apply();});
+document.addEventListener('pointerup',()=>{if(drag){drag.s.classList.remove('drag');drag=null;}});
+setTimeout(syncLayers,800);
+</script></body></html>

@@ -1,0 +1,197 @@
+{
+  "period": "shanggu",
+  "name": "上古时期",
+  "templates": [
+    {
+      "template_id": "shanggu_origin_myth",
+      "period": "shanggu",
+      "title_template": "{surname}氏·得姓溯源",
+      "category": "得姓传说",
+      "era_range": [
+        null,
+        -2070
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "祭坛",
+      "building_refs": [
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "arch",
+        "prest"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "shanggu_tribal_alliance",
+      "period": "shanggu",
+      "title_template": "{surname}氏·部族盟誓",
+      "category": "部落合盟",
+      "era_range": [
+        null,
+        -2070
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "祖邑",
+      "building_refs": [
+        "ancestral_hall",
+        "barracks"
+      ],
+      "gates_schema": [
+        "prest",
+        "pop"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "shanggu_reclaim_wild",
+      "period": "shanggu",
+      "title_template": "{surname}氏·垦荒辟土",
+      "category": "拓垦",
+      "era_range": [
+        null,
+        -2070
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "环壕",
+      "building_refs": [
+        "granary"
+      ],
+      "gates_schema": [
+        "field",
+        "pop"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "shanggu_barter_salt",
+      "period": "shanggu",
+      "title_template": "{surname}氏·以物易物",
+      "category": "通商雏形",
+      "era_range": [
+        null,
+        -2070
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "渡口",
+      "building_refs": [
+        "market"
+      ],
+      "gates_schema": [
+        "trade"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    },
+    {
+      "template_id": "shanggu_flood_migration",
+      "period": "shanggu",
+      "title_template": "{surname}氏·避水迁徙",
+      "category": "避乱迁徙",
+      "era_range": [
+        null,
+        -2070
+      ],
+      "countdown": {
+        "min": 3,
+        "max": 4,
+        "default": 3
+      },
+      "map_node_type": "渡口",
+      "building_refs": [
+        "granary",
+        "ancestral_hall"
+      ],
+      "gates_schema": [
+        "pop",
+        "arch"
+      ],
+      "branch_slots": [
+        "守成",
+        "外拓",
+        "附族或衰微"
+      ],
+      "surname_params": [
+        "event_year",
+        "event_name",
+        "place",
+        "historical_source",
+        "route_thresholds",
+        "history_quotes"
+      ],
+      "source_requirement": "必须按正史／编年／奏状／一手文献／宋人方志／谱载·待考分级标注出处",
+      "reusable": true
+    }
+  ]
+}

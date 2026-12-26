@@ -1,0 +1,33 @@
+{
+  "period": "qinhan",
+  "name": "秦汉时期",
+  "yearRange": [
+    -221,
+    220
+  ],
+  "motif": "回纹",
+  "roofStyle": "高台阙楼",
+  "baseStyle": "高台夯筑",
+  "colors": {
+    "paper": "#F6E7C1",
+    "ochre": "#E8C98A",
+    "ink": "#3A2C1E",
+    "teal": "#4E7778",
+    "cinnabar": "#A83424",
+    "gold": "#C99A4E"
+  },
+  "opacity": {
+    "land": 0.28,
+    "water": 0.44,
+    "mountain": 0.26
+  },
+  "font": "STKaiti, KaiTi, SimSun, serif",
+  "buildingIds": [
+    "ancestral_hall",
+    "granary",
+    "market",
+    "yamen",
+    "barracks",
+    "academy"
+  ]
+}
