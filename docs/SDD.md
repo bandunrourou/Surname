@@ -237,7 +237,7 @@
 - 优先级：P1
 - 描述：取消右下角「南海诸岛」附图框，东沙、西沙、中沙、南沙群岛、黄岩岛、太平岛、曾母暗沙与海南岛、台湾岛、澎湖列岛、钓鱼岛及其附属岛屿按真实经纬与同一比例直接绘入主图；地理范围由 102°—125°E、21°—43°N 放大至约 45°—150°E、0°—74°N（涵盖西伯利亚、中亚、日本列岛、朝鲜半岛、中南半岛），画布扩为 2600×1831；投影升级为球面兰勃特等角圆锥（中央经线 100°E、标准纬线 25°N／50°N），七时期仍共享同一坐标基准；地形改用 Natural Earth 1:50m 公开领域物理矢量数据（海岸线、湖泊、河流、地形区）裁剪简化后本地生成，叠加真实山脉、高原、平原、沙漠与盆地填色纹理及中文标注，实现写实浅绛晕渲。仍不绘国界、行政边界、历史疆界与争议地区界线，不引入第三方地图 SDK 或外部请求，仅用 §6.2 六色板。
 - 验收标准：
-  - AC-1：`assets/maps/real_geo.json` 由 `tools/build_base_geo.py` 从 Natural Earth 1:50m（land／lakes／rivers／geography_regions_polys）裁剪简化生成，覆盖 45°—150°E、0°—74°N 及四角缓冲；七时期 `geo_data.json` 的 `projection` 为兰勃特等角圆锥（`lambert_conformal_conic`）且与 `web/src/map.js` 的 `project()`、2600×1831 画布同源；七张 `<period>_world.svg` 含 `data-projection="lambert_conformal_conic"`、`data-lon-range="45-150"`、`data-lat-range="0-74"`、`id="landmass"` 真实海岸线与 `data-layer="southsea" data-merged="1"`；`southSea` 不带 `box`／附图投影。
+  - AC-1：`assets/maps/real_geo.json` 由 `tools/build_base_geo.py` 从 Natural Earth 1:50m（land／lakes／rivers／geography_regions_polys）裁剪简化生成，覆盖 45°—150°E、0°—74°N 及四角缓冲；七时期 `geo_data.json` 的 `projection` 为兰勃特等角圆锥（`lambert_conformal_conic`）且与 `src/map.js` 的 `project()`、2600×1831 画布同源；七张 `<period>_world.svg` 含 `data-projection="lambert_conformal_conic"`、`data-lon-range="45-150"`、`data-lat-range="0-74"`、`id="landmass"` 真实海岸线与 `data-layer="southsea" data-merged="1"`；`southSea` 不带 `box`／附图投影。
   - AC-2：德安、泉州、台湾岛、钓鱼岛、曾母暗沙、西伯利亚、中亚、日本、中南半岛等经纬点按 LCC 投影落于 2600×1831 画布内且相对方位正确；南海诸岛与台湾岛一并直接绘入主图，无 `southsea-inset` 或「南海诸岛附图」字样；主图地形含真实河湖与地形区填色纹理。
   - AC-3：桌面 1280×720 与移动 390×844 下地图满幅铺满无留白、无横向溢出，无 HTML 图题签浮层遮挡（CR-017 / R-024 移除，范围与南海诸岛并图声明保留于七时期静态底图题跋与 SDD）；`node --test tests/*.test.mjs`、`check_compliance.py`、`check_sources.py`、`check_characters.py`、`balance.mjs` 与端到端全通过。
 - 关联假设：A-001（试玩体验）、A-004（第二姓氏复用）
@@ -255,7 +255,7 @@
 ### R-022 八姓谱系与五幕情节（王·李·张·刘·黄·林·郑）
 - 来源：用户原话（第 19 轮）「去网上搜集史料，编纂 王李张刘黄林郑 的 谱系脉络和五幕情节」。
 - 优先级：P1
-- 描述：在陈姓《义门五幕》之外，为 `SURNAMES` 余七姓各编纂一部同体例的五幕参数包——王姓《三槐五幕》、李姓《陇西五幕》、张姓《清河五幕》、刘姓《彭城五幕》、黄姓《江夏五幕》、林姓《西河五幕》、郑姓《荥阳五幕》（`web/data/surnames/{wang,li,zhang,liu,huang,lin,zheng}.json`），每姓五幕、每幕三路线，每幕附四块史实钩沉（本局结局／真实历史／原文书证与分级／出处表与史实边界）。史事按六类分级据实标注（正史／编年／奏状／一手文献／宋人方志／谱载·待考），谱载与传说不得升作正史。七姓参数包由 `tools/build_packs.mjs` 从 `tools/packs/<id>.mjs` 统一套用陈姓同构的族力分配、初值与五幕门槛模板编译生成，保证玩法机制零改动。`SURNAMES` 八姓状态全部置 `open`；`ui.js` 预加载八包、`onPickSurname` 切换当前参数包与存档、`bootAsync` 恢复所选姓氏的进度；`storage.js` 改按姓分键（`xunxing.save.v1.<packId>`，陈姓兼容旧单键）；`map.js` 支持参数包 `meta.migration{route,places,stay,showActs}` 声明各姓迁徙线与展示幕，未声明时回退陈姓义门入闽线；`tools/check_sources.py` 泛化为对非陈姓参数包执行通用校验（分级枚举、书证与出处表对应、史实边界、人物在图集、年份递增与 `anchorRange`、`period` 与年份一致、路线 id 包内唯一、同文跨幕分级冲突）。本条取代 R-021 中「余七姓 `soon` 仅以待启占位」的临时状态（R-021 的三页独立、年表随姓更新与页签导航仍有效）。
+- 描述：在陈姓《义门五幕》之外，为 `SURNAMES` 余七姓各编纂一部同体例的五幕参数包——王姓《三槐五幕》、李姓《陇西五幕》、张姓《清河五幕》、刘姓《彭城五幕》、黄姓《江夏五幕》、林姓《西河五幕》、郑姓《荥阳五幕》（`data/surnames/{wang,li,zhang,liu,huang,lin,zheng}.json`），每姓五幕、每幕三路线，每幕附四块史实钩沉（本局结局／真实历史／原文书证与分级／出处表与史实边界）。史事按六类分级据实标注（正史／编年／奏状／一手文献／宋人方志／谱载·待考），谱载与传说不得升作正史。七姓参数包由 `tools/build_packs.mjs` 从 `tools/packs/<id>.mjs` 统一套用陈姓同构的族力分配、初值与五幕门槛模板编译生成，保证玩法机制零改动。`SURNAMES` 八姓状态全部置 `open`；`ui.js` 预加载八包、`onPickSurname` 切换当前参数包与存档、`bootAsync` 恢复所选姓氏的进度；`storage.js` 改按姓分键（`xunxing.save.v1.<packId>`，陈姓兼容旧单键）；`map.js` 支持参数包 `meta.migration{route,places,stay,showActs}` 声明各姓迁徙线与展示幕，未声明时回退陈姓义门入闽线；`tools/check_sources.py` 泛化为对非陈姓参数包执行通用校验（分级枚举、书证与出处表对应、史实边界、人物在图集、年份递增与 `anchorRange`、`period` 与年份一致、路线 id 包内唯一、同文跨幕分级冲突）。本条取代 R-021 中「余七姓 `soon` 仅以待启占位」的临时状态（R-021 的三页独立、年表随姓更新与页签导航仍有效）。
 - 验收标准：
   - AC-1：七姓参数包各 5 幕（`acts` 恰 5、每幕 `routes` 恰 3、`cd∈{3,4}` 与 `season_events.length` 一致、`year` 递增、`period === periodForYear(year)`、`meta.anchorRange === [acts[0].year, acts[4].year]`），`validatePack` 全部 `ok`；八姓共 120 条路线 id 全局唯一。
   - AC-2：`check_sources.py --pack` 对八姓均 0 退出码（每幕 `quotes≥2`、`sources≥2`、`narrative≥40` 字、书证分级属六类枚举且在出处表有对应行、`boundary` 含「史实边界」并声明谱载／文献口径与「推演」、`figures` 均见于对应时期 `characters.json`）；`balance.mjs --pack` 对八姓各 15/15 条路线可达、各幕失败率 ∈ [2%, 30%]；`check_compliance.py` 15 组全通过（八姓 5 幕皆含史实边界声明）。
@@ -266,7 +266,7 @@
 
 - 来源：用户原话「各族族谱里涉及的地名，按照当时所处时代进行命名，展示在地图上。中国区域外的重要古城，也按照不同历史时期进行标注和展示。地理位置参照真实位置」。
 - 优先级：P1
-- 描述：以 `assets/maps/era_places.json` 为权威断代地名库（同源编译 `web/src/era_places.js`），为八姓族谱涉及的全部中国地名（87 处）、中国西域丝路古城（4 处）与中国区域外重要古城（30 处，覆盖朝鲜半岛、日本列岛、中亚、西亚、南亚、蒙古高原、东南亚）登记真实经纬度、公元纪年当时称谓、适用年代与文献出处；七时期静态底图新增 `data-layer="eratoponyms"` 层按各时期当时称谓标注并避让既有标签，游戏内舆图按当前幕确切年份取当时称谓叠加同名交互层（未出现于该年代的城邑不回溯显示），断代口径见静态底图题跋与 SDD §10.21。
+- 描述：以 `assets/maps/era_places.json` 为权威断代地名库（同源编译 `src/era_places.js`），为八姓族谱涉及的全部中国地名（87 处）、中国西域丝路古城（4 处）与中国区域外重要古城（30 处，覆盖朝鲜半岛、日本列岛、中亚、西亚、南亚、蒙古高原、东南亚）登记真实经纬度、公元纪年当时称谓、适用年代与文献出处；七时期静态底图新增 `data-layer="eratoponyms"` 层按各时期当时称谓标注并避让既有标签，游戏内舆图按当前幕确切年份取当时称谓叠加同名交互层（未出现于该年代的城邑不回溯显示），断代口径见静态底图题跋与 SDD §10.21。
 - 验收标准：
   - AC-1：断代地名库覆盖八姓族谱主要地名与 ≥25 处域外古城，每处均带真实经纬、`from/to`、`periods`、当时称谓与出处；同源投影落于 2600×1831 画布内。
   - AC-2：七时期 `<period>_world.svg` 与 `<period>_world.json` 均含 `data-layer="eratoponyms"` 及同步实体目录；同城跨期异名（如建康／建康府、乐浪郡·朝鲜／高丽西京、康国·萨末鞬／撒马尔罕（帖木儿））；`LabelPlacer` 避让既有标签，仍仅六色板与 `data-compliance="no-borders"`。
@@ -278,14 +278,14 @@
 - 优先级：P1
 - 描述：删除游戏内舆图右下／窄屏左上的 `.map-cartouche` 浮层（含 ×氏迁徙图题、年代时期、范围／断代口径／南海诸岛说明与操作提示）及其 CSS 与响应式规则，让满幅舆图不再被文字卡片遮挡；范围、南海诸岛按真实比例汇入主图与不绘边界的声明仍保留于七时期静态底图题跋与 SDD，断代地名与域外古城交互层不受影响。
 - 验收标准：
-  - AC-1：`web/src/map.js` 不再输出 `cartouche()`／`.map-cartouche`／`data-cartouche-period`；`web/styles/theme.css` 无 `.map-cartouche`／`.mc-*` 规则；仅六色板约束不变。
+  - AC-1：`src/map.js` 不再输出 `cartouche()`／`.map-cartouche`／`data-cartouche-period`；`styles/theme.css` 无 `.map-cartouche`／`.mc-*` 规则；仅六色板约束不变。
   - AC-2：桌面 1280×720 与移动 390×844 下均无图题签浮层，满幅铺展、无横向溢出；图例、迁徙线、本贯庄堡与断代地名层正常显示；单元 47/47、合规 15 组与端到端 99/99 全通过。
 
 ### R-025 移除舆图本贯庄堡与四业令牌
 
 - 来源：用户以红线框标出舆图中央的本贯庄堡（含地名大字）、仓／市／衙／寨四业令牌（含数值圆标）与图题签，要求「去掉图中红框里的图标和文字」（2026-12-26）；图题签已由 R-024 移除。
 - 优先级：P1
-- 描述：删除 `web/src/map.js` 的 `estateCluster()` 及其在 `renderMap` 中的调用，不再绘出本贯大堡、仓市衙寨四枚令牌、丁口点阵与本贯地名大字；保留宗族今址实心红点（R-017 修订）、迁徙连线与停靠点、断代地名与域外古城层、部曲阵势、图例与图注，让满幅舆图只呈现地理与迁徙信息。
+- 描述：删除 `src/map.js` 的 `estateCluster()` 及其在 `renderMap` 中的调用，不再绘出本贯大堡、仓市衙寨四枚令牌、丁口点阵与本贯地名大字；保留宗族今址实心红点（R-017 修订）、迁徙连线与停靠点、断代地名与域外古城层、部曲阵势、图例与图注，让满幅舆图只呈现地理与迁徙信息。
 - 验收标准：
   - AC-1：`renderMap` 输出无 `.map-seat`／`data-place-node="seat"`／`.map-estate-token`／`data-estate`／`.map-pop`／`data-pop` 节点，且仅六色板。
   - AC-2：宗族今址实心朱砂红点、迁徙线、断代地名层、部曲阵势与图例正常；桌面 1280×720 与移动 390×844 满幅无溢出；47/47 单测、15 组合规与 99/99 端到端通过。
@@ -331,7 +331,7 @@
 
 - 来源：用户原话「重构lin.json，要求时间跨度1000年以上，选取重要历史节点五幕」。
 - 优先级：P1
-- 描述：重写 `tools/packs/lin.mjs` 并编译输出 `web/data/surnames/lin.json`：五幕改为 325 晋安开闽（魏晋·福州）、791 九牧开宗（隋唐·莆田）、1123 顺济庙额（宋元·莆田）、1492 林俊疏陈省俭（明·武昌，湖广治所）、1564 林润江防驰疏（明·应天府/建康），`meta.anchorRange` 为 `[325, 1564]`，时间跨度 1239 年（原 838 年）；`meta.era` 改为「东晋—明」，`meta.place` 改为「福州」。前三幕保留已核书证，第四、五幕取《明史》卷一九四《林俊传》与卷二百十《林润传》原文（均为莆田人，正史原文已联网核对），出处分级 `正史` 并与出处表对应。迁徙线主路设 `lin_jiupu_kaizong`（自福州迁莆田），`places` 为 `["福州", "莆田", "湄洲"]`。
+- 描述：重写 `tools/packs/lin.mjs` 并编译输出 `data/surnames/lin.json`：五幕改为 325 晋安开闽（魏晋·福州）、791 九牧开宗（隋唐·莆田）、1123 顺济庙额（宋元·莆田）、1492 林俊疏陈省俭（明·武昌，湖广治所）、1564 林润江防驰疏（明·应天府/建康），`meta.anchorRange` 为 `[325, 1564]`，时间跨度 1239 年（原 838 年）；`meta.era` 改为「东晋—明」，`meta.place` 改为「福州」。前三幕保留已核书证，第四、五幕取《明史》卷一九四《林俊传》与卷二百十《林润传》原文（均为莆田人，正史原文已联网核对），出处分级 `正史` 并与出处表对应。迁徙线主路设 `lin_jiupu_kaizong`（自福州迁莆田），`places` 为 `["福州", "莆田", "湄洲"]`。
 - 验收标准：
   - AC-1：五幕年份递增且 `1564 - 325 = 1239 > 1000`；`meta.anchorRange === [325, 1564]`，`meta.era === "东晋—明"`，`period` 依次为 `weijin/suitang/songyuan/ming/ming`。
   - AC-2：`node tools/build_packs` 同源编译 schema 与全局 120 条路线 id 唯一校验通过；`check_sources.py --pack lin.json` 5 幕全过；`balance.mjs --pack lin.json` 15/15 路线可达、各幕失败率 ∈ [2%, 30%]；合规 15 组与全量单测、端到端全过。
@@ -350,7 +350,7 @@
 
 - 来源：用户原话「地图参考常见地图模式，采用分级缩放、分级显示形式，优化不同比例下的显示」（2026-12-27）。
 - 优先级：P1
-- 描述：参照常见地图的分级读图，以相对缩放 `rel = k / fit` 划五档：全域（1）／州域（1.45）／府路（2.2）／城邑（3.2）／山川（4.4），最大缩放放宽至 `rel = 5.5`。各档位逐级加注：全域只标本贯、都城与幕次所涉；州域加州府／港口／郡治；府路加城池／县邑；城邑加寺观遗址与大山大川之名；山川档加全部山川湖泊之名（新增 `web/src/terrain_labels.js`，由 `tools/build_terrain_labels.py` 从 `geo_data.json` 汇总，山脉取脊线中心、河川取路径中点，随时期更替；注记不设点符、字号 13／13.5px，与城邑共用同一套屏幕碰撞避让）。分级缩放：滚轮仍连续缩放，双击与键盘 `+`／`−` 改为按档位边界跃进（`zoomToLod`），不再固定 1.6／1.25 倍。分级显示：`data-lod`／`data-lod-name` 写到地图场景与视口，全域／州域两档收起近景皴笔、地形区淡至 0.62／0.82，府路以上复原。底图改为「<image> 直出 + 取回同一 `_clean.svg` 就地内联为矢量」：首屏快且 `file://` 可用，内联后深放大仍为矢量、并可按档位调节地形层浓淡。
+- 描述：参照常见地图的分级读图，以相对缩放 `rel = k / fit` 划五档：全域（1）／州域（1.45）／府路（2.2）／城邑（3.2）／山川（4.4），最大缩放放宽至 `rel = 5.5`。各档位逐级加注：全域只标本贯、都城与幕次所涉；州域加州府／港口／郡治；府路加城池／县邑；城邑加寺观遗址与大山大川之名；山川档加全部山川湖泊之名（新增 `src/terrain_labels.js`，由 `tools/build_terrain_labels.py` 从 `geo_data.json` 汇总，山脉取脊线中心、河川取路径中点，随时期更替；注记不设点符、字号 13／13.5px，与城邑共用同一套屏幕碰撞避让）。分级缩放：滚轮仍连续缩放，双击与键盘 `+`／`−` 改为按档位边界跃进（`zoomToLod`），不再固定 1.6／1.25 倍。分级显示：`data-lod`／`data-lod-name` 写到地图场景与视口，全域／州域两档收起近景皴笔、地形区淡至 0.62／0.82，府路以上复原。底图改为「<image> 直出 + 取回同一 `_clean.svg` 就地内联为矢量」：首屏快且 `file://` 可用，内联后深放大仍为矢量、并可按档位调节地形层浓淡。
 - 验收标准：
   - AC-1：`MAP_LODS` 五档递增、末档 `minRel < MAP_MAX_REL`；`mapLodFor(1/1.45/2.2/3.2/4.4)` 依次为 0–4 档；`LABEL_TIER_ZOOM` 由 `MAP_LODS` 派生，tier 2／3／4／5／6 分别自 1.45／2.2／3.2／3.2／4.4 显。
   - AC-2：`rel = 1` 无山川注记且全部 tier ≤ 1；`rel = 2.2` 起显城池；`rel = 4.6` 显山川湖泊之名（≥4 条、无点符、字号仍在 13–15px 档），且与城邑一并两两不重叠；`renderMap` 在该档输出 `data-lod="4" data-lod-name="山川"`。
@@ -391,10 +391,10 @@
 
 - 来源：用户原话「对整个项目进行代码审核，去掉已失效的代码和资产，更新readme文档」（2026-12-27）。
 - 优先级：P2
-- 描述：对 `web/`（12 模块）、`tools/`（12 脚本）、`tests/`（5 文件）与 `assets/`（72 文件）做一次全量可达性审核：以「导出/函数是否被 `web/` 与 `tests/` 引用」「CSS 类是否被 `web/src` 与 `index.html` 渲染」「资产文件名或其拼接规则是否被代码、测试、文档读取」三条口径扫描，删除 0 引用的代码与缓存，并对无代码读取但属规范登记的设计参考资产（`periods/*/tasks.json`、`icons.svg`）明确保留理由。README 按当前状态重写：补 `terrain_labels.js`、补齐五档缩放与站圈口径、新增「资产职责边界」表（运行时底图一律 `_clean.svg`，`_world.svg` 仅供预览与校验）与维护记录。
+- 描述：对 `src/`（12 模块）、`tools/`（12 脚本）、`tests/`（5 文件）与 `assets/`（72 文件）做一次全量可达性审核：以「导出/函数是否被 `src/` 与 `tests/` 引用」「CSS 类是否被 `web/src` 与 `index.html` 渲染」「资产文件名或其拼接规则是否被代码、测试、文档读取」三条口径扫描，删除 0 引用的代码与缓存，并对无代码读取但属规范登记的设计参考资产（`periods/*/tasks.json`、`icons.svg`）明确保留理由。README 按当前状态重写：补 `terrain_labels.js`、补齐五档缩放与站圈口径、新增「资产职责边界」表（运行时底图一律 `_clean.svg`，`_world.svg` 仅供预览与校验）与维护记录。
 - 验收标准：
   - AC-1：`node --test tests/*.test.mjs` 全过（审核时为 52/52，R-037 后 53/53）、`check_compliance.py` 15 组、`check_characters.py` 0 错 0 警、`check_sources.py` 5 幕全过；1280×720 真实游戏冒烟截图与审核前一致（HUD／舆图／迁徙线／站圈无回归）。
-  - AC-2：`web/src` 内不存在 0 引用函数与 0 引用导入；`theme.css` 内不存在 0 引用类选择器与无主 `@keyframes`。
+  - AC-2：`src/` 内不存在 0 引用函数与 0 引用导入；`theme.css` 内不存在 0 引用类选择器与无主 `@keyframes`。
   - AC-3：仓库无 `__pycache__`／`*.pyc` 残留；`assets/` 每个文件均能在「资产职责边界」表中找到读取方或保留理由；README 不描述已删除的实现（无部曲旗阵、无实心红点、无 `_world.svg` 运行时加载）。
 
 ### R-037 幕注三段式：只列祖源地至今在地的已发生路线（CR-032）
@@ -406,6 +406,16 @@
   - AC-1：`mapCaption(pack, run, actIdx)` 恒返回 `迁徙线：A → B → … ｜ 今在X ｜ 幕N · 幕名`，且链尾即今在地；未择路时不含未发生目的地。
   - AC-2：八姓 × 五幕逐幕比对，幕注全串与 `occurred` 连写、`clanNow` 名称、`act.title` 三者严格一致；刘姓幕三为「迁徙线：沛 → 彭城 → 宁化石壁 → 长汀 ｜ 今在长汀 ｜ 幕三 · 汀州立庙」。
   - AC-3：`node --test` 53/53（T-014u 改判、新增 T-014v）、合规 15 组全过；1280×720 实机截图 `.workbuddy/shots/caption-liu-act3.png` 幕注单行不溢出。
+
+### R-038 目录扁平化：入口上移至仓库根，直发 GitHub Pages（CR-033）
+
+- 来源：用户原话「重新构建映射关系，目的是把 index.html 放在根目录，在 GitHub page 上可以直接用链接进入游戏」（2026-12-27）。
+- 优先级：P1
+- 描述：取消 `web/` 这一层包装，把 `index.html`、`package.json`、`styles/`、`src/`、`data/` 全部上移到仓库根，与 `assets/` 同级；对外 URL 由 `/web/` 变为 `/`，GitHub Pages 选用 `main` 分支 `/ (root)` 后，仓库地址即游戏地址。运行期资产基址从 `../assets/` 改为 `./assets/`（`ui.js` 的 `ASSET_BASE`、`map.js` 的 `worldMapHref`／`cleanMapHref`／`hydrateMapBase`／`loadAtlas` 默认参数），包路径 `./data/surnames/<id>.json` 语义不变。工程侧同步：`tests/*.test.mjs` 的 `../web/src/` 与 `web/data` 改为 `../src/`、`data`；`tools/*.mjs` 与 `tools/*.py` 的读写根同步（含 `check_compliance.py` 的 `WEB = ROOT`、`check_sources.py` 默认包、`build_era_places.py` 的 `JS` 与 `build_terrain_labels.py` 的 `OUT`）；`启动游戏.bat` 打开 `http://127.0.0.1:6060/`；新增 `.nojekyll` 关闭 Pages 的 Jekyll 处理；README 目录树与部署节、SDD §6.1 目录树与命令表同步。
+- 验收标准：
+  - AC-1：仓库根存在 `index.html`、`styles/`、`src/`、`data/surnames/`、`assets/`、`.nojekyll`，不存在 `web/` 目录；`index.html` 内仅有 `./styles/theme.css` 与 `./src/ui.js` 两处同级引用。
+  - AC-2：根目录托管后 `/`、`/src/ui.js`、`/styles/theme.css`、`/data/surnames/chen.json`、`/assets/maps/ming_clean.svg` 均 200；1280×720 实机从 `/` 开卷并进入舆图（`labels>0`、`world=true`），截图 `.workbuddy/shots/root-entry-home.png`、`root-entry-game.png`。
+  - AC-3：`node --test` 53/53、`check_compliance.py` 15 组、`check_characters.py` 0 错 0 警、`check_sources.py` 5 幕全过；`tools/build_packs.mjs --check` 与 `build_era_places.py`／`build_terrain_labels.py` 重新生成后产物除路径说明外无额外差异。
 
 ### 2.2 假设表
 
@@ -467,6 +477,7 @@
 | CR-030 | 2026-12-27 | 迁徙线自郡望祖源地接起：八姓 `meta.migration.origin` 补先世祖源（陈颍川／黄潢川／李陇西／林固始／刘沛／王琅琊／张太原／郑荥阳），`migrationSegments` 增 `ancestor` 并把祖源列为链首，站位编号整体后移；先世一段单绘赭金细虚线（`data-migration-ancient="1"`，3.2／12 6），祖源圈加赭金虚环（`data-mig-ancestor="1"`）与「先世祖源」题注；幕注改书「先世赭金、本支朱砂」 | R-035, R-034, R-033, M-05 | 是 |
 | CR-031 | 2026-12-27 | 全项目代码审核：删 `engine.js` 的 `stateSummary()`（0 调用）、`ui.js` 对 `worldMapHref` 的无效导入、`theme.css` 的 `.res-pill.is-bump`＋`@keyframes bump`／`.route-cond`／`.route-hint`／`.log-alloc`／`.map-bird` 五组失效规则、`tools/__pycache__`（94 KB）；`periods/*/tasks.json` 与 `icons.svg` 经核为规范登记的设计参考资产，保留并写明理由；README 全量重写（补 `terrain_labels.js`、五档 LOD 与站圈口径、资产职责边界表、维护记录） | R-036, M-00, M-05 | 否 |
 | CR-032 | 2026-12-27 | 幕注改三段式：`mapCaption()` 统一输出「迁徙线：<先世祖源至今在地的已发生路线> ｜ 今在X ｜ 幕N · 幕名」，不再写未发生目的地、不再附线型说明；`tests/ui.test.mjs` T-014u 改判为已发生段连写＋今在地＋幕名收束，新增 T-014v 逐姓逐幕严格比对幕注整串 | R-037, R-033, R-035, M-05 | 是 |
+| CR-033 | 2026-12-27 | 目录扁平化：`web/*` 整体上移一级（`index.html`／`package.json`／`styles/`／`src/`／`data/surnames/` 与 `assets/` 同级），对外入口由 `/web/` 改为 `/` 以直发 GitHub Pages；运行期资产基址 `../assets/` → `./assets/`；`tests`／`tools`（`WEB = ROOT`、`check_sources` 默认包、生成脚本输出）／`启动游戏.bat`／README／SDD 路径同步；新增 `.nojekyll` | R-038, R-036, M-00, M-05, §6.1 | 是 |
 
 ## 3. 工具链证据与技术栈决策
 
@@ -499,7 +510,7 @@
 | 框架/库   | 零第三方运行时依赖；SVG 绘制水墨舆图与部曲阵势                                 | 原生 SVG/CSS 已在前序原型验证                    | 引入 Canvas 引擎或游戏框架会抬高学习与构建成本，不符合「最小复杂度」                         | 无     |
 | 数据存储   | 版本化 JSON 参数包（`data/surnames/*.json`）＋浏览器 `localStorage`   | `[已探测]` 浏览器 localStorage 可用；原型的试玩记录已验证 | sqlite3/mysql/psql `[缺失]` 且验证版为单机，无需数据库服务                      | 无     |
 | 构建/测试  | 零构建；`node --test` + `node:assert` + Python 标准库 `unittest` | `[已探测]` Node v22.23.4、Python 3.13.14   | pytest 等第三方模块 `[缺失]`，不引入安装                                     | 无     |
-| 部署/运行  | 本地静态 HTTP 服务 `python -m http.server 6060 --bind 127.0.0.1 --directory <项目根>`，访问 `/web/`；可打包为静态目录        | `[已探测]` Python 3.13.14                 | ES Module 在 `file://` 下受 CORS 限制，故约定 HTTP 托管；托管项目根以同源复用 `assets/` 大地图与人物图集，仅托管 `web/` 时自动降级为水墨示意底图与剪影立绘 | 无     |
+| 部署/运行  | 本地静态 HTTP 服务 `python -m http.server 6060 --bind 127.0.0.1 --directory <项目根>`，访问 `/`（根目录 `index.html`）；可直接发布到 GitHub Pages（`main` / root）        | `[已探测]` Python 3.13.14                 | ES Module 在 `file://` 下受 CORS 限制，故约定 HTTP 托管；站点根即项目根，页面以 `./assets/` 同源取七时期大地图与人物图集；只托管部分目录时自动降级为水墨示意底图与剪影立绘 | 无     |
 
 ### 3.3 缺口处置清单
 
@@ -637,8 +648,8 @@ n.prest  = clamp(s.prest + (n.office>=6 ? 1 : 0) - (n.susp>=8 ? 1 : 0))
 | 择路 | `resolveRoute(state, routeId, act) -> GameState` | 仅接受 `evaluateGates` 返回的路线，否则抛 `E-003` |
 | 史实 | `renderHistory(act, route\|null, state) -> string` | `route=null` 表示失败结局，仍须渲染完整史实钩沉 |
 | 存档 | `saveProgress() / loadProgress()` | 版本不匹配时报 `E-004` 并安全重置 |
-| 回合流程 | `Run.advance(alloc) / choose(routeId) / concludeScroll() / snapshot() / restore(snap)` | 纯逻辑状态机（`web/src/run.js`）；相位 `planning→choosing|scroll→ended`，`restore` 版本或参数包不符抛 `E-004` |
-| 错误 | `GameError{code, detail, message}` | `web/src/errors.js` 统一六个错误码文案，渲染层捕获后以浮层提示，不吞错 |
+| 回合流程 | `Run.advance(alloc) / choose(routeId) / concludeScroll() / snapshot() / restore(snap)` | 纯逻辑状态机（`src/run.js`）；相位 `planning→choosing|scroll→ended`，`restore` 版本或参数包不符抛 `E-004` |
+| 错误 | `GameError{code, detail, message}` | `src/errors.js` 统一六个错误码文案，渲染层捕获后以浮层提示，不吞错 |
 
 实现分层：`run.js` 负责回合流程编排，`map.js` 只做 SVG／立绘字符串渲染（`loadAtlas` 按图集坐标裁切人物，失败降级剪影），`ui.js` 为唯一触 DOM／`localStorage` 的模块；`engine.js`、`gates.js` 保持纯函数，不引用 `document`／`window`。
 
@@ -655,27 +666,29 @@ D:\wbSpace\寻姓：九州迁徙录/
 ├── 素材/                         # 参考截图（只读，不改）
 ├── docs/
 │   └── SDD.md                    # 本文档（唯一规范权威）
-├── web/
-│   ├── index.html                # 入口页（零构建静态壳）
-│   ├── package.json              # `"type":"module"`（供 Node 直接执行 ESM 测试与脚本，无依赖）
-│   ├── styles/
-│   │   └── theme.css             # §6.2 六色板变量、书法标题、HUD／面板／卷轴与响应式
-│   ├── src/
-│   │   ├── errors.js             # E-001～E-006 统一错误类型与文案
-│   │   ├── pack.js               # M-01 参数包加载与校验
-│   │   ├── engine.js             # M-02 状态机与季度推演
-│   │   ├── gates.js              # M-03 门槛与路线判定
-│   │   ├── run.js                # 回合流程控制器（Run：阶段、倒计时、快照/恢复）
-│   │   ├── history.js            # M-04 史实钩沉渲染
-│   │   ├── map.js                # M-05 大地图与部曲阵势渲染（水墨舆图／断代地名／立绘裁切）
-│   │   ├── era_places.js         # R-023 断代地名库同源 ES Module（由 build_era_places.py 生成）
-│   │   ├── ui.js                 # M-06 内政与交互层（卷首首页／HUD／族议／考据／编年／卷轴）
-│   │   └── storage.js            # M-07 存档与试玩记录
-│   └── data/
-│       └── surnames/
-│           ├── chen.json         # R-007 陈姓五幕权威参数包
-│           ├── wang.json / li.json / zhang.json / liu.json   # R-022 三槐／陇西／清河／彭城五幕
-│           └── huang.json / lin.json / zheng.json            # R-022 江夏／西河／荥阳五幕
+├── index.html                    # 入口页（零构建静态壳；站点根 = 游戏根）
+├── .nojekyll                     # GitHub Pages 关闭 Jekyll 处理
+├── package.json                  # `"type":"module"`（供 Node 直接执行 ESM 测试与脚本，无依赖）
+├── styles/
+│   └── theme.css                 # §6.2 六色板变量、书法标题、HUD／面板／卷轴与响应式
+├── src/
+│   ├── errors.js                 # E-001～E-006 统一错误类型与文案
+│   ├── pack.js                   # M-01 参数包加载与校验
+│   ├── engine.js                 # M-02 状态机与季度推演
+│   ├── gates.js                  # M-03 门槛与路线判定
+│   ├── run.js                    # 回合流程控制器（Run：阶段、倒计时、快照/恢复）
+│   ├── history.js                # M-04 史实钩沉渲染
+│   ├── map.js                    # M-05 大地图与迁徙线渲染（水墨舆图／断代地名／立绘裁切）
+│   ├── era_places.js             # R-023 断代地名库同源 ES Module（由 build_era_places.py 生成）
+│   ├── terrain_labels.js         # 山川河湖分级注记（由 build_terrain_labels.py 生成）
+│   ├── world_cities.js           # 域外古城分级（由 build_era_places.py 生成）
+│   ├── ui.js                     # M-06 内政与交互层（卷首首页／HUD／族议／考据／编年／卷轴）
+│   └── storage.js                # M-07 存档与试玩记录
+└── data/
+    └── surnames/
+        ├── chen.json             # R-007 陈姓五幕权威参数包
+        ├── wang.json / li.json / zhang.json / liu.json   # R-022 三槐／陇西／清河／彭城五幕
+        └── huang.json / lin.json / zheng.json            # R-022 江夏／西河／荥阳五幕
 ├── tests/
 │   ├── engine.test.mjs           # 公式、边界、岁事
 │   ├── gates.test.mjs            # 门槛、路线、失败
@@ -693,8 +706,8 @@ D:\wbSpace\寻姓：九州迁徙录/
 │   └── maps/                     # 七时期真实历史大地图、geo_data.json、real_geo.json 与 era_places.json
 ├── tools/
 │   ├── balance.mjs               # M-08 平衡性蒙特卡洛回归（--pack 支持八姓）
-│   ├── build_era_places.py       # R-023 断代地名库编撰（→ assets/maps/era_places.json 与 web/src/era_places.js）
-│   ├── build_packs.mjs           # R-022 七姓参数包同构编译（tools/packs/*.mjs → web/data/surnames/*.json）
+│   ├── build_era_places.py       # R-023 断代地名库编撰（→ assets/maps/era_places.json 与 src/era_places.js）
+│   ├── build_packs.mjs           # R-022 七姓参数包同构编译（tools/packs/*.mjs → data/surnames/*.json）
 │   ├── packs/                    # R-022 七姓编纂稿（wang/li/zhang/liu/huang/lin/zheng.mjs）
 │   ├── check_sources.py          # M-09 史料出处校验（陈姓权威表＋余姓通用规则）
 │   ├── check_compliance.py       # M-09 合规边界扫描
@@ -727,11 +740,11 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 | 目的 | 命令 | 预期结果 | 前置条件 |
 |---|---|---|---|
-| 启动本地预览 | `python -m http.server 6060 --bind 127.0.0.1 --directory "D:/wbSpace/寻姓：九州迁徙录"` | 终端输出 `Serving HTTP on 127.0.0.1 port 6060`；浏览器访问 `http://127.0.0.1:6060/web/`（同源加载 `assets/` 大地图与人物图集；若仅托管 `web/` 则入口同源可用，舆图与立绘自动降级为水墨示意底图与剪影） | Python 3.13.14 `[已探测]` |
+| 启动本地预览 | `python -m http.server 6060 --bind 127.0.0.1 --directory "D:/wbSpace/寻姓：九州迁徙录"` | 终端输出 `Serving HTTP on 127.0.0.1 port 6060`；浏览器访问 `http://127.0.0.1:6060/`（站点根即游戏根，同源加载 `./assets/` 大地图与人物图集；缺 `assets/` 时舆图与立绘自动降级为水墨示意底图与剪影） | Python 3.13.14 `[已探测]` |
 | 单元测试与集成测试 | `node --test "D:/wbSpace/寻姓：九州迁徙录/tests/*.test.mjs"` | 48 个用例全部 PASS，退出码 0 | Node v22.23.4 `[已探测]` |
-| 参数包编译 | `node "D:/wbSpace/寻姓：九州迁徙录/tools/build_packs.mjs"`（加 `--check` 只校验不写） | 输出七姓各 5 幕 · 路线 15 条 → `web/data/surnames/<id>.json`；「105 条路线 id 全部合法且不重复」 | Node v22.23.4 |
-| 平衡性回归 | `for id in chen wang li zhang liu huang lin zheng; do node "D:/wbSpace/寻姓：九州迁徙录/tools/balance.mjs" --pack "D:/wbSpace/寻姓：九州迁徙录/web/data/surnames/$id.json" --samples 200000; done` | 八姓各 15 条路线全部可达，各幕失败率在 2%–30%（单姓约 3–4 秒 ≤ 60 秒） | Node v22.23.4 |
-| 史料出处校验 | `python "D:/wbSpace/寻姓：九州迁徙录/tools/check_sources.py" --pack "D:/wbSpace/寻姓：九州迁徙录/web/data/surnames/<id>.json"`（八姓逐一） | 陈姓走 §10.4 权威表，余七姓走通用规则；均输出 5 幕书证与出处表齐全，退出码 0 | Python 3.13.14 |
+| 参数包编译 | `node "D:/wbSpace/寻姓：九州迁徙录/tools/build_packs.mjs"`（加 `--check` 只校验不写） | 输出七姓各 5 幕 · 路线 15 条 → `data/surnames/<id>.json`；「105 条路线 id 全部合法且不重复」 | Node v22.23.4 |
+| 平衡性回归 | `for id in chen wang li zhang liu huang lin zheng; do node "D:/wbSpace/寻姓：九州迁徙录/tools/balance.mjs" --pack "D:/wbSpace/寻姓：九州迁徙录/data/surnames/$id.json" --samples 200000; done` | 八姓各 15 条路线全部可达，各幕失败率在 2%–30%（单姓约 3–4 秒 ≤ 60 秒） | Node v22.23.4 |
+| 史料出处校验 | `python "D:/wbSpace/寻姓：九州迁徙录/tools/check_sources.py" --pack "D:/wbSpace/寻姓：九州迁徙录/data/surnames/<id>.json"`（八姓逐一） | 陈姓走 §10.4 权威表，余七姓走通用规则；均输出 5 幕书证与出处表齐全，退出码 0 | Python 3.13.14 |
 | 合规边界扫描 | `python "D:/wbSpace/寻姓：九州迁徙录/tools/check_compliance.py"` | 无支付接口、无行政边界／国界图层，五幕均含史实边界声明，色彩仅六色板，退出码 0 | Python 3.13.14 |
 
 
@@ -766,9 +779,9 @@ D:\wbSpace\寻姓：九州迁徙录/
 | T-025 | R-019 / AC-1,AC-2,AC-3 | 舆图无框满幅铺满、去缩放按钮、滚轮缩放与拖动 | 1280×720 与 390×844；初始／滚轮／拖动／复位／页签切换 | 七时期底图无外框图廓与暗角、满幅 `2600×1831`；渲染无缩放按钮；初始 100% 覆盖视口且不露白（横向靠右、纵向靠底）；滚轮两次约 135%、拖动平移不露白、续放不越 4×、键盘 0 复位；全幅页签满幅并见图题签与南海诸岛；时期铭牌与图例／图注／图题签不重叠；既有卷首／择姓／通关／失败／存档／考据全回归 | 单元＋端到端 |
 | T-026 | R-020 / AC-1,AC-2,AC-3 | 南海诸岛并入主图、地理范围放大与写实地形底图 | `tools/build_base_geo.py`、`tools/generate_world_maps.py`、`assets/maps/real_geo.json`、`geo_data.json`、七时期 SVG；1280×720 与 390×844 | 兰勃特等角圆锥投影与 2600×1831 画布同源；45°—150°E／0°—74°N 含西伯利亚、中亚、日本、朝鲜半岛、中南半岛；真实海岸线／河湖／地形区入图；南海诸岛按真实比例并入主图无附图框；图题签标注范围与合规声明、不遮挡；既有回归全通过 | 静态＋单元＋端到端 |
 | T-027 | R-021 / AC-1,AC-2,AC-3 | 卷首三页独立成屏、攻略与择姓内容归位、五幕年表随所选姓氏更新 | 1280×720 与 390×844；页签 0⇄1⇄2；择姓陈→王→陈 | 三页各自独立且仅由右上三枚页签导航（无页内第二套跳转）；攻略页仅 6 特点＋4 步、无年表与择姓；择姓页 8 姓卡＋五幕年表置于其间，陈姓列真实五幕（990—1062、季数、迁徙脉络），择王姓后年表即时变为「王姓 · 三槐五幕」真实五幕（两晋—南宋 318—1129）＋衣冠南渡脉络且页脚同步、主钮「展卷入谱」，择回陈姓还原；三页无横向溢出，浏览器标题随页切换；既有通关／失败／存档／考据等全回归 | 单元＋端到端 |
-| T-028 | R-022 / AC-1,AC-2 | 七姓参数包编纂与史料分级 | `tools/build_packs.mjs` 产物 `web/data/surnames/*.json`；`check_sources.py --pack`、`balance.mjs --pack`、`check_compliance.py` | 八姓各 5 幕／每幕 3 路线／120 条路线 id 唯一；`validatePack` 全 ok；年份递增、`period===periodForYear(year)`、`anchorRange===[首,末]`；每幕 `quotes≥2`、`sources≥2`、分级属六类且在出处表有对应行、`boundary` 含史实边界与谱载／文献口径、人物见于对应时期图集；八姓各 15/15 路线可达、失败率 ∈ [2%,30%]；合规 15 组通过 | 单元＋静态＋回归 |
+| T-028 | R-022 / AC-1,AC-2 | 七姓参数包编纂与史料分级 | `tools/build_packs.mjs` 产物 `data/surnames/*.json`；`check_sources.py --pack`、`balance.mjs --pack`、`check_compliance.py` | 八姓各 5 幕／每幕 3 路线／120 条路线 id 唯一；`validatePack` 全 ok；年份递增、`period===periodForYear(year)`、`anchorRange===[首,末]`；每幕 `quotes≥2`、`sources≥2`、分级属六类且在出处表有对应行、`boundary` 含史实边界与谱载／文献口径、人物见于对应时期图集；八姓各 15/15 路线可达、失败率 ∈ [2%,30%]；合规 15 组通过 | 单元＋静态＋回归 |
 | T-029 | R-022 / AC-3 | 八姓展卷、舆图迁徙线与分姓存档 | 择姓页八姓年表；八姓 `meta.migration` 与 `renderMap`；`storage` 分姓键；1280×720 与 390×844 | 八姓 `SURNAMES.status==="open"`、姓卡均标「现可展卷」、主钮「展卷入谱」；每姓以自有参数包呈现五幕与迁徙脉络；迁徙线按 `meta.migration.showActs` 展示（非展示幕不绘线）、择定主路后实线并移至线末、全图唯一红点；`saveProgress/loadProgress/clearProgress` 按姓分键互不覆盖、陈姓回落旧单键；回卷首择郑姓展卷入谱后幕一为 558 年·魏晋底图·本贯莆田·幕一「舍宅金仙」 | 单元＋端到端 |
-| T-030 | R-023 / AC-1,AC-2,AC-3 | 断代地名与域外古城按历史时期标注 | `tools/build_era_places.py`、`assets/maps/era_places.json`、`web/src/era_places.js`、七时期 `<period>_world.svg/.json`、`renderMap`；`tests/ui.test.mjs` T-014q、端到端 | 121 处（族谱 87／西域 4／域外 30）均带真实经纬、当时称谓、年代与出处且同源投影入画；七时期均含 `data-layer="eratoponyms"` 与同步实体目录，同城跨期异名；幕次按年取称谓（陈 990「江州德安／东京开封府（汴梁）／刺桐城·泉州」、黄 1662「承天府（东都）／东都（台湾）」、郑 558「建康／南安郡地」而无「建康府」），无时代错置；仅六色板且合规 15 组通过 | 单元＋静态＋端到端 |
+| T-030 | R-023 / AC-1,AC-2,AC-3 | 断代地名与域外古城按历史时期标注 | `tools/build_era_places.py`、`assets/maps/era_places.json`、`src/era_places.js`、七时期 `<period>_world.svg/.json`、`renderMap`；`tests/ui.test.mjs` T-014q、端到端 | 121 处（族谱 87／西域 4／域外 30）均带真实经纬、当时称谓、年代与出处且同源投影入画；七时期均含 `data-layer="eratoponyms"` 与同步实体目录，同城跨期异名；幕次按年取称谓（陈 990「江州德安／东京开封府（汴梁）／刺桐城·泉州」、黄 1662「承天府（东都）／东都（台湾）」、郑 558「建康／南安郡地」而无「建康府」），无时代错置；仅六色板且合规 15 组通过 | 单元＋静态＋端到端 |
 | T-031 | R-024 / AC-1,AC-2 | 移除舆图 HTML 图题签浮层 | `renderMap`、`.map-cartouche` CSS、`tests/ui.test.mjs` T-014k/l/q、端到端；1280×720 与 390×844 | 渲染结果无 `.map-cartouche`／`data-layer="cartouche"`／`data-cartouche-period`；CSS 无图题签规则；桌面与移动满幅铺满、无横向溢出、断代地名与图例正常；47/47 单测、15 组合规、99/99 端到端通过 | 单元＋端到端 |
 | T-032 | R-025 / AC-1,AC-2 | 移除本贯庄堡与四业令牌 | `renderMap`（`estateCluster` 删除）、`tests/ui.test.mjs` T-014b/d/m、端到端；1280×720 与 390×844 | 渲染结果无 `.map-seat`／`data-place-node="seat"`／`.map-estate-token`／`data-estate`／`.map-pop`／`data-pop`；宗族今址红点唯一、迁徙线与断代地名层、部曲阵势正常；48/48 单测、15 组合规、101/101 端到端通过 | 单元＋端到端 |
 | T-033 | R-026 / AC-1,AC-2,AC-3 | 恒定字号、重要城市分级显隐与标签不叠字 | `_clean.svg`、`computeMapLabels`／`labelItemsMarkup`／`computeMapLabelsFor`、`ui.js` `refreshMapLabels`；T-014r 与端到端 | 七期 `_clean.svg` 无 `<text>`；`rel=1` 全部 `tier≤1` 且数量少于放大档；各缩放与平移组合下标签零重叠、外层 `scale(1/k)`；浏览器实测放大前后文字屏幕高度差 ≤2px、标签零重叠；48/48 单测、15 组合规、101/101 端到端通过 | 单元＋端到端 |
@@ -781,7 +794,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 2. 执行 `node --test`，全部用例 PASS。
 3. 执行 `balance.mjs --samples 200000`，确认 15 条路线可达且失败率符合门禁。
 4. 执行 `check_sources.py` 与 `check_compliance.py`，均退出码 0。
-5. 启动 `python -m http.server 6060 --bind 127.0.0.1 --directory "D:/wbSpace/寻姓：九州迁徙录"`，访问 `http://127.0.0.1:6060/web/`，在 1280×720 与 390×844 两种视口下以右上页签依次核对卷首三页：卷首（开篇文案、主钮）、攻略（六特点与四步玩法）、择姓（八姓列谱＋随姓更新的五幕年表：陈姓见真实五幕，余姓见待启占位、迁徙脉络与主钮改「先以陈姓展卷」）；经「展卷入谱」进入后核对写实舆图满幅铺满与滚轮缩放／拖动（陈姓幕一 990 年 → 宋元底图），再人工走通「失败重开」与「五幕通关」两条路径，核对每幕史实钩沉与考据页签；刷新或点顶栏印返回卷首后以「续谱」恢复进度。
+5. 启动 `python -m http.server 6060 --bind 127.0.0.1 --directory "D:/wbSpace/寻姓：九州迁徙录"`，访问 `http://127.0.0.1:6060/`，在 1280×720 与 390×844 两种视口下以右上页签依次核对卷首三页：卷首（开篇文案、主钮）、攻略（六特点与四步玩法）、择姓（八姓列谱＋随姓更新的五幕年表：陈姓见真实五幕，余姓见待启占位、迁徙脉络与主钮改「先以陈姓展卷」）；经「展卷入谱」进入后核对写实舆图满幅铺满与滚轮缩放／拖动（陈姓幕一 990 年 → 宋元底图），再人工走通「失败重开」与「五幕通关」两条路径，核对每幕史实钩沉与考据页签；刷新或点顶栏印返回卷首后以「续谱」恢复进度。
 6. 以上全部通过，记为验证版闭环验收通过；随后进入 H2 试玩（15–20 人，≥40% 主动要求换方略重开为通过阈值）。
 
 ## 8. 安全、性能与风险
@@ -899,9 +912,9 @@ D:\wbSpace\寻姓：九州迁徙录/
 - `[WARN]` 维持 A-001／A-004 两项未决假设，责任人及关闭条件见 §10.3。结论：**0 BLOCK，收敛通过**。
 
 **R8 验证版 P0 Web 闭环实现回归（用户「开始下一步」） — 0 BLOCK / 4 WARN / 41 PASS**
-- `[PASS][R1-4][§6.1, §7.1, §7.2, §9, §10.9]` 落地 `web/` 零构建闭环（`errors.js`／`pack.js`／`engine.js`／`gates.js`／`run.js`／`history.js`／`map.js`／`ui.js`／`storage.js`）与 `tests/ui.test.mjs`；R-001～R-012、R-015 均有模块与用例承接，需求基线未增删。
+- `[PASS][R1-4][§6.1, §7.1, §7.2, §9, §10.9]` 落地根目录零构建闭环（其时位于 `web/`，R-038 后上移一级）（`errors.js`／`pack.js`／`engine.js`／`gates.js`／`run.js`／`history.js`／`map.js`／`ui.js`／`storage.js`）与 `tests/ui.test.mjs`；R-001～R-012、R-015 均有模块与用例承接，需求基线未增删。
 - `[PASS][R2-1,R2-6][§7.1, §10.9]` 全部命令本机复跑通过：`node --test "tests/*.test.mjs"` 36/36；`balance.mjs --samples 200000` 15/15 路线可达、各幕失败率偏差 ≤1pt、耗时 8–9 秒；`check_sources.py` 5 幕通过；`check_compliance.py` 8 组通过；`check_characters.py` 0/0。
-- `[PASS][R3-7,R3-9][§10.9, §7.1]` 预览改为托管项目根并访问 `/web/`（同源复用 `assets/` 大地图与人物图集；仅托管 `web/` 时自动降级示意底图与剪影）；`§7.2` 补充 T-014 的字符串断言与真实视口端到端核验口径，命令、模块与文档一致。
+- `[PASS][R3-7,R3-9][§10.9, §7.1]` 预览改为托管项目根并访问 `/`（同源复用 `assets/` 大地图与人物图集；缺资产时自动降级示意底图与剪影）；`§7.2` 补充 T-014 的字符串断言与真实视口端到端核验口径，命令、模块与文档一致。
 - `[PASS][R1-4][§10.9]` 无头 Edge＋CDP 在 1280×720 与 390×844 视口完成 51 项断言（HUD 横排不溢出、推演大印可见、五幕通关与卷轴书证条数、刷新恢复、失败除名、两局试玩记录、考据累积、移动端无横向溢出），并留存 12 张截图证据。
 - `[WARN]` 维持 A-001／A-004 两项未决假设。结论：**0 BLOCK，验证版 P0 闭环验收通过**，下一步进入 H2 试玩。
 
@@ -971,12 +984,13 @@ D:\wbSpace\寻姓：九州迁徙录/
 | D-LOG-21 | 2026-12-26 | 游戏内舆图文字与固定城市标记改由前端统一绘制：底图改用无字 `_clean.svg`；标签以 `scale(1/k)` 保持屏幕字号恒定；按五级重要度随缩放级别显示城市（缩小时只显示重要城市）；屏幕坐标碰撞避让（保留区含今址红点、迁徙圆圈、图例与图注） | 用户「大地图在放大时，文字显示大小不要变，大地图缩小时，只显示重要城市。地图上的文字不要相互遮挡。」；R-026、CR-019 |
 | D-LOG-22 | 2026-12-26 | 迁徙路线不再受 `showActs` 幕次限制而在全部幕展示；`migrationState` 以是否择定迁徙主路区分已发生（实线）与未发生（虚线），线条以 `vector-effect="non-scaling-stroke"` 保持 3.6px 实线／3.2px、14/9px 虚线节距清晰可辨并加宣纸衬线 | 用户「大地图上的迁徙路线，已经发生的迁徙路线为实线，没有发生的迁徙路线为虚线」；CR-021 |
 | D-LOG-23 | 2026-12-27 | 大地图清简：七时期 `_clean.svg` 只留海陆轮廓、地形区、山脉、河湖（运河按水系保留）与岛屿／南海诸岛，去经纬网、风物装饰、帆船与鱼鳞海波、驿道海路与罗盘比例尺；前端前景细节层只留本贯与入闽沿线山脊皴笔；部曲旗阵自本贯南侧远方收拢为紧标本贯的小旗；山脉符号缩小并压暗以免压字；`_world.svg` 与 `preview.html` 参考总图维持原样 | 用户「优化大地图显示，只保留城市、河流、山川等地形元素」；R-031、CR-026 |
-| D-LOG-24 | 2026-12-27 | 分级缩放与分级显示：`MAP_LODS` 五档（全域 1／州域 1.45／府路 2.2／城邑 3.2／山川 4.4），`MAP_MAX_REL` 5.5；`LABEL_TIER_ZOOM` 改由档位派生并新增 tier 5／6 山川湖泊注记；`tools/build_terrain_labels.py` 生成 `web/src/terrain_labels.js`（77 条山川湖泊＋分七期 192 条河川）；双击与 `+`／`−` 按档位跃进（`zoomToLod`）；`data-lod` 驱动近景皴笔显隐与地形区浓淡（0.62／0.82）；底图 `<image>` 其后内联为矢量（`hydrateMapBase`），深放大不糊并可分层调浓淡 | 用户「地图参考常见地图模式，采用分级缩放、分级显示形式，优化不同比例下的显示」；R-032、CR-027 |
+| D-LOG-24 | 2026-12-27 | 分级缩放与分级显示：`MAP_LODS` 五档（全域 1／州域 1.45／府路 2.2／城邑 3.2／山川 4.4），`MAP_MAX_REL` 5.5；`LABEL_TIER_ZOOM` 改由档位派生并新增 tier 5／6 山川湖泊注记；`tools/build_terrain_labels.py` 生成 `src/terrain_labels.js`（77 条山川湖泊＋分七期 192 条河川）；双击与 `+`／`−` 按档位跃进（`zoomToLod`）；`data-lod` 驱动近景皴笔显隐与地形区浓淡（0.62／0.82）；底图 `<image>` 其后内联为矢量（`hydrateMapBase`），深放大不糊并可分层调浓淡 | 用户「地图参考常见地图模式，采用分级缩放、分级显示形式，优化不同比例下的显示」；R-032、CR-027 |
 | D-LOG-25 | 2026-12-27 | 迁徙路线全程展示：`map.js` 新增 `collapseDetours()`（0.12° 容差，回到走过地点时折叠中间绕行段），已择主路时链改为「各幕所历＋声明全程＋终点」再去折返——林姓 福州→莆田→湄洲 一条线，黄姓 江夏安陆→泉州→澎湖→台南；`mapCaption` 改为与 `migrationSegments` 同源，按序列全路线并注「全程实线／虚线」与「今在X」，未择时附当幕名目；`tests/ui.test.mjs` 新增 T-014u（八姓各幕不折返、主线为有序子序列、链尾为声明终点、幕注列全路线），52/52 通过 | 用户「蓝色框位置，显示宗族迁徙的完整路线」；R-033、CR-028 |
 | D-LOG-26 | 2026-12-27 | 清简报圈：删 `troopArray()`（部曲旗阵）与 `clanNowMark()`（宗族实心红点）及其在 `renderMap` overlay 的调用，`map-clan-now`／`data-clan-now`／`data-troop-count` 自此不再出现；新增 `migrationStops()`——宗族所历城市按先后次序编 1、2、3…，空心朱砂圆圈（r 6.2、`fill="none"`、描边 1.5）内嵌 10.6px 数字（宣纸描边衬底），单独成层 `data-layer="hud-stops"` 压在地名之上；同城群屏上过近（<14.5px）按斥力迭代散开并以 0.9px 细线指回城池（`data-mig-fanned="1"`）；未发生待至之城保留浅青绿小圈；迁徙线 4.4→3.6、衬底 7.8→6.6、箭头 11.5→8.8 且同段弦长 <30 画布 px 不叠箭头。`tests/ui.test.mjs` 同步改判 T-014b／c／d／m／o（站圈序号连续、末号圈即链末、空心与朱砂描边、无旗无红点），52/52 通过；合规 15 组全过 | 用户「清简掉部曲小旗、宗族红点；按照先后顺序，将宗族所在城市用空心红色圆圈表示，圆圈内用阿拉伯数字表明顺序，红圈可以小一点，不要影响地图显示」；R-034、CR-029 |
 | D-LOG-27 | 2026-12-27 | 祖源接续：`migrationConfig()` 增 `ancestor`（读 `meta.migration.origin`，缺省 `MIGRATION_DEFAULT_ORIGIN="颍川"`），`PLACE_COORDS` 补 颍川／许昌、沛／沛县、潢川 三地；`migrationSegments()` 把祖源置于链首并返回 `ancestor`，与本贯同城（<0.25°）不另立站；`migrationLayer()` 拆出先世段——赭金 `#C99A4E` 虚线 3.2／12 6（`data-migration-ancient="1"`）＋独立衬底，箭头同步改赭金；`migrationStopParts()` 祖源圈加赭金虚环（`RING_R+3.2`，1.7／2.6 3.2）与「先世祖源 · ○○」题注（`data-mig-ancestor="1"`）；`mapCaption()` 已发生句改书「（先世赭金、本支朱砂）」；`actText()` 纳入祖源地以便断代标注。八姓 JSON 写入 origin。`tests/ui.test.mjs` 改判 T-014c／d／m／s／u，52/52；合规 15 组全过 | 用户「从更早的祖源地接起」；R-035、CR-030 |
 | D-LOG-28 | 2026-12-27 | 全项目审核：以「导出/函数引用」「CSS 类渲染」「资产名或拼接规则」三口径全量扫描 `web/`＋`tools/`＋`tests/`＋`assets/`，删除 `engine.js` `stateSummary()`（择姓页改造后 0 调用）、`ui.js` 的 `worldMapHref` 无效导入、`theme.css` 五组 0 命中规则（`.res-pill.is-bump` 与 `@keyframes bump`、`.route-cond` 三行、`.route-hint`、`.log-alloc`、`.map-bird` 拆出）与 `tools/__pycache__` 94 KB；复核确认无死函数、无孤立资产，`periods/*/tasks.json`、`icons.svg` 属规范登记的设计参考（SDD §10.6 / manifest）故保留；`_clean.svg` 为唯一运行时底图、`_world.svg` 仅 `maps/preview.html` 与校验读取的事实写入 README「资产职责边界」表。README 全量重写。52/52 用例、合规 15 组、人物 0 错 0 警、出处 5 幕全过，1280×720 冒烟截图 `.workbuddy/shots/audit-smoke-home.png` 与审核前一致 | 用户「对整个项目进行代码审核，去掉已失效的代码和资产，更新readme文档」；R-036、CR-031 |
 | D-LOG-29 | 2026-12-27 | 幕注重写：`mapCaption()` 删去「迁徙线已发生／未发生」两种句式与「（先世赭金、本支朱砂）」「（虚线）」线型说明，改为 `迁徙线：${occurred 连写} ｜ 今在${clanNow} ｜ ${act.title}`，链只取 `migrationSegments().occurred`（先世祖源→各幕所历→今在地），未发生目的地只留在图上青绿虚线；`tests/ui.test.mjs` T-014u 改判为「以『迁徙线：』起句／已发生段连写／含『｜ 今在X』／以『｜ 幕名』收束」，新增 T-014v 对八姓五幕逐幕严格比对整串并断言未发生之地不入幕注；53/53 全过，合规 15 组全过；实机截图（伪造刘姓幕三存档后走正常「续上次前缘」）`.workbuddy/shots/caption-liu-act3.png` 幕注为「迁徙线：沛 → 彭城 → 宁化石壁 → 长汀 ｜ 今在长汀 ｜ 幕三 · 汀州立庙」单行不溢出 | 用户「蓝框中的内容显示 迁徙线：祖源地到当前回合所在地之间已经发生的迁徙路线｜今在xx｜幕信息」；R-037、CR-032 |
+| D-LOG-30 | 2026-12-27 | 目录扁平化：`web/index.html`、`web/package.json`、`web/src`、`web/styles`、`web/data/surnames` 上移到仓库根（23 个文件，git 全部识别为 rename），删除空 `web/`；`ui.js` 的 `ASSET_BASE` 与 `map.js` 的 `worldMapHref`／`cleanMapHref`／`hydrateMapBase`／`loadAtlas` 默认参数由 `"../assets/"` 改 `"./assets/"`，`era_places.js`／`era_places.json` 权威说明里的包路径改 `data/surnames/*.json`；`tests/*.test.mjs` 的 `../web/src/`、`web/data`、`../web/styles/` 改 `../src/`、`data`、`../styles/`；`tools/check_compliance.py` 的 `WEB = ROOT`、`check_sources.py` 的 `DEFAULT_PACK`、`build_era_places.py` 的 `JS`、`build_terrain_labels.py` 的 `OUT`、`build_packs.mjs` 与 `balance.mjs` 的读写根同步；`启动游戏.bat` 打开 `http://127.0.0.1:6060/`，`ui.js` 启动提示改写；新增 `.nojekyll`。核验：53/53 用例、合规 15 组、人物 0 错 0 警、出处 5 幕全过，`build_packs.mjs --check` 105 条路线通过，两个生成脚本重跑仅一行路径说明差异；根目录托管后 `/`、`/src/ui.js`、`/styles/theme.css`、`/data/surnames/chen.json`、`/assets/maps/ming_clean.svg` 均 200，1280×720 实机从 `/` 开卷并进入舆图（截图 `.workbuddy/shots/root-entry-home.png`、`root-entry-game.png`） | 用户「重新构建映射关系，目的是把 index.html 放在根目录，在GitHub page 上可以直接用链接进入游戏」；R-038、CR-033 |
 
 ### 10.6 分时期伪3D资产规范与复用约定
 
@@ -1080,7 +1094,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.9 验证版 P0 Web 闭环实现与核验记录
 
-对应需求 R-001～R-012、R-015；实现文件见 §6.1 `web/`、`tests/` 与 `tools/`，核验证据见 `.workbuddy/checks/round-8*.json` 与 `.workbuddy/shots/`。
+对应需求 R-001～R-012、R-015；实现文件见 §6.1 根目录 `index.html`／`src/`、`tests/` 与 `tools/`，核验证据见 `.workbuddy/checks/round-8*.json` 与 `.workbuddy/shots/`。
 
 **落地范围**
 - **内核与流程**：`pack.js`（M-01）、`engine.js`（M-02）、`gates.js`（M-03）保持纯函数且不触 DOM；`run.js` 以 `Run` 类编排「筹谋→归零判定→择路→史实钩沉→幕间世易」，`snapshot()/restore()` 读写版本 1 快照（`packId` 不符或字段越界抛 `E-004`）；`errors.js` 统一 `E-001`～`E-006`。
@@ -1095,19 +1109,19 @@ D:\wbSpace\寻姓：九州迁徙录/
 |---|---|---|
 | 单元与集成测试 | `node --test "tests/*.test.mjs"` | 36/36 PASS（含 T-001～T-013、T-015、T-016 及 T-014a～g 纯渲染断言） |
 | 平衡性回归 | `node tools/balance.mjs --samples 200000` | PASS：15/15 条路线可达（最低 `shouyimen_jiuzhuang` 9451 次）；各幕失败率 8.26%／11.46%／2.30%／14.49%／26.15%，与基线 8.5／11.4／2.2／14.4／25.2 偏差在 ±1 个百分点内；耗时约 8–9 秒（≤ 60 秒） |
-| 出处校验 | `python tools/check_sources.py --pack web/data/surnames/chen.json` | 5 幕通过（书证 12 条、出处表 14 行），出处分级一致 |
+| 出处校验 | `python tools/check_sources.py --pack data/surnames/chen.json` | 5 幕通过（书证 12 条、出处表 14 行），出处分级一致 |
 | 合规扫描 | `python tools/check_compliance.py` | 8 组检查全部通过（前端 12 个文件无支付接口；地图 7 SVG＋7 JSON／1066 个实体无禁绘图层；五幕含史实边界；色板零越界） |
 | 人物资产 | `python tools/check_characters.py` | 0 errors / 0 warnings（七时期 142 位／284 帧） |
 | 视口与流程端到端 | 无头 Edge＋CDP（1280×720 与 390×844，51 项断言） | 51/51 PASS：HUD 七胶囊单行不溢出；倒计时牌、朱红「回合推演」大印、主舆图可见可操作；五幕通关与卷轴书证／出处条数一致；刷新后终局与单季进度数值一致；失败「本支除名」卷轴与门禁卡；两局试玩记录（通关＋除名）与编年互不串局；考据按已阅幕累积；移动端无横向溢出、底栏与推演印不重叠。断言明细 `.workbuddy/checks/round-8-e2e.json`，截图 `.workbuddy/shots/01～12-*.png` |
 
 **口径说明**
 - 本支除名时展开的失败卷轴同样属于「已阅史实钩沉」，故随后考据页会累积该幕（且仅该幕）史料；其余未阅幕次继续隐藏，与 R-010 AC-1 一致。
-- 预览改为托管项目根并访问 `/web/`，以便同源复用 `assets/` 大地图与人物图集；若仅托管 `web/` 目录，前端仍可运行，舆图与人物自动降级为水墨示意底图与剪影。
+- 预览改为托管项目根并访问 `/`，以便同源复用 `assets/` 大地图与人物图集；若缺 `assets/`，前端仍可运行，舆图与人物自动降级为水墨示意底图与剪影。
 - 遗留警告项：A-001（H2 沉浸感与复玩意愿）与 A-004（多姓氏复用）仍为待确认项，责任人均为用户，分别在 H2 试玩（15–20 人，≥40% 主动要求换方略重开）与 P2 第二姓氏复用测试时关闭，不阻塞验证版闭环。
 
 ### 10.10 卷首首页（R-016）实现与核验记录
 
-对应需求 R-016（CR-008）；实现文件 `web/index.html`、`web/src/ui.js`（`HOME_POEM`、`HOME_FEATURES`、`HOME_STEPS`、`homeInnerHtml(pack, info)`、`renderHome`、`homeInfo`、`enterGame`、`goHome`、`onHomeAction`、`resetRunState`）与 `web/styles/theme.css`；测试 `tests/ui.test.mjs`（T-014h／T-014i）；证据 `.workbuddy/checks/round-9*.json` 与 `.workbuddy/shots/00-home-*.png`。
+对应需求 R-016（CR-008）；实现文件 `index.html`、`src/ui.js`（`HOME_POEM`、`HOME_FEATURES`、`HOME_STEPS`、`homeInnerHtml(pack, info)`、`renderHome`、`homeInfo`、`enterGame`、`goHome`、`onHomeAction`、`resetRunState`）与 `styles/theme.css`；测试 `tests/ui.test.mjs`（T-014h／T-014i）；证据 `.workbuddy/checks/round-9*.json` 与 `.workbuddy/shots/00-home-*.png`。
 
 **落地内容**
 - 首屏：全屏 `.home` 卷首，脚本启动并读取存档后停在首页（`data-screen="home"`），隐藏 HUD、舞台、底栏、推演大印与遮罩；左侧为标题「寻姓 · 九州迁徙录」、朱印「一姓一谱」、七项宗族状态小徽、主行动钮与状态行，右侧为开篇文案卷轴卡片。
@@ -1135,7 +1149,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.11 卷首两页、择姓与平铺可缩可拖写实舆图（R-017）实现与核验记录
 
-对应需求 R-017（CR-009）；实现文件 `web/src/ui.js`（`SURNAMES`、`findSurname`、`pagerHtml`、`surnameCardHtml`、`homeInnerHtml(pack, info)` 两页分支、`onHomePage`、`onPickSurname`、`mountMapView`／`measureMapView`／`zoomMapBy`／`panMapBy`／`resetMapView` 交互）、`web/src/map.js`（`PROJ.lon1=125`、`MAP_W/MAP_H`、`fitMapScale`、`clampMapView`、`zoomMapViewAt`、`foregroundDetail`、平铺视口与缩放控件、更新图题签）、`web/styles/theme.css`（卷首两页／页签／择姓卡、舆图视口与缩放钮、底栏与大印重排、全站交互态与防遮挡微调）、`assets/maps/geo_data.json` 与 `tools/generate_world_maps.py`（重生成七时期写实地图）；测试 `tests/ui.test.mjs`（T-014a 更新、T-014h/i 改写、新增 T-014j／T-014k）；证据 `.workbuddy/checks/round-10*.json` 与 `.workbuddy/shots/`。
+对应需求 R-017（CR-009）；实现文件 `src/ui.js`（`SURNAMES`、`findSurname`、`pagerHtml`、`surnameCardHtml`、`homeInnerHtml(pack, info)` 两页分支、`onHomePage`、`onPickSurname`、`mountMapView`／`measureMapView`／`zoomMapBy`／`panMapBy`／`resetMapView` 交互）、`src/map.js`（`PROJ.lon1=125`、`MAP_W/MAP_H`、`fitMapScale`、`clampMapView`、`zoomMapViewAt`、`foregroundDetail`、平铺视口与缩放控件、更新图题签）、`styles/theme.css`（卷首两页／页签／择姓卡、舆图视口与缩放钮、底栏与大印重排、全站交互态与防遮挡微调）、`assets/maps/geo_data.json` 与 `tools/generate_world_maps.py`（重生成七时期写实地图）；测试 `tests/ui.test.mjs`（T-014a 更新、T-014h/i 改写、新增 T-014j／T-014k）；证据 `.workbuddy/checks/round-10*.json` 与 `.workbuddy/shots/`。
 
 **落地内容**
 - 卷首两页：第一页 `data-home-page="0"` 为标题「寻姓 · 九州迁徙录」、朱印、七项状态、九句开篇卷轴、主行动钮（入谱／续谱／回看／另起）、内联水墨横幅与四枚导览亮点＋「怎么玩 · 择姓入谱 ›」；第二页 `data-home-page="1"` 为六特点卡、四步玩法、五幕年表、八姓择姓区与页脚入谱。顶部 `.home-pager` 吸顶页签「卷首／怎么玩 · 择姓」可随时往返，切页重渲并回滚到顶。
@@ -1161,7 +1175,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.12 舆图按当前年代自动切换时期（R-018）实现与核验记录
 
-对应需求 R-018（CR-010）；实现文件 `web/src/map.js`（`MAP_PERIOD_ORDER`、`MAP_PERIODS`、`periodForYear`、`mapPeriodFor`、`worldMapHref`、`inkFallbackLayer(assetBase, period)`、`periodBadge`、`cartouche(pack, actIdx, period)` 与 `renderMap` 时期属性）、`web/src/ui.js`（`S.mapPeriod`、`renderMapPane` 时期签名／换期提示、`preloadWorldMaps`、`resetRunState` 清理与舆图页签说明）、`web/styles/theme.css`（`.map-period`／`.mp-*` 铭牌、七时期印色、换期淡入动画与移动端适配）、`tests/ui.test.mjs`（新增 T-014l 并更新说明）与 `.workbuddy/shots/e2e.mjs`（新增 4 项端到端断言）；底图资产沿用上一轮已生成的七时期写实 SVG，无需重生成。证据 `.workbuddy/checks/round-11.json`、`round-11-e2e.json` 与截图 `.workbuddy/shots/`。
+对应需求 R-018（CR-010）；实现文件 `src/map.js`（`MAP_PERIOD_ORDER`、`MAP_PERIODS`、`periodForYear`、`mapPeriodFor`、`worldMapHref`、`inkFallbackLayer(assetBase, period)`、`periodBadge`、`cartouche(pack, actIdx, period)` 与 `renderMap` 时期属性）、`src/ui.js`（`S.mapPeriod`、`renderMapPane` 时期签名／换期提示、`preloadWorldMaps`、`resetRunState` 清理与舆图页签说明）、`styles/theme.css`（`.map-period`／`.mp-*` 铭牌、七时期印色、换期淡入动画与移动端适配）、`tests/ui.test.mjs`（新增 T-014l 并更新说明）与 `.workbuddy/shots/e2e.mjs`（新增 4 项端到端断言）；底图资产沿用上一轮已生成的七时期写实 SVG，无需重生成。证据 `.workbuddy/checks/round-11.json`、`round-11-e2e.json` 与截图 `.workbuddy/shots/`。
 
 **落地内容**
 - 年代→时期自动判定：`periodForYear` 与生成脚本 `PERIOD_META` 同分界——`<前2070` 上古、`前2070—前221` 商周、`前221—220` 秦汉、`220—589` 魏晋、`589—907` 隋唐、`907—1368` 宋元、`1368` 起明朝（超末年后沿用明朝舆图；无法解析时回退宋元）。`mapPeriodFor(pack, actIdx)` 以当前幕 `act.year` 优先；年份缺失时依次回退 `act.period`、`meta.period`、`meta.anchorRange[0]`，最后宋元。陈姓五幕 990／993／1006／1025／1062 均落在宋元区间，故全部自动选用 `songyuan_world.svg`；若未来姓氏或幕次跨入其他时期，无需改代码即自动换图。
@@ -1186,7 +1200,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.13 舆图去边框满幅铺满、去除缩放按钮改用滚轮缩放与拖动（R-019）实现与核验记录
 
-对应需求 R-019（CR-011）；实现文件 `tools/generate_world_maps.py`（`draw_frame` 精简约去外框晕边、角云、内框，仅留罗盘／比例尺／图跋；`draw_defs` 去 `map-vignette2`；`build_period` 去暗角压层）、`assets/maps/geo_data.json`（`projection.innerMargin` 由 `[100,100,100,100]` 改为 `[0,0,0,0]` 并更新投影注释）、重生成的七时期 `assets/maps/<period>_world.svg/.json`、`web/src/map.js`（`PROJ.m=0`、`fitMapScale` 改 cover、`clampMapView` 右下对齐默认、移除 `map-vignette`／`map-zoom` 节点、更新图题签）、`web/src/ui.js`（`measureMapView` 初始／复位满幅对齐、未缩放过切页签自动重新满幅、移除缩放按钮事件与读值写入）、`web/styles/theme.css`（删除 `.map-zoom*` 与移动端缩放钮规则，图例／图注宽度适配）、`tests/ui.test.mjs`（更新 T-014a、T-014k）与 `.workbuddy/shots/e2e.mjs`（重写 1b 舆图端到端断言）。证据 `.workbuddy/checks/round-12.json`、`round-12-e2e.json` 与 `.workbuddy/shots/`。
+对应需求 R-019（CR-011）；实现文件 `tools/generate_world_maps.py`（`draw_frame` 精简约去外框晕边、角云、内框，仅留罗盘／比例尺／图跋；`draw_defs` 去 `map-vignette2`；`build_period` 去暗角压层）、`assets/maps/geo_data.json`（`projection.innerMargin` 由 `[100,100,100,100]` 改为 `[0,0,0,0]` 并更新投影注释）、重生成的七时期 `assets/maps/<period>_world.svg/.json`、`src/map.js`（`PROJ.m=0`、`fitMapScale` 改 cover、`clampMapView` 右下对齐默认、移除 `map-vignette`／`map-zoom` 节点、更新图题签）、`src/ui.js`（`measureMapView` 初始／复位满幅对齐、未缩放过切页签自动重新满幅、移除缩放按钮事件与读值写入）、`styles/theme.css`（删除 `.map-zoom*` 与移动端缩放钮规则，图例／图注宽度适配）、`tests/ui.test.mjs`（更新 T-014a、T-014k）与 `.workbuddy/shots/e2e.mjs`（重写 1b 舆图端到端断言）。证据 `.workbuddy/checks/round-12.json`、`round-12-e2e.json` 与 `.workbuddy/shots/`。
 
 **落地内容**
 - 底图无框满幅：投影内边距归零后 `P(lon,lat)` 直接铺满 `1900×1800`，海面、地形、计里画方、城邑地标与南海附图全部按新画布重投影；旧外框赭金 18px 晕边、金墨双框、四角云纹、暗角渐变一并移除；罗盘、比例尺与图跋保留为图内点景，图跋文案改为「真实经纬度投影满幅铺展」。
@@ -1213,10 +1227,10 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.14 南海诸岛并入主图、地理范围放大与写实地形底图（R-020）实现与核验记录
 
-对应需求 R-020（CR-012）；实现文件 `tools/build_base_geo.py`（新增：Natural Earth 1:50m 裁剪／Douglas–Peucker 简化／Liang–Barsky 折线裁剪，输出 `assets/maps/real_geo.json`）、`assets/maps/real_geo.json`（新增，真实海陆、湖泊、河流与地形区矢量，约 399 KB）、`tools/generate_world_maps.py`（整体重写为 2600×1831 兰勃特等角圆锥画幅：`draw_defs`／`draw_sea`／`draw_land`／`draw_terrain`／`draw_real_water`／`draw_mountains`／`draw_routes`／`draw_settlements`／`draw_landmarks`／`draw_decor`／`draw_islands`／`draw_southsea`（`data-merged="1" data-scale="true"` 并入主图）／`draw_frame`）、`assets/maps/geo_data.json`（`projection` 改为 LCC 并扩范围、`southSea` 删除 `box`/附图投影改 `merged:true`、`mountains` 增至 68 条覆盖亚洲诸山脉）、七时期重生成的 `assets/maps/<period>_world.svg/.json` 与 `preview.html`、`web/src/map.js`（`MAP_W=2600`／`MAP_H=1831`、`PROJ` 改为 LCC 常量、`project()` 正算与底图同源、HUD 符号 `UI_K=1.3`、前景细节 `K=0.4`、`cartouche()` 改 HTML 图题签、`renderMap` 以 `--map-w/--map-h` 驱动尺寸并输出 `data-layer="hud-markers"`）、`web/styles/theme.css`（`.map-world`／`.map-svg` 改用 CSS 变量，新增 `.map-cartouche`/`.mc-*` 及移动端紧凑样式）、`tests/ui.test.mjs`（T-014a／k／l 更新）与 `.workbuddy/shots/e2e.mjs`（尺寸、图题签、南海并图断言更新）。证据 `.workbuddy/checks/round-13.json`、`round-13-e2e.json` 与截图 `.workbuddy/shots/`。
+对应需求 R-020（CR-012）；实现文件 `tools/build_base_geo.py`（新增：Natural Earth 1:50m 裁剪／Douglas–Peucker 简化／Liang–Barsky 折线裁剪，输出 `assets/maps/real_geo.json`）、`assets/maps/real_geo.json`（新增，真实海陆、湖泊、河流与地形区矢量，约 399 KB）、`tools/generate_world_maps.py`（整体重写为 2600×1831 兰勃特等角圆锥画幅：`draw_defs`／`draw_sea`／`draw_land`／`draw_terrain`／`draw_real_water`／`draw_mountains`／`draw_routes`／`draw_settlements`／`draw_landmarks`／`draw_decor`／`draw_islands`／`draw_southsea`（`data-merged="1" data-scale="true"` 并入主图）／`draw_frame`）、`assets/maps/geo_data.json`（`projection` 改为 LCC 并扩范围、`southSea` 删除 `box`/附图投影改 `merged:true`、`mountains` 增至 68 条覆盖亚洲诸山脉）、七时期重生成的 `assets/maps/<period>_world.svg/.json` 与 `preview.html`、`src/map.js`（`MAP_W=2600`／`MAP_H=1831`、`PROJ` 改为 LCC 常量、`project()` 正算与底图同源、HUD 符号 `UI_K=1.3`、前景细节 `K=0.4`、`cartouche()` 改 HTML 图题签、`renderMap` 以 `--map-w/--map-h` 驱动尺寸并输出 `data-layer="hud-markers"`）、`styles/theme.css`（`.map-world`／`.map-svg` 改用 CSS 变量，新增 `.map-cartouche`/`.mc-*` 及移动端紧凑样式）、`tests/ui.test.mjs`（T-014a／k／l 更新）与 `.workbuddy/shots/e2e.mjs`（尺寸、图题签、南海并图断言更新）。证据 `.workbuddy/checks/round-13.json`、`round-13-e2e.json` 与截图 `.workbuddy/shots/`。
 
 **落地内容**
-- 投影与范围：由等距圆柱（102°—125°E、21°—43°N、1900×1800）升级为球面兰勃特等角圆锥（中央经线 100°E、原点纬度 35°N、标准纬线 25°N／50°N），画布 2600×1831，数据范围 45°—150°E、0°—74°N，含域外缓冲铺满四角；`geo_data.json` 的 `projection` 与 `web/src/map.js` 的 `project()` 同源，七时期共享同一坐标基准；含西伯利亚、中亚、日本列岛、朝鲜半岛、中南半岛。
+- 投影与范围：由等距圆柱（102°—125°E、21°—43°N、1900×1800）升级为球面兰勃特等角圆锥（中央经线 100°E、原点纬度 35°N、标准纬线 25°N／50°N），画布 2600×1831，数据范围 45°—150°E、0°—74°N，含域外缓冲铺满四角；`geo_data.json` 的 `projection` 与 `src/map.js` 的 `project()` 同源，七时期共享同一坐标基准；含西伯利亚、中亚、日本列岛、朝鲜半岛、中南半岛。
 - 南海诸岛并入主图：删除 `southSea.box` 与附图投影框，海南岛、东沙、西沙、中沙、南沙群岛、黄岩岛、太平岛、曾母暗沙与台湾岛、澎湖列岛、钓鱼岛及其附属岛屿按真实经纬与同一比例直接绘入主图，标注由 `LabelPlacer` 避让并可带引线；`data-layer="southsea" data-merged="1" data-scale="true"` 可被合规扫描与测试核验，无「附图」框。
 - 写实地形：以 Natural Earth 1:50m 公开领域数据生成真实海岸线（land 396 面／10084 点）、湖泊 80、河流 114 条（4718 点）、地形区 153（4671 点，含中文名）；`generate_world_maps.py` 以六色板叠加浅绛海深渐变、纸纹与陆地晕染、地形区填色纹理、山脉背光／亮面／山脊线皴法、真实河湖及择要中文标注，并保留七时期断代故道、运河、湖泽与城邑地标；单图约 1.0–1.1 MB，七期要素 141／158／207／213／246／267／267（城邑 20／32／70／75／94／99／101，地标 6／9／17／19／31／43／45）。
 - 图题签与自适应：旧内嵌 SVG 图题签改为 HTML 浮层 `.map-cartouche`（不随底图缩放），标注「约 45°—150°E、0°—74°N」「绘台湾岛、澎湖列岛、钓鱼岛及南海诸岛（按真实比例汇入主图）；不绘行政边界、国界与历史疆界，庄点为推演示意」与操作提示；桌面居右下（太平洋海域）避开时期铭牌／图例／图注，移动端收作铭牌下方一条题签并隐藏长注；地图尺寸由 `--map-w/--map-h` 驱动，视口 `fitMapScale`／`clampMapView`／`zoomMapViewAt` 不变仍为 cover 满幅、1×–4×、不露白。
@@ -1241,27 +1255,27 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.15 清理舆图浮层：移除时期铭牌与幕次数字庄点（R-020 修订）实现与核验记录
 
-按用户截图反馈：左上「宋元 · 舆图／淳化四年（993）」时期铭牌与七期轨点整体移除；主图中一二三四五幕次数字庄点及其连线一并移除，图例同步收敛为「迁徙线」一项；本贯庄堡、四业具象（仓／市／衙／寨）、丁口点阵与部曲阵势保留。实现改动：`web/src/map.js` 删除 `periodBadge()`、`actNodes()`、`activatedMark()` 及 `renderMap` 中的输出，时期仍由 `data-map-period*` 与 HTML 图题签表达；`web/styles/theme.css` 删除 `.map-period`／`.mp-*`／`.map-pulse` 样式与动画，移动端图题签上移至图例下方（`top:38px`，≤370px 时 `44px`）；`tests/ui.test.mjs`（T-014b／k／l 更新，41/41 PASS）与 `.workbuddy/shots/e2e.mjs`（86/86 PASS，改用 `[data-map]` dataset 校验年代与底图，断言无 `[data-map-period-badge]`／`[data-act-node]`）同步。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-14.json`、`round-14-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`10-mobile-map.png`。
+按用户截图反馈：左上「宋元 · 舆图／淳化四年（993）」时期铭牌与七期轨点整体移除；主图中一二三四五幕次数字庄点及其连线一并移除，图例同步收敛为「迁徙线」一项；本贯庄堡、四业具象（仓／市／衙／寨）、丁口点阵与部曲阵势保留。实现改动：`src/map.js` 删除 `periodBadge()`、`actNodes()`、`activatedMark()` 及 `renderMap` 中的输出，时期仍由 `data-map-period*` 与 HTML 图题签表达；`styles/theme.css` 删除 `.map-period`／`.mp-*`／`.map-pulse` 样式与动画，移动端图题签上移至图例下方（`top:38px`，≤370px 时 `44px`）；`tests/ui.test.mjs`（T-014b／k／l 更新，41/41 PASS）与 `.workbuddy/shots/e2e.mjs`（86/86 PASS，改用 `[data-map]` dataset 校验年代与底图，断言无 `[data-map-period-badge]`／`[data-act-node]`）同步。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-14.json`、`round-14-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`10-mobile-map.png`。
 
 ### 10.16 迁徙线按发生状态区分虚实并加方向箭头（R-020 修订）实现与核验记录
 
-按用户要求：已发生的迁徙路线显示为实线，尚未发生的迁徙路线显示为虚线，迁徙线加箭头。实现改动：`web/src/map.js` 的 `migrationState` 改为入闽线全程展示（`show:true`），已择「入闽开基」（`routeIds` 或 `chosen` 命中）为 `occurred:true, strength:"solid"`，其余一律 `future:true, strength:"dashed"`；`migrationLayer` 已发生路径不加 `stroke-dasharray`，未发生路径用 `stroke-dasharray="13 10"`，并沿德安→邵武→兴化→泉州三段贝塞尔曲线各在中点（t=0.56）按切线方向绘制一枚箭头（`data-migration-arrow="0..2"`），另输出 `data-migration-line`、`data-migration-state`、`data-migration-occurred` 便于校验；留庄分支仍显示未发生虚线与「本支留居旧庄」圈；`mapCaption` 同步「迁徙线已发生（实线）」提示。`web/styles/theme.css` 图例改为「已发生迁徙」（实线带箭头）与「未发生迁徙」（虚线）两项。`tests/ui.test.mjs`（T-014b／c 更新，41/41 PASS）与 `.workbuddy/shots/e2e.mjs`（新增迁徙路线断言，87/87 PASS）同步。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-15.json`、`round-15-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
+按用户要求：已发生的迁徙路线显示为实线，尚未发生的迁徙路线显示为虚线，迁徙线加箭头。实现改动：`src/map.js` 的 `migrationState` 改为入闽线全程展示（`show:true`），已择「入闽开基」（`routeIds` 或 `chosen` 命中）为 `occurred:true, strength:"solid"`，其余一律 `future:true, strength:"dashed"`；`migrationLayer` 已发生路径不加 `stroke-dasharray`，未发生路径用 `stroke-dasharray="13 10"`，并沿德安→邵武→兴化→泉州三段贝塞尔曲线各在中点（t=0.56）按切线方向绘制一枚箭头（`data-migration-arrow="0..2"`），另输出 `data-migration-line`、`data-migration-state`、`data-migration-occurred` 便于校验；留庄分支仍显示未发生虚线与「本支留居旧庄」圈；`mapCaption` 同步「迁徙线已发生（实线）」提示。`styles/theme.css` 图例改为「已发生迁徙」（实线带箭头）与「未发生迁徙」（虚线）两项。`tests/ui.test.mjs`（T-014b／c 更新，41/41 PASS）与 `.workbuddy/shots/e2e.mjs`（新增迁徙路线断言，87/87 PASS）同步。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-15.json`、`round-15-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
 
 ### 10.17 宗族当前所在地以实心红点标示（R-020 修订）实现与核验记录
 
-按用户要求：宗族当前所在地显示为一个实心红点。实现改动：`web/src/map.js` 新增 `clanNow(baseGeo, run)`——未启远迁（含「守义门旧庄」「分庄自立」）时所在地为江州本贯（115.9°E, 29.33°N，名「江州德安」），已择「入闽开基」（`routeIds` 或 `chosen` 命中）后移至迁徙线终点泉州（118.68°E, 24.87°N）；新增 `clanNowMark(baseGeo, run)` 在 `hud-markers` 末尾绘制唯一一枚实心朱砂红点（`data-clan-now="1"`、`data-clan-place`、`data-clan-moved`、`<circle data-clan-dot="1" fill="#A83424" r="17×UI_K">`，外包宣纸描边与纸色衬底），并修正 `base` 仅取投影坐标而丢失地名、导致 `data-place-node="seat"` 的 `data-place` 为空的旧问题（现为 `base = { ...project(...), name: baseGeo.name }`）。`web/styles/theme.css` 新增图例 `.lg-dot-now` 实心朱砂红点。`web/src/map.js` 图例扩为「宗族今址／已发生迁徙／未发生迁徙」三项。`tests/ui.test.mjs` 新增 T-014m 并更新 T-014b（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 新增桌面红点断言与入闽前后位置断言（89/89 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-16.json`、`round-16-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
+按用户要求：宗族当前所在地显示为一个实心红点。实现改动：`src/map.js` 新增 `clanNow(baseGeo, run)`——未启远迁（含「守义门旧庄」「分庄自立」）时所在地为江州本贯（115.9°E, 29.33°N，名「江州德安」），已择「入闽开基」（`routeIds` 或 `chosen` 命中）后移至迁徙线终点泉州（118.68°E, 24.87°N）；新增 `clanNowMark(baseGeo, run)` 在 `hud-markers` 末尾绘制唯一一枚实心朱砂红点（`data-clan-now="1"`、`data-clan-place`、`data-clan-moved`、`<circle data-clan-dot="1" fill="#A83424" r="17×UI_K">`，外包宣纸描边与纸色衬底），并修正 `base` 仅取投影坐标而丢失地名、导致 `data-place-node="seat"` 的 `data-place` 为空的旧问题（现为 `base = { ...project(...), name: baseGeo.name }`）。`styles/theme.css` 新增图例 `.lg-dot-now` 实心朱砂红点。`src/map.js` 图例扩为「宗族今址／已发生迁徙／未发生迁徙」三项。`tests/ui.test.mjs` 新增 T-014m 并更新 T-014b（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 新增桌面红点断言与入闽前后位置断言（89/89 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-16.json`、`round-16-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
 
 ### 10.17 宗族当前所在地以实心红点标示（R-020 修订）实现与核验记录
 
-按用户要求：宗族当前所在地显示为一个实心红点。实现改动：`web/src/map.js` 新增 `clanNow(baseGeo, run)`——未启远迁（含「守义门旧庄」「分庄自立」）时所在地为江州本贯（115.9°E, 29.33°N，名「江州德安」），已择「入闽开基」（`routeIds` 或 `chosen` 命中）后移至迁徙线终点泉州（118.68°E, 24.87°N）；新增 `clanNowMark(baseGeo, run)` 在 `hud-markers` 末尾绘制唯一一枚实心朱砂红点（`data-clan-now="1"`、`data-clan-place`、`data-clan-moved`、`<circle data-clan-dot="1" fill="#A83424" r="17×UI_K">`，外包宣纸描边与纸色衬底），并修正 `base` 仅取投影坐标而丢失地名、导致 `data-place-node="seat"` 的 `data-place` 为空的旧问题（现为 `base = { ...project(...), name: baseGeo.name }`）。`web/styles/theme.css` 新增图例 `.lg-dot-now` 实心朱砂红点。`web/src/map.js` 图例扩为「宗族今址／已发生迁徙／未发生迁徙」三项。`tests/ui.test.mjs` 新增 T-014m 并更新 T-014b（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 新增桌面红点断言与入闽前后位置断言（89/89 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-16.json`、`round-16-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
+按用户要求：宗族当前所在地显示为一个实心红点。实现改动：`src/map.js` 新增 `clanNow(baseGeo, run)`——未启远迁（含「守义门旧庄」「分庄自立」）时所在地为江州本贯（115.9°E, 29.33°N，名「江州德安」），已择「入闽开基」（`routeIds` 或 `chosen` 命中）后移至迁徙线终点泉州（118.68°E, 24.87°N）；新增 `clanNowMark(baseGeo, run)` 在 `hud-markers` 末尾绘制唯一一枚实心朱砂红点（`data-clan-now="1"`、`data-clan-place`、`data-clan-moved`、`<circle data-clan-dot="1" fill="#A83424" r="17×UI_K">`，外包宣纸描边与纸色衬底），并修正 `base` 仅取投影坐标而丢失地名、导致 `data-place-node="seat"` 的 `data-place` 为空的旧问题（现为 `base = { ...project(...), name: baseGeo.name }`）。`styles/theme.css` 新增图例 `.lg-dot-now` 实心朱砂红点。`src/map.js` 图例扩为「宗族今址／已发生迁徙／未发生迁徙」三项。`tests/ui.test.mjs` 新增 T-014m 并更新 T-014b（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 新增桌面红点断言与入闽前后位置断言（89/89 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-16.json`、`round-16-e2e.json` 与截图 `01-desktop-initial.png`、`01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png`、`10-mobile-map.png`。
 
 ### 10.18 卷首拆为三页并把「怎么玩」改为「攻略」（R-021）实现与核验记录
 
-按用户截图反馈：将原先第二页中的「怎么玩」与「择姓」拆分为两页，并把「怎么玩」统一更名为「攻略」。实现改动：`web/src/ui.js` 中 `pagerHtml()` 改为三枚页签「卷首／攻略／择姓」与品牌「卷首 · 三页」（`aria-label` 同步为三页）；`homeInnerHtml()` 支持 `page` 为 0／1／2——第 0 页卷首保持开篇九句、七项状态、入谱主钮与导览条，去向按钮文案改为「攻略 · 玩法与年表」；第 1 页攻略收录游戏特点（六卡）、攻略四步（标题「攻略」）、五幕年表，页脚含入谱主钮与「‹ 回卷首 / 择姓 · 谁家谱牒 ›」导航；第 2 页择姓独立收录八姓列谱卡与择姓说明条，页脚含入谱主钮与「‹ 回攻略」；`onHomePage()` 允许 0–2 切换。`web/styles/theme.css` 新增 `.home-page.is-page-3` 顶距、未选中「攻略／择姓」页签朱砂色与 `.home-nav-row`（桌面两端并排、移动端纵向反排，含按钮全宽）。测试同步：`tests/ui.test.mjs` 的 T-014h 重写为三页结构与文案断言（无「怎么玩」残留）、T-014i 覆盖攻略页与择姓页入谱、T-014j 择姓用例改为 `page: 2`（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 桌面与移动均按 0→1→2 逐页核验（91/91 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-17.json`、`round-17-e2e.json` 与截图 `00-home-desktop*.png`、`00-home-mobile*.png`。本轮做法在下一轮（§10.19）中按新反馈调整为：攻略页只留游戏特点与四步玩法，五幕年表移入择姓页并随所选姓氏更新，页内第二套导航撤去。
+按用户截图反馈：将原先第二页中的「怎么玩」与「择姓」拆分为两页，并把「怎么玩」统一更名为「攻略」。实现改动：`src/ui.js` 中 `pagerHtml()` 改为三枚页签「卷首／攻略／择姓」与品牌「卷首 · 三页」（`aria-label` 同步为三页）；`homeInnerHtml()` 支持 `page` 为 0／1／2——第 0 页卷首保持开篇九句、七项状态、入谱主钮与导览条，去向按钮文案改为「攻略 · 玩法与年表」；第 1 页攻略收录游戏特点（六卡）、攻略四步（标题「攻略」）、五幕年表，页脚含入谱主钮与「‹ 回卷首 / 择姓 · 谁家谱牒 ›」导航；第 2 页择姓独立收录八姓列谱卡与择姓说明条，页脚含入谱主钮与「‹ 回攻略」；`onHomePage()` 允许 0–2 切换。`styles/theme.css` 新增 `.home-page.is-page-3` 顶距、未选中「攻略／择姓」页签朱砂色与 `.home-nav-row`（桌面两端并排、移动端纵向反排，含按钮全宽）。测试同步：`tests/ui.test.mjs` 的 T-014h 重写为三页结构与文案断言（无「怎么玩」残留）、T-014i 覆盖攻略页与择姓页入谱、T-014j 择姓用例改为 `page: 2`（42/42 PASS）；`.workbuddy/shots/e2e.mjs` 桌面与移动均按 0→1→2 逐页核验（91/91 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧、平衡 15/15 全通过；证据 `.workbuddy/checks/round-17.json`、`round-17-e2e.json` 与截图 `00-home-desktop*.png`、`00-home-mobile*.png`。本轮做法在下一轮（§10.19）中按新反馈调整为：攻略页只留游戏特点与四步玩法，五幕年表移入择姓页并随所选姓氏更新，页内第二套导航撤去。
 
 ### 10.19 攻略/择姓内容归位、五幕年表随所选姓氏更新与三页独立导航（R-021 / CR-014）实现与核验记录
 
-按用户截图反馈：图 1「游戏特点＋攻略四步」方为攻略页内容；图 2 的「陈姓 · 义门五幕」年表与页脚归择姓页并随所选姓氏更新；卷首、攻略、择姓是三个独立页面，仅通过右上角「卷首／攻略／择姓」页签导航。实现改动：`web/src/ui.js` 新增 `routeChain(route)`（把「江州德安 → 入闽开基」「衣冠南渡，侨置江左，分房衍派」等统一为箭头脉络串）与 `homeTimelineHtml(pack, pick)`（择姓页五幕年表：`open` 姓氏渲染参数包真实五幕的标题、`actYearLabel` 系年与季数，并附「谱系脉络」；`soon` 姓氏只以虚框「待启」五幕占位，标题 `${姓} · ${堂号}五幕`、副题带郡望／年代／「谱牒编纂中，五幕待启」、说明条给出迁徙脉络与编纂中声明，不伪造史事）；`homeInnerHtml()` 第 1 页删去年表与页内导航，页脚改为通用「攻略 · 四步执谱」；第 2 页在姓卡与页脚之间插入年表，页脚标题／说明按所选姓氏与状态更新（`data-surname-foot-title`／`data-surname-foot-note`）；第 0 页撤去导览大钮，脚注改指右上「择姓」页签；`renderHome()` 按页切换 `document.title`（`HOME_PAGE_TITLES`）；`onPickSurname()` 重渲时保留滚动位置并把焦点交还新选中的姓卡。`web/styles/theme.css` 删除 `.home-nav-row`／`.home-next-btn`／`.home-back-btn` 及其移动端规则，新增 `.home-timeline.is-pending`（虚框、空心虚线点、淡墨文字）与 `.home-acts-note`（谱系脉络说明条）及移动端紧凑样式。测试同步：`tests/ui.test.mjs` 的 T-014h 重写为三页独立与「页内仅三枚页签」断言、新增 T-014n 覆盖按姓更新年表（陈姓真实五幕、王姓待启占位、八姓逐一切换、攻略页不含年表）（43/43 PASS）；`.workbuddy/shots/e2e.mjs` 桌面与移动均改为点击右上页签切换三页，新增年表随姓更新、页脚同步、`navBtns===3`、`navOnlyPager` 与 `document.title` 断言（95/95 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧（0 错 0 警）、平衡 15/15 全通过；证据 `.workbuddy/checks/round-18.json`、`round-18-e2e.json` 与截图 `00-home-desktop.png`、`00-home-desktop-page2.png`、`00-home-desktop-surnames.png`、`00-home-desktop-surnames-acts.png`、`00-home-desktop-surnames-wang.png`、`00-home-mobile*.png`。
+按用户截图反馈：图 1「游戏特点＋攻略四步」方为攻略页内容；图 2 的「陈姓 · 义门五幕」年表与页脚归择姓页并随所选姓氏更新；卷首、攻略、择姓是三个独立页面，仅通过右上角「卷首／攻略／择姓」页签导航。实现改动：`src/ui.js` 新增 `routeChain(route)`（把「江州德安 → 入闽开基」「衣冠南渡，侨置江左，分房衍派」等统一为箭头脉络串）与 `homeTimelineHtml(pack, pick)`（择姓页五幕年表：`open` 姓氏渲染参数包真实五幕的标题、`actYearLabel` 系年与季数，并附「谱系脉络」；`soon` 姓氏只以虚框「待启」五幕占位，标题 `${姓} · ${堂号}五幕`、副题带郡望／年代／「谱牒编纂中，五幕待启」、说明条给出迁徙脉络与编纂中声明，不伪造史事）；`homeInnerHtml()` 第 1 页删去年表与页内导航，页脚改为通用「攻略 · 四步执谱」；第 2 页在姓卡与页脚之间插入年表，页脚标题／说明按所选姓氏与状态更新（`data-surname-foot-title`／`data-surname-foot-note`）；第 0 页撤去导览大钮，脚注改指右上「择姓」页签；`renderHome()` 按页切换 `document.title`（`HOME_PAGE_TITLES`）；`onPickSurname()` 重渲时保留滚动位置并把焦点交还新选中的姓卡。`styles/theme.css` 删除 `.home-nav-row`／`.home-next-btn`／`.home-back-btn` 及其移动端规则，新增 `.home-timeline.is-pending`（虚框、空心虚线点、淡墨文字）与 `.home-acts-note`（谱系脉络说明条）及移动端紧凑样式。测试同步：`tests/ui.test.mjs` 的 T-014h 重写为三页独立与「页内仅三枚页签」断言、新增 T-014n 覆盖按姓更新年表（陈姓真实五幕、王姓待启占位、八姓逐一切换、攻略页不含年表）（43/43 PASS）；`.workbuddy/shots/e2e.mjs` 桌面与移动均改为点击右上页签切换三页，新增年表随姓更新、页脚同步、`navBtns===3`、`navOnlyPager` 与 `document.title` 断言（95/95 PASS）。合规 8 组、出处 5 幕、人物 142 位／284 帧（0 错 0 警）、平衡 15/15 全通过；证据 `.workbuddy/checks/round-18.json`、`round-18-e2e.json` 与截图 `00-home-desktop.png`、`00-home-desktop-page2.png`、`00-home-desktop-surnames.png`、`00-home-desktop-surnames-acts.png`、`00-home-desktop-surnames-wang.png`、`00-home-mobile*.png`。
 - 留存警告：A-001（H2 试玩）与 A-004（第二姓氏内容复用）仍未决，不阻塞本轮；结论：**0 BLOCK，R-021 验收通过**。
 
 ### 10.20 八姓谱系与五幕权威表（王·李·张·刘·黄·林·郑，R-022 / CR-015）实现与核验记录
@@ -1365,10 +1379,10 @@ D:\wbSpace\寻姓：九州迁徙录/
 ### 10.21 断代地名与域外重要古城标注（R-023 / CR-016）实现与核验记录
 
 **实现内容**
-- 新增 `tools/build_era_places.py` 编撰权威断代地名库 `assets/maps/era_places.json`，并同步生成 `web/src/era_places.js`（ES Module 常量，零构建、无额外网络请求）。全库 121 处，含八姓族谱涉及中国地名 87 处、中国西域丝路古城 4 处、中国区域外重要古城 30 处（朝鲜半岛 5、日本列岛 7、中亚 5、西亚与南亚 6、蒙古高原 1、东南亚 6）。
+- 新增 `tools/build_era_places.py` 编撰权威断代地名库 `assets/maps/era_places.json`，并同步生成 `src/era_places.js`（ES Module 常量，零构建、无额外网络请求）。全库 121 处，含八姓族谱涉及中国地名 87 处、中国西域丝路古城 4 处、中国区域外重要古城 30 处（朝鲜半岛 5、日本列岛 7、中亚 5、西亚与南亚 6、蒙古高原 1、东南亚 6）。
 - 每处记录真实 WGS84 经纬度、今地、逐条「当时称谓＋公元起止年＋所属七时期＋文献出处」；谱载与传说类（如林禄葬涂岭、李火德丰朗、张化孙北湖口、刘开七黄蜂嶂）如实注明出处与口径，不升作正史。
 - `tools/generate_world_maps.py` 新增第 13 层 `data-layer="eratoponyms"`：以 `LabelPlacer` 收集既有各层文字占位框后避让排版，朱砂菱（族谱地名）／青黛双环（域外古城）／赭金菱（西域古城），并写入 `<period>_world.json` 实体目录（`layer="eratoponyms"`、`kind="era_place"`、`data-scope`、`data-modern`、`data-source`、`data-years`）；同步更新 `preview.html` 图层开关与图例说明。
-- `web/src/map.js` 新增 `eraPlaceName(site, year, period)` 与 `eraPlacesFor(pack, actIdx, period)`：按当前幕确切年份取当时称谓，筛选本姓族谱地名＋本幕叙事所涉地名＋域外古城＋西域古城，未出现于该年代的城邑不回溯显示；`renderMap` 在 `hud-markers` 之下叠加 `data-layer="eratoponyms"` 交互层，避让本贯庄堡、四业令牌、部曲阵势与今址红点；图题签新增 `.mc-eras` 断代口径说明，移动端隐藏以免遮挡。
+- `src/map.js` 新增 `eraPlaceName(site, year, period)` 与 `eraPlacesFor(pack, actIdx, period)`：按当前幕确切年份取当时称谓，筛选本姓族谱地名＋本幕叙事所涉地名＋域外古城＋西域古城，未出现于该年代的城邑不回溯显示；`renderMap` 在 `hud-markers` 之下叠加 `data-layer="eratoponyms"` 交互层，避让本贯庄堡、四业令牌、部曲阵势与今址红点；图题签新增 `.mc-eras` 断代口径说明，移动端隐藏以免遮挡。
 
 **断代称谓示例**
 | 地点 | 秦汉 | 魏晋 | 隋唐 | 宋元 | 明朝／明郑 |
@@ -1391,7 +1405,7 @@ D:\wbSpace\寻姓：九州迁徙录/
 ### 10.22 移除舆图 HTML 图题签浮层（R-024 / CR-017）实现与核验记录
 
 - 用户以截图指出游戏内舆图右下角的「郑氏 · 莆田迁徙图」文字卡片（`.map-cartouche` 图题签）并要求「去掉」。
-- `web/src/map.js` 删除 `cartouche()` 及 `renderMap` 中的 `${cartouche(...)}` 调用；`web/styles/theme.css` 删除 `.map-cartouche`／`.mc-seal`／`.mc-body`／`.mc-*` 全部样式及 `@media (max-width:760px)`／`@media (max-width:370px)` 图题签响应式规则；`tools/check_compliance.py` 提示文案同步为 `eratoponyms`。
+- `src/map.js` 删除 `cartouche()` 及 `renderMap` 中的 `${cartouche(...)}` 调用；`styles/theme.css` 删除 `.map-cartouche`／`.mc-seal`／`.mc-body`／`.mc-*` 全部样式及 `@media (max-width:760px)`／`@media (max-width:370px)` 图题签响应式规则；`tools/check_compliance.py` 提示文案同步为 `eratoponyms`。
 - 合规与考据口径不丢失：约 45°—150°E／0°—74°N、南海诸岛按真实比例汇入主图、不绘国界／行政边界／历史疆界及断代地名说明仍见于七时期静态底图 `draw_frame` 题跋、`assets/maps/preview.html` 与 SDD §10.21。
 - 测试同步：`tests/ui.test.mjs` T-014b／k／l／q 改为断言无 `.map-cartouche`／`data-cartouche-period`、保留 `data-layer="eratoponyms"`；`.workbuddy/shots/e2e.mjs` 桌面与移动端改为断言 `cartoucheCount === 0`（99/99 PASS，截图 `01b-desktop-map-full.png`、`10-mobile-map.png` 已复核）。
 - 核验：`node --test tests/*.test.mjs` 47/47 PASS；`check_compliance.py` 15 组全通过；`check_sources.py` 5 幕、`check_characters.py` 0 错 0 警、平衡 15/15；结论：**0 BLOCK，R-024 验收通过**。
@@ -1399,17 +1413,17 @@ D:\wbSpace\寻姓：九州迁徙录/
 ### 10.23 移除舆图本贯庄堡与四业令牌（R-025 / CR-018）实现与核验记录
 
 - 用户以红线框标出舆图中央的本贯庄堡（含「莆田」地名大字）、仓／市／衙／寨四枚令牌（含数值圆标）与图题签，要求「去掉图中红框里的图标和文字」；图题签已由 R-024 移除，本轮处理其余红框内容。
-- `web/src/map.js` 删除 `estateCluster()` 函数及 `renderMap` 的 `${estateCluster(state, base)}` 调用，同步精简 `eraPlacesLayer()` 的本贯 HUD 占位框（仅保留今址红点与部曲阵势占位）；宗族今址实心朱砂红点（`clanNowMark`）、迁徙连线与停靠点、断代地名与域外古城层、部曲阵势、图例与图注保持不动，顶部 HUD 七项数值胶囊与内政面板亦照常显示。
+- `src/map.js` 删除 `estateCluster()` 函数及 `renderMap` 的 `${estateCluster(state, base)}` 调用，同步精简 `eraPlacesLayer()` 的本贯 HUD 占位框（仅保留今址红点与部曲阵势占位）；宗族今址实心朱砂红点（`clanNowMark`）、迁徙连线与停靠点、断代地名与域外古城层、部曲阵势、图例与图注保持不动，顶部 HUD 七项数值胶囊与内政面板亦照常显示。
 - 测试同步：`tests/ui.test.mjs` T-014b／d／m 改为断言无 `.map-seat`／`data-place-node="seat"`／`.map-estate-token`／`data-estate`／`.map-pop`／`data-pop`、保留 `data-troop-count` 与唯一今址红点；`.workbuddy/shots/e2e.mjs` 桌面初始断言同步。
 - 核验：`node --test tests/*.test.mjs` 47/47 PASS；`check_compliance.py` 15 组全通过；`check_sources.py` 5 幕、`check_characters.py` 0 错 0 警、平衡 15/15；无头 Edge CDP 端到端 99/99 PASS；截图 `01b-desktop-map-full.png`、`01c-desktop-map-zoomed.png` 已复核；结论：**0 BLOCK，R-025 验收通过**。
 
 ### 10.24 舆图文字恒定字号、重要城市分级显隐与不叠字（R-026 / CR-019）实现与核验记录
 
 - **无字游戏底图**：`tools/generate_world_maps.py` 在输出 `<period>_world.svg` 时同步生成 `<period>_clean.svg`——保留海岸、地形、山脉、河湖、道路、岛屿形状等自然与历史图形要素，移除全部 `<text>` 烘焙文字及城邑／地标／断代固定标记；游戏内 `<image data-layer="world">` 改由 `cleanMapHref()` 引用，静态预览页仍用带标注的 `_world.svg`。
-- **重要城市分级数据**：`tools/build_era_places.py` 从 `geo_data.json` 城邑生成 `web/src/world_cities.js`（`tier` 1 都城／2 郡治港口／3 城池／4 其他）；与 `ERA_PLACES` 断代称谓在 0.65° 内经纬度去重，优先采用族谱与域外断代称谓。
-- **字号恒定与分级显隐**：`web/src/map.js` 新增 `mapLabelCandidates()`、`computeMapLabels()`、`labelItemsMarkup()`、`computeMapLabelsFor()`；标签与标记包在 `scale(1/k)` 内层组中，抵消 `.map-world` 的 CSS 缩放，使屏幕字号恒为 15／14／13.5／13px、图标与红点半径不随缩放膨胀；`LABEL_TIER_ZOOM` 规定 tier 0／1 常显、tier 2（rel≥1.22）、tier 3（rel≥1.75）、tier 4（rel≥2.45），故缩小时只显示重要城市。
+- **重要城市分级数据**：`tools/build_era_places.py` 从 `geo_data.json` 城邑生成 `src/world_cities.js`（`tier` 1 都城／2 郡治港口／3 城池／4 其他）；与 `ERA_PLACES` 断代称谓在 0.65° 内经纬度去重，优先采用族谱与域外断代称谓。
+- **字号恒定与分级显隐**：`src/map.js` 新增 `mapLabelCandidates()`、`computeMapLabels()`、`labelItemsMarkup()`、`computeMapLabelsFor()`；标签与标记包在 `scale(1/k)` 内层组中，抵消 `.map-world` 的 CSS 缩放，使屏幕字号恒为 15／14／13.5／13px、图标与红点半径不随缩放膨胀；`LABEL_TIER_ZOOM` 规定 tier 0／1 常显、tier 2（rel≥1.22）、tier 3（rel≥1.75）、tier 4（rel≥2.45），故缩小时只显示重要城市。
 - **碰撞避让**：在屏幕像素坐标下对候选按 tier、优先级、距视口中心距离排序后贪心试放 24 个候选偏移位（标签框宽高按字宽估算），并避开顶部图例／图注保留区、宗族今址红点与迁徙圆圈；远移标签附细引线，全部标签限制在可视区域内。迁徙停靠圆圈与宗族今址红点亦改为反缩放恒定屏幕尺寸。
-- **实时联动**：`web/src/ui.js` 在 `applyMapView()`／`renderMapPane()` 后调用 `refreshMapLabels()`，仅当缩放比例或标签布局签名变化时重写 `[data-layer="map-labels"]` 内容，拖动平移不重复构建 DOM。
+- **实时联动**：`src/ui.js` 在 `applyMapView()`／`renderMapPane()` 后调用 `refreshMapLabels()`，仅当缩放比例或标签布局签名变化时重写 `[data-layer="map-labels"]` 内容，拖动平移不重复构建 DOM。
 - **核验**：单测 48/48 PASS（新增 T-014r 多缩放档／多平移组合验证零重叠与恒定字号）；合规 15 组全通过；无头 Edge CDP 端到端 101/101 PASS（实测放大前后标签屏幕高度最大差 0px、层级 ≤1、零重叠）；截图 `01-desktop-initial.png`、`01c-desktop-map-zoomed.png` 已复核；结论：**0 BLOCK，R-026 验收通过**。
 
 **追补（CR-020）**：宗族今址红点 `data-clan-dot` 半径缩至 `4.6`（纸底衬圈 `6`），直径约 9.2px，与普通城市方框（约 10px）相当；红点、迁徙圆圈与留庄文字内层组统一加 `data-comp-scale`，由 `refreshMapLabels` 每次视口变化实时写入 `scale(1/k)`，消除首次渲染与实测视口 `fit` 不一致导致的尺寸偏差。核验：单测 48/48、合规 15 组、端到端 102/102 PASS（实测红点宽 9.2px、城市标记中位宽 10px）。
@@ -1431,15 +1445,15 @@ D:\wbSpace\寻姓：九州迁徙录/
 
 ### 10.27 迁徙线红虚线与浅绿虚线配色（R-028 / CR-023）实现与核验记录
 
-- `web/src/map.js` `migrationLayer` 重写线型输出：已发生段 `data-migration-occurred-line="1" data-line-kind="occurred-red-dashed"`（`stroke="#A83424"`、`stroke-dasharray="14 8"`、线宽 3.4px）；未发生段 `data-line-kind="future-green-dashed"`（`stroke="#4E7778"`、`stroke-opacity="0.68"`、`stroke-dasharray="11 8"`、线宽 3.4px），均带同节距的宣纸衬底虚线（衬底间隙保持通透，不再连成实底带），线宽与节距以 `vector-effect="non-scaling-stroke"` 保持屏幕恒定。
+- `src/map.js` `migrationLayer` 重写线型输出：已发生段 `data-migration-occurred-line="1" data-line-kind="occurred-red-dashed"`（`stroke="#A83424"`、`stroke-dasharray="14 8"`、线宽 3.4px）；未发生段 `data-line-kind="future-green-dashed"`（`stroke="#4E7778"`、`stroke-opacity="0.68"`、`stroke-dasharray="11 8"`、线宽 3.4px），均带同节距的宣纸衬底虚线（衬底间隙保持通透，不再连成实底带），线宽与节距以 `vector-effect="non-scaling-stroke"` 保持屏幕恒定。
 - 方向箭头改为沿实际绘制的 `occurred`／`future` 曲线分段布置，已迁段配红色箭头、未迁段配青绿箭头；停靠圆圈已到过的用朱砂、未到的用青绿空心圈。`data-migration-stop` 与 `data-migration-strength` 等既有属性保留。
-- `web/styles/theme.css` 图例 `.lg-line.is-past` 改为朱砂虚线（`3px dashed var(--cinnabar)`），`.lg-line.is-future` 改为浅青绿虚线（`rgba(78,119,120,0.58)`），与图上红/绿虚线一一对应。
+- `styles/theme.css` 图例 `.lg-line.is-past` 改为朱砂虚线（`3px dashed var(--cinnabar)`），`.lg-line.is-future` 改为浅青绿虚线（`rgba(78,119,120,0.58)`），与图上红/绿虚线一一对应。
 - 「浅绿」用六色板青绿 `#4E7778` 的透明度派生实现，未引入 `#` 越界色值，严守 §6.2 六色板与 `check_compliance.py`。
 - 核验：单测 49/49 PASS（T-014c／o／s 更新为红/青绿虚线断言）；合规 15 组全过；端到端 102/102 PASS；截图 `mig-color-partial.png`／`mig-color-allred.png` 复核。结论：**0 BLOCK，R-028 验收通过**。
 
 ### 10.28 移除左上角图例并移幕注至左上（R-029 / CR-024）实现与核验记录
 
-- `web/src/map.js` 删除 `<div class="map-legend" data-map-legend>` 整块 HTML；`web/styles/theme.css` 删除 `.map-legend`、`.legend-item`、`.lg-*` 及其两处媒体查询规则。
+- `src/map.js` 删除 `<div class="map-legend" data-map-legend>` 整块 HTML；`styles/theme.css` 删除 `.map-legend`、`.legend-item`、`.lg-*` 及其两处媒体查询规则。
 - `.map-caption` 改为左上定位（`left:10px; top:8px`）、单行省略（`white-space:nowrap`＋`text-overflow:ellipsis`），`ui.js` 写入 `title` 全文并在 `refreshMapLabels()` 中读取其实测 DOM 矩形传给 `computeMapLabels`（`view.captionBox`）作避让保留区；同时放宽原顶部 `by<33` 限制为 `by<3`（释放右上空间给城市标签）。移动端 `.map-caption` 改 `display:block` 单行紧凑显示。
 - 测试同步：`tests/ui.test.mjs` T-014b 改为断言无图例；`.workbuddy/shots/e2e.mjs` 新增桌面幕注单行与左上位置断言（DOM Range 行框数为 1），迁移线图例断言改为无图例。
 - 核验：单测 49/49 PASS、合规 15 组全过、端到端 103/103 PASS；截图 `01-desktop-initial.png` 与 `10-mobile-map.png` 复核（桌面与移动端幕注均居左上单行显示、图例已消失）。结论：**0 BLOCK，R-029 验收通过**。
@@ -1453,6 +1467,7 @@ D:\wbSpace\寻姓：九州迁徙录/
   3. 1123（宋宣和五年）· 顺济庙额 —— 宋元底图，莆田／湄洲，廖鹏飞《圣墩祖庙重建顺济庙记》（一手文献）＋族谱分级（年份原已核，narrative 明确癸卯即宣和五年 1123）；
   4. 1492（明弘治五年）· 疏陈省俭 —— 明朝底图，湖广治所武昌，莆田人林俊上疏论德安、安陆、吉府工役浩繁、「一切省俭，请著为例」，正史见《明史》卷一九四《林俊传》（已联网核对原文与卷次）；
   5. 1564（明嘉靖四十三年）· 江防驰疏 —— 明朝底图，江防与应天一线（地图当时称谓「应天府」），莆田人林润驰疏劾严世蕃、罗龙文「乞早正刑章，以绝祸本」与奉诏逮送京师，正史见《明史》卷二百十《林润传》及赞语「世蕃之诛，发于邹应龙，成于林润」（已联网核对）。
-- 编译与周边同步：`lin.mjs` 经 `buildPack()` 编译并仅覆盖 `web/data/surnames/lin.json`（其余七包文件不改动），全局 120 条路线 id 唯一；`web/src/ui.js` 的 `SURNAMES` 林姓卡片改为「东晋—明」「晋安开闽，九牧开宗，疏陈省俭，江防驰疏」；`PLACE_COORDS` 增「武昌」精确坐标，`build_era_places.py` 将武昌（鄂州）、建康两处的断代地名对林姓显示，重跑后输出 `era_places.json` 与前端模块。SDD §10.20 林姓权威表与汇总行已按新包自动重算更新。
-- 陈姓包意外恢复说明：本轮执行中发现 `chen.json` 于 22:49 被外部操作移入回收站（非本任务脚本所为），已从 `D://$Recycle.Bin` 按内容指纹找回原 29922 字节版本复制回 `web/data/surnames/chen.json`，恢复后 `check_sources.py --pack chen.json` 与八姓测试全过。
+- 编译与周边同步：`lin.mjs` 经 `buildPack()` 编译并仅覆盖 `data/surnames/lin.json`（其余七包文件不改动），全局 120 条路线 id 唯一；`src/ui.js` 的 `SURNAMES` 林姓卡片改为「东晋—明」「晋安开闽，九牧开宗，疏陈省俭，江防驰疏」；`PLACE_COORDS` 增「武昌」精确坐标，`build_era_places.py` 将武昌（鄂州）、建康两处的断代地名对林姓显示，重跑后输出 `era_places.json` 与前端模块。SDD §10.20 林姓权威表与汇总行已按新包自动重算更新。
+- 陈姓包意外恢复说明：本轮执行中发现 `chen.json` 于 22:49 被外部操作移入回收站（非本任务脚本所为），已从 `D://$Recycle.Bin` 按内容指纹找回原 29922 字节版本复制回 `data/surnames/chen.json`，恢复后 `check_sources.py --pack chen.json` 与八姓测试全过。
 - 核验：`check_sources.py` 八姓 40 幕全部通过；林姓 `balance.mjs --samples 200000` 15/15 路线可达、各幕条件失败率分别为 8.33%／12.45%／2.76%／14.59%／38.43%（到达中口径），占全样本门禁口径 8.33%／11.41%／2.22%／11.38%／25.62% ∈ [2%, 30%] PASS；`check_compliance.py` 15 组通过；单测新增 R-023 林姓跨度断言后 **50/50 PASS**；无头 Edge CDP 原有端到端 **103/103 PASS**，另实测真实点击择姓页林姓卡片后年表显示「东晋—明 325—1564」五个新幕、展卷后幕一为 325 年魏晋舆图。截图 `.workbuddy/shots/13-lin-home-timeline.png` 已复核。结论：**0 BLOCK，R-030 验收通过**。
+

@@ -2,14 +2,14 @@
 setlocal
 rem ============================================================
 rem  Xunxing: Jiuzhou Migration Records - local launcher
-rem  Zero-build static Web. Serves the PROJECT ROOT so ../assets/
+rem  Zero-build static Web. index.html sits at the repo root so assets/
 rem  (seven-period maps, era toponyms, character atlases) load.
 rem ============================================================
 
 cd /d "%~dp0"
 
 set "PORT=6060"
-set "URL=http://127.0.0.1:%PORT%/web/"
+set "URL=http://127.0.0.1:%PORT%/"
 
 echo.
 echo [Xunxing] Project root: %CD%

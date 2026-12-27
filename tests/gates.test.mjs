@@ -4,11 +4,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { evalCond, evaluateGates, resolveRoute, explainRoute, findRoute } from "../web/src/gates.js";
-import { initialState } from "../web/src/engine.js";
+import { evalCond, evaluateGates, resolveRoute, explainRoute, findRoute } from "../src/gates.js";
+import { initialState } from "../src/engine.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pack = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames/chen.json"), "utf8"));
+const pack = JSON.parse(fs.readFileSync(path.join(root, "data/surnames/chen.json"), "utf8"));
 const act1 = pack.acts[0];
 const act5 = pack.acts[4];
 

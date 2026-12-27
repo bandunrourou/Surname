@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// 七姓参数包编纂器：把 tools/packs/*.mjs 的编纂稿规范化并写出 web/data/surnames/<id>.json
+// 七姓参数包编纂器：把 tools/packs/*.mjs 的编纂稿规范化并写出 data/surnames/<id>.json
 // 用法：node tools/build_packs.mjs [--check]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { validatePack } from "../web/src/pack.js";
-import { periodForYear } from "../web/src/map.js";
+import { validatePack } from "../src/pack.js";
+import { periodForYear } from "../src/map.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
-const outDir = path.join(root, "web/data/surnames");
+const outDir = path.join(root, "data/surnames");
 const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng"];
 
 export const ACTIONS = [

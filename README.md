@@ -28,18 +28,18 @@
 前置：现代浏览器（Chromium / Firefox / Safari / Edge）；托管静态文件需 **Python 3**（游戏运行本身不需要 Python 或 Node）。
 
 **方式一（Windows 一键）**：双击根目录 **`启动游戏.bat`**，脚本探测 Python 3 后执行
-`python -m http.server 6060 --bind 127.0.0.1` 并打开 `http://127.0.0.1:6060/web/`。
+`python -m http.server 6060 --bind 127.0.0.1` 并打开 `http://127.0.0.1:6060/`。
 
 **方式二（手动）**：在**项目根目录**执行
 
 ```bash
 python -m http.server 6060 --bind 127.0.0.1
-# 浏览器访问 http://127.0.0.1:6060/web/
+# 浏览器访问 http://127.0.0.1:6060/
 ```
 
 > ⚠️ 两条硬性要求
-> 1. **必须 HTTP 访问**，不能直接双击 `web/index.html`（`file://` 下浏览器禁止加载 ES Module）。
-> 2. **必须托管项目根目录**，不能只托管 `web/`——页面以 `../assets/` 引用七时期底图、断代地名与人物图集。
+> 1. **必须 HTTP 访问**，不能直接双击根目录 `index.html`（`file://` 下浏览器禁止加载 ES Module）。
+> 2. **必须托管项目根目录**——页面以 `./assets/` 引用七时期底图、断代地名与人物图集，站点根即游戏根。
 
 同一服务下的离线预览页：
 
@@ -53,10 +53,20 @@ python -m http.server 6060 --bind 127.0.0.1
 
 源码即产物，可直接部署到任意静态托管（Nginx、对象存储 / CDN、GitHub Pages 等）：
 
-- **站点根 = 项目根**，对外入口 `/web/`。
-- 保持 `web/` 与 `assets/` 同级，相对路径无需改动，可挂在任意子路径下。
+- **站点根 = 项目根**，入口即根目录 `index.html`（GitHub Pages 选 `main` 分支 `/ (root)` 后，仓库地址即游戏地址）。
+- `index.html`、`src/`、`styles/`、`data/`、`assets/` 同级放在根目录，全部走 `./` 相对路径，可挂在任意子路径下。
 - MIME：`.js → text/javascript`、`.svg → image/svg+xml`、`.json → application/json`。
 - 无后端、无鉴权、无数据库；存档只写浏览器 `localStorage`（不可用时自动降级为内存态）。
+
+### GitHub Pages
+
+仓库 `bandunrourou/Surname` 已按「根目录发布」整理：`Settings → Pages → Source: Deploy from a branch → Branch: main / (root)`，保存后访问
+
+```
+https://bandunrourou.github.io/Surname/
+```
+
+即直接开卷（根目录 `index.html` 为入口，`.nojekyll` 关闭 Jekyll 以免带下划线的资产被过滤）。之后每次 `git push` 到 `main`，Pages 约 1 分钟内自动重建。
 
 ---
 
@@ -64,40 +74,40 @@ python -m http.server 6060 --bind 127.0.0.1
 
 ```
 寻姓：九州迁徙录/
-├─ 启动游戏.bat              # 本地启动器（python -m http.server 6060）
-├─ README.md
-├─ docs/SDD.md               # 开发规范：需求编号、权威公式、参数表、校验红线
-├─ web/                      # 前端（纯静态，入口 /web/）
-│  ├─ index.html             # 单页入口
-│  ├─ package.json           # 仅声明 "type": "module"
-│  ├─ styles/theme.css       # 全局样式（六色板、双视口响应式）
-│  ├─ src/                   # 运行时（12 个模块，约 4.8 千行）
-│  │  ├─ ui.js               # 界面层：卷首/HUD/内政/族议/考据/编年/卷轴/存档/事件委托
-│  │  ├─ map.js              # 舆图：投影/缩放平移/分级显示/迁徙线与站圈/标签避让/人物立绘
-│  │  ├─ engine.js           # 状态机与季度推演（纯函数）
-│  │  ├─ run.js              # 回合流程控制器 Run（阶段机/快照/恢复）
-│  │  ├─ gates.js            # 条件 DSL 与门槛/路线判定（纯函数）
-│  │  ├─ history.js          # 史实钩沉/书目/考据/终局渲染
-│  │  ├─ pack.js             # 参数包加载与 schema 校验
-│  │  ├─ storage.js          # localStorage 存档（内存降级）
-│  │  ├─ errors.js           # 统一错误码 E-001~E-006
-│  │  ├─ terrain_labels.js   # 山川河湖分级注记（构建产物）
-│  │  ├─ era_places.js       # 断代地名（构建产物）
-│  │  └─ world_cities.js     # 域外古城（构建产物）
-│  └─ data/surnames/         # 八姓参数包 chen/li/wang/zhang/liu/huang/lin/zheng.json
-├─ assets/                   # 程序生成资产（72 个文件）
+├─ index.html                 # 单页入口（站点根 = 游戏根，GitHub Pages 直接用仓库地址进入）
+├─ .nojekyll                  # 关闭 GitHub Pages 的 Jekyll 处理，按原样发布
+├─ package.json               # 仅声明 "type": "module"
+├─ styles/theme.css           # 全局样式（六色板、双视口响应式）
+├─ src/                       # 运行时（12 个模块，约 4.8 千行）
+│  ├─ ui.js                   # 界面层：卷首/HUD/内政/族议/考据/编年/卷轴/存档/事件委托
+│  ├─ map.js                  # 舆图：投影/缩放平移/分级显示/迁徙线与站圈/标签避让/人物立绘
+│  ├─ engine.js               # 状态机与季度推演（纯函数）
+│  ├─ run.js                  # 回合流程控制器 Run（阶段机/快照/恢复）
+│  ├─ gates.js                # 条件 DSL 与门槛/路线判定（纯函数）
+│  ├─ history.js              # 史实钩沉/书目/考据/终局渲染
+│  ├─ pack.js                 # 参数包加载与 schema 校验
+│  ├─ storage.js              # localStorage 存档（内存降级）
+│  ├─ errors.js               # 统一错误码 E-001~E-006
+│  ├─ terrain_labels.js       # 山川河湖分级注记（构建产物）
+│  ├─ era_places.js           # 断代地名（构建产物）
+│  └─ world_cities.js         # 域外古城（构建产物）
+├─ data/surnames/             # 八姓参数包 chen/li/wang/zhang/liu/huang/lin/zheng.json
+├─ assets/                    # 程序生成资产（72 个文件，运行期以 ./assets/ 引用）
 │  ├─ manifest.json / theme.json / icons.svg / preview.html
-│  ├─ maps/                  # 七时期 * _clean.svg、* _world.svg、* _world.json、
-│  │                         #   geo_data.json、real_geo.json、era_places.json、preview.html
-│  └─ periods/<period>/      # map.svg、buildings.svg、characters.svg+json、
-│                            #   palette.json、tasks.json
-├─ tools/                    # 离线生成与校验（游戏运行不需要）
+│  ├─ maps/                   # 七时期 *_clean.svg、*_world.svg、*_world.json、
+│  │                          #   geo_data.json、real_geo.json、era_places.json、preview.html
+│  └─ periods/<period>/       # map.svg、buildings.svg、characters.svg+json、
+│                             #   palette.json、tasks.json
+├─ docs/SDD.md                # 开发规范：需求编号、权威公式、参数表、校验红线
+├─ 启动游戏.bat               # 本地启动器（python -m http.server 6060，入口 /）
+├─ README.md
+├─ tools/                     # 离线生成与校验（游戏运行不需要）
 │  ├─ generate_world_maps.py / generate_characters.py / char_art.py / generate_pseudo3d.py
 │  ├─ build_base_geo.py / build_era_places.py / build_terrain_labels.py
 │  ├─ check_sources.py / check_compliance.py / check_characters.py
 │  ├─ balance.mjs / build_packs.mjs
-│  └─ packs/*.mjs            # 王李张刘黄林郑 编纂稿
-└─ tests/                    # node:test（5 文件，约 2.2 千行）
+│  └─ packs/*.mjs             # 王李张刘黄林郑 编纂稿
+└─ tests/                     # node:test（5 文件，约 2.2 千行）
    └─ engine / gates / flow / pack / ui .test.mjs
 ```
 
@@ -116,7 +126,7 @@ python -m http.server 6060 --bind 127.0.0.1
 | `maps/<p>_world.json` | 同期实体目录（坐标、图层、出处） | `tests/ui.test.mjs`、`check_compliance.py`；`generate_world_maps.py` 产出 |
 | `maps/geo_data.json` | 投影参数与地理共享底库 | `map.js`（常量同源）、`build_terrain_labels.py`、`build_era_places.py` |
 | `maps/real_geo.json` | Natural Earth 1:50m 裁剪简化结果 | `generate_world_maps.py`；`build_base_geo.py` 产出 |
-| `maps/era_places.json` | 121 处断代地名权威库 | `build_era_places.py` → `web/src/era_places.js` |
+| `maps/era_places.json` | 121 处断代地名权威库 | `build_era_places.py` → `src/era_places.js` |
 | `theme.json` | 六色板权威定义 | `generate_world_maps.py`、`generate_pseudo3d.py`、`char_art.py`、`check_compliance.py`、`check_characters.py` |
 | `manifest.json` | 资产总目录（时期 / 世界图 / 人物） | `generate_characters.py`、`generate_pseudo3d.py`、`check_characters.py` |
 | `periods/<p>/characters.svg` + `.json` | 人物图集与图集元数据 | 运行时 `map.js` `loadAtlas()` |
@@ -156,13 +166,13 @@ python tools/generate_characters.py    # 七时期人物精灵表与 roster
 python tools/generate_pseudo3d.py      # 七时期 2.5D 建筑与示意舆图
 python tools/build_base_geo.py         # 裁剪简化 Natural Earth 公开领域底图
 python tools/build_era_places.py       # 编撰断代地名与域外古城
-python tools/build_terrain_labels.py   # 汇总山川河湖分级注记 → web/src/terrain_labels.js
+python tools/build_terrain_labels.py   # 汇总山川河湖分级注记 → src/terrain_labels.js
 
-# 编纂八姓参数包：tools/packs/*.mjs → web/data/surnames/*.json
+# 编纂八姓参数包：tools/packs/*.mjs → data/surnames/*.json
 node tools/build_packs.mjs
 ```
 
-> `web/data/surnames/*.json` 由 `tools/packs/*.mjs` 生成（陈姓除外），**勿手改 JSON**，否则下次重跑会被覆盖。
+> `data/surnames/*.json` 由 `tools/packs/*.mjs` 生成（陈姓除外），**勿手改 JSON**，否则下次重跑会被覆盖。
 
 ---
 
@@ -180,6 +190,10 @@ python tools/check_characters.py      # 人物图集 XML / 六色 / 前后视图
 
 ## 维护记录
 
+**2026-12-27 · 扁平化到仓库根，直发 GitHub Pages（R-038）**
+
+原 `web/` 目录整体上移一级：`index.html`、`package.json`、`styles/`、`src/`、`data/` 与 `assets/` 同级放在仓库根，URL 由 `/web/` 变为 `/`。运行期资产基址随之从 `../assets/` 改为 `./assets/`（`ASSET_BASE`、`map.js` 三处默认参数），`tests/`、`tools/*.mjs`、`tools/*.py`（含 `check_compliance.py` 的 `WEB` 根常量与 `check_sources.py` 默认包路径）、`启动游戏.bat`、README、SDD 全部改为根相对路径；新增 `.nojekyll`。测试 53/53、合规 15 组、人物 0 错 0 警、出处 5 幕全过。
+
 **2026-12-27 · 幕注改三段式（R-037）**
 
 `map.js` 的 `mapCaption()` 统一输出 `迁徙线：<先世祖源→今在地> ｜ 今在X ｜ 幕N · 幕名`：只列已发生路段，未发生的目的地不再入文字（图上仍以青绿虚线提示），也不再写「已发生／未发生」与线型说明。`tests/ui.test.mjs` T-014u 改判、新增 T-014v（八姓 × 五幕逐幕严格比对幕注整串），`node --test` 53 用例全过。
@@ -188,9 +202,9 @@ python tools/check_characters.py      # 人物图集 XML / 六色 / 前后视图
 
 移除（均为 0 引用 / 0 命中）：
 
-- `web/src/engine.js` 的 `stateSummary()`——择姓页改造后已无调用方。
-- `web/src/ui.js` 对 `worldMapHref` 的无效导入（运行时底图一律走 `cleanMapHref`）。
-- `web/styles/theme.css` 失效规则：`.res-pill.is-bump` 与 `@keyframes bump`、`.route-cond`（3 行）、`.route-hint`、`.log-alloc`、`.map-bird`（将 `.map-hill-mark, .map-bird` 拆为单条）。
+- `src/engine.js` 的 `stateSummary()`——择姓页改造后已无调用方。
+- `src/ui.js` 对 `worldMapHref` 的无效导入（运行时底图一律走 `cleanMapHref`）。
+- `styles/theme.css` 失效规则：`.res-pill.is-bump` 与 `@keyframes bump`、`.route-cond`（3 行）、`.route-hint`、`.log-alloc`、`.map-bird`（将 `.map-hill-mark, .map-bird` 拆为单条）。
 - `tools/__pycache__/`（94 KB 字节码缓存；`.gitignore` 已覆盖 `__pycache__/` 与 `*.pyc`）。
 
 复核结论（保留，附理由）：

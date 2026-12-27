@@ -10,7 +10,7 @@
   6. 每幕「史实边界」须含「史实边界」字样并声明推演／谱载口径。
 
 退出码 0 = 全部通过；1 = 存在问题。
-用法：python tools/check_sources.py [--pack web/data/surnames/chen.json]
+用法：python tools/check_sources.py [--pack data/surnames/chen.json]
 """
 
 import argparse
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PACK = ROOT / "web" / "data" / "surnames" / "chen.json"
+DEFAULT_PACK = ROOT / "data" / "surnames" / "chen.json"
 SOURCE_TYPES = ["正史", "编年", "奏状", "一手文献", "宋人方志", "谱载·待考"]
 
 # §10.4 陈姓五幕权威参数表（年份／倒计时／路线）
@@ -221,7 +221,7 @@ def check_act(act, spec, idx, char_ids):
 
 
 def period_for_year(year):
-    """与 web/src/map.js periodForYear 同构的时期推导（保证幕次 period 与年份一致）。"""
+    """与 src/map.js periodForYear 同构的时期推导（保证幕次 period 与年份一致）。"""
     if year < -2070:
         return "shanggu"
     if year < -221:

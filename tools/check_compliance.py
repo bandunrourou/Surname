@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "web"
+WEB = ROOT
 MAPS = ROOT / "assets" / "maps"
 
 PALETTE = {"F6E7C1", "E8C98A", "3A2C1E", "4E7778", "A83424", "C99A4E"}

@@ -14,10 +14,10 @@ import {
   clueFor,
   clueText,
   leanLabel,
-} from "../web/src/engine.js";
+} from "../src/engine.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pack = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames/chen.json"), "utf8"));
+const pack = JSON.parse(fs.readFileSync(path.join(root, "data/surnames/chen.json"), "utf8"));
 const act1 = pack.acts[0];
 
 test("T-004 每季合法分配恰为 40 种（全组合枚举）", () => {

@@ -33,7 +33,7 @@ import {
   migrationSegments,
   migrationConfig,
   mapCaption,
-} from "../web/src/map.js";
+} from "../src/map.js";
 import {
   filterNotes,
   sumAlloc,
@@ -44,13 +44,13 @@ import {
   findSurname,
   routeChain,
   homeInnerHtml,
-} from "../web/src/ui.js";
+} from "../src/ui.js";
 
 const pack = JSON.parse(
-  readFileSync(new URL("../web/data/surnames/chen.json", import.meta.url), "utf8")
+  readFileSync(new URL("../data/surnames/chen.json", import.meta.url), "utf8")
 );
 const readPack = (id) =>
-  JSON.parse(readFileSync(new URL(`../web/data/surnames/${id}.json`, import.meta.url), "utf8"));
+  JSON.parse(readFileSync(new URL(`../data/surnames/${id}.json`, import.meta.url), "utf8"));
 const ALL_IDS = ["chen", "wang", "li", "zhang", "liu", "huang", "lin", "zheng"];
 // 迁徙站标：空心朱砂圆圈 + 圈内序号（按宗族所历城市的先后顺序编号）
 const ringStops = (html) =>
@@ -726,7 +726,7 @@ test("T-014o 七姓舆图迁徙线：按参数包声明绘线，择定主路后�
 });
 
 test("T-015p 分姓存档：八姓各存一册互不覆盖，陈姓兼容旧单键", async () => {
-  const { createStorage, SAVE_KEY } = await import("../web/src/storage.js");
+  const { createStorage, SAVE_KEY } = await import("../src/storage.js");
   const mem = new Map();
   const backend = {
     getItem: (k) => (mem.has(k) ? mem.get(k) : null),
@@ -981,12 +981,12 @@ test("T-014t 分级缩放与分级显示：五档位逐级加注，山川之名�
   // 幕次数据属性与 CSS 档位样式：近景皴笔在全域／州域两档收起
   const html = renderMap(pack.initial_state, 0, { pack, run, assetBase: "../assets/", view });
   assert.match(html, /data-lod="4" data-lod-name="山川"/);
-  const css = readFileSync(new URL("../web/styles/theme.css", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../styles/theme.css", import.meta.url), "utf8");
   assert.match(css, /\[data-lod="2"\] \[data-layer="detail"\]/);
   assert.match(css, /\.map-scene \[data-layer="detail"\] \{ opacity: 0;/, "默认（全域／州域）应收起近景皴笔");
 });
 
-test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，未发生段为浅青绿虚线", async () => {  const { migrationSegments } = await import("../web/src/map.js");
+test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，未发生段为浅青绿虚线", async () => {  const { migrationSegments } = await import("../src/map.js");
   const close = (a, b, tol = 0.35) => Math.abs(a.lon - b.lon) < tol && Math.abs(a.lat - b.lat) < tol;
   for (const id of ALL_IDS) {
     const p = readPack(id);

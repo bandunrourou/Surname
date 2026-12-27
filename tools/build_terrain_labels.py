@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """由 assets/maps/geo_data.json 汇总七时期可用作「分级标注」的山川河湖注记。
 
-输出 web/src/terrain_labels.js：
+输出 src/terrain_labels.js：
   TERRAIN_COMMON  —— 不随时代变化的山脉／湖泊／运河注记
   TERRAIN_RIVERS  —— 按时期分组的河川注记（黄河改道、运河漕渠等随幕更替）
 
@@ -16,7 +16,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEO = ROOT / "assets" / "maps" / "geo_data.json"
-OUT = ROOT / "web" / "src" / "terrain_labels.js"
+OUT = ROOT / "src" / "terrain_labels.js"
 
 PERIODS = ["shanggu", "shangzhou", "qinhan", "weijin", "suitang", "songyuan", "ming"]
 

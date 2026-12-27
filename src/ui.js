@@ -32,7 +32,7 @@ export const PACK_URL = "./data/surnames/chen.json";
 export function packUrlFor(id) {
   return `./data/surnames/${id}.json`;
 }
-export const ASSET_BASE = "../assets/";
+export const ASSET_BASE = "./assets/";
 
 const TABS = [
   { id: "map", label: "舆图", glyph: "舆", title: "舆图 · 写实大地图（随当前年代自动切换时期）" },
@@ -623,7 +623,7 @@ function boot() {
   const app = document.getElementById("app");
   if (!app) return;
   if (location.protocol === "file:") {
-    app.innerHTML = `<div class="boot"><div class="boot-card"><div class="boot-seal">陈</div><h1>请以本地 HTTP 服务展卷</h1><p>浏览器不允许 <code>file://</code> 下加载 ES Module。请在项目根目录执行：</p><p><code>python -m http.server 6060 --bind 127.0.0.1</code></p><p>然后访问 <code>http://127.0.0.1:6060/web/</code>（或仅托管 web 目录后访问 <code>http://127.0.0.1:6060/</code>）。</p></div></div>`;
+    app.innerHTML = `<div class="boot"><div class="boot-card"><div class="boot-seal">陈</div><h1>请以本地 HTTP 服务展卷</h1><p>浏览器不允许 <code>file://</code> 下加载 ES Module。请在项目根目录执行：</p><p><code>python -m http.server 6060 --bind 127.0.0.1</code></p><p>然后访问 <code>http://127.0.0.1:6060/</code>（站点根即游戏根，入口 <code>index.html</code>）。</p></div></div>`;
     return;
   }
   app.innerHTML = skeleton();

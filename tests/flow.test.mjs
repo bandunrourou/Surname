@@ -4,19 +4,19 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Run, SNAPSHOT_VERSION } from "../web/src/run.js";
-import { initialState } from "../web/src/engine.js";
+import { Run, SNAPSHOT_VERSION } from "../src/run.js";
+import { initialState } from "../src/engine.js";
 import {
   renderHistory,
   renderBibliography,
   renderCodex,
   renderEnding,
   esc,
-} from "../web/src/history.js";
-import { createStorage, SAVE_KEY, LOG_KEY, SAVE_VERSION, MAX_LOG_ENTRIES } from "../web/src/storage.js";
+} from "../src/history.js";
+import { createStorage, SAVE_KEY, LOG_KEY, SAVE_VERSION, MAX_LOG_ENTRIES } from "../src/storage.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pack = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames/chen.json"), "utf8"));
+const pack = JSON.parse(fs.readFileSync(path.join(root, "data/surnames/chen.json"), "utf8"));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 // 经搜索验证的固定通关计划（随机分配 + 随机择路搜索所得，可复现）

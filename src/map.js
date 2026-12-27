@@ -104,13 +104,13 @@ export function mapPeriodFor(pack, actIdx) {
 }
 
 /** 某时期写实底图的相对地址（与七时期地图 SVG 命名一致） */
-export function worldMapHref(period, assetBase = "../assets/") {
+export function worldMapHref(period, assetBase = "./assets/") {
   const id = MAP_PERIODS[period] ? period : "songyuan";
   return `${assetBase}maps/${id}_world.svg`;
 }
 
 /** 游戏内无底图文字底图（文字全部由前端按字号恒定＋缩放分级＋避让算法统一绘制） */
-export function cleanMapHref(period, assetBase = "../assets/") {
+export function cleanMapHref(period, assetBase = "./assets/") {
   const id = MAP_PERIODS[period] ? period : "songyuan";
   return `${assetBase}maps/${id}_clean.svg`;
 }
@@ -1094,7 +1094,7 @@ function escapeXml(s) {
 export function renderMap(state, actIdx, ctx = {}) {
   const pack = ctx.pack || null;
   const run = ctx.run || null;
-  const assetBase = ctx.assetBase === undefined ? "../assets/" : ctx.assetBase;
+  const assetBase = ctx.assetBase === undefined ? "./assets/" : ctx.assetBase;
   const baseGeo = baseCoord(pack, actIdx);
   const base = { ...project(baseGeo.lon, baseGeo.lat), name: baseGeo.name };
   const mig = migrationState(actIdx, run || {}, pack);
@@ -1167,7 +1167,7 @@ export function actYearLabel(pack, actIdx) {
 // —— 人物立绘：从时期图集加载并按图集坐标裁切，未加载成功时退回古风剪影 ——
 const atlasCache = new Map();
 
-export async function loadAtlas(period, assetBase = "../assets/") {
+export async function loadAtlas(period, assetBase = "./assets/") {
   const key = `${assetBase}|${period}`;
   if (atlasCache.has(key)) return atlasCache.get(key);
   const job = (async () => {

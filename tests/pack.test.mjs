@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validatePack, loadPack, validateCond, SOURCE_TYPES } from "../web/src/pack.js";
-import { Run } from "../web/src/run.js";
-import { initialState, step, decay } from "../web/src/engine.js";
-import { evaluateGates, resolveRoute } from "../web/src/gates.js";
+import { validatePack, loadPack, validateCond, SOURCE_TYPES } from "../src/pack.js";
+import { Run } from "../src/run.js";
+import { initialState, step, decay } from "../src/engine.js";
+import { evaluateGates, resolveRoute } from "../src/gates.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pack = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames/chen.json"), "utf8"));
+const pack = JSON.parse(fs.readFileSync(path.join(root, "data/surnames/chen.json"), "utf8"));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 function deepFreeze(o) {
@@ -218,13 +218,13 @@ test("T-012 零机制改动复用：替换姓氏元信息与幕次名称后全�
 });
 
 test("R-019 八姓参数包：schema 合法、105 条路线 id 全局唯一、年代与图集自洽", async () => {
-  const { periodForYear } = await import("../web/src/map.js");
-  const { SOURCE_TYPES: ST } = await import("../web/src/pack.js");
+  const { periodForYear } = await import("../src/map.js");
+  const { SOURCE_TYPES: ST } = await import("../src/pack.js");
   const ids = ["chen", "wang", "li", "zhang", "liu", "huang", "lin", "zheng"];
   const allRoutes = new Set();
   const seenYears = {};
   for (const id of ids) {
-    const p = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames", `${id}.json`), "utf8"));
+    const p = JSON.parse(fs.readFileSync(path.join(root, "data/surnames", `${id}.json`), "utf8"));
     const v = validatePack(p);
     assert.equal(v.ok, true, `${id}: ${JSON.stringify(v.errors)}`);
     assert.equal(p.meta.id, id);
@@ -282,7 +282,7 @@ test("R-019 八姓参数包：schema 合法、105 条路线 id 全局唯一、�
 });
 
 test("R-023 林姓参数包重构：时间跨度超过 1000 年，选取五个重要历史节点且断代自洽", () => {
-  const lin = JSON.parse(fs.readFileSync(path.join(root, "web/data/surnames/lin.json"), "utf8"));
+  const lin = JSON.parse(fs.readFileSync(path.join(root, "data/surnames/lin.json"), "utf8"));
   assert.equal(lin.meta.id, "lin");
   assert.equal(lin.meta.surname, "林");
   assert.equal(lin.acts.length, 5);

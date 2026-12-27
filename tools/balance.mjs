@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // M-08 平衡性蒙特卡洛回归：随机分配 + 随机择达标路线，统计 15 条路线可达率与各幕失败率
-// 用法：node tools/balance.mjs [--samples 200000] [--seed 20261226] [--pack web/data/surnames/chen.json] [--json]
+// 用法：node tools/balance.mjs [--samples 200000] [--seed 20261226] [--pack data/surnames/chen.json] [--json]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validatePack } from "../web/src/pack.js";
-import { initialState, step, decay, enumerateAllocs } from "../web/src/engine.js";
-import { evaluateGates, resolveRoute } from "../web/src/gates.js";
+import { validatePack } from "../src/pack.js";
+import { initialState, step, decay, enumerateAllocs } from "../src/engine.js";
+import { evaluateGates, resolveRoute } from "../src/gates.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -15,7 +15,7 @@ function parseArgs(argv) {
   const out = {
     samples: 200000,
     seed: 20261226,
-    pack: path.join(root, "web/data/surnames/chen.json"),
+    pack: path.join(root, "data/surnames/chen.json"),
     json: false,
     minFail: 0.02,
     maxFail: 0.3,
