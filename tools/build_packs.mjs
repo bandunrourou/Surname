@@ -10,7 +10,7 @@ import { periodForYear } from "../src/map.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const outDir = path.join(root, "data/surnames");
-const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng", "zhu"];
+const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng", "zhu", "wu2", "wu31", "wu32", "wu1", "wu4"];
 
 export const ACTIONS = [
   { key: "t", name: "屯田", short: "田", field: "field", glyph: "禾", desc: "开垦田畴、修圩筑岸、积贮仓廪" },

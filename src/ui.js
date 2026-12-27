@@ -53,7 +53,7 @@ const S = {
   storage: null,
   atlas: null,
   screen: "home", // home | game
-  homePage: 0, // 卷首页：0 卷首（首屏）| 1 攻略（特点/四步）| 2 择姓（八姓列谱 + 随姓五幕年表）
+  homePage: 0, // 卷首页：0 卷首（首屏）| 1 攻略（特点/四步）| 2 择姓（十四姓列谱 + 随姓幕次年表）
   surnamePick: "chen",
   tab: "neidi",
   figView: {},
@@ -167,7 +167,7 @@ export const HOME_STEPS = [
   },
 ];
 
-// —— 可选姓氏：八姓谱牒俱已校订，五幕史事与出处齐备，皆可展卷 ——
+// —— 可选姓氏：十四姓谱牒俱已校订，幕次史事与出处齐备，皆可展卷 ——
 export const SURNAMES = [
   { id: "chen", surname: "陈", xianwang: "颍川", tanghao: "义门", era: "北宋 · 淳化—嘉祐", route: "江州德安 → 入闽开基 → 奉诏分庄", status: "open", tone: "zhu" },
   { id: "wang", surname: "王", xianwang: "太原 · 琅琊", tanghao: "三槐", era: "两晋—南宋", route: "衣冠南渡，侨置江左，三槐南迁", status: "open", tone: "qing" },
@@ -178,6 +178,11 @@ export const SURNAMES = [
   { id: "lin", surname: "林", xianwang: "西河", tanghao: "西河", era: "东晋—明", route: "晋安开闽，九牧开宗，疏陈省俭，江防驰疏", status: "open", tone: "zhu" },
   { id: "zheng", surname: "郑", xianwang: "荥阳", tanghao: "荥阳", era: "梁陈—明", route: "南湖开莆，夹漈通志，渡海复台", status: "open", tone: "mo" },
   { id: "zhu", surname: "朱", xianwang: "沛国", tanghao: "紫阳", era: "东汉—明", route: "会稽募兵，江陵拒魏，考亭守学，永乐迁都", status: "open", tone: "jin" },
+  { id: "wu2", surname: "吴", xianwang: "延陵 · 渤海", tanghao: "延陵", era: "春秋—明", route: "姑苏去国，成都定蜀，汴州修史，崇仁讲学", status: "open", tone: "qing" },
+  { id: "wu31", surname: "武", xianwang: "太原", tanghao: "文水", era: "商—唐", route: "殷都辅治，临淄说齐，文水起兵，洛阳革命", status: "open", tone: "zhu" },
+  { id: "wu32", surname: "伍", xianwang: "安定 · 武陵", tanghao: "椒邑", era: "春秋—明", route: "郢都直谏，昭关夜遁，柏举入郢，松滋平叛", status: "open", tone: "mo" },
+  { id: "wu1", surname: "邬", xianwang: "太原", tanghao: "颍川", era: "春秋—明", route: "邬田入周，邬邑得氏，望出南昌，汀州卜居", status: "open", tone: "jin" },
+  { id: "wu4", surname: "毋", xianwang: "河东", tanghao: "河东", era: "汉—宋", route: "兰陵持法，寿春举义，成都刻书，开封上板", status: "open", tone: "qing" },
 ];
 
 export function findSurname(id) {
@@ -297,7 +302,7 @@ function homeTimelineHtml(pack, pick) {
 
 /**
  * 卷首三页内容（纯字符串，供首屏与测试复用）；三页独立成屏，仅由右上角页签「卷首／攻略／择姓」导航
- * info.page: 0 = 卷首（标题、开篇九句、入谱）；1 = 攻略（游戏特点、四步玩法）；2 = 择姓（八姓列谱 + 随所选姓氏更新的五幕年表）
+ * info.page: 0 = 卷首（标题、开篇九句、入谱）；1 = 攻略（游戏特点、四步玩法）；2 = 择姓（十四姓列谱 + 随所选姓氏更新的幕次年表）
  */
 export function homeInnerHtml(pack, info = {}) {
   const meta = (pack && pack.meta) || {};
@@ -369,7 +374,7 @@ export function homeInnerHtml(pack, info = {}) {
         <span class="teaser-chip"><b>七期舆图</b>写实山河 · 可缩可拖</span>
       </div>
     </section>
-    <p class="home-page-footnote">九姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑 · 朱　｜　可于右上「择姓」页择姓展卷</p>
+    <p class="home-page-footnote">十四姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑 · 朱 · 吴 · 武 · 伍 · 邬 · 毋　｜　可于右上「择姓」页择姓展卷</p>
   </div>`;
   }
 
@@ -416,7 +421,7 @@ export function homeInnerHtml(pack, info = {}) {
   </div>`;
   }
 
-  // 第三页：择姓（八姓列谱 + 随所选姓氏更新的五幕年表）
+  // 第三页：择姓（十四姓列谱 + 随所选姓氏更新的幕次年表）
   const pickFootTitle =
     pick.status === "open"
       ? `择姓 · ${pick.surname}姓${meta.title || `${pick.tanghao}五幕`}`
@@ -429,7 +434,7 @@ export function homeInnerHtml(pack, info = {}) {
   <div class="home-scroll home-page is-page-3" data-home-page="2" data-home-page-active="1">
     ${pagerHtml(2)}
     <section class="home-block home-surname-block" data-home-surnames aria-label="选择姓氏">
-      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>九姓列谱 · 九姓俱可展卷，择一姓即启其幕次</span></div>
+      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>十四姓列谱 · 十四姓俱可展卷，择一姓即启其幕次</span></div>
       <div class="surname-grid" role="group" aria-label="可选姓氏">${surnameCards}</div>
       <div class="surname-pick-bar" data-surname-pick-bar data-surname-current="${esc(pick.id)}">
         <span class="surname-pick-seal" data-tone="${pick.tone}" aria-hidden="true">${esc(pick.surname)}</span>

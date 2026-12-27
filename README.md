@@ -4,7 +4,7 @@
 
 《寻姓：九州迁徙录》（Surname）是一款**古风水墨大地图策略经营 / 历史抉择**游戏。玩家择姓展卷，在真实历史节点到来前分配「四业」族力，于倒计时归零后择路，走向本支的存亡与迁徙；每一幕结算以「史实钩沉」呈现白话史实、原文书证与分级出处。
 
-**当前状态**：陈姓「义门五幕」主线闭环完成，另有王、李、张、刘、黄、林、郑七姓五幕参数包，以及朱姓「沛国七幕」参数包（东汉光和元年—明永乐十九年，凡一千二百四十三年）可展卷复用；`node --test` 53 用例全过，三类 Python 校验（合规 16 组 / 人物 0 错 0 警 / 出处 7 幕）全通过，朱姓平衡回归 21/21 路线可达。
+**当前状态**：陈姓「义门五幕」主线闭环完成，另有王、李、张、刘、黄、林、郑、吴、武、伍、邬、毋十二姓五幕参数包，以及朱姓「沛国七幕」参数包（东汉光和元年—明永乐十九年，凡一千二百四十三年）可展卷复用；`node --test` 53 用例全过，三类 Python 校验（合规 16 组 / 人物 0 错 0 警 / 出处 7 幕）全通过，朱姓平衡回归 21/21 路线可达；吴、武、伍、邬、毋五姓平衡回归各 15/15 路线可达。
 
 ---
 
@@ -18,7 +18,7 @@
 - **五档分级缩放 / 分级显示**：全域 → 州域 → 府路 → 城邑 → 山川（`1 / 1.45 / 2.2 / 3.2 / 4.4`，最长 5.5 倍），逐档加注州府、县邑、寺观与山川之名；城邑文字字号恒定并按档位避让，深放大时底图内联为矢量不糊。
 - **迁徙线＋编号站圈**：只画一条完整迁徙线，自本姓郡望祖源地接起（陈颍川、黄潢川、李陇西、林固始、刘沛、王琅琊、张太原、郑荥阳）——先世一段赭金细虚线，本支随后转朱砂实线；所历城市用空心朱砂小圈按先后编号（①②③…），祖源圈加赭金虚环，同城群自动散开并以细线指回城池，图面不压注记。舆图左上幕注为三段式「迁徙线：祖源地→今在地 ｜ 今在X ｜ 幕N · 幕名」，只写已发生的路段，尚未走到的目的地仅以青绿虚线留在图上。
 - **2.5D 历史人物与建筑**：142 位角色立绘（前后双视图）、分期建筑与器物图集。
-- **九姓参数包驱动**：换姓即换谱，零机制改动复用同一套推演引擎（幕次由参数包自定，五幕至七幕皆可）。
+- **十四姓参数包驱动**：换姓即换谱，零机制改动复用同一套推演引擎（幕次由参数包自定，五幕至七幕皆可）。
 - **纯静态、零构建、零第三方依赖**：原生 ES Module + 浏览器运行，无后端、无数据库、无外部网络。
 
 ---
@@ -91,7 +91,7 @@ https://bandunrourou.github.io/Surname/
 │  ├─ terrain_labels.js       # 山川河湖分级注记（构建产物）
 │  ├─ era_places.js           # 断代地名（构建产物）
 │  └─ world_cities.js         # 域外古城（构建产物）
-├─ data/surnames/             # 九姓参数包 chen/li/wang/zhang/liu/huang/lin/zheng/zhu.json
+├─ data/surnames/             # 十四姓参数包 chen/li/wang/zhang/liu/huang/lin/zheng/zhu/wu2/wu31/wu32/wu1/wu4.json
 ├─ assets/                    # 程序生成资产（72 个文件，运行期以 ./assets/ 引用）
 │  ├─ manifest.json / theme.json / icons.svg / preview.html
 │  ├─ maps/                   # 七时期 *_clean.svg、*_world.svg、*_world.json、
@@ -142,7 +142,7 @@ https://bandunrourou.github.io/Surname/
 | 层 | 选型 |
 |---|---|
 | 前端 | 原生 ES Module，无框架、无构建；DOM + 内联 SVG 字符串渲染；`localStorage` 存档 |
-| 数据 | 九姓 JSON 参数包 + 手写 schema 校验 + 声明式条件 DSL（`all/any/gte/lte/eq` + 字段白名单） |
+| 数据 | 十四姓 JSON 参数包 + 手写 schema 校验 + 声明式条件 DSL（`all/any/gte/lte/eq` + 字段白名单） |
 | 资产 | Python（仅标准库）离线生成的 SVG / JSON |
 | 工具链 | Python 生成与校验；Node 内置模块做回归与参数包编纂 |
 | 测试 | `node:test` + `node:assert`（53 用例）；Python 三类校验脚本 |
@@ -151,7 +151,7 @@ https://bandunrourou.github.io/Surname/
 
 ## 玩法概要
 
-择姓 → 展卷（幕一）→ 每季分配四业族力 → 推演一季（公式结算并耗散）→ 倒计时归零 → 族议择路 → 史实钩沉（结局 + 史实 + 书证 + 出处）→ 幕间世易 → 按本姓幕次终局（陈至郑八姓五幕，朱姓七幕）或「本支除名」。刷新后统一回卷首，经「续谱」恢复原幕次与进度。
+择姓 → 展卷（幕一）→ 每季分配四业族力 → 推演一季（公式结算并耗散）→ 倒计时归零 → 族议择路 → 史实钩沉（结局 + 史实 + 书证 + 出处）→ 幕间世易 → 按本姓幕次终局（十四姓中朱姓七幕，余姓五幕）或「本支除名」。刷新后统一回卷首，经「续谱」恢复原幕次与进度。
 
 ---
 
@@ -168,7 +168,7 @@ python tools/build_base_geo.py         # 裁剪简化 Natural Earth 公开领域
 python tools/build_era_places.py       # 编撰断代地名与域外古城
 python tools/build_terrain_labels.py   # 汇总山川河湖分级注记 → src/terrain_labels.js
 
-# 编纂九姓参数包：tools/packs/*.mjs → data/surnames/*.json
+# 编纂十四姓参数包：tools/packs/*.mjs → data/surnames/*.json
 node tools/build_packs.mjs
 ```
 
@@ -180,8 +180,8 @@ node tools/build_packs.mjs
 
 ```bash
 node --test tests/*.test.mjs          # 53 用例全过（引擎/条件/流程/参数包/舆图与界面）
-node tools/balance.mjs --samples 200000  # 平衡回归：路线可达率与失败率（朱姓：21/21 可达，各幕失败率在 [2%,30%] 内）
-python tools/check_sources.py         # 史料年份 / 书证 / 出处分级 / 史实边界（默认陈姓 5 幕；--pack data/surnames/zhu.json 查朱姓 7 幕）
+node tools/balance.mjs --samples 200000  # 平衡回归：路线可达率与失败率（朱姓 21/21、吴／武／伍／邬／毋各 15/15 可达，各幕失败率在 [2%,30%] 内）
+python tools/check_sources.py         # 史料年份 / 书证 / 出处分级 / 史实边界（默认陈姓 5 幕；--pack data/surnames/zhu.json 查朱姓 7 幕，--pack data/surnames/wu2.json 查吴姓 5 幕）
 python tools/check_compliance.py      # 无支付外链、地图无边界图层、六色板约束（16 组全过）
 python tools/check_characters.py      # 人物图集 XML / 六色 / 前后视图一致性（0 错 0 警）
 ```
@@ -196,7 +196,7 @@ python tools/check_characters.py      # 人物图集 XML / 六色 / 前后视图
 
 **2026-12-27 · 幕注改三段式（R-037）**
 
-`map.js` 的 `mapCaption()` 统一输出 `迁徙线：<先世祖源→今在地> ｜ 今在X ｜ 幕N · 幕名`：只列已发生路段，未发生的目的地不再入文字（图上仍以青绿虚线提示），也不再写「已发生／未发生」与线型说明。`tests/ui.test.mjs` T-014u 改判、新增 T-014v（八姓 × 五幕逐幕严格比对幕注整串），`node --test` 53 用例全过。
+`map.js` 的 `mapCaption()` 统一输出 `迁徙线：<先世祖源→今在地> ｜ 今在X ｜ 幕N · 幕名`：只列已发生路段，未发生的目的地不再入文字（图上仍以青绿虚线提示），也不再写「已发生／未发生」与线型说明。`tests/ui.test.mjs` T-014u 改判、新增 T-014v（十四姓逐幕严格比对幕注整串），`node --test` 53 用例全过。
 
 **2026-12-27 · 全项目代码审核（R-036）**
 
