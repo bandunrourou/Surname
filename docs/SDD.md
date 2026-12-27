@@ -463,6 +463,19 @@
   - AC-4：真机 1280×720 择姓页显示 35 张姓卡，新姓可展卷并正确显示幕注。
 
 
+### R-042 徐、孙、胡、郭等七十九姓五幕参数包（CR-037）
+
+- 状态：`[已确认]`　来源：用户（2026-12-27，原话「查找徐孙胡郭何林罗高梁谢宋唐许邓彭曾肖田董潘袁蔡余蒋叶于杜苏程魏丁吕卢任姚沈钟姜崔谭范陆汪廖石金韦贾夏付方白邹熊孟秦邱江尹薛闫段雷侯龙黎史陶贺毛郝顾龚邵万覃严武钱戴莫孔向常不少于1500年的可靠历史，生产json文件，并根据重要历史节点设计关卡，关卡不少于5个，不设上限。先不要推送。」）
+- 优先级：P1
+- 描述：新增七十九份编纂稿（名录：徐 `xu`、孙 `sun`、胡 `hu`、郭 `guo`、何 `he`、罗 `luo`、高 `gao`、梁 `liang`、谢 `xie`、宋 `song`、唐 `tang`、许 `xu2`、邓 `deng`、彭 `peng`、曾 `zeng`、肖 `xiao`、田 `tian`、董 `dong`、潘 `pan`、袁 `yuan`、蔡 `cai`、余 `yu`、蒋 `jiang`、叶 `ye`、于 `yu2`、杜 `du`、苏 `su`、程 `cheng`、丁 `ding`、吕 `lv`、卢 `lu`、任 `ren`、姚 `yao`、沈 `shen`、钟 `zhong`、姜 `jiang2`、崔 `cui`、谭 `tan`、范 `fan`、陆 `lu2`、汪 `wang2`、廖 `liao`、石 `shi`、金 `jin`、韦 `wei3`、贾 `jia`、夏 `xia`、付 `fu`、方 `fang`、白 `bai`、邹 `zou`、熊 `xiong`、孟 `meng`、秦 `qin`、邱 `qiu`、江 `jiang3`、尹 `yin`、薛 `xue`、闫 `yan2`、段 `duan`、雷 `lei`、龙 `long`、黎 `li2`、史 `shi2`、陶 `tao`、贺 `he2`、毛 `mao`、郝 `hao`、顾 `gu`、龚 `gong`、万 `wan`、覃 `qin2`、严 `yan3`、钱 `qian`、戴 `dai`、莫 `mo`、孔 `kong`、向 `xiang`、常 `chang`），均五幕、每幕三条路线，共 1185 条路线；跨度均逾一千五百年，每幕书证 ≥2 条并逐条附卷次（`《书名》卷次` 体例），逐幕写「史实边界」声明正史／谱载·待考／文献口径之别。其中 龙／黎／郝／龚／万／覃／严／莫 八姓唐宋以后材料稀薄，书证分级取「谱载·待考」，正文与边界句均显标。
+- 生成方式：为免七十九份手写稿体例漂移，改以生成器 `.workbuddy/gen/gen.mjs` + 四份紧凑数据表（`a/b/c/d.mjs`）批量展开 `tools/packs/<id>.mjs`，模板内置：幕次季数 `CD=[4,3,3,4,3]`、合法任务模板 `tpl`（按时期取自各期 `tasks.json`）、合法人物图集 `figs`（按时期轮转三套，含上古 `shanggu_*` 图集）、五套季事与三条路线键序（`tian/shang/guan/pu/wu` 组合，与五档门禁对齐）。`period` 不写入稿子，由 `buildPack` 依 `periodForYear()` 推导。
+- 工程侧：`build_packs.mjs` 的 `IDS` 扩至一百一十四姓（1701 条路线）；`src/map.js` 的 `PLACE_COORDS` 补 182 处地名（共 304 处，地名解析 0 缺失）；`src/ui.js` 的 `SURNAMES` 增七十九姓（皆 open）、文案「三十五姓」→「一百一十四姓」、页脚姓氏全列改为「共一百一十四姓谱牒俱备」；`styles/theme.css` 的 `.surname-grid` 加 `max-height: 430px` 与细滚动条（一百一十四卡在 1280×720 下滚动检阅）；`tests/ui.test.mjs` 姓数 35→114（四处）与开放姓序断言扩至一百一十四项。
+- 验收标准：
+  - AC-1：`node tools/build_packs.mjs` 输出 `诸姓参数包共 1701 条路线 id，全部合法且不重复`，七十九包各 5 幕 / 15 条路线。
+  - AC-2：`check_sources.py --pack` 七十九包各 5 幕全过；`check_compliance.py` 121 组全过；`check_characters.py` 0 错 0 警。
+  - AC-3：`balance.mjs --pack` 七十九包各 15/15 可达，各幕失败率落在 [2%, 30%]；`node --test` 53/53。
+  - AC-4：真机 1280×720 择姓页可滚动检阅 114 张姓卡，新姓展卷后幕注、迁徙线、地名标注均正常。
+
 ### R-039 朱姓「沛国七幕」参数包：幕次可多于五幕（CR-034）
 
 - 来源：用户原话「你去网上查找 朱姓不少于1000年的可靠历史，生成zhu.json，并根据重要历史节点设计关卡，关卡不少于5个，不设上限」（2026-12-27）。
@@ -538,6 +551,7 @@
 | CR-035 | 2026-12-27 | 吴／武／伍／邬／毋五姓五幕落地：新增 `tools/packs/wu2/wu31/wu32/wu1/wu4.mjs`（各五幕三路，合计 75 条路线）→ 同名 JSON；`build_packs.mjs` `IDS` 加五项（十四姓、201 路线）；`map.js` `PLACE_COORDS` 补十九处地名；`ui.js` `SURNAMES` 加五姓、择姓页与页脚改「十四姓」；`tests/ui.test.mjs` 姓数 9→14 | R-040, R-022, R-019, M-01, M-05, M-06, §10.4 | 是 |
 | CR-036 | 2026-12-27 | 二十一姓五幕参数包落地（不推送）：新增 `tools/packs/{sa,yan,shao,chai,cao,zhao,ma,hou,niu,mou,mu,ximen,zhuge,ouyang,feng,wei,wei2,han,yang,liu2,ai}.mjs`（各五幕三路，合计 315 条路线）→ 同名 JSON；`build_packs.mjs` `IDS` 扩至三十五姓（516 路线）；`map.js` `PLACE_COORDS` 补二十二处地名（共 122 处）；`ui.js` `SURNAMES` 加二十一姓、文案「十四姓」→「三十五姓」；`tests/ui.test.mjs` 姓数 14→35 | R-041, R-022, R-019, M-01, M-05, M-06, §10.4 | 是 |
 
+| CR-037 | 2026-12-27 | 七十九姓五幕参数包落地（不推送）：以生成器 `.workbuddy/gen/gen.mjs` + `a/b/c/d.mjs` 数据表批量生成 `tools/packs/<79 id>.mjs`（各五幕三路，合计 1185 条路线）→ `data/surnames/*.json`；`build_packs.mjs` `IDS` 扩至一百一十四姓（1701 路线）；`map.js` `PLACE_COORDS` 补 182 处（共 304 处）；`ui.js` `SURNAMES` 加七十九姓、文案「三十五姓」→「一百一十四姓」、页脚改「共一百一十四姓谱牒俱备」；`theme.css` `.surname-grid` 限高 430px 滚动；`tests/ui.test.mjs` 姓数 35→114 | R-042, R-022, R-019, M-01, M-05, M-06, §10.4 | 是 |
 ## 3. 工具链证据与技术栈决策
 
 ### 3.1 本机工具链证据表
@@ -1532,3 +1546,4 @@ D:\wbSpace\寻姓：九州迁徙录/
 - 核验：`check_sources.py` 八姓 40 幕全部通过；林姓 `balance.mjs --samples 200000` 15/15 路线可达、各幕条件失败率分别为 8.33%／12.45%／2.76%／14.59%／38.43%（到达中口径），占全样本门禁口径 8.33%／11.41%／2.22%／11.38%／25.62% ∈ [2%, 30%] PASS；`check_compliance.py` 15 组通过；单测新增 R-023 林姓跨度断言后 **50/50 PASS**；无头 Edge CDP 原有端到端 **103/103 PASS**，另实测真实点击择姓页林姓卡片后年表显示「东晋—明 325—1564」五个新幕、展卷后幕一为 325 年魏晋舆图。截图 `.workbuddy/shots/13-lin-home-timeline.png` 已复核。结论：**0 BLOCK，R-030 验收通过**。
 | D-LOG-32 | 2026-12-27 | 五姓落地（不推送）：按 lin.mjs 体例撰写 `wu2`（延陵五幕）、`wu31`（文水五幕）、`wu32`（椒邑五幕）、`wu1`（邬邑五幕）、`wu4`（河东五幕），每幕 3 路线、2–3 条书证与同数出处，并逐幕写「史实边界」（毋昭裔刻《九经》与蜀石经之关系明标存疑，毋丘氏省文为毋氏标谱载·待考）；`build_packs.mjs` `IDS` 扩至十四姓（201 路线）；`map.js` 补十九处地名；`ui.js` 五姓入 `SURNAMES`、文案「十四姓」；`tests/ui.test.mjs` 姓数 9→14。结果：`node --test` 53/53、`check_sources --pack` 五包各 5 幕全过、`check_compliance` 21 组全过、`check_characters` 0 错 0 警、`balance --pack` 五包各 15/15 可达 |
 | D-LOG-33 | 2026-12-27 | 二十一姓落地（不推送）：按 wu2.mjs 体例撰写 `sa`「撒马儿罕五幕」、`yan`「琅琊五幕」、`shao`「召公五幕」、`chai`「平阳五幕」、`cao`「沛国五幕」、`zhao`「天水五幕」、`ma`「扶风五幕」、`hou`「上谷五幕」、`niu`「陇西五幕」、`mou`「荥阳五幕」、`mu`「河南五幕」、`ximen`「邺郡五幕」、`zhuge`「琅琊五幕」、`ouyang`「渤海五幕」、`feng`「始平五幕」、`wei`「巨鹿五幕」、`wei2`「河东五幕」、`han`「颍川五幕」、`yang`「弘农五幕」、`liu2`「河东五幕」、`ai`「天水五幕」，各 5 幕 3 路、书证 ≥2 且附卷次，并逐幕写「史实边界」（西门、牟、侯、艾等唐宋以后材料稀薄者末几幕明标谱载·待考）；`build_packs.mjs` `IDS` 扩至三十五姓（516 路线）；`map.js` 补二十二处地名；`ui.js` 二十一姓入 `SURNAMES`、文案「三十五姓」；`tests/ui.test.mjs` 姓数 14→35。踩坑与修法：幕三取 4 季会使失败率跌破 2% 门禁（yang、wei2 收为 3 季）；`qinhan_official`／`qinhan_child_student`／`ming_village_elder`／`songyuan_poet` 非合法 figs，已改为 `qinhan_officer`／`qinhan_child_han`／`ming_clan_head`／`songyuan_storyteller_song`；边界句须显式含「谱载」或「文献口径」。结果：`node --test` 53/53、`check_sources --pack` 二十一包各 5 幕全过、`check_compliance` 42 组全过、`check_characters` 0 错 0 警、`balance --pack` 二十一包各 15/15 可达 |
+| D-LOG-34 | 2026-12-27 | 七十九姓落地（不推送）：`ids.json` 列七十九 id，`.workbuddy/gen/{a,b,c,d}.mjs` 存紧凑史事表（id／姓／拼音／郡望／时代／五幕年份·地名·幕名·史事／受姓书证原文与出处／书证分级），生成器按时期轮转合法 `tpl` 与 `figs`、按幕次套五套季事与三套路线键序，输出标准编纂稿后统一 `build_packs` 编译。踩坑与修法：① `qinhan_merchant_silk` 非合法人物 id，正确为 `qinhan_silk_merchant`（19 包幕二报错）；② `FIG.shanggu` 误用商周图集 id，改取 `shanggu_chief/shaman/rice_farmer/boy` 等原生图集（龙、夏、薛 幕一报错）；③ 七十九包地名初报 182 处未解析，整块补入 `PLACE_COORDS` 后 0 缺失；④ 一百一十四卡在 720 高下溢出，`.surname-grid` 限高滚动。结果：`node --test` 53/53、`check_sources --pack` 七十九包全过、`check_compliance` 121 组全过、`check_characters` 0 错 0 警 |

@@ -11,7 +11,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const outDir = path.join(root, "data/surnames");
 const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng", "zhu", "wu2", "wu31", "wu32", "wu1", "wu4",
-  "sa", "yan", "shao", "chai", "cao", "zhao", "ma", "hou", "niu", "mou", "mu", "ximen", "zhuge", "ouyang", "feng", "wei", "wei2", "han", "yang", "liu2", "ai"];
+  "sa", "yan", "shao", "chai", "cao", "zhao", "ma", "hou", "niu", "mou", "mu", "ximen", "zhuge", "ouyang", "feng", "wei", "wei2", "han", "yang", "liu2", "ai",
+  "xu", "sun", "hu", "guo", "he", "luo", "gao", "liang", "xie", "song", "tang", "xu2", "deng", "peng", "zeng", "xiao", "tian", "dong", "pan", "yuan",
+  "cai", "yu", "jiang", "ye", "yu2", "du", "su", "cheng", "ding", "lv", "lu", "ren", "yao", "shen", "zhong", "jiang2", "cui", "tan", "fan", "lu2",
+  "wang2", "liao", "shi", "jin", "wei3", "jia", "xia", "fu", "fang", "bai", "zou", "xiong", "meng", "qin", "qiu", "jiang3", "yin", "xue", "yan2", "duan",
+  "lei", "long", "li2", "shi2", "tao", "he2", "mao", "hao", "gu", "gong", "wan", "qin2", "yan3", "qian", "dai", "mo", "kong", "xiang", "chang"];
 
 export const ACTIONS = [
   { key: "t", name: "屯田", short: "田", field: "field", glyph: "禾", desc: "开垦田畴、修圩筑岸、积贮仓廪" },

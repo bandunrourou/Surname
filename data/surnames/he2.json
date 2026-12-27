@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "he2",
+    "version": "1.0.0",
+    "surname": "贺",
+    "reading": "Hè",
+    "era": "周—明",
+    "place": "会稽",
+    "default_surname": "he2",
+    "title": "会稽五幕",
+    "subtitle": "寻姓：九州迁徙录 · 贺姓篇",
+    "anchorRange": [
+      -545,
+      1643
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "he2_route",
+      "origin": "会稽",
+      "places": [
+        "临淄",
+        "会稽",
+        "山阴",
+        "苏州",
+        "武昌"
+      ],
+      "stay": [
+        "he2_a1_tian",
+        "he2_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "会稽遗绪 · 武昌殉城",
+    "text": "五幕已终。自庆封奔吴、避讳改贺、镜湖归老、东山寓声，至武昌殉城，贺氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "he2_act1",
+      "title": "幕一 · 庆封奔吴",
+      "era": "周灵王二十七年",
+      "year": -545,
+      "yearLabel": "周灵王二十七年（约前545）",
+      "event": "齐庆封奔吴，聚族居于吴，为庆氏，后改贺氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "临淄",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：齐庆封奔吴，聚族居于吴，为庆氏，后改贺氏，临淄之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "he2_a1_tian",
+          "name": "守田临淄",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留临淄，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「贺氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "he2_a1_shang",
+          "name": "置邸临淄",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "临淄当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "he2_a1_guan",
+          "name": "役官临淄",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入临淄之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「齐庆封奔吴，聚族居于吴，为庆氏，后改贺氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十中《文苑传》载：「贺知章，会稽永兴人」齐庆封奔吴，聚族居于吴，为庆氏，后改贺氏。临淄当周灵王二十七年为贺氏一支所居，后世家望称「会稽」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「贺知章，会稽永兴人」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十中《文苑传》"
+          },
+          {
+            "text": "「贺氏，姜姓，齐庆封之后，庆氏避汉讳改为贺，望出会稽、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《贺氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十中《文苑传》",
+            "source_type": "正史",
+            "summary": "记贺知章晚岁归镜湖、为道士之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《贺氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "贺氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：齐庆封奔吴，聚族居于吴，为庆氏，后改贺氏，其源流背景见《旧唐书》卷一百九十中《文苑传》（正史）；周灵王二十七年之世贺氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "he2_act2",
+      "title": "幕二 · 避讳改贺",
+      "era": "汉安帝建光元年",
+      "year": 121,
+      "yearLabel": "汉安帝建光元年（121）",
+      "event": "庆氏避汉安帝父讳，改称贺氏，会稽贺氏始此",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "会稽",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：会稽旧籍既更，贺氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "he2_a2_pu",
+          "name": "藏书会稽",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主会稽之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "he2_a2_tian",
+          "name": "守田会稽",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守会稽之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "he2_a2_guan",
+          "name": "役官会稽",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于会稽，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「庆氏避汉安帝父讳，改称贺氏，会稽贺氏始此」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十中《文苑传》载：「贺知章，会稽永兴人」庆氏避汉安帝父讳，改称贺氏，会稽贺氏始此。会稽当汉安帝建光元年为贺氏一支所居，后世家望称「会稽」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「贺知章，会稽永兴人」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十中《文苑传》"
+          },
+          {
+            "text": "「贺氏，姜姓，齐庆封之后，庆氏避汉讳改为贺，望出会稽、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《贺氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十中《文苑传》",
+            "source_type": "正史",
+            "summary": "记贺知章晚岁归镜湖、为道士之事。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《贺氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "贺氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：庆氏避汉安帝父讳，改称贺氏，会稽贺氏始此，其源流背景见《旧唐书》卷一百九十中《文苑传》（正史）；汉安帝建光元年之世贺氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "he2_act3",
+      "title": "幕三 · 镜湖归老",
+      "era": "唐玄宗天宝三载",
+      "year": 744,
+      "yearLabel": "唐玄宗天宝三载（744）",
+      "event": "贺知章请为道士，归镜湖，玄宗赋诗送之",
+      "cd": 3,
+      "period": "suitang",
+      "place": "山阴",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：贺知章请为道士，归镜湖，玄宗赋诗送之，山阴人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "he2_a3_guan",
+          "name": "役官山阴",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为山阴之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "he2_a3_wu",
+          "name": "从军山阴",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍山阴，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "he2_a3_shang",
+          "name": "置邸山阴",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以山阴为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「贺知章请为道士，归镜湖，玄宗赋诗送之」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十中《文苑传》载：「贺知章，会稽永兴人」贺知章请为道士，归镜湖，玄宗赋诗送之。山阴当唐玄宗天宝三载为贺氏一支所居，后世家望称「会稽」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「贺知章，会稽永兴人」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十中《文苑传》"
+          },
+          {
+            "text": "「贺氏，姜姓，齐庆封之后，庆氏避汉讳改为贺，望出会稽、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《贺氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十中《文苑传》",
+            "source_type": "正史",
+            "summary": "记贺知章晚岁归镜湖、为道士之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《贺氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "贺氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：贺知章请为道士，归镜湖，玄宗赋诗送之，其源流背景见《旧唐书》卷一百九十中《文苑传》（正史）；唐玄宗天宝三载之世贺氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "he2_act4",
+      "title": "幕四 · 东山寓声",
+      "era": "宋哲宗元祐五年",
+      "year": 1090,
+      "yearLabel": "宋哲宗元祐五年（1090）",
+      "event": "贺铸以词名，著《东山寓声乐府》，时称贺梅子",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "苏州",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：贺铸以词名，著《东山寓声乐府》，时称贺梅子，苏州城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "he2_a4_guan",
+          "name": "役官苏州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入苏州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "he2_a4_tian",
+          "name": "守田苏州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留苏州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「贺氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "he2_a4_pu",
+          "name": "藏书苏州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于苏州筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「贺铸以词名，著《东山寓声乐府》，时称贺梅子」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十中《文苑传》载：「贺知章，会稽永兴人」贺铸以词名，著《东山寓声乐府》，时称贺梅子。苏州当宋哲宗元祐五年为贺氏一支所居，后世家望称「会稽」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「贺知章，会稽永兴人」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十中《文苑传》"
+          },
+          {
+            "text": "「贺氏，姜姓，齐庆封之后，庆氏避汉讳改为贺，望出会稽、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《贺氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十中《文苑传》",
+            "source_type": "正史",
+            "summary": "记贺知章晚岁归镜湖、为道士之事。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《贺氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "贺氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：贺铸以词名，著《东山寓声乐府》，时称贺梅子，其源流背景见《旧唐书》卷一百九十中《文苑传》（正史）；宋哲宗元祐五年之世贺氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "he2_act5",
+      "title": "幕五 · 武昌殉城",
+      "era": "明思宗崇祯十六年",
+      "year": 1643,
+      "yearLabel": "明思宗崇祯十六年（1643）",
+      "event": "贺逢圣为礼部尚书，武昌城破，投水死",
+      "cd": 3,
+      "period": "ming",
+      "place": "武昌",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：武昌市廛渐复，贺氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "he2_a5_shang",
+          "name": "置邸武昌",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于武昌，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "he2_a5_tian",
+          "name": "守田武昌",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守武昌之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "he2_a5_pu",
+          "name": "藏书武昌",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主武昌之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「贺逢圣为礼部尚书，武昌城破，投水死」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十中《文苑传》载：「贺知章，会稽永兴人」贺逢圣为礼部尚书，武昌城破，投水死。武昌当明思宗崇祯十六年为贺氏一支所居，后世家望称「会稽」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「贺知章，会稽永兴人」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十中《文苑传》"
+          },
+          {
+            "text": "「贺氏，姜姓，齐庆封之后，庆氏避汉讳改为贺，望出会稽、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《贺氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十中《文苑传》",
+            "source_type": "正史",
+            "summary": "记贺知章晚岁归镜湖、为道士之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《贺氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "贺氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：贺逢圣为礼部尚书，武昌城破，投水死，其源流背景见《旧唐书》卷一百九十中《文苑传》（正史）；明思宗崇祯十六年之世贺氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "cheng",
+    "version": "1.0.0",
+    "surname": "程",
+    "reading": "Chéng",
+    "era": "周—明",
+    "place": "广平",
+    "default_surname": "cheng",
+    "title": "广平五幕",
+    "subtitle": "寻姓：九州迁徙录 · 程姓篇",
+    "anchorRange": [
+      -820,
+      1601
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "cheng_route",
+      "origin": "广平",
+      "places": [
+        "咸阳",
+        "鄄城",
+        "洛阳",
+        "鄞县",
+        "歙县"
+      ],
+      "stay": [
+        "cheng_a1_tian",
+        "cheng_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "广平遗绪 · 墨苑刊行",
+    "text": "五幕已终。自程伯休父、东阿守城、二程理学、读书日程，至墨苑刊行，程氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "cheng_act1",
+      "title": "幕一 · 程伯休父",
+      "era": "周宣王时",
+      "year": -820,
+      "yearLabel": "周宣王时（约前820）",
+      "event": "周宣王时程伯休父为司马，子孙以邑为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "咸阳",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：周宣王时程伯休父为司马，子孙以邑为氏，咸阳之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "cheng_a1_tian",
+          "name": "守田咸阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留咸阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「程氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "cheng_a1_shang",
+          "name": "置邸咸阳",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "咸阳当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "cheng_a1_guan",
+          "name": "役官咸阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入咸阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「周宣王时程伯休父为司马，子孙以邑为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：「程颢字伯淳，世居中山，后从开封徙河南」周宣王时程伯休父为司马，子孙以邑为氏。咸阳当周宣王时为程氏一支所居，后世家望称「广平」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「程颢字伯淳，世居中山，后从开封徙河南」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "「程氏，风姓，颛顼之后，程伯休父为周司马，以邑为氏，望出广平、安定。」",
+            "source_type": "谱载·待考",
+            "citation": "《程氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传》",
+            "source_type": "正史",
+            "summary": "记二程世系、洛学与天理之说。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《程氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "程氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：周宣王时程伯休父为司马，子孙以邑为氏，其源流背景见《宋史》卷四百二十七《道学传》（正史）；周宣王时之世程氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cheng_act2",
+      "title": "幕二 · 东阿守城",
+      "era": "汉献帝建安五年",
+      "year": 200,
+      "yearLabel": "汉献帝建安五年（200）",
+      "event": "程昱守鄄城、东阿，拒吕布，为曹操谋主",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "鄄城",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：鄄城旧籍既更，程氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "cheng_a2_pu",
+          "name": "藏书鄄城",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主鄄城之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "cheng_a2_tian",
+          "name": "守田鄄城",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守鄄城之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "cheng_a2_guan",
+          "name": "役官鄄城",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于鄄城，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「程昱守鄄城、东阿，拒吕布，为曹操谋主」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：「程颢字伯淳，世居中山，后从开封徙河南」程昱守鄄城、东阿，拒吕布，为曹操谋主。鄄城当汉献帝建安五年为程氏一支所居，后世家望称「广平」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「程颢字伯淳，世居中山，后从开封徙河南」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "「程氏，风姓，颛顼之后，程伯休父为周司马，以邑为氏，望出广平、安定。」",
+            "source_type": "谱载·待考",
+            "citation": "《程氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传》",
+            "source_type": "正史",
+            "summary": "记二程世系、洛学与天理之说。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《程氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "程氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：程昱守鄄城、东阿，拒吕布，为曹操谋主，其源流背景见《宋史》卷四百二十七《道学传》（正史）；汉献帝建安五年之世程氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cheng_act3",
+      "title": "幕三 · 二程理学",
+      "era": "宋神宗元丰八年",
+      "year": 1085,
+      "yearLabel": "宋神宗元丰八年（1085）",
+      "event": "程颢、程颐讲学洛阳，倡天理之说，为洛学之宗",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "洛阳",
+      "template_id": "songyuan_outer_estates",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_monk_song",
+        "songyuan_village_woman_song"
+      ],
+      "season_events": [
+        "春：程颢、程颐讲学洛阳，倡天理之说，为洛学之宗，洛阳人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "cheng_a3_guan",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为洛阳之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "cheng_a3_wu",
+          "name": "从军洛阳",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍洛阳，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "cheng_a3_shang",
+          "name": "置邸洛阳",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以洛阳为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「程颢、程颐讲学洛阳，倡天理之说，为洛学之宗」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：「程颢字伯淳，世居中山，后从开封徙河南」程颢、程颐讲学洛阳，倡天理之说，为洛学之宗。洛阳当宋神宗元丰八年为程氏一支所居，后世家望称「广平」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「程颢字伯淳，世居中山，后从开封徙河南」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "「程氏，风姓，颛顼之后，程伯休父为周司马，以邑为氏，望出广平、安定。」",
+            "source_type": "谱载·待考",
+            "citation": "《程氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传》",
+            "source_type": "正史",
+            "summary": "记二程世系、洛学与天理之说。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《程氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "程氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：程颢、程颐讲学洛阳，倡天理之说，为洛学之宗，其源流背景见《宋史》卷四百二十七《道学传》（正史）；宋神宗元丰八年之世程氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cheng_act4",
+      "title": "幕四 · 读书日程",
+      "era": "元武宗至大三年",
+      "year": 1310,
+      "yearLabel": "元武宗至大三年（1310）",
+      "event": "程端礼作《读书分年日程》，为元明学塾之程法",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "鄞县",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：程端礼作《读书分年日程》，为元明学塾之程法，鄞县城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "cheng_a4_guan",
+          "name": "役官鄞县",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入鄞县之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "cheng_a4_tian",
+          "name": "守田鄞县",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留鄞县，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「程氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "cheng_a4_pu",
+          "name": "藏书鄞县",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于鄞县筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「程端礼作《读书分年日程》，为元明学塾之程法」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：「程颢字伯淳，世居中山，后从开封徙河南」程端礼作《读书分年日程》，为元明学塾之程法。鄞县当元武宗至大三年为程氏一支所居，后世家望称「广平」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「程颢字伯淳，世居中山，后从开封徙河南」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "「程氏，风姓，颛顼之后，程伯休父为周司马，以邑为氏，望出广平、安定。」",
+            "source_type": "谱载·待考",
+            "citation": "《程氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传》",
+            "source_type": "正史",
+            "summary": "记二程世系、洛学与天理之说。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《程氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "程氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：程端礼作《读书分年日程》，为元明学塾之程法，其源流背景见《宋史》卷四百二十七《道学传》（正史）；元武宗至大三年之世程氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cheng_act5",
+      "title": "幕五 · 墨苑刊行",
+      "era": "明神宗万历二十九年",
+      "year": 1601,
+      "yearLabel": "明神宗万历二十九年（1601）",
+      "event": "程大约刊《程氏墨苑》，为明代版画之冠",
+      "cd": 3,
+      "period": "ming",
+      "place": "歙县",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：歙县市廛渐复，程氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "cheng_a5_shang",
+          "name": "置邸歙县",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于歙县，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "cheng_a5_tian",
+          "name": "守田歙县",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守歙县之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "cheng_a5_pu",
+          "name": "藏书歙县",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主歙县之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「程大约刊《程氏墨苑》，为明代版画之冠」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：「程颢字伯淳，世居中山，后从开封徙河南」程大约刊《程氏墨苑》，为明代版画之冠。歙县当明神宗万历二十九年为程氏一支所居，后世家望称「广平」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「程颢字伯淳，世居中山，后从开封徙河南」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "「程氏，风姓，颛顼之后，程伯休父为周司马，以邑为氏，望出广平、安定。」",
+            "source_type": "谱载·待考",
+            "citation": "《程氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传》",
+            "source_type": "正史",
+            "summary": "记二程世系、洛学与天理之说。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《程氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "程氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：程大约刊《程氏墨苑》，为明代版画之冠，其源流背景见《宋史》卷四百二十七《道学传》（正史）；明神宗万历二十九年之世程氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

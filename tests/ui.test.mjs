@@ -413,9 +413,9 @@ test("T-014h 卷首三页各自独立：卷首开篇、攻略（特点/四步）
   assert.equal((p2.match(/data-feature="/g) || []).length, 0);
   assert.equal((p2.match(/data-step-item="1"/g) || []).length, 0);
   assert.ok(!/怎么玩/.test(p2));
-  assert.equal(SURNAMES.length, 35);
-  assert.equal(SURNAMES.filter((s) => s.status === "open").map((s) => s.id).join(","), "chen,wang,li,zhang,liu,huang,lin,zheng,zhu,wu2,wu31,wu32,wu1,wu4,sa,yan,shao,chai,cao,zhao,ma,hou,niu,mou,mu,ximen,zhuge,ouyang,feng,wei,wei2,han,yang,liu2,ai");
-  assert.equal((p2.match(/data-surname-pick="/g) || []).length, 35);
+  assert.equal(SURNAMES.length, 114);
+  assert.equal(SURNAMES.filter((s) => s.status === "open").map((s) => s.id).join(","), "chen,wang,li,zhang,liu,huang,lin,zheng,zhu,wu2,wu31,wu32,wu1,wu4,sa,yan,shao,chai,cao,zhao,ma,hou,niu,mou,mu,ximen,zhuge,ouyang,feng,wei,wei2,han,yang,liu2,ai,xu,sun,hu,guo,he,luo,gao,liang,xie,song,tang,xu2,deng,peng,zeng,xiao,tian,dong,pan,yuan,cai,yu,jiang,ye,yu2,du,su,cheng,ding,lv,lu,ren,yao,shen,zhong,jiang2,cui,tan,fan,lu2,wang2,liao,shi,jin,wei3,jia,xia,fu,fang,bai,zou,xiong,meng,qin,qiu,jiang3,yin,xue,yan2,duan,lei,long,li2,shi2,tao,he2,mao,hao,gu,gong,wan,qin2,yan3,qian,dai,mo,kong,xiang,chang");
+  assert.equal((p2.match(/data-surname-pick="/g) || []).length, 114);
   assert.match(p2, /data-surname-pick="chen"[^>]*aria-pressed="true"/);
   assert.equal((p2.match(/aria-pressed="true"/g) || []).length, 1);
   assert.equal((p2.match(/class="home-pager-btn"/g) || []).length, 3);
@@ -478,8 +478,8 @@ test("T-014i 卷首首页：有旧册时提供续谱与二次确认的另起一�
   assert.match(ended, /旧册已终 · 五幕通关/);
 });
 
-test("T-014j 择姓：三十五姓俱开放可展卷，未知姓氏回退陈姓", () => {
-  assert.equal(SURNAMES.length, 35);
+test("T-014j 择姓：一百一十四姓俱开放可展卷，未知姓氏回退陈姓", () => {
+  assert.equal(SURNAMES.length, 114);
   for (const s of SURNAMES) assert.equal(s.status, "open", `${s.surname}姓应为开放`);
   assert.equal(findSurname("chen").status, "open");
   assert.equal(findSurname("wang").status, "open");
@@ -504,7 +504,7 @@ test("T-014j 择姓：三十五姓俱开放可展卷，未知姓氏回退陈姓"
   assert.match(chen0, /data-home-action="enter"[^>]*>展卷入谱</);
   // 每张姓卡附带郡望堂号与迁徙脉络，数据均来自六色板主题（无内联色值）
   const cards = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2 });
-  assert.equal((cards.match(/class="surname-state">现可展卷</g) || []).length, 35, "三十五张姓卡皆标「现可展卷」");
+  assert.equal((cards.match(/class="surname-state">现可展卷</g) || []).length, 114, "一百一十四张姓卡皆标「现可展卷」");
   assert.ok(!/编纂中/.test(cards));
   for (const s of SURNAMES) {
     assert.ok(cards.includes(`${s.surname}姓`), `缺姓卡：${s.surname}`);

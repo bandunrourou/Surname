@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "id": "jiang",
+    "version": "1.0.0",
+    "surname": "蒋",
+    "reading": "Jiǎng",
+    "era": "周—清",
+    "place": "乐安",
+    "default_surname": "jiang",
+    "title": "乐安五幕",
+    "subtitle": "寻姓：九州迁徙录 · 蒋姓篇",
+    "anchorRange": [
+      -1046,
+      1770
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "jiang_route",
+      "origin": "乐安",
+      "places": [
+        "固始",
+        "成都",
+        "宜兴",
+        "铅山"
+      ],
+      "stay": [
+        "jiang_a1_tian",
+        "jiang_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "乐安遗绪 · 藏园九种",
+    "text": "五幕已终。自蒋伯受封、楚灭蒋国、蒋琬秉政、竹山词，至藏园九种，蒋氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "jiang_act1",
+      "title": "幕一 · 蒋伯受封",
+      "era": "周成王时",
+      "year": -1046,
+      "yearLabel": "周成王时（约前1046）",
+      "event": "周公第三子伯龄封于蒋，后以国为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "固始",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：周公第三子伯龄封于蒋，后以国为氏，固始之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "jiang_a1_tian",
+          "name": "守田固始",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留固始，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「蒋氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "jiang_a1_shang",
+          "name": "置邸固始",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "固始当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "jiang_a1_guan",
+          "name": "役官固始",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入固始之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「周公第三子伯龄封于蒋，后以国为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》载：「蒋琬字公琰，零陵湘乡人也」周公第三子伯龄封于蒋，后以国为氏。固始当周成王时为蒋氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「蒋琬字公琰，零陵湘乡人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "「蒋氏，姬姓，周公第三子伯龄封于蒋，后以国为氏，望出乐安。」",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬继诸葛亮秉政、蜀汉之治。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "蒋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：周公第三子伯龄封于蒋，后以国为氏，其源流背景见《三国志》卷四十四《蒋琬传》（正史）；周成王时之世蒋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jiang_act2",
+      "title": "幕二 · 楚灭蒋国",
+      "era": "周顷王二年",
+      "year": -617,
+      "yearLabel": "周顷王二年（约前617）",
+      "event": "楚庄王灭蒋，蒋伯之后以国为氏，望出乐安",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "固始",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：固始旧籍既更，蒋氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "jiang_a2_pu",
+          "name": "藏书固始",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主固始之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "jiang_a2_tian",
+          "name": "守田固始",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守固始之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "jiang_a2_guan",
+          "name": "役官固始",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于固始，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「楚庄王灭蒋，蒋伯之后以国为氏，望出乐安」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》载：「蒋琬字公琰，零陵湘乡人也」楚庄王灭蒋，蒋伯之后以国为氏，望出乐安。固始当周顷王二年为蒋氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「蒋琬字公琰，零陵湘乡人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "「蒋氏，姬姓，周公第三子伯龄封于蒋，后以国为氏，望出乐安。」",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬继诸葛亮秉政、蜀汉之治。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "蒋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：楚庄王灭蒋，蒋伯之后以国为氏，望出乐安，其源流背景见《三国志》卷四十四《蒋琬传》（正史）；周顷王二年之世蒋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jiang_act3",
+      "title": "幕三 · 蒋琬秉政",
+      "era": "蜀汉后主建兴十二年",
+      "year": 234,
+      "yearLabel": "蜀汉后主建兴十二年（234）",
+      "event": "蒋琬继诸葛亮秉政，蜀汉赖以安",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：蒋琬继诸葛亮秉政，蜀汉赖以安，成都人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "jiang_a3_guan",
+          "name": "役官成都",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为成都之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "jiang_a3_wu",
+          "name": "从军成都",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍成都，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "jiang_a3_shang",
+          "name": "置邸成都",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以成都为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「蒋琬继诸葛亮秉政，蜀汉赖以安」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》载：「蒋琬字公琰，零陵湘乡人也」蒋琬继诸葛亮秉政，蜀汉赖以安。成都当蜀汉后主建兴十二年为蒋氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「蒋琬字公琰，零陵湘乡人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "「蒋氏，姬姓，周公第三子伯龄封于蒋，后以国为氏，望出乐安。」",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬继诸葛亮秉政、蜀汉之治。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "蒋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：蒋琬继诸葛亮秉政，蜀汉赖以安，其源流背景见《三国志》卷四十四《蒋琬传》（正史）；蜀汉后主建兴十二年之世蒋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jiang_act4",
+      "title": "幕四 · 竹山词",
+      "era": "宋恭帝德祐二年",
+      "year": 1276,
+      "yearLabel": "宋恭帝德祐二年（1276）",
+      "event": "蒋捷遭宋亡之变，词多故国之思，世称竹山先生",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "宜兴",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：蒋捷遭宋亡之变，词多故国之思，世称竹山先生，宜兴城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "jiang_a4_guan",
+          "name": "役官宜兴",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入宜兴之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "jiang_a4_tian",
+          "name": "守田宜兴",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留宜兴，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「蒋氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "jiang_a4_pu",
+          "name": "藏书宜兴",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于宜兴筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「蒋捷遭宋亡之变，词多故国之思，世称竹山先生」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》载：「蒋琬字公琰，零陵湘乡人也」蒋捷遭宋亡之变，词多故国之思，世称竹山先生。宜兴当宋恭帝德祐二年为蒋氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「蒋琬字公琰，零陵湘乡人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "「蒋氏，姬姓，周公第三子伯龄封于蒋，后以国为氏，望出乐安。」",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬继诸葛亮秉政、蜀汉之治。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "蒋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：蒋捷遭宋亡之变，词多故国之思，世称竹山先生，其源流背景见《三国志》卷四十四《蒋琬传》（正史）；宋恭帝德祐二年之世蒋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jiang_act5",
+      "title": "幕五 · 藏园九种",
+      "era": "清高宗乾隆三十五年",
+      "year": 1770,
+      "yearLabel": "清高宗乾隆三十五年（1770）",
+      "event": "蒋士铨撰《藏园九种曲》，为清中叶戏曲大家",
+      "cd": 3,
+      "period": "ming",
+      "place": "铅山",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：铅山市廛渐复，蒋氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "jiang_a5_shang",
+          "name": "置邸铅山",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于铅山，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "jiang_a5_tian",
+          "name": "守田铅山",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守铅山之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "jiang_a5_pu",
+          "name": "藏书铅山",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主铅山之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「蒋士铨撰《藏园九种曲》，为清中叶戏曲大家」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》载：「蒋琬字公琰，零陵湘乡人也」蒋士铨撰《藏园九种曲》，为清中叶戏曲大家。铅山当清高宗乾隆三十五年为蒋氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「蒋琬字公琰，零陵湘乡人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "「蒋氏，姬姓，周公第三子伯龄封于蒋，后以国为氏，望出乐安。」",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬继诸葛亮秉政、蜀汉之治。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "蒋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：蒋士铨撰《藏园九种曲》，为清中叶戏曲大家，其源流背景见《三国志》卷四十四《蒋琬传》（正史）；清高宗乾隆三十五年之世蒋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

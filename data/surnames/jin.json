@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "jin",
+    "version": "1.0.0",
+    "surname": "金",
+    "reading": "Jīn",
+    "era": "上古—清",
+    "place": "彭城",
+    "default_surname": "jin",
+    "title": "彭城五幕",
+    "subtitle": "寻姓：九州迁徙录 · 金姓篇",
+    "anchorRange": [
+      -1100,
+      1750
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "jin_route",
+      "origin": "彭城",
+      "places": [
+        "曲阜",
+        "长安",
+        "兰溪",
+        "苏州",
+        "扬州"
+      ],
+      "stay": [
+        "jin_a1_tian",
+        "jin_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "彭城遗绪 · 扬州八怪",
+    "text": "五幕已终。自金天受氏、休屠归汉、仁山理学、才子评书，至扬州八怪，金氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "jin_act1",
+      "title": "幕一 · 金天受氏",
+      "era": "上古",
+      "year": -1100,
+      "yearLabel": "上古（约前1100）",
+      "event": "少昊号金天氏，后世以金为氏，谱牒以此为受姓之始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "曲阜",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：少昊号金天氏，后世以金为氏，谱牒以此为受姓之始，曲阜之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "jin_a1_tian",
+          "name": "守田曲阜",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留曲阜，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「金氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "jin_a1_shang",
+          "name": "置邸曲阜",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "曲阜当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "jin_a1_guan",
+          "name": "役官曲阜",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入曲阜之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「少昊号金天氏，后世以金为氏，谱牒以此为受姓之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六十八《金日磾传》载：「金日磾字翁叔，本匈奴休屠王太子也」少昊号金天氏，后世以金为氏，谱牒以此为受姓之始。曲阜当上古为金氏一支所居，后世家望称「彭城」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「金日磾字翁叔，本匈奴休屠王太子也」",
+            "source_type": "正史",
+            "citation": "《汉书》卷六十八《金日磾传》"
+          },
+          {
+            "text": "「金氏，金天氏之后；汉匈奴休屠王太子日磾赐姓金，望出彭城、京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《金氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六十八《金日磾传》",
+            "source_type": "正史",
+            "summary": "记金日磾归汉赐姓、卫护汉室之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《金氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "金氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：少昊号金天氏，后世以金为氏，谱牒以此为受姓之始，其源流背景见《汉书》卷六十八《金日磾传》（正史）；上古之世金氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jin_act2",
+      "title": "幕二 · 休屠归汉",
+      "era": "汉武帝元狩二年",
+      "year": -121,
+      "yearLabel": "汉武帝元狩二年（约前121）",
+      "event": "匈奴休屠王太子金日磾归汉，赐姓金，为汉室忠臣",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：长安旧籍既更，金氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "jin_a2_pu",
+          "name": "藏书长安",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主长安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "jin_a2_tian",
+          "name": "守田长安",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守长安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "jin_a2_guan",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于长安，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「匈奴休屠王太子金日磾归汉，赐姓金，为汉室忠臣」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六十八《金日磾传》载：「金日磾字翁叔，本匈奴休屠王太子也」匈奴休屠王太子金日磾归汉，赐姓金，为汉室忠臣。长安当汉武帝元狩二年为金氏一支所居，后世家望称「彭城」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「金日磾字翁叔，本匈奴休屠王太子也」",
+            "source_type": "正史",
+            "citation": "《汉书》卷六十八《金日磾传》"
+          },
+          {
+            "text": "「金氏，金天氏之后；汉匈奴休屠王太子日磾赐姓金，望出彭城、京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《金氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六十八《金日磾传》",
+            "source_type": "正史",
+            "summary": "记金日磾归汉赐姓、卫护汉室之事。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《金氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "金氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：匈奴休屠王太子金日磾归汉，赐姓金，为汉室忠臣，其源流背景见《汉书》卷六十八《金日磾传》（正史）；汉武帝元狩二年之世金氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jin_act3",
+      "title": "幕三 · 仁山理学",
+      "era": "元世祖至元十七年",
+      "year": 1280,
+      "yearLabel": "元世祖至元十七年（1280）",
+      "event": "金履祥讲学兰溪，为金华朱学之嫡传，著《通鉴前编》",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "兰溪",
+      "template_id": "songyuan_outer_estates",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_monk_song",
+        "songyuan_village_woman_song"
+      ],
+      "season_events": [
+        "春：金履祥讲学兰溪，为金华朱学之嫡传，著《通鉴前编》，兰溪人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "jin_a3_guan",
+          "name": "役官兰溪",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为兰溪之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "jin_a3_wu",
+          "name": "从军兰溪",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍兰溪，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "jin_a3_shang",
+          "name": "置邸兰溪",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以兰溪为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「金履祥讲学兰溪，为金华朱学之嫡传，著《通鉴前编》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六十八《金日磾传》载：「金日磾字翁叔，本匈奴休屠王太子也」金履祥讲学兰溪，为金华朱学之嫡传，著《通鉴前编》。兰溪当元世祖至元十七年为金氏一支所居，后世家望称「彭城」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「金日磾字翁叔，本匈奴休屠王太子也」",
+            "source_type": "正史",
+            "citation": "《汉书》卷六十八《金日磾传》"
+          },
+          {
+            "text": "「金氏，金天氏之后；汉匈奴休屠王太子日磾赐姓金，望出彭城、京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《金氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六十八《金日磾传》",
+            "source_type": "正史",
+            "summary": "记金日磾归汉赐姓、卫护汉室之事。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《金氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "金氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：金履祥讲学兰溪，为金华朱学之嫡传，著《通鉴前编》，其源流背景见《汉书》卷六十八《金日磾传》（正史）；元世祖至元十七年之世金氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jin_act4",
+      "title": "幕四 · 才子评书",
+      "era": "清世祖顺治十七年",
+      "year": 1660,
+      "yearLabel": "清世祖顺治十七年（1660）",
+      "event": "金圣叹批《水浒》《西厢》，以才子书评名世",
+      "cd": 4,
+      "period": "ming",
+      "place": "苏州",
+      "template_id": "ming_memory_archway",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：金圣叹批《水浒》《西厢》，以才子书评名世，苏州城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "jin_a4_guan",
+          "name": "役官苏州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入苏州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "jin_a4_tian",
+          "name": "守田苏州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留苏州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「金氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "jin_a4_pu",
+          "name": "藏书苏州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于苏州筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「金圣叹批《水浒》《西厢》，以才子书评名世」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六十八《金日磾传》载：「金日磾字翁叔，本匈奴休屠王太子也」金圣叹批《水浒》《西厢》，以才子书评名世。苏州当清世祖顺治十七年为金氏一支所居，后世家望称「彭城」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「金日磾字翁叔，本匈奴休屠王太子也」",
+            "source_type": "正史",
+            "citation": "《汉书》卷六十八《金日磾传》"
+          },
+          {
+            "text": "「金氏，金天氏之后；汉匈奴休屠王太子日磾赐姓金，望出彭城、京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《金氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六十八《金日磾传》",
+            "source_type": "正史",
+            "summary": "记金日磾归汉赐姓、卫护汉室之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《金氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "金氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：金圣叹批《水浒》《西厢》，以才子书评名世，其源流背景见《汉书》卷六十八《金日磾传》（正史）；清世祖顺治十七年之世金氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "jin_act5",
+      "title": "幕五 · 扬州八怪",
+      "era": "清高宗乾隆十五年",
+      "year": 1750,
+      "yearLabel": "清高宗乾隆十五年（1750）",
+      "event": "金农以漆书、墨梅名，为扬州八怪之首",
+      "cd": 3,
+      "period": "ming",
+      "place": "扬州",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：扬州市廛渐复，金氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "jin_a5_shang",
+          "name": "置邸扬州",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于扬州，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "jin_a5_tian",
+          "name": "守田扬州",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守扬州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "jin_a5_pu",
+          "name": "藏书扬州",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主扬州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「金农以漆书、墨梅名，为扬州八怪之首」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六十八《金日磾传》载：「金日磾字翁叔，本匈奴休屠王太子也」金农以漆书、墨梅名，为扬州八怪之首。扬州当清高宗乾隆十五年为金氏一支所居，后世家望称「彭城」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「金日磾字翁叔，本匈奴休屠王太子也」",
+            "source_type": "正史",
+            "citation": "《汉书》卷六十八《金日磾传》"
+          },
+          {
+            "text": "「金氏，金天氏之后；汉匈奴休屠王太子日磾赐姓金，望出彭城、京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《金氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六十八《金日磾传》",
+            "source_type": "正史",
+            "summary": "记金日磾归汉赐姓、卫护汉室之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《金氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "金氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：金农以漆书、墨梅名，为扬州八怪之首，其源流背景见《汉书》卷六十八《金日磾传》（正史）；清高宗乾隆十五年之世金氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

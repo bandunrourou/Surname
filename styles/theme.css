@@ -1798,7 +1798,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* 择姓 */
-.surname-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.surname-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-75) transparent;
+}
+.surname-grid::-webkit-scrollbar { width: 8px; }
+.surname-grid::-webkit-scrollbar-thumb { background: var(--gold-75); border-radius: 999px; }
 .surname-card {
   position: relative;
   display: flex;

@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "id": "meng",
+    "version": "1.0.0",
+    "surname": "孟",
+    "reading": "Mèng",
+    "era": "周—宋",
+    "place": "平昌",
+    "default_surname": "meng",
+    "title": "平昌五幕",
+    "subtitle": "寻姓：九州迁徙录 · 孟姓篇",
+    "anchorRange": [
+      -500,
+      1147
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "meng_route",
+      "origin": "平昌",
+      "places": [
+        "邹城",
+        "曲靖",
+        "溧阳",
+        "临安"
+      ],
+      "stay": [
+        "meng_a1_tian",
+        "meng_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "平昌遗绪 · 东京梦华",
+    "text": "五幕已终。自孟孙受氏、孟子设教、南中归服、游子之吟，至东京梦华，孟氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "meng_act1",
+      "title": "幕一 · 孟孙受氏",
+      "era": "周敬王时",
+      "year": -500,
+      "yearLabel": "周敬王时（约前500）",
+      "event": "鲁桓公之子庆父之后为孟孙氏，后去孙为孟氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "邹城",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：鲁桓公之子庆父之后为孟孙氏，后去孙为孟氏，邹城之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "meng_a1_tian",
+          "name": "守田邹城",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留邹城，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「孟氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "meng_a1_shang",
+          "name": "置邸邹城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "邹城当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "meng_a1_guan",
+          "name": "役官邹城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入邹城之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「鲁桓公之子庆父之后为孟孙氏，后去孙为孟氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十四《孟子荀卿列传》载：「孟轲，邹人也。受业子思之门人」鲁桓公之子庆父之后为孟孙氏，后去孙为孟氏。邹城当周敬王时为孟氏一支所居，后世家望称「平昌」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「孟轲，邹人也。受业子思之门人」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十四《孟子荀卿列传》"
+          },
+          {
+            "text": "「孟氏，姬姓，鲁桓公之子庆父之后为孟孙氏，后为孟氏，望出平昌、武威。」",
+            "source_type": "谱载·待考",
+            "citation": "《孟氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十四《孟子荀卿列传》",
+            "source_type": "正史",
+            "summary": "记孟轲受业子思之门、退而著书七篇。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《孟氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "孟氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：鲁桓公之子庆父之后为孟孙氏，后去孙为孟氏，其源流背景见《史记》卷七十四《孟子荀卿列传》（正史）；周敬王时之世孟氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "meng_act2",
+      "title": "幕二 · 孟子设教",
+      "era": "周显王时",
+      "year": -350,
+      "yearLabel": "周显王时（约前350）",
+      "event": "孟轲受业子思之门，游说诸侯不遇，退而著书七篇",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "邹城",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：邹城旧籍既更，孟氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "meng_a2_pu",
+          "name": "藏书邹城",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主邹城之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "meng_a2_tian",
+          "name": "守田邹城",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守邹城之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "meng_a2_guan",
+          "name": "役官邹城",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于邹城，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「孟轲受业子思之门，游说诸侯不遇，退而著书七篇」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十四《孟子荀卿列传》载：「孟轲，邹人也。受业子思之门人」孟轲受业子思之门，游说诸侯不遇，退而著书七篇。邹城当周显王时为孟氏一支所居，后世家望称「平昌」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「孟轲，邹人也。受业子思之门人」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十四《孟子荀卿列传》"
+          },
+          {
+            "text": "「孟氏，姬姓，鲁桓公之子庆父之后为孟孙氏，后为孟氏，望出平昌、武威。」",
+            "source_type": "谱载·待考",
+            "citation": "《孟氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十四《孟子荀卿列传》",
+            "source_type": "正史",
+            "summary": "记孟轲受业子思之门、退而著书七篇。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《孟氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "孟氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：孟轲受业子思之门，游说诸侯不遇，退而著书七篇，其源流背景见《史记》卷七十四《孟子荀卿列传》（正史）；周显王时之世孟氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "meng_act3",
+      "title": "幕三 · 南中归服",
+      "era": "蜀汉后主建兴三年",
+      "year": 225,
+      "yearLabel": "蜀汉后主建兴三年（225）",
+      "event": "诸葛亮南征，孟获七擒七纵而心服，南中遂定",
+      "cd": 3,
+      "period": "weijin",
+      "place": "曲靖",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：诸葛亮南征，孟获七擒七纵而心服，南中遂定，曲靖人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "meng_a3_guan",
+          "name": "役官曲靖",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为曲靖之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "meng_a3_wu",
+          "name": "从军曲靖",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍曲靖，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "meng_a3_shang",
+          "name": "置邸曲靖",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以曲靖为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「诸葛亮南征，孟获七擒七纵而心服，南中遂定」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十四《孟子荀卿列传》载：「孟轲，邹人也。受业子思之门人」诸葛亮南征，孟获七擒七纵而心服，南中遂定。曲靖当蜀汉后主建兴三年为孟氏一支所居，后世家望称「平昌」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「孟轲，邹人也。受业子思之门人」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十四《孟子荀卿列传》"
+          },
+          {
+            "text": "「孟氏，姬姓，鲁桓公之子庆父之后为孟孙氏，后为孟氏，望出平昌、武威。」",
+            "source_type": "谱载·待考",
+            "citation": "《孟氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十四《孟子荀卿列传》",
+            "source_type": "正史",
+            "summary": "记孟轲受业子思之门、退而著书七篇。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《孟氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "孟氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：诸葛亮南征，孟获七擒七纵而心服，南中遂定，其源流背景见《史记》卷七十四《孟子荀卿列传》（正史）；蜀汉后主建兴三年之世孟氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "meng_act4",
+      "title": "幕四 · 游子之吟",
+      "era": "唐德宗贞元十六年",
+      "year": 800,
+      "yearLabel": "唐德宗贞元十六年（800）",
+      "event": "孟郊为溧阳尉，作《游子吟》，世称诗囚",
+      "cd": 4,
+      "period": "suitang",
+      "place": "溧阳",
+      "template_id": "suitang_ward_gate",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_fei",
+        "suitang_farmer_tang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：孟郊为溧阳尉，作《游子吟》，世称诗囚，溧阳城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "meng_a4_guan",
+          "name": "役官溧阳",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入溧阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "meng_a4_tian",
+          "name": "守田溧阳",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留溧阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「孟氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "meng_a4_pu",
+          "name": "藏书溧阳",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于溧阳筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「孟郊为溧阳尉，作《游子吟》，世称诗囚」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十四《孟子荀卿列传》载：「孟轲，邹人也。受业子思之门人」孟郊为溧阳尉，作《游子吟》，世称诗囚。溧阳当唐德宗贞元十六年为孟氏一支所居，后世家望称「平昌」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「孟轲，邹人也。受业子思之门人」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十四《孟子荀卿列传》"
+          },
+          {
+            "text": "「孟氏，姬姓，鲁桓公之子庆父之后为孟孙氏，后为孟氏，望出平昌、武威。」",
+            "source_type": "谱载·待考",
+            "citation": "《孟氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十四《孟子荀卿列传》",
+            "source_type": "正史",
+            "summary": "记孟轲受业子思之门、退而著书七篇。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《孟氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "孟氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：孟郊为溧阳尉，作《游子吟》，世称诗囚，其源流背景见《史记》卷七十四《孟子荀卿列传》（正史）；唐德宗贞元十六年之世孟氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "meng_act5",
+      "title": "幕五 · 东京梦华",
+      "era": "宋高宗绍兴十七年",
+      "year": 1147,
+      "yearLabel": "宋高宗绍兴十七年（1147）",
+      "event": "孟元老追忆汴京旧事，著《东京梦华录》",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_sea_migration",
+      "figures": [
+        "songyuan_merchant_song",
+        "songyuan_lady_song",
+        "songyuan_boatman_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：临安市廛渐复，孟氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "meng_a5_shang",
+          "name": "置邸临安",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于临安，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "meng_a5_tian",
+          "name": "守田临安",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守临安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "meng_a5_pu",
+          "name": "藏书临安",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主临安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「孟元老追忆汴京旧事，著《东京梦华录》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十四《孟子荀卿列传》载：「孟轲，邹人也。受业子思之门人」孟元老追忆汴京旧事，著《东京梦华录》。临安当宋高宗绍兴十七年为孟氏一支所居，后世家望称「平昌」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「孟轲，邹人也。受业子思之门人」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十四《孟子荀卿列传》"
+          },
+          {
+            "text": "「孟氏，姬姓，鲁桓公之子庆父之后为孟孙氏，后为孟氏，望出平昌、武威。」",
+            "source_type": "谱载·待考",
+            "citation": "《孟氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十四《孟子荀卿列传》",
+            "source_type": "正史",
+            "summary": "记孟轲受业子思之门、退而著书七篇。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《孟氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "孟氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：孟元老追忆汴京旧事，著《东京梦华录》，其源流背景见《史记》卷七十四《孟子荀卿列传》（正史）；宋高宗绍兴十七年之世孟氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

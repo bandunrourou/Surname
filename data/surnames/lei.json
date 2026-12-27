@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "id": "lei",
+    "version": "1.0.0",
+    "surname": "雷",
+    "reading": "Léi",
+    "era": "上古—清",
+    "place": "冯翊",
+    "default_surname": "lei",
+    "title": "冯翊五幕",
+    "subtitle": "寻姓：九州迁徙录 · 雷姓篇",
+    "anchorRange": [
+      -1100,
+      1683
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "lei_route",
+      "origin": "冯翊",
+      "places": [
+        "宝鸡",
+        "庐山",
+        "商丘",
+        "北京"
+      ],
+      "stay": [
+        "lei_a1_tian",
+        "lei_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "冯翊遗绪 · 样式雷家",
+    "text": "五幕已终。自雷公受氏、庐山儒学、睢阳死守、工部营造，至样式雷家，雷氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "lei_act1",
+      "title": "幕一 · 雷公受氏",
+      "era": "黄帝时",
+      "year": -1100,
+      "yearLabel": "黄帝时（约前1100）",
+      "event": "黄帝臣雷公之后，以名为氏，为雷氏受姓之始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "宝鸡",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：黄帝臣雷公之后，以名为氏，为雷氏受姓之始，宝鸡之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "lei_a1_tian",
+          "name": "守田宝鸡",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留宝鸡，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「雷氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "lei_a1_shang",
+          "name": "置邸宝鸡",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "宝鸡当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "lei_a1_guan",
+          "name": "役官宝鸡",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入宝鸡之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「黄帝臣雷公之后，以名为氏，为雷氏受姓之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《新唐书》卷一百九十二《忠义传》载：「雷万春者，不详所从来，事巡为偏将」黄帝臣雷公之后，以名为氏，为雷氏受姓之始。宝鸡当黄帝时为雷氏一支所居，后世家望称「冯翊」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「雷万春者，不详所从来，事巡为偏将」",
+            "source_type": "正史",
+            "citation": "《新唐书》卷一百九十二《忠义传》"
+          },
+          {
+            "text": "「雷氏，姜姓，黄帝臣雷公之后，以名为氏，望出冯翊、豫章。」",
+            "source_type": "谱载·待考",
+            "citation": "《雷氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十二《忠义传》",
+            "source_type": "正史",
+            "summary": "记张巡、许远守睢阳与雷万春面中六矢之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《雷氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "雷氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：黄帝臣雷公之后，以名为氏，为雷氏受姓之始，其源流背景见《新唐书》卷一百九十二《忠义传》（正史）；黄帝时之世雷氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "lei_act2",
+      "title": "幕二 · 庐山儒学",
+      "era": "宋文帝元嘉十五年",
+      "year": 438,
+      "yearLabel": "宋文帝元嘉十五年（438）",
+      "event": "雷次宗开馆于庐山，与何尚之等分掌四学",
+      "cd": 3,
+      "period": "weijin",
+      "place": "庐山",
+      "template_id": "weijin_fortified_village",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_hermit",
+        "weijin_river_merchant",
+        "weijin_monk"
+      ],
+      "season_events": [
+        "春：庐山旧籍既更，雷氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "lei_a2_pu",
+          "name": "藏书庐山",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主庐山之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "lei_a2_tian",
+          "name": "守田庐山",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守庐山之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "lei_a2_guan",
+          "name": "役官庐山",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于庐山，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「雷次宗开馆于庐山，与何尚之等分掌四学」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《新唐书》卷一百九十二《忠义传》载：「雷万春者，不详所从来，事巡为偏将」雷次宗开馆于庐山，与何尚之等分掌四学。庐山当宋文帝元嘉十五年为雷氏一支所居，后世家望称「冯翊」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「雷万春者，不详所从来，事巡为偏将」",
+            "source_type": "正史",
+            "citation": "《新唐书》卷一百九十二《忠义传》"
+          },
+          {
+            "text": "「雷氏，姜姓，黄帝臣雷公之后，以名为氏，望出冯翊、豫章。」",
+            "source_type": "谱载·待考",
+            "citation": "《雷氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十二《忠义传》",
+            "source_type": "正史",
+            "summary": "记张巡、许远守睢阳与雷万春面中六矢之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《雷氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "雷氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：雷次宗开馆于庐山，与何尚之等分掌四学，其源流背景见《新唐书》卷一百九十二《忠义传》（正史）；宋文帝元嘉十五年之世雷氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "lei_act3",
+      "title": "幕三 · 睢阳死守",
+      "era": "唐肃宗至德二载",
+      "year": 757,
+      "yearLabel": "唐肃宗至德二载（757）",
+      "event": "雷万春守睢阳，面中六矢不动，城陷而死",
+      "cd": 3,
+      "period": "suitang",
+      "place": "商丘",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：雷万春守睢阳，面中六矢不动，城陷而死，商丘人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "lei_a3_guan",
+          "name": "役官商丘",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为商丘之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "lei_a3_wu",
+          "name": "从军商丘",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍商丘，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "lei_a3_shang",
+          "name": "置邸商丘",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以商丘为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「雷万春守睢阳，面中六矢不动，城陷而死」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《新唐书》卷一百九十二《忠义传》载：「雷万春者，不详所从来，事巡为偏将」雷万春守睢阳，面中六矢不动，城陷而死。商丘当唐肃宗至德二载为雷氏一支所居，后世家望称「冯翊」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「雷万春者，不详所从来，事巡为偏将」",
+            "source_type": "正史",
+            "citation": "《新唐书》卷一百九十二《忠义传》"
+          },
+          {
+            "text": "「雷氏，姜姓，黄帝臣雷公之后，以名为氏，望出冯翊、豫章。」",
+            "source_type": "谱载·待考",
+            "citation": "《雷氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十二《忠义传》",
+            "source_type": "正史",
+            "summary": "记张巡、许远守睢阳与雷万春面中六矢之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《雷氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "雷氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：雷万春守睢阳，面中六矢不动，城陷而死，其源流背景见《新唐书》卷一百九十二《忠义传》（正史）；唐肃宗至德二载之世雷氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "lei_act4",
+      "title": "幕四 · 工部营造",
+      "era": "明世宗嘉靖三十九年",
+      "year": 1560,
+      "yearLabel": "明世宗嘉靖三十九年（1560）",
+      "event": "雷礼为工部尚书，督修三殿，精于营造法式",
+      "cd": 4,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_memory_archway",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：雷礼为工部尚书，督修三殿，精于营造法式，北京城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "lei_a4_guan",
+          "name": "役官北京",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入北京之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "lei_a4_tian",
+          "name": "守田北京",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留北京，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「雷氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "lei_a4_pu",
+          "name": "藏书北京",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于北京筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「雷礼为工部尚书，督修三殿，精于营造法式」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《新唐书》卷一百九十二《忠义传》载：「雷万春者，不详所从来，事巡为偏将」雷礼为工部尚书，督修三殿，精于营造法式。北京当明世宗嘉靖三十九年为雷氏一支所居，后世家望称「冯翊」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「雷万春者，不详所从来，事巡为偏将」",
+            "source_type": "正史",
+            "citation": "《新唐书》卷一百九十二《忠义传》"
+          },
+          {
+            "text": "「雷氏，姜姓，黄帝臣雷公之后，以名为氏，望出冯翊、豫章。」",
+            "source_type": "谱载·待考",
+            "citation": "《雷氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十二《忠义传》",
+            "source_type": "正史",
+            "summary": "记张巡、许远守睢阳与雷万春面中六矢之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《雷氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "雷氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：雷礼为工部尚书，督修三殿，精于营造法式，其源流背景见《新唐书》卷一百九十二《忠义传》（正史）；明世宗嘉靖三十九年之世雷氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "lei_act5",
+      "title": "幕五 · 样式雷家",
+      "era": "清圣祖康熙二十二年",
+      "year": 1683,
+      "yearLabel": "清圣祖康熙二十二年（1683）",
+      "event": "雷发达以营造入内廷，样式雷世家自此始",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：北京市廛渐复，雷氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "lei_a5_shang",
+          "name": "置邸北京",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于北京，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "lei_a5_tian",
+          "name": "守田北京",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守北京之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "lei_a5_pu",
+          "name": "藏书北京",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主北京之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「雷发达以营造入内廷，样式雷世家自此始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《新唐书》卷一百九十二《忠义传》载：「雷万春者，不详所从来，事巡为偏将」雷发达以营造入内廷，样式雷世家自此始。北京当清圣祖康熙二十二年为雷氏一支所居，后世家望称「冯翊」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「雷万春者，不详所从来，事巡为偏将」",
+            "source_type": "正史",
+            "citation": "《新唐书》卷一百九十二《忠义传》"
+          },
+          {
+            "text": "「雷氏，姜姓，黄帝臣雷公之后，以名为氏，望出冯翊、豫章。」",
+            "source_type": "谱载·待考",
+            "citation": "《雷氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十二《忠义传》",
+            "source_type": "正史",
+            "summary": "记张巡、许远守睢阳与雷万春面中六矢之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《雷氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "雷氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：雷发达以营造入内廷，样式雷世家自此始，其源流背景见《新唐书》卷一百九十二《忠义传》（正史）；清圣祖康熙二十二年之世雷氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

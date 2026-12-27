@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "ye",
+    "version": "1.0.0",
+    "surname": "叶",
+    "reading": "Yè",
+    "era": "周—明",
+    "place": "南阳",
+    "default_surname": "ye",
+    "title": "南阳五幕",
+    "subtitle": "寻姓：九州迁徙录 · 叶姓篇",
+    "anchorRange": [
+      -524,
+      1610
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "ye_route",
+      "origin": "南阳",
+      "places": [
+        "叶县",
+        "处州",
+        "湖州",
+        "永嘉",
+        "北京"
+      ],
+      "stay": [
+        "ye_a1_tian",
+        "ye_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "南阳遗绪 · 内阁首辅",
+    "text": "五幕已终。自叶公受封、括苍望族、石林燕语、永嘉事功，至内阁首辅，叶氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "ye_act1",
+      "title": "幕一 · 叶公受封",
+      "era": "周景王二十一年",
+      "year": -524,
+      "yearLabel": "周景王二十一年（约前524）",
+      "event": "楚沈诸梁为叶县尹，号叶公，子孙以邑为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "叶县",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：楚沈诸梁为叶县尹，号叶公，子孙以邑为氏，叶县之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "ye_a1_tian",
+          "name": "守田叶县",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留叶县，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「叶氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "ye_a1_shang",
+          "name": "置邸叶县",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "叶县当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "ye_a1_guan",
+          "name": "役官叶县",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入叶县之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「楚沈诸梁为叶县尹，号叶公，子孙以邑为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十四《儒林传》载：「叶适字正则，温州永嘉人也」楚沈诸梁为叶县尹，号叶公，子孙以邑为氏。叶县当周景王二十一年为叶氏一支所居，后世家望称「南阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「叶适字正则，温州永嘉人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十四《儒林传》"
+          },
+          {
+            "text": "「叶氏，芈姓，楚沈诸梁之后，食采于叶，以邑为氏，望出南阳、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《叶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十四《儒林传》",
+            "source_type": "正史",
+            "summary": "记叶适倡事功之学、为永嘉学派之宗。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《叶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "叶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：楚沈诸梁为叶县尹，号叶公，子孙以邑为氏，其源流背景见《宋史》卷四百三十四《儒林传》（正史）；周景王二十一年之世叶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "ye_act2",
+      "title": "幕二 · 括苍望族",
+      "era": "唐武则天长安二年",
+      "year": 700,
+      "yearLabel": "唐武则天长安二年（700）",
+      "event": "叶氏一支徙居括苍，为处州望族，谱牒始立",
+      "cd": 3,
+      "period": "suitang",
+      "place": "处州",
+      "template_id": "suitang_canal_trade",
+      "figures": [
+        "suitang_poet_libai",
+        "suitang_maid_tang",
+        "suitang_sogdian_merchant",
+        "suitang_monk_xuanzang"
+      ],
+      "season_events": [
+        "春：处州旧籍既更，叶氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "ye_a2_pu",
+          "name": "藏书处州",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主处州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "ye_a2_tian",
+          "name": "守田处州",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守处州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "ye_a2_guan",
+          "name": "役官处州",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于处州，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「叶氏一支徙居括苍，为处州望族，谱牒始立」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十四《儒林传》载：「叶适字正则，温州永嘉人也」叶氏一支徙居括苍，为处州望族，谱牒始立。处州当唐武则天长安二年为叶氏一支所居，后世家望称「南阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「叶适字正则，温州永嘉人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十四《儒林传》"
+          },
+          {
+            "text": "「叶氏，芈姓，楚沈诸梁之后，食采于叶，以邑为氏，望出南阳、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《叶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十四《儒林传》",
+            "source_type": "正史",
+            "summary": "记叶适倡事功之学、为永嘉学派之宗。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《叶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "叶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：叶氏一支徙居括苍，为处州望族，谱牒始立，其源流背景见《宋史》卷四百三十四《儒林传》（正史）；唐武则天长安二年之世叶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "ye_act3",
+      "title": "幕三 · 石林燕语",
+      "era": "宋高宗绍兴十年",
+      "year": 1140,
+      "yearLabel": "宋高宗绍兴十年（1140）",
+      "event": "叶梦得退居湖州，著《石林燕语》，博洽为南渡之冠",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "湖州",
+      "template_id": "songyuan_outer_estates",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_monk_song",
+        "songyuan_village_woman_song"
+      ],
+      "season_events": [
+        "春：叶梦得退居湖州，著《石林燕语》，博洽为南渡之冠，湖州人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "ye_a3_guan",
+          "name": "役官湖州",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为湖州之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "ye_a3_wu",
+          "name": "从军湖州",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍湖州，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "ye_a3_shang",
+          "name": "置邸湖州",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以湖州为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「叶梦得退居湖州，著《石林燕语》，博洽为南渡之冠」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十四《儒林传》载：「叶适字正则，温州永嘉人也」叶梦得退居湖州，著《石林燕语》，博洽为南渡之冠。湖州当宋高宗绍兴十年为叶氏一支所居，后世家望称「南阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「叶适字正则，温州永嘉人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十四《儒林传》"
+          },
+          {
+            "text": "「叶氏，芈姓，楚沈诸梁之后，食采于叶，以邑为氏，望出南阳、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《叶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十四《儒林传》",
+            "source_type": "正史",
+            "summary": "记叶适倡事功之学、为永嘉学派之宗。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《叶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "叶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：叶梦得退居湖州，著《石林燕语》，博洽为南渡之冠，其源流背景见《宋史》卷四百三十四《儒林传》（正史）；宋高宗绍兴十年之世叶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "ye_act4",
+      "title": "幕四 · 永嘉事功",
+      "era": "宋宁宗庆元六年",
+      "year": 1200,
+      "yearLabel": "宋宁宗庆元六年（1200）",
+      "event": "叶适为永嘉学派集大成者，倡事功之学，反对空谈",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "永嘉",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：叶适为永嘉学派集大成者，倡事功之学，反对空谈，永嘉城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "ye_a4_guan",
+          "name": "役官永嘉",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入永嘉之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "ye_a4_tian",
+          "name": "守田永嘉",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留永嘉，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「叶氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "ye_a4_pu",
+          "name": "藏书永嘉",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于永嘉筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「叶适为永嘉学派集大成者，倡事功之学，反对空谈」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十四《儒林传》载：「叶适字正则，温州永嘉人也」叶适为永嘉学派集大成者，倡事功之学，反对空谈。永嘉当宋宁宗庆元六年为叶氏一支所居，后世家望称「南阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「叶适字正则，温州永嘉人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十四《儒林传》"
+          },
+          {
+            "text": "「叶氏，芈姓，楚沈诸梁之后，食采于叶，以邑为氏，望出南阳、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《叶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十四《儒林传》",
+            "source_type": "正史",
+            "summary": "记叶适倡事功之学、为永嘉学派之宗。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《叶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "叶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：叶适为永嘉学派集大成者，倡事功之学，反对空谈，其源流背景见《宋史》卷四百三十四《儒林传》（正史）；宋宁宗庆元六年之世叶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "ye_act5",
+      "title": "幕五 · 内阁首辅",
+      "era": "明神宗万历三十八年",
+      "year": 1610,
+      "yearLabel": "明神宗万历三十八年（1610）",
+      "event": "叶向高两入内阁，为万历末首辅，调护东林诸人",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：北京市廛渐复，叶氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "ye_a5_shang",
+          "name": "置邸北京",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于北京，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "ye_a5_tian",
+          "name": "守田北京",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守北京之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "ye_a5_pu",
+          "name": "藏书北京",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主北京之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「叶向高两入内阁，为万历末首辅，调护东林诸人」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十四《儒林传》载：「叶适字正则，温州永嘉人也」叶向高两入内阁，为万历末首辅，调护东林诸人。北京当明神宗万历三十八年为叶氏一支所居，后世家望称「南阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「叶适字正则，温州永嘉人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十四《儒林传》"
+          },
+          {
+            "text": "「叶氏，芈姓，楚沈诸梁之后，食采于叶，以邑为氏，望出南阳、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《叶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十四《儒林传》",
+            "source_type": "正史",
+            "summary": "记叶适倡事功之学、为永嘉学派之宗。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《叶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "叶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：叶向高两入内阁，为万历末首辅，调护东林诸人，其源流背景见《宋史》卷四百三十四《儒林传》（正史）；明神宗万历三十八年之世叶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

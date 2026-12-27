@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "id": "song",
+    "version": "1.0.0",
+    "surname": "宋",
+    "reading": "Sòng",
+    "era": "周—明",
+    "place": "京兆",
+    "default_surname": "song",
+    "title": "京兆五幕",
+    "subtitle": "寻姓：九州迁徙录 · 宋姓篇",
+    "anchorRange": [
+      -1046,
+      1637
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "song_route",
+      "origin": "京兆",
+      "places": [
+        "商丘",
+        "长安",
+        "建阳",
+        "奉新"
+      ],
+      "stay": [
+        "song_a1_tian",
+        "song_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "京兆遗绪 · 天工开物",
+    "text": "五幕已终。自微子封宋、齐灭宋国、开元贤相、洗冤集录，至天工开物，宋氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "song_act1",
+      "title": "幕一 · 微子封宋",
+      "era": "周成王时",
+      "year": -1046,
+      "yearLabel": "周成王时（约前1046）",
+      "event": "商纣庶兄微子启受封于宋，奉商祀，宋氏始此",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "商丘",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：商纣庶兄微子启受封于宋，奉商祀，宋氏始此，商丘之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "song_a1_tian",
+          "name": "守田商丘",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留商丘，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「宋氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "song_a1_shang",
+          "name": "置邸商丘",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "商丘当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "song_a1_guan",
+          "name": "役官商丘",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入商丘之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「商纣庶兄微子启受封于宋，奉商祀，宋氏始此」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：「微子开者，殷帝乙之首子而纣之庶兄也」商纣庶兄微子启受封于宋，奉商祀，宋氏始此。商丘当周成王时为宋氏一支所居，后世家望称「京兆」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「微子开者，殷帝乙之首子而纣之庶兄也」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "「宋氏，子姓，商纣庶兄微子启之后，封于宋，为齐所灭，子孙以国为氏，望出京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《宋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记微子封宋、宋国世系与齐灭宋。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《宋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：商纣庶兄微子启受封于宋，奉商祀，宋氏始此，其源流背景见《史记》卷三十八《宋微子世家》（正史）；周成王时之世宋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "song_act2",
+      "title": "幕二 · 齐灭宋国",
+      "era": "周赧王二十九年",
+      "year": -286,
+      "yearLabel": "周赧王二十九年（约前286）",
+      "event": "齐湣王灭宋，宋王偃死，子孙以国为氏",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "商丘",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：商丘旧籍既更，宋氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "song_a2_pu",
+          "name": "藏书商丘",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主商丘之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "song_a2_tian",
+          "name": "守田商丘",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守商丘之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "song_a2_guan",
+          "name": "役官商丘",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于商丘，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「齐湣王灭宋，宋王偃死，子孙以国为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：「微子开者，殷帝乙之首子而纣之庶兄也」齐湣王灭宋，宋王偃死，子孙以国为氏。商丘当周赧王二十九年为宋氏一支所居，后世家望称「京兆」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「微子开者，殷帝乙之首子而纣之庶兄也」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "「宋氏，子姓，商纣庶兄微子启之后，封于宋，为齐所灭，子孙以国为氏，望出京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《宋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记微子封宋、宋国世系与齐灭宋。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《宋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：齐湣王灭宋，宋王偃死，子孙以国为氏，其源流背景见《史记》卷三十八《宋微子世家》（正史）；周赧王二十九年之世宋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "song_act3",
+      "title": "幕三 · 开元贤相",
+      "era": "唐玄宗开元八年",
+      "year": 720,
+      "yearLabel": "唐玄宗开元八年（720）",
+      "event": "宋璟与姚崇并相，世称「姚宋」，守法持正",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：宋璟与姚崇并相，世称「姚宋」，守法持正，长安人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "song_a3_guan",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为长安之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "song_a3_wu",
+          "name": "从军长安",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍长安，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "song_a3_shang",
+          "name": "置邸长安",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以长安为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「宋璟与姚崇并相，世称「姚宋」，守法持正」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：「微子开者，殷帝乙之首子而纣之庶兄也」宋璟与姚崇并相，世称「姚宋」，守法持正。长安当唐玄宗开元八年为宋氏一支所居，后世家望称「京兆」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「微子开者，殷帝乙之首子而纣之庶兄也」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "「宋氏，子姓，商纣庶兄微子启之后，封于宋，为齐所灭，子孙以国为氏，望出京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《宋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记微子封宋、宋国世系与齐灭宋。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《宋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：宋璟与姚崇并相，世称「姚宋」，守法持正，其源流背景见《史记》卷三十八《宋微子世家》（正史）；唐玄宗开元八年之世宋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "song_act4",
+      "title": "幕四 · 洗冤集录",
+      "era": "宋理宗淳祐七年",
+      "year": 1247,
+      "yearLabel": "宋理宗淳祐七年（1247）",
+      "event": "宋慈撰《洗冤集录》，为世界最早之法医专书",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "建阳",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：宋慈撰《洗冤集录》，为世界最早之法医专书，建阳城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "song_a4_guan",
+          "name": "役官建阳",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入建阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "song_a4_tian",
+          "name": "守田建阳",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留建阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「宋氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "song_a4_pu",
+          "name": "藏书建阳",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于建阳筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「宋慈撰《洗冤集录》，为世界最早之法医专书」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：「微子开者，殷帝乙之首子而纣之庶兄也」宋慈撰《洗冤集录》，为世界最早之法医专书。建阳当宋理宗淳祐七年为宋氏一支所居，后世家望称「京兆」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「微子开者，殷帝乙之首子而纣之庶兄也」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "「宋氏，子姓，商纣庶兄微子启之后，封于宋，为齐所灭，子孙以国为氏，望出京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《宋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记微子封宋、宋国世系与齐灭宋。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《宋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：宋慈撰《洗冤集录》，为世界最早之法医专书，其源流背景见《史记》卷三十八《宋微子世家》（正史）；宋理宗淳祐七年之世宋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "song_act5",
+      "title": "幕五 · 天工开物",
+      "era": "明思宗崇祯十年",
+      "year": 1637,
+      "yearLabel": "明思宗崇祯十年（1637）",
+      "event": "宋应星刊《天工开物》，记百工技艺，为明代工艺之总汇",
+      "cd": 3,
+      "period": "ming",
+      "place": "奉新",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：奉新市廛渐复，宋氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "song_a5_shang",
+          "name": "置邸奉新",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于奉新，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "song_a5_tian",
+          "name": "守田奉新",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守奉新之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "song_a5_pu",
+          "name": "藏书奉新",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主奉新之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「宋应星刊《天工开物》，记百工技艺，为明代工艺之总汇」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：「微子开者，殷帝乙之首子而纣之庶兄也」宋应星刊《天工开物》，记百工技艺，为明代工艺之总汇。奉新当明思宗崇祯十年为宋氏一支所居，后世家望称「京兆」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「微子开者，殷帝乙之首子而纣之庶兄也」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "「宋氏，子姓，商纣庶兄微子启之后，封于宋，为齐所灭，子孙以国为氏，望出京兆。」",
+            "source_type": "谱载·待考",
+            "citation": "《宋氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记微子封宋、宋国世系与齐灭宋。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《宋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：宋应星刊《天工开物》，记百工技艺，为明代工艺之总汇，其源流背景见《史记》卷三十八《宋微子世家》（正史）；明思宗崇祯十年之世宋氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

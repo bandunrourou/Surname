@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "yu",
+    "version": "1.0.0",
+    "surname": "余",
+    "reading": "Yú",
+    "era": "周—明",
+    "place": "新安",
+    "default_surname": "yu",
+    "title": "新安五幕",
+    "subtitle": "寻姓：九州迁徙录 · 余姓篇",
+    "anchorRange": [
+      -650,
+      1600
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "yu_route",
+      "origin": "新安",
+      "places": [
+        "凤翔",
+        "歙州",
+        "韶州",
+        "兴化",
+        "建阳"
+      ],
+      "stay": [
+        "yu_a1_tian",
+        "yu_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "新安遗绪 · 建阳刻书",
+    "text": "五幕已终。自由余归秦、新安望族、曲江直臣、兴化守城，至建阳刻书，余氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "yu_act1",
+      "title": "幕一 · 由余归秦",
+      "era": "周惠王二十七年",
+      "year": -650,
+      "yearLabel": "周惠王二十七年（约前650）",
+      "event": "由余相秦穆公，霸西戎，子孙以余为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "凤翔",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：由余相秦穆公，霸西戎，子孙以余为氏，凤翔之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "yu_a1_tian",
+          "name": "守田凤翔",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留凤翔，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「余氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "yu_a1_shang",
+          "name": "置邸凤翔",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "凤翔当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "yu_a1_guan",
+          "name": "役官凤翔",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入凤翔之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「由余相秦穆公，霸西戎，子孙以余为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十《余靖传》载：「余靖字安道，韶州曲江人也」由余相秦穆公，霸西戎，子孙以余为氏。凤翔当周惠王二十七年为余氏一支所居，后世家望称「新安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「余靖字安道，韶州曲江人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十《余靖传》"
+          },
+          {
+            "text": "「余氏，姬姓，秦相由余之后，以名为氏，望出新安、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《余氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十《余靖传》",
+            "source_type": "正史",
+            "summary": "记余靖为庆历四谏之一、三使契丹。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《余氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "余氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：由余相秦穆公，霸西戎，子孙以余为氏，其源流背景见《宋史》卷三百二十《余靖传》（正史）；周惠王二十七年之世余氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "yu_act2",
+      "title": "幕二 · 新安望族",
+      "era": "唐武则天长安二年",
+      "year": 700,
+      "yearLabel": "唐武则天长安二年（700）",
+      "event": "余氏一支徙居新安，为歙州望族，谱牒始备",
+      "cd": 3,
+      "period": "suitang",
+      "place": "歙州",
+      "template_id": "suitang_canal_trade",
+      "figures": [
+        "suitang_poet_libai",
+        "suitang_maid_tang",
+        "suitang_sogdian_merchant",
+        "suitang_monk_xuanzang"
+      ],
+      "season_events": [
+        "春：歙州旧籍既更，余氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "yu_a2_pu",
+          "name": "藏书歙州",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主歙州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "yu_a2_tian",
+          "name": "守田歙州",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守歙州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "yu_a2_guan",
+          "name": "役官歙州",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于歙州，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「余氏一支徙居新安，为歙州望族，谱牒始备」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十《余靖传》载：「余靖字安道，韶州曲江人也」余氏一支徙居新安，为歙州望族，谱牒始备。歙州当唐武则天长安二年为余氏一支所居，后世家望称「新安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「余靖字安道，韶州曲江人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十《余靖传》"
+          },
+          {
+            "text": "「余氏，姬姓，秦相由余之后，以名为氏，望出新安、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《余氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十《余靖传》",
+            "source_type": "正史",
+            "summary": "记余靖为庆历四谏之一、三使契丹。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《余氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "余氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：余氏一支徙居新安，为歙州望族，谱牒始备，其源流背景见《宋史》卷三百二十《余靖传》（正史）；唐武则天长安二年之世余氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "yu_act3",
+      "title": "幕三 · 曲江直臣",
+      "era": "宋仁宗皇祐二年",
+      "year": 1050,
+      "yearLabel": "宋仁宗皇祐二年（1050）",
+      "event": "余靖为右正言，与范仲淹同贬，世称「庆历四谏」",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "韶州",
+      "template_id": "songyuan_outer_estates",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_monk_song",
+        "songyuan_village_woman_song"
+      ],
+      "season_events": [
+        "春：余靖为右正言，与范仲淹同贬，世称「庆历四谏」，韶州人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "yu_a3_guan",
+          "name": "役官韶州",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为韶州之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "yu_a3_wu",
+          "name": "从军韶州",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍韶州，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "yu_a3_shang",
+          "name": "置邸韶州",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以韶州为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「余靖为右正言，与范仲淹同贬，世称「庆历四谏」」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十《余靖传》载：「余靖字安道，韶州曲江人也」余靖为右正言，与范仲淹同贬，世称「庆历四谏」。韶州当宋仁宗皇祐二年为余氏一支所居，后世家望称「新安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「余靖字安道，韶州曲江人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十《余靖传》"
+          },
+          {
+            "text": "「余氏，姬姓，秦相由余之后，以名为氏，望出新安、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《余氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十《余靖传》",
+            "source_type": "正史",
+            "summary": "记余靖为庆历四谏之一、三使契丹。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《余氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "余氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：余靖为右正言，与范仲淹同贬，世称「庆历四谏」，其源流背景见《宋史》卷三百二十《余靖传》（正史）；宋仁宗皇祐二年之世余氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "yu_act4",
+      "title": "幕四 · 兴化守城",
+      "era": "明世宗嘉靖四十一年",
+      "year": 1562,
+      "yearLabel": "明世宗嘉靖四十一年（1562）",
+      "event": "倭陷兴化，余氏族人与守卒同死，闽中传其事",
+      "cd": 4,
+      "period": "ming",
+      "place": "兴化",
+      "template_id": "ming_memory_archway",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：倭陷兴化，余氏族人与守卒同死，闽中传其事，兴化城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "yu_a4_guan",
+          "name": "役官兴化",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入兴化之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "yu_a4_tian",
+          "name": "守田兴化",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留兴化，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「余氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "yu_a4_pu",
+          "name": "藏书兴化",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于兴化筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「倭陷兴化，余氏族人与守卒同死，闽中传其事」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十《余靖传》载：「余靖字安道，韶州曲江人也」倭陷兴化，余氏族人与守卒同死，闽中传其事。兴化当明世宗嘉靖四十一年为余氏一支所居，后世家望称「新安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「余靖字安道，韶州曲江人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十《余靖传》"
+          },
+          {
+            "text": "「余氏，姬姓，秦相由余之后，以名为氏，望出新安、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《余氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十《余靖传》",
+            "source_type": "正史",
+            "summary": "记余靖为庆历四谏之一、三使契丹。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《余氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "余氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：倭陷兴化，余氏族人与守卒同死，闽中传其事，其源流背景见《宋史》卷三百二十《余靖传》（正史）；明世宗嘉靖四十一年之世余氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "yu_act5",
+      "title": "幕五 · 建阳刻书",
+      "era": "明神宗万历二十八年",
+      "year": 1600,
+      "yearLabel": "明神宗万历二十八年（1600）",
+      "event": "余象斗设双峰堂，刻小说、类书，为建阳书坊之雄",
+      "cd": 3,
+      "period": "ming",
+      "place": "建阳",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：建阳市廛渐复，余氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "yu_a5_shang",
+          "name": "置邸建阳",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于建阳，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "yu_a5_tian",
+          "name": "守田建阳",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守建阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "yu_a5_pu",
+          "name": "藏书建阳",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主建阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「余象斗设双峰堂，刻小说、类书，为建阳书坊之雄」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十《余靖传》载：「余靖字安道，韶州曲江人也」余象斗设双峰堂，刻小说、类书，为建阳书坊之雄。建阳当明神宗万历二十八年为余氏一支所居，后世家望称「新安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「余靖字安道，韶州曲江人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十《余靖传》"
+          },
+          {
+            "text": "「余氏，姬姓，秦相由余之后，以名为氏，望出新安、下邳。」",
+            "source_type": "谱载·待考",
+            "citation": "《余氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十《余靖传》",
+            "source_type": "正史",
+            "summary": "记余靖为庆历四谏之一、三使契丹。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《余氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "余氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：余象斗设双峰堂，刻小说、类书，为建阳书坊之雄，其源流背景见《宋史》卷三百二十《余靖传》（正史）；明神宗万历二十八年之世余氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

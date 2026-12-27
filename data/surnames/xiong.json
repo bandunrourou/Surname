@@ -1,0 +1,778 @@
+{
+  "meta": {
+    "id": "xiong",
+    "version": "1.0.0",
+    "surname": "熊",
+    "reading": "Xióng",
+    "era": "周—明",
+    "place": "江陵",
+    "default_surname": "xiong",
+    "title": "江陵五幕",
+    "subtitle": "寻姓：九州迁徙录 · 熊姓篇",
+    "anchorRange": [
+      -1050,
+      1621
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "xiong_route",
+      "origin": "江陵",
+      "places": [
+        "荆门",
+        "荆州",
+        "寿春",
+        "南昌",
+        "辽阳"
+      ],
+      "stay": [
+        "xiong_a1_tian",
+        "xiong_a5_tian"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "江陵遗绪 · 经略辽东",
+    "text": "五幕已终。自鬻熊事周、熊通称王、楚亡于秦、豫章经学，至经略辽东，熊氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "xiong_act1",
+      "title": "幕一 · 鬻熊事周",
+      "era": "周文王时",
+      "year": -1050,
+      "yearLabel": "周文王时（约前1050）",
+      "event": "鬻熊为周文王之师，其后以熊为氏，为楚王族之祖",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "荆门",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：鬻熊为周文王之师，其后以熊为氏，为楚王族之祖，荆门之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "xiong_a1_tian",
+          "name": "守田荆门",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留荆门，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「熊氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "xiong_a1_shang",
+          "name": "置邸荆门",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "荆门当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "xiong_a1_guan",
+          "name": "役官荆门",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入荆门之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「鬻熊为周文王之师，其后以熊为氏，为楚王族之祖」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十《楚世家》载：「鬻熊子事文王，蚤卒」鬻熊为周文王之师，其后以熊为氏，为楚王族之祖。荆门当周文王时为熊氏一支所居，后世家望称「江陵」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「鬻熊子事文王，蚤卒」",
+            "source_type": "正史",
+            "citation": "《史记》卷四十《楚世家》"
+          },
+          {
+            "text": "「熊氏，芈姓，鬻熊之后，以名为氏，楚之王族也，望出江陵、南昌。」",
+            "source_type": "谱载·待考",
+            "citation": "《熊氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十《楚世家》",
+            "source_type": "正史",
+            "summary": "记鬻熊事文王、楚世系与熊通称王。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《熊氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "熊氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：鬻熊为周文王之师，其后以熊为氏，为楚王族之祖，其源流背景见《史记》卷四十《楚世家》（正史）；周文王时之世熊氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "xiong_act2",
+      "title": "幕二 · 熊通称王",
+      "era": "周桓王十六年",
+      "year": -704,
+      "yearLabel": "周桓王十六年（约前704）",
+      "event": "楚子熊通伐随，请王室尊号不得，遂自立为武王",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "荆州",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：荆州旧籍既更，熊氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "xiong_a2_pu",
+          "name": "藏书荆州",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主荆州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "xiong_a2_tian",
+          "name": "守田荆州",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守荆州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "xiong_a2_guan",
+          "name": "役官荆州",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于荆州，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「楚子熊通伐随，请王室尊号不得，遂自立为武王」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十《楚世家》载：「鬻熊子事文王，蚤卒」楚子熊通伐随，请王室尊号不得，遂自立为武王。荆州当周桓王十六年为熊氏一支所居，后世家望称「江陵」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「鬻熊子事文王，蚤卒」",
+            "source_type": "正史",
+            "citation": "《史记》卷四十《楚世家》"
+          },
+          {
+            "text": "「熊氏，芈姓，鬻熊之后，以名为氏，楚之王族也，望出江陵、南昌。」",
+            "source_type": "谱载·待考",
+            "citation": "《熊氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十《楚世家》",
+            "source_type": "正史",
+            "summary": "记鬻熊事文王、楚世系与熊通称王。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《熊氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "熊氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：楚子熊通伐随，请王室尊号不得，遂自立为武王，其源流背景见《史记》卷四十《楚世家》（正史）；周桓王十六年之世熊氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "xiong_act3",
+      "title": "幕三 · 楚亡于秦",
+      "era": "秦王政二十四年",
+      "year": -223,
+      "yearLabel": "秦王政二十四年（约前223）",
+      "event": "秦将王翦灭楚，楚王负刍降，楚之宗族散为熊氏",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "寿春",
+      "template_id": "shangzhou_well_field",
+      "figures": [
+        "shangzhou_charioteer",
+        "shangzhou_archer",
+        "shangzhou_minister",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：秦将王翦灭楚，楚王负刍降，楚之宗族散为熊氏，寿春人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "xiong_a3_guan",
+          "name": "役官寿春",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为寿春之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "xiong_a3_wu",
+          "name": "从军寿春",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍寿春，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "xiong_a3_shang",
+          "name": "置邸寿春",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以寿春为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「秦将王翦灭楚，楚王负刍降，楚之宗族散为熊氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十《楚世家》载：「鬻熊子事文王，蚤卒」秦将王翦灭楚，楚王负刍降，楚之宗族散为熊氏。寿春当秦王政二十四年为熊氏一支所居，后世家望称「江陵」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「鬻熊子事文王，蚤卒」",
+            "source_type": "正史",
+            "citation": "《史记》卷四十《楚世家》"
+          },
+          {
+            "text": "「熊氏，芈姓，鬻熊之后，以名为氏，楚之王族也，望出江陵、南昌。」",
+            "source_type": "谱载·待考",
+            "citation": "《熊氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十《楚世家》",
+            "source_type": "正史",
+            "summary": "记鬻熊事文王、楚世系与熊通称王。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《熊氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "熊氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：秦将王翦灭楚，楚王负刍降，楚之宗族散为熊氏，其源流背景见《史记》卷四十《楚世家》（正史）；秦王政二十四年之世熊氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "xiong_act4",
+      "title": "幕四 · 豫章经学",
+      "era": "元世祖至元二十七年",
+      "year": 1290,
+      "yearLabel": "元世祖至元二十七年（1290）",
+      "event": "熊朋来教授豫章，精《三礼》，著《五经说》",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "南昌",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：熊朋来教授豫章，精《三礼》，著《五经说》，南昌城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "xiong_a4_guan",
+          "name": "役官南昌",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入南昌之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "xiong_a4_tian",
+          "name": "守田南昌",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留南昌，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「熊氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "xiong_a4_pu",
+          "name": "藏书南昌",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于南昌筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「熊朋来教授豫章，精《三礼》，著《五经说》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十《楚世家》载：「鬻熊子事文王，蚤卒」熊朋来教授豫章，精《三礼》，著《五经说》。南昌当元世祖至元二十七年为熊氏一支所居，后世家望称「江陵」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「鬻熊子事文王，蚤卒」",
+            "source_type": "正史",
+            "citation": "《史记》卷四十《楚世家》"
+          },
+          {
+            "text": "「熊氏，芈姓，鬻熊之后，以名为氏，楚之王族也，望出江陵、南昌。」",
+            "source_type": "谱载·待考",
+            "citation": "《熊氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十《楚世家》",
+            "source_type": "正史",
+            "summary": "记鬻熊事文王、楚世系与熊通称王。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《熊氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "熊氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：熊朋来教授豫章，精《三礼》，著《五经说》，其源流背景见《史记》卷四十《楚世家》（正史）；元世祖至元二十七年之世熊氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "xiong_act5",
+      "title": "幕五 · 经略辽东",
+      "era": "明熹宗天启元年",
+      "year": 1621,
+      "yearLabel": "明熹宗天启元年（1621）",
+      "event": "熊廷弼经略辽东，筑三方布置之策，终以党争见杀",
+      "cd": 3,
+      "period": "ming",
+      "place": "辽阳",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：辽阳市廛渐复，熊氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "xiong_a5_shang",
+          "name": "置邸辽阳",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支行贾于辽阳，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "xiong_a5_tian",
+          "name": "守田辽阳",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支守辽阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "xiong_a5_pu",
+          "name": "藏书辽阳",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支主辽阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「熊廷弼经略辽东，筑三方布置之策，终以党争见杀」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十《楚世家》载：「鬻熊子事文王，蚤卒」熊廷弼经略辽东，筑三方布置之策，终以党争见杀。辽阳当明熹宗天启元年为熊氏一支所居，后世家望称「江陵」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「鬻熊子事文王，蚤卒」",
+            "source_type": "正史",
+            "citation": "《史记》卷四十《楚世家》"
+          },
+          {
+            "text": "「熊氏，芈姓，鬻熊之后，以名为氏，楚之王族也，望出江陵、南昌。」",
+            "source_type": "谱载·待考",
+            "citation": "《熊氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十《楚世家》",
+            "source_type": "正史",
+            "summary": "记鬻熊事文王、楚世系与熊通称王。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《熊氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "熊氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：熊廷弼经略辽东，筑三方布置之策，终以党争见杀，其源流背景见《史记》卷四十《楚世家》（正史）；明熹宗天启元年之世熊氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}
