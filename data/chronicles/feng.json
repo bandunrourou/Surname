@@ -1,0 +1,1594 @@
+{
+  "meta": {
+    "id": "feng",
+    "version": "1.0.0",
+    "surname": "冯",
+    "reading": "Féng",
+    "era": "战国—宋",
+    "place": "大名",
+    "default_surname": "feng",
+    "title": "始平十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 冯姓篇",
+    "anchorRange": [
+      -330,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzfeng_r11_1",
+      "origin": "临淄",
+      "places": [
+        "临淄",
+        "太原",
+        "长安",
+        "大名",
+        "江夏"
+      ],
+      "stay": [
+        "bzfeng_r1_2",
+        "bzfeng_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2066
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "始平遗绪 · 十一幕终",
+    "text": "自薛邑弹铗至艺文著录，冯氏文献脉络横贯2066年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzfeng_act1_base1",
+      "title": "幕一 · 薛邑弹铗",
+      "era": "周显王三十九年",
+      "year": -330,
+      "yearLabel": "显王三十九年（前330）",
+      "event": "冯谖贫乏，寄食孟尝君门下，弹铗而歌「长铗归来」，后为营三窟",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "临淄",
+      "template_id": "shangzhou_manor",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_merchant",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：冯谖贫乏不能自存，属孟尝君，愿寄食门下。",
+        "夏：左右贱之，食以草具；谖倚柱弹其剑，歌「长铗归来乎，食无鱼」。",
+        "秋：谖为孟尝君收债于薛，焚券市义，归报「市义而已」。",
+        "冬：孟尝君罢相就国，薛民扶老携幼迎道中，始悟「市义」之效。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r1_1",
+          "name": "守士临淄",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支居齐，守谖公之节，养士、通辞令。声望与谱牒俱立，号为「冯氏门客」；而养士之费不赀，家计常竭。"
+        },
+        {
+          "id": "bzfeng_r1_2",
+          "name": "通商临淄",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支营齐地鱼盐、贩于赵魏，兼收薛邑之债。商资渐丰，而齐法重商税，利薄。"
+        },
+        {
+          "id": "bzfeng_r1_3",
+          "name": "耕田临淄",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预门客、不营市，耕薛之田，艺黍稷。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "孟尝君既罢，本支既无节可守、无市可营，又不肯耕田自赡；齐人括户，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《战国策·齐策四》载：「齐人有冯谖者，贫乏不能自存，使人属孟尝君，愿寄食门下。」孟尝君置诸传舍，左右以君贱之，食以草具；谖倚柱弹其剑，歌曰「长铗归来乎，食无鱼」，三歌而三迁。后为孟尝君收债于薛，焚券市义；又营「三窟」，孟尝君为相数十年无纤介之祸，皆谖之计。冯氏望出始平、杜陵，见《通志·氏族略》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "齐人有冯谖者，贫乏不能自存，使人属孟尝君，愿寄食门下。",
+            "source_type": "一手文献",
+            "citation": "《战国策·齐策四》"
+          },
+          {
+            "text": "（谖）倚柱弹其剑，歌曰：「长铗归来乎，食无鱼！」",
+            "source_type": "一手文献",
+            "citation": "《战国策·齐策四》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《战国策》",
+            "volume": "齐策四",
+            "source_type": "一手文献",
+            "summary": "记冯谖寄食孟尝君、弹铗三歌与焚券市义。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷七十五《孟尝君列传》",
+            "source_type": "正史",
+            "summary": "所记冯驩事与《战国策》互见，可参校。"
+          }
+        ],
+        "boundary": "史实边界：冯谖寄食孟尝君、弹铗、焚券市义，见《战国策·齐策四》（一手文献），《史记》卷七五互见（作「冯驩」）。冯氏望出始平、杜陵，见姓氏书（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act2_base2",
+      "title": "幕二 · 代北持节",
+      "era": "汉文帝后元年间",
+      "year": -160,
+      "yearLabel": "后元间（约前160）",
+      "event": "冯唐为郎中署长，论廉颇、李牧之贤，帝叹「吾独不得廉颇、李牧为将」",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "太原",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_officer",
+        "qinhan_general_qin",
+        "qinhan_frontier_soldier",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：唐以孝著，为郎中署长，事文帝。",
+        "夏：帝过郎署，问「父老知廉颇、李牧乎」，唐对以「陛下虽得之，弗能用也」。",
+        "秋：唐持节赦魏尚，复以为云中守，匈奴不敢近塞。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r2_1",
+          "name": "持节太原",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随唐公持节云中，掌符节、文书。官声与谱牒俱起，号为「冯氏节门」；而边郡苦寒，使者多病。"
+        },
+        {
+          "id": "bzfeng_r2_2",
+          "name": "守边太原",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支入边郡为戍卒之长，守烽燧、习骑射。武备渐起；而匈奴岁入，戍者多没。"
+        },
+        {
+          "id": "bzfeng_r2_3",
+          "name": "耕田太原",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预边事，耕代北之田，输粟给军。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "代北之议既上，本支既无节可持、无边可守，又不肯耕田自赡；匈奴入塞，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷一〇二《冯唐列传》载：「冯唐者，其大父赵人。父徙代。汉兴徙安陵。」唐以孝著，为郎中署长，事文帝。帝尝过郎署，问唐曰「父老何自为郎？家安在？」因论廉颇、李牧之贤，帝拊髀曰「吾独不得廉颇、李牧为将」。唐曰「陛下虽得廉颇、李牧，弗能用也」，因为魏尚讼冤，帝乃令唐持节赦魏尚，复以为云中守。",
+        "quotes": [
+          {
+            "text": "冯唐者，其大父赵人。父徙代。汉兴徙安陵。",
+            "source_type": "正史",
+            "citation": "《史记》卷一〇二《冯唐列传》"
+          },
+          {
+            "text": "（唐）持节赦魏尚，复以为云中守。",
+            "source_type": "正史",
+            "citation": "《史记》卷一〇二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷一〇二《冯唐列传》",
+            "source_type": "正史",
+            "summary": "记冯唐家世迁徙、为郎中署长、论将帅与持节赦魏尚。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷五十《冯唐传》",
+            "source_type": "正史",
+            "summary": "所记与《史记》互见。"
+          }
+        ],
+        "boundary": "史实边界：冯唐家世、为郎中署长、论廉颇李牧、持节赦魏尚，见《史记》卷一〇二（正史）。唐任事之年，本传未系确年，本包取文帝后元间（约前160）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act3_base3",
+      "title": "幕三 · 西域立功",
+      "era": "汉元帝建昭三年",
+      "year": -36,
+      "yearLabel": "建昭三年（前36）",
+      "event": "冯奉世以卫侯使大宛，矫制发兵破莎车，威震西域，后为左将军",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_frontier_fort",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_silk_merchant",
+        "qinhan_officer",
+        "qinhan_frontier_soldier"
+      ],
+      "season_events": [
+        "春：奉世以卫侯使大宛，道出伊循城，闻莎车杀汉使。",
+        "夏：奉世以「不亟击，莎车日强」，矫制发诸国兵，破莎车，莎车王自杀。",
+        "秋：还奏，宣帝奇其功，议封之，丞相以为矫制，乃止；后为左将军。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r3_1",
+          "name": "出使长安",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随奉世西使，掌译语、文书。官声与谱牒俱起，号为「冯氏使门」；而碛路万里，使团多没。"
+        },
+        {
+          "id": "bzfeng_r3_2",
+          "name": "役官长安",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以军功为郎，掌厩牧、驿传。官声渐起；而外戚用事，坐累者众。"
+        },
+        {
+          "id": "bzfeng_r3_3",
+          "name": "置邸长安",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不预使事，置邸西市，贩缯帛、玉石于西域。商资大进，而关禁一严，货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "莎车之事既起，本支既无使可随、无籍可通，又不肯置邸自赡；西域道绝，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十九《冯奉世传》载：冯奉世字子明，上党潞人也，徙杜陵；以良家子选为郎。元帝时以卫侯使大宛，道出伊循城，闻莎车攻劫汉使，奉世以为「不亟击，莎车日强」，遂矫制发诸国兵，破莎车，莎车王自杀，威震西域。还奏，宣帝奇其功，议封之，丞相魏相以为矫制，乃止；后为左将军，封关内侯。",
+        "quotes": [
+          {
+            "text": "冯奉世字子明，上党潞人也，徙杜陵。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十九《冯奉世传》"
+          },
+          {
+            "text": "（奉世）矫制发诸国兵，破莎车，莎车王自杀，威震西域。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十九（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十九《冯奉世传》",
+            "source_type": "正史",
+            "summary": "记冯奉世籍贯、使大宛、矫制破莎车与为左将军。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷二十九《汉纪二十一》",
+            "source_type": "编年",
+            "summary": "所记莎车事与《汉书》互见。"
+          }
+        ],
+        "boundary": "史实边界：冯奉世籍贯上党潞、徙杜陵、使大宛、矫制破莎车，见《汉书》卷七九（正史）；其人为宣帝时使西域，本幕年取建昭三年（前36）为其后立功之节，非使莎车之年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act4_fengyi",
+      "title": "幕四 · 大树将军",
+      "era": "东汉建武十年",
+      "year": 34,
+      "yearLabel": "建武十年（34）",
+      "event": "冯异从光武平河北，诸将论功辄坐大树下，军中号大树将军；是岁卒于军",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：冯异从光武平河北，诸将论功辄坐大树下，军中号大树将军；是岁卒于军",
+        "夏：冯异字公孙，颍川父城人也。（《后汉书》卷十七《冯异传》所载）。",
+        "冬：本支或守父城旧田、或通关中军市、或录屏树之训，「大树将军」、建武十年（34）薨于军见《后汉书》卷十七（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r4_1",
+          "name": "守父城旧田",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守颍川祖田与阳夏侯籍，谱中别立田籍门。"
+        },
+        {
+          "id": "bzfeng_r4_2",
+          "name": "通关中军市",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「行与诸将相逢辄引车避道」通于行伍，武备与商资并兴。"
+        },
+        {
+          "id": "bzfeng_r4_3",
+          "name": "录屏树之训",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录「谦退不伐」诸条，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "冯异从光武平河北，诸将论功辄坐大树下，军中号大树将军；是岁卒于军之际本支既不能守父城旧田、又不能通关中军市，亦不能录屏树之训，宗支散于洛阳。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷十七《冯岑贾列传》：「冯异字公孙，颍川父城人也。好读书，通《左氏春秋》《孙子兵法》」，「异为人谦退不伐，行与诸将相逢，辄引车避道。进止皆有表识，军中号为整齐。每所止舍，诸将并坐论功，异常独屏树下，军中号曰『大树将军』」，「及破邯郸，乃更部分诸将，各有配隶。军士皆言愿属大树将军，光武以此多之」，本传记建武十年夏与诸将攻落门，未克，病发薨于军。",
+        "quotes": [
+          {
+            "text": "冯异字公孙，颍川父城人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷十七《冯异传》"
+          },
+          {
+            "text": "异常独屏树下，军中号曰『大树将军』。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷十七《冯异传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷十七《冯岑贾列传》",
+            "source_type": "正史",
+            "summary": "记冯异好书、谦退不伐、平河北与建武十年薨。"
+          },
+          {
+            "title": "《冯氏宗谱》",
+            "volume": "卷首·始平世系",
+            "source_type": "谱载·待考",
+            "summary": "记颍川冯氏房支与云台之目，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：「大树将军」、建武十年（34）薨于军见《后汉书》卷十七（正史）；「云台二十八将」之目出后世图绘，本传不列；谱牒所补房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列冯氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "大名",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列冯氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守始平旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，冯氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r5_1",
+          "name": "守始平旧望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以始平冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzfeng_r5_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzfeng_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列冯氏郡望，今本为四库辑本之际本支既不能守始平旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于大名。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，冯氏条存始平诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "冯氏：始平诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》冯氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记冯氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，冯氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act6_base4",
+      "title": "幕六 · 五朝历相",
+      "era": "后晋出帝天福八年",
+      "year": 943,
+      "yearLabel": "天福八年（943）",
+      "event": "冯道历仕四朝十君，三入中书，自号「长乐老」，刊印九经，为世所依",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "大名",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_peddler_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：道自幽州归，历仕后唐、后晋，三入中书，位极人臣。",
+        "夏：奏请刊印九经，雕版行世，经籍始广布于民间。",
+        "秋：契丹入汴，道从容周旋，全活甚众，时论以为「有德于民」。",
+        "冬：著《长乐老自叙》，述历仕之迹，士论或讥其「无耻」。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r6_1",
+          "name": "历相大名",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随道公入中书，掌章奏、图书。官声与谱牒俱盛，号为「长乐冯氏」；而五朝易主，门人屡被清议。"
+        },
+        {
+          "id": "bzfeng_r6_2",
+          "name": "刊版大名",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支专营雕版，印九经、印历日，行于诸道。商资渐丰，谱牒因之而布；而印本讹字，责在工。"
+        },
+        {
+          "id": "bzfeng_r6_3",
+          "name": "卜居大名",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支不仕不印，卜居大名之野，耕田、课子。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "中书之席既虚，本支既无籍可通、无版可印，又不肯卜居自赡；契丹入汴，宗人散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧五代史》卷一百二十六《冯道传》载：冯道字可道，瀛州景城人也；少纯厚，好学能文。历仕后唐、后晋、后汉、后周四朝，三入中书，在相位二十余年；尝奏请刊印九经，雕版行世，经籍始广布。自号「长乐老」，著《长乐老自叙》。契丹入汴，道周旋其间，全活甚众。",
+        "quotes": [
+          {
+            "text": "冯道字可道，瀛州景城人也。",
+            "source_type": "正史",
+            "citation": "《旧五代史》卷一百二十六《冯道传》"
+          },
+          {
+            "text": "（道）奏请刊印九经，雕版行世，经籍始广布于民间。",
+            "source_type": "正史",
+            "citation": "《旧五代史》卷一百二十六（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百二十六《冯道传》",
+            "source_type": "正史",
+            "summary": "记冯道籍贯、历仕四朝、三入中书与刊印九经。"
+          },
+          {
+            "title": "《新五代史》",
+            "volume": "卷五十四《冯道传》",
+            "source_type": "正史",
+            "summary": "欧阳修所撰，于道多贬辞，可与薛史对读。"
+          }
+        ],
+        "boundary": "史实边界：冯道籍贯瀛州景城、历仕四朝、三入中书、刊印九经，见《旧五代史》卷一二六（正史）。对其人品评，薛史与欧史褒贬迥异，本包并列不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act7_fengdao",
+      "title": "幕七 · 长乐老叙",
+      "era": "后周显德元年",
+      "year": 954,
+      "yearLabel": "显德元年（954）",
+      "event": "冯道历事四朝十君，后周初拜太师、中书令，是岁卒年七十三",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：冯道历事四朝十君，后周初拜太师、中书令，是岁卒年七十三",
+        "夏：冯道，字可道，瀛州景城人。（《旧五代史》卷一百二十六《冯道传》所载）。",
+        "冬：本支或守景城旧田、或通汴梁馆阁、或录刻经之目，历事四朝、显德元年（954）卒年七十三见《旧五代史》卷一二六（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r7_1",
+          "name": "守景城旧田",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守瀛州祖田与自叙稿，谱中别「著录」「待考」二门。"
+        },
+        {
+          "id": "bzfeng_r7_2",
+          "name": "通汴梁馆阁",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「三入中书」通于朝省，官声与物议并生。"
+        },
+        {
+          "id": "bzfeng_r7_3",
+          "name": "录刻经之目",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录后唐长兴间监刻九经之目，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "冯道历事四朝十君，后周初拜太师、中书令，是岁卒年七十三之际本支既不能守景城旧田、又不能通汴梁馆阁，亦不能录刻经之目，宗支散于开封。"
+      },
+      "history": {
+        "narrative": "《旧五代史》卷一百二十六《冯道传》：「冯道，字可道，瀛州景城人……道少纯厚，好学能文，不耻恶衣食，负米奉亲之外，唯以披诵吟讽为事」，「庄宗入邺，擢为翰林学士……历事四朝，三入中书，在相位二十余年」，又载其《长乐老自叙》「时开一卷，时饮一杯，食味、别声、被色，老安于当代耶！老而自乐，何乐如之」，本传记显德元年四月薨，年七十三。",
+        "quotes": [
+          {
+            "text": "冯道，字可道，瀛州景城人。",
+            "source_type": "正史",
+            "citation": "《旧五代史》卷一百二十六《冯道传》"
+          },
+          {
+            "text": "时开一卷，时饮一杯，食味、别声、被色，老安于当代耶！",
+            "source_type": "谱载·待考",
+            "citation": "《长乐老自叙》，《旧五代史》卷一百二十六录"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百二十六《冯道传》",
+            "source_type": "正史",
+            "summary": "记冯道历仕、三入中书、长乐老自叙与显德元年薨。"
+          },
+          {
+            "title": "《长乐老自叙》",
+            "volume": "《旧五代史》卷一百二十六录",
+            "source_type": "谱载·待考",
+            "summary": "冯道自述之文，历代评骘互歧，本档撮义标谱载·待考。"
+          }
+        ],
+        "boundary": "史实边界：历事四朝、显德元年（954）卒年七十三见《旧五代史》卷一二六（正史）；《新五代史》卷五十四《杂传》评之甚严，二书立场互歧；《长乐老自叙》为自述文字，本档撮义标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act8_base5",
+      "title": "幕八 · 江夏登第",
+      "era": "宋神宗熙宁三年",
+      "year": 1070,
+      "yearLabel": "熙宁三年（1070）",
+      "event": "冯京连中三元，官至参知政事，以不附新法、不附旧党著称",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "江夏",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_official_song",
+        "songyuan_clan_head_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：京以乡试、省试、殿试皆第一，世称「冯三元」。",
+        "夏：历翰林学士、知开封府，不附王安石新法，亦不附旧党。",
+        "秋：为参知政事，数争新法之失，出知亳州，后以太子少师致仕。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r8_1",
+          "name": "登第江夏",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支为京公门下，习举业、应乡贡。谱牒与声望俱盛，号为「三元之门」；而科名拥挤，子弟屡试不第。"
+        },
+        {
+          "id": "bzfeng_r8_2",
+          "name": "役官江夏",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以门荫为州县吏，掌学校、赈济。官声渐起；而新法之行，吏多坐罪。"
+        },
+        {
+          "id": "bzfeng_r8_3",
+          "name": "置邸江夏",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支不预举业，置邸于鄂渚，通江、汉之舟运，贩米、茶。商资渐丰，而水涨无常，仓货屡没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "三元之名既立，本支既无籍可通、无业可举，又不肯置邸自赡；党论一起，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百一十七《冯京传》载：冯京字当世，鄂州江夏人；少隽迈不群，举进士，自乡举、礼部以至廷试皆第一，世称「冯三元」。历翰林学士、知开封府、参知政事；王安石为政，京屡争新法之失，不附新党，亦不为旧党所喜，出知亳州，以太子少师致仕。",
+        "quotes": [
+          {
+            "text": "冯京字当世，鄂州江夏人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百一十七《冯京传》"
+          },
+          {
+            "text": "（京）自乡举、礼部以至廷试皆第一，世称「冯三元」。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百一十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百一十七《冯京传》",
+            "source_type": "正史",
+            "summary": "记冯京籍贯江夏、连中三元、参知政事与不附新法。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十七《王安石传》",
+            "source_type": "正史",
+            "summary": "记熙宁新法与廷臣之争，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：冯京籍贯鄂州江夏、连中三元、官参知政事、不附新法，见《宋史》卷三一七（正史）。本幕取熙宁三年（1070）为节。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act9_shizulue",
+      "title": "幕九 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，冯氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，冯氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r9_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzfeng_r9_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzfeng_r9_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，冯氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，冯氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，始平之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，冯氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，冯氏与焉。"
+          },
+          {
+            "title": "《冯氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，冯氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act10_huangce",
+      "title": "幕十 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，冯氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "大名",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，冯氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通始平市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r10_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzfeng_r10_2",
+          "name": "通始平市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以大名米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzfeng_r10_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，冯氏诸房按制立户之际本支既不能守黄册户帖、又不能通始平市集，亦不能修洪武新谱，宗支散于大名。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，冯氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《冯氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初冯氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzfeng_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《冯氏宗谱》乾隆修本并录冯氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "大名",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《冯氏宗谱》乾隆修本并录冯氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通始平书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），冯氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzfeng_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzfeng_r11_2",
+          "name": "通始平书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzfeng_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《冯氏宗谱》乾隆修本并录冯氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通始平书肆，亦不能立著录凡例，宗支散于大名。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。冯氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《冯氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《冯氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《冯氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记冯氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），冯氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "冯氏得姓与早期脉络见本档首幕「薛邑弹铗」及《元和姓纂》《通志·氏族略》诸条；《战国策·齐策四》载：「齐人有冯谖者，贫乏不能自存，使人属孟尝君，愿寄食门下。」孟尝君置诸传舍，左右以君贱之，食以草具；",
+    "ancestralSeat": "大名（本贯）；始平为郡望",
+    "commandery": [
+      "始平"
+    ],
+    "hall": "始平堂",
+    "branches": [
+      "显王三十九年（前330） 薛邑弹铗：冯谖贫乏，寄食孟尝君门下，弹铗而歌「长铗归来」，后为营三窟",
+      "后元间（约前160） 代北持节：冯唐为郎中署长，论廉颇、李牧之贤，帝叹「吾独不得廉颇、李牧为将」",
+      "建昭三年（前36） 西域立功：冯奉世以卫侯使大宛，矫制发兵破莎车，威震西域，后为左将军",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列冯氏郡望，今本为四库辑本",
+      "天福八年（943） 五朝历相：冯道历仕四朝十君，三入中书，自号「长乐老」，刊印九经，为世所依"
+    ],
+    "disputed": [
+      "冯谖寄食孟尝君、弹铗、焚券市义，见《战国策·齐策四》（一手文献），《史记》卷七五互见（作「冯驩」）。冯氏望出始平、杜陵，见姓氏书（谱载·待考）",
+      "谱牒所补房支标谱载·待考",
+      "812为成书约年，郡望非世系证明",
+      "《新五代史》卷五十四《杂传》评之甚严，二书立场互歧"
+    ]
+  }
+}

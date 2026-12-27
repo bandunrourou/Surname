@@ -26,6 +26,7 @@ import {
   migrationStopParts,
 } from "./map.js";
 import { GameError } from "./errors.js";
+import { cnNum, actCountLabel } from "./numerals.js";
 
 export const PACK_URL = "./data/surnames/chen.json";
 /** 按姓取参数包同源相对路径（如 ./data/surnames/wang.json） */
@@ -55,6 +56,9 @@ const S = {
   screen: "home", // home | game
   homePage: 0, // 卷首页：0 卷首（首屏）| 1 攻略（特点/四步）| 2 择姓（一百一十四姓列谱 + 随姓幕次年表）
   surnamePick: "chen",
+  surnamePage: 0, // 择姓页码：按拼音排序、每页 2 行 × 4 列，滚轮切换
+  surnameWheelAcc: 0,
+  surnameWheelAt: 0,
   tab: "neidi",
   figView: {},
   overlay: null, // null | {type:"scroll"} | {type:"ending"} | {type:"failed"}
@@ -118,8 +122,8 @@ export const HOME_FEATURES = [
     key: "shishi",
     glyph: "史",
     tag: "史实",
-    title: "史实为骨 · 义门五幕",
-    desc: "淳化岁歉、至公无私、庄田讼案、因仕寄庄、奉诏分庄——五幕剧情锚定陈氏义门真实史事，年代与人物皆有据。",
+    title: "史实为骨 · 幕幕锚定正史",
+    desc: "幕幕剧情皆锚定真实史事，年代、人物与原文书证有据；史实边界随卷轴明示，虚构推演不混作史料。",
   },
   {
     key: "chunchu",
@@ -219,7 +223,7 @@ export const SURNAMES = [
   { id: "deng", surname: "邓", xianwang: "南阳", tanghao: "南阳", era: "周—清", route: "邓国受封，云台元勋，虎门禁烟", status: "open", tone: "qing" },
   { id: "peng", surname: "彭", xianwang: "陇西", tanghao: "陇西", era: "商—清", route: "大彭立国，保境吉州，水师名将", status: "open", tone: "jin" },
   { id: "zeng", surname: "曾", xianwang: "鲁国", tanghao: "鲁国", era: "周—清", route: "曾子受学，南丰文章，湘军初建", status: "open", tone: "mo" },
-  { id: "xiao", surname: "肖", xianwang: "兰陵", tanghao: "兰陵", era: "周—清", route: "萧国受封，江左开国，姑孰画派", status: "open", tone: "zhu" },
+  { id: "xiao", surname: "萧", xianwang: "兰陵", tanghao: "兰陵", era: "周—清", route: "萧国受封，江左开国，姑孰画派", status: "open", tone: "zhu" },
   { id: "tian", surname: "田", xianwang: "雁门", tanghao: "雁门", era: "周—明", route: "田氏入齐，田横五百士，西湖游览志", status: "open", tone: "qing" },
   { id: "dong", surname: "董", xianwang: "陇西", tanghao: "陇西", era: "周—明", route: "董狐直笔，董卓入京，华亭书画", status: "open", tone: "jin" },
   { id: "pan", surname: "潘", xianwang: "荥阳", tanghao: "荥阳", era: "周—明", route: "潘邑受采，金谷俊游，河工三任", status: "open", tone: "mo" },
@@ -286,7 +290,47 @@ export const SURNAMES = [
 ];
 
 export function findSurname(id) {
-  return SURNAMES.find((s) => s.id === id) || SURNAMES[0];
+  return SURNAMES.find((s) => s.id === id) || SURNAMES.find((s) => s.id === "chen") || SURNAMES[0];
+}
+
+// —— 择姓列谱：按拼音排序，每页 2 行 × 4 列 ——
+/** 取参数包 id 的拼音主体（去同音后缀编号，ü 归 u 便于字母序比较） */
+export function surnamePinyin(id) {
+  return String(id || "").replace(/\d+$/, "").replace(/v/g, "u");
+}
+const PINYIN_COLLATOR = typeof Intl !== "undefined" && Intl.Collator ? new Intl.Collator("zh-CN") : null;
+/** 一百一十四姓按拼音排序；同音再依汉字字典序（声调／笔画） */
+export const SURNAMES_BY_PINYIN = [...SURNAMES].sort((a, b) => {
+  const pa = surnamePinyin(a.id);
+  const pb = surnamePinyin(b.id);
+  if (pa !== pb) return pa < pb ? -1 : 1;
+  if (PINYIN_COLLATOR) {
+    const c = PINYIN_COLLATOR.compare(a.surname, b.surname);
+    if (c) return c;
+  }
+  return a.surname < b.surname ? -1 : a.surname > b.surname ? 1 : 0;
+});
+export const SURNAME_ROWS = 2;
+export const SURNAME_COLS = 4;
+export const SURNAME_PAGE_SIZE = SURNAME_ROWS * SURNAME_COLS;
+export const SURNAME_PAGE_COUNT = Math.ceil(SURNAMES_BY_PINYIN.length / SURNAME_PAGE_SIZE);
+
+export function clampSurnamePage(page) {
+  const n = Number(page);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(SURNAME_PAGE_COUNT - 1, Math.trunc(n)));
+}
+export function surnameStepPage(page, delta) {
+  const d = Number(delta);
+  return clampSurnamePage(page + (d > 0 ? 1 : d < 0 ? -1 : 0));
+}
+export function surnamePageFor(id) {
+  const i = SURNAMES_BY_PINYIN.findIndex((s) => s.id === id);
+  return i < 0 ? 0 : Math.floor(i / SURNAME_PAGE_SIZE);
+}
+export function surnamePageItems(page) {
+  const p = clampSurnamePage(page);
+  return SURNAMES_BY_PINYIN.slice(p * SURNAME_PAGE_SIZE, (p + 1) * SURNAME_PAGE_SIZE);
 }
 
 const SURNAME_KEY = "xunxing.surname.v1";
@@ -334,7 +378,7 @@ function homeCtasHtml(info, extraClass = "") {
     const pick = findSurname(info.surnamePick);
     const pending = pick.status !== "open";
     const label = pending ? "先以陈姓展卷" : "展卷入谱";
-    const note = pending ? `${esc(pick.surname)}姓谱牒待启 · 陈姓义门五幕现已开放` : "自幕一启程";
+    const note = pending ? `${esc(pick.surname)}姓谱牒待启 · 可先以陈姓展卷` : "自幕一启程";
     return `<div class="home-ctas ${extraClass}"><button type="button" class="btn btn-primary home-cta" data-home-action="enter">${label}</button><span class="home-cta-note">${note}</span></div>`;
   }
   return `<div class="home-ctas ${extraClass}">
@@ -352,9 +396,9 @@ export function routeChain(route) {
 }
 
 /**
- * 择姓页·五幕年表（随所选姓氏更新）
- * - 已开放姓氏（陈姓）：渲染参数包中真实的五幕标题、系年与季数，并附迁徙脉络
- * - 编纂中姓氏：只以虚框「待启」占位五幕，配该姓年代与迁徙脉络，明示谱牒在编，不伪造史事
+ * 择姓页·幕次年表（随所选姓氏更新）
+ * - 已开放姓氏：渲染参数包中真实的幕题、系年与季数，幕数取自档案 acts.length，不写死
+ * - 编纂中姓氏：只以虚框「待启」占位，配该姓年代与迁徙脉络，明示谱牒在编，不伪造幕数
  */
 function homeTimelineHtml(pack, pick) {
   const meta = (pack && pack.meta) || {};
@@ -378,26 +422,22 @@ const years = range.length === 2 ? `${yl(range[0])}—${yl(range[1])}` : "千年
       })
       .join("");
     return `<section class="home-block home-acts-block" data-home-acts data-act-surname="${esc(pick.id)}" data-act-state="open" aria-label="${esc(pick.surname)}姓${acts.length}幕年表">
-      <div class="home-block-head"><h2>${esc(meta.surname || pick.surname)}姓 · ${esc(meta.title || `${pick.tanghao}五幕`)}</h2><span>${esc(meta.era || pick.era)} ${esc(years)} · 锚点固定，存亡由你</span></div>
+      <div class="home-block-head"><h2>${esc(meta.surname || pick.surname)}姓 · ${esc(meta.title || `${pick.tanghao}${actCountLabel(acts.length) || "谱牒"}`)}</h2><span>${esc(meta.era || pick.era)} ${esc(years)} · 锚点固定，存亡由你</span></div>
       <div class="home-timeline">${timeline}</div>
       <p class="home-acts-note" data-act-note="open"><b>谱系脉络</b><span class="han-route">${esc(chain)}</span><span class="han-sep" aria-hidden="true">◆</span><span>${esc(pick.surname)}姓${acts.length}幕皆锚定真实史事，年代与人物有据；每幕收卷附出处表。</span></p>
     </section>`;
   }
 
-  const nums = ["一", "二", "三", "四", "五"];
-  const pending = nums
-    .map(
-      (n, i) => `<div class="tl-item is-pending" data-home-act="${i}" data-act-pending="1">
+  // 编纂中的姓氏：幕数未定，只给一格「幕次待启」，不按旧版五幕占位
+  const pending = `<div class="tl-item is-pending" data-home-act="0" data-act-pending="1">
         <span class="tl-dot" aria-hidden="true"></span>
-        <b class="tl-name">幕${n}</b>
+        <b class="tl-name">幕次待启</b>
         <span class="tl-year">待启</span>
-      </div>`
-    )
-    .join("");
-  return `<section class="home-block home-acts-block" data-home-acts data-act-surname="${esc(pick.id)}" data-act-state="soon" aria-label="${esc(pick.surname)}姓五幕年表">
-      <div class="home-block-head"><h2>${esc(pick.surname)}姓 · ${esc(pick.tanghao)}五幕</h2><span>${esc(pick.xianwang)} · ${esc(pick.era)} · 谱牒编纂中，五幕待启</span></div>
+      </div>`;
+  return `<section class="home-block home-acts-block" data-home-acts data-act-surname="${esc(pick.id)}" data-act-state="soon" aria-label="${esc(pick.surname)}姓幕次待启">
+      <div class="home-block-head"><h2>${esc(pick.surname)}姓 · ${esc(pick.tanghao)}谱牒</h2><span>${esc(pick.xianwang)} · ${esc(pick.era)} · 谱牒编纂中，幕次待启</span></div>
       <div class="home-timeline is-pending" data-act-pending="1">${pending}</div>
-      <p class="home-acts-note is-pending" data-act-note="soon"><b>谱系脉络</b><span class="han-route">${esc(chain)}</span><span class="han-sep" aria-hidden="true">◆</span><span>${esc(pick.surname)}姓谱牒编纂中：五幕史事、系年、人物与出处待考订后开放。</span></p>
+      <p class="home-acts-note is-pending" data-act-note="soon"><b>谱系脉络</b><span class="han-route">${esc(chain)}</span><span class="han-sep" aria-hidden="true">◆</span><span>${esc(pick.surname)}姓谱牒编纂中：幕次史事、系年、人物与出处待考订后开放。</span></p>
     </section>`;
 }
 
@@ -425,7 +465,7 @@ export function homeInnerHtml(pack, info = {}) {
     ? `<p class="home-save-chip" data-home-save="1"><span class="home-save-dot" aria-hidden="true"></span>${esc(info.actLine || "旧册在案")}</p>`
     : "";
 
-  const metaLine = `一局${acts.length ? `${["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][acts.length] || acts.length}幕` : ""} · 约十分钟 · 进度只存于此机${info.logs ? ` · 试玩记录 ${info.logs} 局` : ""}`;
+  const metaLine = `一局${acts.length ? `${cnNum(acts.length)}幕` : ""} · 约十分钟 · 进度只存于此机${info.logs ? ` · 试玩记录 ${info.logs} 局` : ""}`;
 
   if (page === 0) {
     return `
@@ -434,7 +474,7 @@ export function homeInnerHtml(pack, info = {}) {
     <header class="home-hero">
       <div class="home-hero-grid">
         <div class="home-brand">
-          <p class="home-kicker">${esc(meta.surname || "陈")}姓 · ${esc(meta.title || "义门五幕")} · 古风策略经营</p>
+          <p class="home-kicker">${esc(meta.surname || "陈")}姓 · ${esc(meta.title || actCountLabel(acts.length) || "一姓一谱")} · 古风策略经营</p>
           <h1 class="home-title">
             <span class="home-title-main">寻姓</span>
             <span class="home-title-sub">九州迁徙录</span>
@@ -475,28 +515,37 @@ export function homeInnerHtml(pack, info = {}) {
         <span class="teaser-chip"><b>七期舆图</b>写实山河 · 可缩可拖</span>
       </div>
     </section>
-    <p class="home-page-footnote">共一百一十四姓谱牒俱备：陈至常，凡一百一十四卷，卷卷有正史书证与幕次史事｜可于右上「择姓」页择姓展卷</p>
+    <p class="home-page-footnote">共一百一十四姓谱牒俱备：自艾至邹，按拼音列谱，凡一百一十四卷，卷卷有正史书证与幕次史事｜可于右上「择姓」页择姓展卷</p>
   </div>`;
   }
 
-  const features = HOME_FEATURES.map(
-    (f) => `<article class="feature-card" data-feature="${esc(f.key)}">
+  // 史实卡按当前所选姓氏档案的幕数落字（十九幕即「十九幕」，不写死五幕）
+  const countLabel = actCountLabel(acts.length);
+  const features = HOME_FEATURES.map((raw) => {
+    const f =
+      raw.key === "shishi" && countLabel
+        ? { ...raw, title: `史实为骨 · ${countLabel}锚定正史` }
+        : raw;
+    return `<article class="feature-card" data-feature="${esc(f.key)}">
       <span class="feature-glyph" aria-hidden="true">${esc(f.glyph)}</span>
       <div class="feature-body"><h3>${esc(f.title)}<span class="feature-tag">${esc(f.tag)}</span></h3><p>${esc(f.desc)}</p></div>
-    </article>`
-  ).join("");
+    </article>`;
+  }).join("");
 
   const steps = HOME_STEPS.map(
     (s) => `<li class="howto-step" data-step-item="1"><span class="howto-num" aria-hidden="true">${esc(s.num)}</span><div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div></li>`
   ).join("");
 
-  const surnameCards = SURNAMES.map((s) => surnameCardHtml(s, pick.id)).join("");
+  const surnamePage = clampSurnamePage(info.surnamePage);
+  const surnameCards = surnamePageItems(surnamePage)
+    .map((s) => surnameCardHtml(s, pick.id))
+    .join("");
   const pickLine =
     pick.status === "open"
       ? `已择 <b>${esc(pick.surname)}姓</b> · ${esc(pick.xianwang)}${esc(pick.tanghao)}：幕次史实与典籍出处齐备，可即展卷。`
       : `已择 <b>${esc(pick.surname)}姓</b> · ${esc(pick.xianwang)}${esc(pick.tanghao)}：谱牒尚在编纂；可另择已开放之姓展卷，此择已记于此机。`;
 
-  // 第二页：攻略（游戏特点 + 四步玩法；五幕年表归择姓页）
+  // 第二页：攻略（游戏特点 + 四步玩法；幕次年表归择姓页）
   if (page === 1) {
     return `
   <div class="home-scroll home-page is-page-2" data-home-page="1" data-home-page-active="1">
@@ -525,8 +574,8 @@ export function homeInnerHtml(pack, info = {}) {
   // 第三页：择姓（一百一十四姓列谱 + 随所选姓氏更新的幕次年表）
   const pickFootTitle =
     pick.status === "open"
-      ? `择姓 · ${pick.surname}姓${meta.title || `${pick.tanghao}五幕`}`
-      : `择姓 · ${pick.surname}姓${pick.tanghao}五幕`;
+      ? `择姓 · ${pick.surname}姓${meta.title || `${pick.tanghao}${actCountLabel(acts.length) || "谱牒"}`}`
+      : `择姓 · ${pick.surname}姓${pick.tanghao}谱牒`;
   const pickFootNote =
     pick.status === "open"
       ? "已择此姓：幕次史实、系年与出处齐备，展卷入谱即可自幕一启程。"
@@ -535,8 +584,13 @@ export function homeInnerHtml(pack, info = {}) {
   <div class="home-scroll home-page is-page-3" data-home-page="2" data-home-page-active="1">
     ${pagerHtml(2)}
     <section class="home-block home-surname-block" data-home-surnames aria-label="选择姓氏">
-      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>一百一十四姓列谱 · 皆可展卷，择一姓即启其幕次</span></div>
-      <div class="surname-grid" role="group" aria-label="可选姓氏">${surnameCards}</div>
+      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>一百一十四姓按拼音列谱 · 每页八姓，滚轮切换</span></div>
+      <div class="surname-grid" role="group" aria-label="可选姓氏" data-surname-page="${surnamePage}" data-surname-page-count="${SURNAME_PAGE_COUNT}">${surnameCards}</div>
+      <div class="surname-pager" data-surname-pager>
+        <button type="button" class="surname-pager-btn" data-surname-page-go="prev" aria-label="上一页姓氏"${surnamePage === 0 ? " disabled" : ""}>‹ 上一页</button>
+        <span class="surname-pager-info" data-surname-pager-info aria-live="polite">第 ${surnamePage + 1} / ${SURNAME_PAGE_COUNT} 页 · 鼠标滚轮切换</span>
+        <button type="button" class="surname-pager-btn" data-surname-page-go="next" aria-label="下一页姓氏"${surnamePage === SURNAME_PAGE_COUNT - 1 ? " disabled" : ""}>下一页 ›</button>
+      </div>
       <div class="surname-pick-bar" data-surname-pick-bar data-surname-current="${esc(pick.id)}">
         <span class="surname-pick-seal" data-tone="${pick.tone}" aria-hidden="true">${esc(pick.surname)}</span>
         <p class="surname-pick-text" data-surname-pick-text aria-live="polite">${pickLine}</p>
@@ -575,9 +629,10 @@ function homeInfo() {
   let actLine = "";
   let continueLabel = "续上次前缘";
   if (hasSave && run && run.pack && run.pack.meta.id === packId) {
-    const cn = ["一", "二", "三", "四", "五"][run.actIdx] || String(run.actIdx + 1);
+    const cn = cnNum(run.actIdx + 1);
+    const doneLabel = actCountLabel((run.pack.acts || []).length) || "全幕";
     if (run.finished) {
-      actLine = run.outcome === "success" ? "旧册已终 · 五幕通关 · 可回看终局" : `旧册止于幕${cn} · 本支除名`;
+      actLine = run.outcome === "success" ? `旧册已终 · ${doneLabel}通关 · 可回看终局` : `旧册止于幕${cn} · 本支除名`;
       continueLabel = run.outcome === "success" ? "回看终局" : "回看除名卷轴";
     } else {
       actLine = `旧册在案 · ${run.act.title} · 第 ${Math.min(run.seasonIndex + 1, run.act.cd)} / ${run.act.cd} 季`;
@@ -592,6 +647,7 @@ function homeInfo() {
     logs,
     page: S.homePage,
     surnamePick: S.surnamePick,
+    surnamePage: S.surnamePage,
   };
 }
 
@@ -606,13 +662,43 @@ function renderHome() {
   els.home.dataset.armed = info.armed ? "1" : "0";
   els.home.dataset.page = String(info.page);
   els.home.dataset.surname = info.surnamePick;
+  els.home.dataset.surnamePage = String(info.surnamePage);
   if (S.screen === "home") document.title = HOME_PAGE_TITLES[info.page] || HOME_TITLE;
+}
+
+function turnSurnamePage(delta) {
+  if (S.screen !== "home" || S.homePage !== 2) return;
+  const next = surnameStepPage(S.surnamePage, delta);
+  if (next === S.surnamePage) return;
+  S.surnamePage = next;
+  renderHome();
+}
+
+function onSurnameWheel(ev) {
+  if (S.screen !== "home" || S.homePage !== 2) return;
+  const block = ev.target && ev.target.closest ? ev.target.closest("[data-home-surnames]") : null;
+  if (!block) return;
+  const dy = Number(ev.deltaY) || 0;
+  if (!dy) return;
+  ev.preventDefault();
+  S.surnameWheelAcc += dy;
+  if (Math.abs(S.surnameWheelAcc) < 24) return;
+  const dir = S.surnameWheelAcc > 0 ? 1 : -1;
+  S.surnameWheelAcc = 0;
+  const now = Date.now();
+  if (now - S.surnameWheelAt < 180) return;
+  S.surnameWheelAt = now;
+  turnSurnamePage(dir);
 }
 
 function onHomePage(page) {
   const next = page === 2 ? 2 : page === 1 ? 1 : 0;
   if (S.homePage === next) return;
   S.homePage = next;
+  if (next === 2) {
+    S.surnamePage = surnamePageFor(S.surnamePick);
+    S.surnameWheelAcc = 0;
+  }
   renderHome();
   if (S.els.home) S.els.home.scrollTop = 0;
   const tab = S.els.home && S.els.home.querySelector(`.home-pager-btn[data-home-page-go="${next}"]`);
@@ -671,10 +757,11 @@ function onPickSurname(id) {
   const pick = findSurname(id);
   const keepTop = S.els && S.els.home ? S.els.home.scrollTop : 0;
   S.surnamePick = id;
+  S.surnamePage = surnamePageFor(id);
   writeSurnamePick(id);
   const pack = switchActivePack(id);
   renderHome();
-  // 择姓即更新本页五幕年表与页脚：保留滚动位置，并把焦点交还新选中的姓卡
+  // 择姓即更新本页幕次年表与页脚：保留滚动位置，并把焦点交还新选中的姓卡
   if (S.els && S.els.home) {
     S.els.home.scrollTop = keepTop;
     const card = S.els.home.querySelector(`[data-surname-pick="${id}"]`);
@@ -748,6 +835,7 @@ function boot() {
     overlayRoot: q("[data-overlay-root]"),
   };
   app.addEventListener("click", onClick);
+  app.addEventListener("wheel", onSurnameWheel, { passive: false });
   S.screen = "home";
   app.dataset.screen = "home";
   if (typeof ResizeObserver !== "undefined") {
@@ -1968,7 +2056,7 @@ function clearPlayLog() {
 
 function onClick(ev) {
   const t = ev.target && ev.target.closest ? ev.target.closest(
-    "[data-home-action],[data-home-page-go],[data-surname-pick],[data-go-home],[data-dock-tab],[data-step],[data-seal-btn],[data-route-pick],[data-overlay-action],[data-figure-flip],[data-open-scroll],[data-restart-run],[data-clear-log]"
+    "[data-home-action],[data-home-page-go],[data-surname-page-go],[data-surname-pick],[data-go-home],[data-dock-tab],[data-step],[data-seal-btn],[data-route-pick],[data-overlay-action],[data-figure-flip],[data-open-scroll],[data-restart-run],[data-clear-log]"
   ) : null;
   if (!t) return;
   if (t.hasAttribute("data-home-action")) {
@@ -1977,6 +2065,11 @@ function onClick(ev) {
   }
   if (t.hasAttribute("data-home-page-go")) {
     onHomePage(Number(t.dataset.homePageGo));
+    return;
+  }
+  if (t.hasAttribute("data-surname-page-go")) {
+    S.surnameWheelAcc = 0;
+    turnSurnamePage(t.dataset.surnamePageGo === "prev" ? -1 : 1);
     return;
   }
   if (t.hasAttribute("data-surname-pick")) {

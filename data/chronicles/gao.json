@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "id": "gao",
+    "version": "1.0.0",
+    "surname": "高",
+    "reading": "Gāo",
+    "era": "周—明",
+    "place": "渤海",
+    "default_surname": "gao",
+    "title": "渤海十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 高姓篇",
+    "anchorRange": [
+      -686,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bygao_r12_1",
+      "origin": "临淄",
+      "places": [
+        "临淄",
+        "易水",
+        "成都",
+        "明州",
+        "无锡"
+      ],
+      "stay": [
+        "bygao_r1_2",
+        "bygao_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2422
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "渤海遗绪 · 十二幕终",
+    "text": "自高傒受氏至艺文著录，高氏文献脉络横贯2422年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bygao_act1_base1",
+      "title": "幕一 · 高傒受氏",
+      "era": "周庄王十一年",
+      "year": -686,
+      "yearLabel": "周庄王十一年（约前686）",
+      "event": "齐文公之子公子高之孙傒为齐上卿，以王父字为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "临淄",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：齐文公之子公子高之孙傒为齐上卿，以王父字为氏，临淄之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r1_1",
+          "name": "守田临淄",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留临淄，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「高氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bygao_r1_2",
+          "name": "置邸临淄",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "临淄当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bygao_r1_3",
+          "name": "役官临淄",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入临淄之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「齐文公之子公子高之孙傒为齐上卿，以王父字为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」齐文公之子公子高之孙傒为齐上卿，以王父字为氏。临淄当周庄王十一年为高氏一支所居，后世家望称「渤海」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「小白自少好善大夫高傒」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十二《齐太公世家》"
+          },
+          {
+            "text": "「高氏，姜姓，齐太公之后，齐文公之子公子高之孙傒以王父字为氏，望出渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十二《齐太公世家》",
+            "source_type": "正史",
+            "summary": "记高傒立桓公、齐国世卿之始。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "高氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：齐文公之子公子高之孙傒为齐上卿，以王父字为氏，其源流背景见《史记》卷三十二《齐太公世家》（正史）；周庄王十一年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act2_base2",
+      "title": "幕二 · 易水击筑",
+      "era": "秦王政二十年",
+      "year": -227,
+      "yearLabel": "秦王政二十年（约前227）",
+      "event": "荆轲刺秦王不成，高渐离以筑击始皇，不中而死",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "易水",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：易水旧籍既更，高氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r2_1",
+          "name": "藏书易水",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主易水之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bygao_r2_2",
+          "name": "守田易水",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守易水之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bygao_r2_3",
+          "name": "役官易水",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于易水，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「荆轲刺秦王不成，高渐离以筑击始皇，不中而死」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」荆轲刺秦王不成，高渐离以筑击始皇，不中而死。易水当秦王政二十年为高氏一支所居，后世家望称「渤海」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「小白自少好善大夫高傒」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十二《齐太公世家》"
+          },
+          {
+            "text": "「高氏，姜姓，齐太公之后，齐文公之子公子高之孙傒以王父字为氏，望出渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十二《齐太公世家》",
+            "source_type": "正史",
+            "summary": "记高傒立桓公、齐国世卿之始。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "高氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：荆轲刺秦王不成，高渐离以筑击始皇，不中而死，其源流背景见《史记》卷三十二《齐太公世家》（正史）；秦王政二十年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act3_gaojiong",
+      "title": "幕三 · 昭玄被诛",
+      "era": "隋大业三年",
+      "year": 607,
+      "yearLabel": "大业三年（607）",
+      "event": "高颎字昭玄，自云渤海蓨人，开皇间为尚书左仆射；大业三年以谤讪朝政被诛",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：高颎字昭玄，自云渤海蓨人，开皇间为尚书左仆射；大业三年以谤讪朝政被诛",
+        "夏：高颎，字昭玄，一名敏，自云渤海蓨人也。（《隋书》卷四十一《高颎传》所载）。",
+        "冬：本支或守渤海旧望、或通大兴朝省、或录平陈之议，开皇元年拜仆射、大业三年（607）被诛见《隋书》卷四十一（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r3_1",
+          "name": "守渤海旧望",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守「自云渤海蓨人」之注与祖田，谱中别「望」「房」二门。"
+        },
+        {
+          "id": "bygao_r3_2",
+          "name": "通大兴朝省",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以尚书省之任通于朝议，官声与忌惮并起。"
+        },
+        {
+          "id": "bygao_r3_3",
+          "name": "录平陈之议",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录开皇九年诸议，谱中别立奏议门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "高颎字昭玄，自云渤海蓨人，开皇间为尚书左仆射；大业三年以谤讪朝政被诛之际本支既不能守渤海旧望、又不能通大兴朝省，亦不能录平陈之议，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《隋书》卷四十一《高颎传》：「高颎，字昭玄，一名敏，自云渤海蓨人也」，「高祖受禅，拜尚书左仆射，兼纳言，进封渤海郡公」，又记开皇九年平陈诸议；炀帝即位后「有人奏颎与贺若弼等宴，言及先朝得失……大业三年，以谤讪朝政诛之，时年六十七」，史臣曰「颎有文武大略，明达世务」。",
+        "quotes": [
+          {
+            "text": "高颎，字昭玄，一名敏，自云渤海蓨人也。",
+            "source_type": "正史",
+            "citation": "《隋书》卷四十一《高颎传》"
+          },
+          {
+            "text": "大业三年，以谤讪朝政诛之。",
+            "source_type": "正史",
+            "citation": "《隋书》卷四十一《高颎传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《隋书》",
+            "volume": "卷四十一《高颎传》",
+            "source_type": "正史",
+            "summary": "记高颎受禅拜仆射、平陈之议与大业三年被诛。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一百八十《隋纪四》",
+            "source_type": "编年",
+            "summary": "可参大业三年诛高颎系年。"
+          }
+        ],
+        "boundary": "史实边界：开皇元年拜仆射、大业三年（607）被诛见《隋书》卷四十一（正史）；本传作「自云渤海蓨人」，是自称郡望而非谱系确证，谱牒所补世次标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act4_base3",
+      "title": "幕四 · 高适镇蜀",
+      "era": "唐肃宗至德二载",
+      "year": 757,
+      "yearLabel": "唐肃宗至德二载（757）",
+      "event": "高适为剑南节度使，以诗名家而兼方镇之任",
+      "cd": 3,
+      "period": "suitang",
+      "place": "成都",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：高适为剑南节度使，以诗名家而兼方镇之任，成都人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r4_1",
+          "name": "役官成都",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为成都之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bygao_r4_2",
+          "name": "从军成都",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍成都，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bygao_r4_3",
+          "name": "置邸成都",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以成都为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「高适为剑南节度使，以诗名家而兼方镇之任」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」高适为剑南节度使，以诗名家而兼方镇之任。成都当唐肃宗至德二载为高氏一支所居，后世家望称「渤海」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「小白自少好善大夫高傒」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十二《齐太公世家》"
+          },
+          {
+            "text": "「高氏，姜姓，齐太公之后，齐文公之子公子高之孙傒以王父字为氏，望出渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十二《齐太公世家》",
+            "source_type": "正史",
+            "summary": "记高傒立桓公、齐国世卿之始。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "高氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：高适为剑南节度使，以诗名家而兼方镇之任，其源流背景见《史记》卷三十二《齐太公世家》（正史）；唐肃宗至德二载之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act5_gaoshi",
+      "title": "幕五 · 渤海诗名",
+      "era": "唐永泰元年",
+      "year": 765,
+      "yearLabel": "永泰元年（765）",
+      "event": "高适渤海蓨人，历蜀州、彭州刺史，官至散骑常侍，封渤海县侯；永泰元年正月卒",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：高适渤海蓨人，历蜀州、彭州刺史，官至散骑常侍，封渤海县侯；永泰元年正月卒",
+        "夏：高适者，渤海蓨人也。（《旧唐书》卷一百一十一《高适传》所载）。",
+        "冬：本支或守梁宋旧田、或通蜀州军府、或录边塞之篇，永泰元年（765）正月卒、谥忠见《旧唐书》卷一一一（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r5_1",
+          "name": "守梁宋旧田",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守客居旧田与渤海县侯籍，谱中别立田籍门。"
+        },
+        {
+          "id": "bygao_r5_2",
+          "name": "通蜀州军府",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以刺史之任通于剑南军府，商资与官声并兴。"
+        },
+        {
+          "id": "bygao_r5_3",
+          "name": "录边塞之篇",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录《高常侍集》篇目，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "高适渤海蓨人，历蜀州、彭州刺史，官至散骑常侍，封渤海县侯；永泰元年正月卒之际本支既不能守梁宋旧田、又不能通蜀州军府，亦不能录边塞之篇，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百一十一《高适传》：「高适者，渤海蓨人也……少濩落，不事生业，家贫，客于梁、宋，以求丐取给」，「及哥舒翰败，适自骆谷西驰，奔赴行在，及河池郡，谒见玄宗，因陈潼关败亡之势」，「代宗即位……以适为散骑常侍，加银青光禄大夫，进封渤海县侯，食邑七百户。永泰元年正月卒，赠礼部尚书，谥曰忠」。",
+        "quotes": [
+          {
+            "text": "高适者，渤海蓨人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百一十一《高适传》"
+          },
+          {
+            "text": "永泰元年正月卒，赠礼部尚书，谥曰忠。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百一十一《高适传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百一十一《高适传》",
+            "source_type": "正史",
+            "summary": "记高适客梁宋、陈潼关败势与卒谥。"
+          },
+          {
+            "title": "《高常侍集》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "高适诗文集，录边塞诸作篇目。"
+          }
+        ],
+        "boundary": "史实边界：永泰元年（765）正月卒、谥忠见《旧唐书》卷一一一（正史）；渤海蓨为其郡望，与《隋书》高颎「自云渤海蓨人」同目而非同族可考，谱牒相附者标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列高氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "渤海",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列高氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守渤海旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，高氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r6_1",
+          "name": "守渤海旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以渤海冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bygao_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bygao_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列高氏郡望，今本为四库辑本之际本支既不能守渤海旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于渤海。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，高氏条存渤海诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "高氏：渤海诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》高氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记高氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，高氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act7_base4",
+      "title": "幕七 · 四明南渡",
+      "era": "宋高宗建炎四年",
+      "year": 1130,
+      "yearLabel": "宋高宗建炎四年（1130）",
+      "event": "高世则扈从南渡，家于明州，为四明高氏之始",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "明州",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：高世则扈从南渡，家于明州，为四明高氏之始，明州城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r7_1",
+          "name": "役官明州",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入明州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bygao_r7_2",
+          "name": "守田明州",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留明州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「高氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bygao_r7_3",
+          "name": "藏书明州",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于明州筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「高世则扈从南渡，家于明州，为四明高氏之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」高世则扈从南渡，家于明州，为四明高氏之始。明州当宋高宗建炎四年为高氏一支所居，后世家望称「渤海」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「小白自少好善大夫高傒」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十二《齐太公世家》"
+          },
+          {
+            "text": "「高氏，姜姓，齐太公之后，齐文公之子公子高之孙傒以王父字为氏，望出渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十二《齐太公世家》",
+            "source_type": "正史",
+            "summary": "记高傒立桓公、齐国世卿之始。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "高氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：高世则扈从南渡，家于明州，为四明高氏之始，其源流背景见《史记》卷三十二《齐太公世家》（正史）；宋高宗建炎四年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，高氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，高氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bygao_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bygao_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，高氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，高氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，渤海之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，高氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，高氏与焉。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，高氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，高氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "渤海",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，高氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通渤海市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bygao_r9_2",
+          "name": "通渤海市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以渤海米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bygao_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，高氏诸房按制立户之际本支既不能守黄册户帖、又不能通渤海市集，亦不能修洪武新谱，宗支散于渤海。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，高氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初高氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act10_gaogong",
+      "title": "幕十 · 肃卿卒家",
+      "era": "明万历六年",
+      "year": 1578,
+      "yearLabel": "万历六年（1578）",
+      "event": "高拱字肃卿，新郑人，嘉靖二十年进士，隆庆间入阁；万历六年卒于家",
+      "cd": 3,
+      "period": "ming",
+      "place": "新郑",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：高拱字肃卿，新郑人，嘉靖二十年进士，隆庆间入阁；万历六年卒于家",
+        "夏：高拱，字肃卿，新郑人。（《明史》卷二百一十三《高拱传》所载）。",
+        "冬：本支或守新郑祠田、或通内阁邸报、或录嘉隆之目，嘉靖二十年登第、万历六年（1578）卒年六十七见《明史》卷二一三（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r10_1",
+          "name": "守新郑祠田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守文襄祠田与奏议版片，谱中别立著录门。"
+        },
+        {
+          "id": "bygao_r10_2",
+          "name": "通内阁邸报",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以入直内阁通于朝省，官声与忌惮并起。"
+        },
+        {
+          "id": "bygao_r10_3",
+          "name": "录嘉隆之目",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录登第、入阁、罢归三纪，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "高拱字肃卿，新郑人，嘉靖二十年进士，隆庆间入阁；万历六年卒于家之际本支既不能守新郑祠田、又不能通内阁邸报，亦不能录嘉隆之目，宗支散于新郑。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百一十三《高拱传》：「高拱，字肃卿，新郑人。嘉靖二十年进士。选庶吉士。逾年，授编修」，「穆宗即位，拜文渊阁大学士，入直内阁」，本传记其与徐阶、张居正诸事及隆庆六年罢归，「万历六年卒于家，年六十七」，后赠太师、谥文襄。",
+        "quotes": [
+          {
+            "text": "高拱，字肃卿，新郑人。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百一十三《高拱传》"
+          },
+          {
+            "text": "万历六年卒于家，年六十七。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百一十三《高拱传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百一十三《高拱传》",
+            "source_type": "正史",
+            "summary": "记高拱登第、入阁、罢归与万历六年卒。"
+          },
+          {
+            "title": "《高文襄公集》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "高拱自编奏议与文集，可参其篇目。"
+          }
+        ],
+        "boundary": "史实边界：嘉靖二十年登第、万历六年（1578）卒年六十七见《明史》卷二一三（正史）；赠太师、谥文襄为身后追赠与本传分叙，谱牒所述房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act11_base5",
+      "title": "幕十一 · 东林讲学",
+      "era": "明神宗万历三十二年",
+      "year": 1604,
+      "yearLabel": "明神宗万历三十二年（1604）",
+      "event": "高攀龙与顾宪成讲学东林书院，倡格物致知",
+      "cd": 3,
+      "period": "ming",
+      "place": "无锡",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：无锡市廛渐复，高氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r11_1",
+          "name": "置邸无锡",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于无锡，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bygao_r11_2",
+          "name": "守田无锡",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守无锡之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bygao_r11_3",
+          "name": "藏书无锡",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主无锡之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「高攀龙与顾宪成讲学东林书院，倡格物致知」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」高攀龙与顾宪成讲学东林书院，倡格物致知。无锡当明神宗万历三十二年为高氏一支所居，后世家望称「渤海」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「小白自少好善大夫高傒」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十二《齐太公世家》"
+          },
+          {
+            "text": "「高氏，姜姓，齐太公之后，齐文公之子公子高之孙傒以王父字为氏，望出渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十二《齐太公世家》",
+            "source_type": "正史",
+            "summary": "记高傒立桓公、齐国世卿之始。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "高氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：高攀龙与顾宪成讲学东林书院，倡格物致知，其源流背景见《史记》卷三十二《齐太公世家》（正史）；明神宗万历三十二年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bygao_act12_yiwenzhi",
+      "title": "幕十二 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《高氏宗谱》乾隆修本并录高氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "渤海",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《高氏宗谱》乾隆修本并录高氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通渤海书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），高氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bygao_r12_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bygao_r12_2",
+          "name": "通渤海书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bygao_r12_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《高氏宗谱》乾隆修本并录高氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通渤海书肆，亦不能立著录凡例，宗支散于渤海。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。高氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《高氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《高氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《高氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记高氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），高氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "高氏得姓与早期脉络见本档首幕「高傒受氏」及《元和姓纂》《通志·氏族略》诸条；《史记》卷三十二《齐太公世家》载：「小白自少好善大夫高傒」齐文公之子公子高之孙傒为齐上卿，以王父字为氏。临淄当周庄王十一",
+    "ancestralSeat": "渤海（本贯）；渤海为郡望",
+    "commandery": [
+      "渤海"
+    ],
+    "hall": "渤海堂",
+    "branches": [
+      "周庄王十一年（约前686） 高傒受氏：齐文公之子公子高之孙傒为齐上卿，以王父字为氏",
+      "秦王政二十年（约前227） 易水击筑：荆轲刺秦王不成，高渐离以筑击始皇，不中而死",
+      "唐肃宗至德二载（757） 高适镇蜀：高适为剑南节度使，以诗名家而兼方镇之任",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列高氏郡望，今本为四库辑本",
+      "宋高宗建炎四年（1130） 四明南渡：高世则扈从南渡，家于明州，为四明高氏之始"
+    ],
+    "disputed": [
+      "周庄王十一年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "秦王政二十年之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "本传作「自云渤海蓨人」，是自称郡望而非谱系确证，谱牒所补世次标谱载·待考",
+      "唐肃宗至德二载之世高氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

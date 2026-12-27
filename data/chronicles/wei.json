@@ -1,0 +1,1594 @@
+{
+  "meta": {
+    "id": "wei",
+    "version": "1.0.0",
+    "surname": "魏",
+    "reading": "Wèi",
+    "era": "春秋—清",
+    "place": "开封",
+    "default_surname": "wei",
+    "title": "巨鹿十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 魏姓篇",
+    "anchorRange": [
+      -660,
+      1850
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzwei_r11_1",
+      "origin": "河东",
+      "places": [
+        "河东",
+        "开封",
+        "巨鹿",
+        "成都",
+        "邵阳"
+      ],
+      "stay": [
+        "bzwei_r1_2",
+        "bzwei_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2510
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "巨鹿遗绪 · 十一幕终",
+    "text": "自魏城受封至海国图志，魏氏文献脉络横贯2510年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzwei_act1_base1",
+      "title": "幕一 · 魏城受封",
+      "era": "周惠王十七年",
+      "year": -660,
+      "yearLabel": "惠王十七年（前660）",
+      "event": "毕万以军功封于魏，为晋大夫；其后魏犨事晋文公，魏氏遂为晋卿",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "河东",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：毕万事晋献公，伐耿、灭霍、灭魏，以功封于魏。",
+        "夏：卜偃曰「毕万之后必大」，筮之遇《屯》之《比》。",
+        "秋：魏犨从晋文公出亡十九年，归国为戎右，魏氏始强。",
+        "冬：魏之子孙以邑为氏，河东魏氏遂为晋之望族。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r1_1",
+          "name": "受封河东",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留魏，受田于汾浍之间，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「魏氏旧邑」；而晋室内争，封邑屡易。"
+        },
+        {
+          "id": "bzwei_r1_2",
+          "name": "从军河东",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支入晋之甲士、戎右，从文公征伐。武备渐起，号为「魏氏武门」；而战阵无常，父子多没。"
+        },
+        {
+          "id": "bzwei_r1_3",
+          "name": "役官河东",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以公族为晋之大夫，掌邑政、辞令。官声由是而起；而六卿相并，族大势危。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "魏邑既封，本支既无田可守、无军可从，又不肯为吏自效；六卿之并起，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十四《魏世家》载：「魏之先，毕公高之后也。毕公高与周同姓。……其后绝封，为庶人。其苗裔曰毕万，事晋献公。献公之十六年，伐霍、耿、魏，灭之，以魏封毕万，为大夫。」卜偃曰「毕万之后必大」。魏犨从晋文公出亡十九年，归为戎右，魏氏遂为晋卿。",
+        "quotes": [
+          {
+            "text": "魏之先，毕公高之后也。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十四《魏世家》"
+          },
+          {
+            "text": "（献公）以魏封毕万，为大夫。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十四《魏世家》",
+            "source_type": "正史",
+            "summary": "记毕万受封于魏、卜偃之占与魏氏为晋卿。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "闵公元年",
+            "source_type": "一手文献",
+            "summary": "记卜偃论毕万之后必大，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：毕万受封于魏、卜偃之占、魏犨从文公，见《史记》卷四四（正史），《左传》闵元年互见。受封之年，本包取前660年（晋献公十六年）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act2_base2",
+      "title": "幕二 · 大梁徙都",
+      "era": "周显王九年",
+      "year": -361,
+      "yearLabel": "显王九年（前361）",
+      "event": "魏惠王徙都大梁，开鸿沟、通宋卫之漕，魏号称「梁」",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "开封",
+      "template_id": "shangzhou_city_gate",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_merchant",
+        "shangzhou_armor_infantry",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：魏惠王自安邑徙都大梁，以避秦之锋。",
+        "夏：开鸿沟，引河入圃田，通宋、卫、陈、蔡之漕。",
+        "秋：大梁为天下都会，诸侯之客、商贾辐辏，魏因号「梁」。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r2_1",
+          "name": "徙都大梁",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随惠王东徙，受宅于大梁之郭。谱牒与声望俱立，号为「梁之魏氏」；而大梁四战之地，秦兵岁至。"
+        },
+        {
+          "id": "bzwei_r2_2",
+          "name": "开渠大梁",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支掌鸿沟之工，通漕溉田。田产与官声俱进；而水工一失，罪在不赦。"
+        },
+        {
+          "id": "bzwei_r2_3",
+          "name": "通商大梁",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支营大梁之市，贩粟、漆、铁于齐楚。商资渐丰，而兵燹一至，货与仓俱焚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "徙都之议既行，本支既无宅可受、无渠可掌，又不肯通商自赡；秦决河灌大梁，城坏，宗人骈死，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十四《魏世家》载：魏惠王自安邑徙治大梁，魏因号梁；开鸿沟，引河水入圃田泽，通宋、卫、陈、蔡之漕，大梁遂为天下都会。后秦将王贲决河灌大梁，三月城坏，魏亡。大梁即今开封。",
+        "quotes": [
+          {
+            "text": "（魏惠王）徙治大梁，魏因号梁。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十四《魏世家》（节引）"
+          },
+          {
+            "text": "（王贲）引河沟灌大梁，三月城坏，魏王假降，魏亡。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十四《魏世家》",
+            "source_type": "正史",
+            "summary": "记魏徙都大梁、开鸿沟与秦灌大梁灭魏。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷二至卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记魏惠王迁梁与鸿沟之开，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：魏徙都大梁、开鸿沟、秦灌大梁灭魏，见《史记》卷四四（正史）。徙都之年，本包从《史记》系于惠王时，取前361年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act3_weiwuji",
+      "title": "幕三 · 信陵窃符",
+      "era": "魏安釐王时",
+      "year": -243,
+      "yearLabel": "约前243（信陵君卒，约年）",
+      "event": "魏无忌封信陵君，仁而下士，窃符救赵、合五国破秦军于河外，后以毁废，病酒而卒",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "大梁",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：魏无忌封信陵君，仁而下士，窃符救赵、合五国破秦军于河外，后以毁废，病酒而卒",
+        "夏：魏公子无忌者，魏昭王少子而魏安釐王异母弟也。（《史记》卷七十七《魏公子列传》所载）。",
+        "冬：本支或守大梁旧邑、或通夷门士路、或录盗符之事，封信陵君、窃符救赵、破秦军河外见《史记》卷七十七（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r3_1",
+          "name": "守大梁旧邑",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守魏邑之籍与祖田，谱中别立田籍门。"
+        },
+        {
+          "id": "bzwei_r3_2",
+          "name": "通夷门士路",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「从骑皆窃骂侯生」通于市井，族望与物议并生。"
+        },
+        {
+          "id": "bzwei_r3_3",
+          "name": "录盗符之事",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录如姬、晋鄙、朱亥诸目，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "魏无忌封信陵君，仁而下士，窃符救赵、合五国破秦军于河外，后以毁废，病酒而卒之际本支既不能守大梁旧邑、又不能通夷门士路，亦不能录盗符之事，宗支散于大梁。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十七《魏公子列传》：「魏公子无忌者，魏昭王少子而魏安釐王异母弟也。昭王薨，安釐王即位，封公子为信陵君」，「公子为人仁而下士，士无贤不肖皆谦而礼交之，不敢以其富贵骄士」，「侯生曰：嬴闻晋鄙之兵符常在王卧内，而如姬最幸，出入王卧内，力能窃之……公子从其计，请如姬。如姬果盗晋鄙兵符与公子」，「公子率五国之兵破秦军于河外，走蒙骜。遂乘胜逐秦军至函谷关，抑秦兵，秦兵不敢出」，末记「公子自知再以毁废，乃谢病不朝……竟病酒而卒」。",
+        "quotes": [
+          {
+            "text": "魏公子无忌者，魏昭王少子而魏安釐王异母弟也。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十七《魏公子列传》"
+          },
+          {
+            "text": "公子为人仁而下士，不敢以其富贵骄士。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十七《魏公子列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十七《魏公子列传》",
+            "source_type": "正史",
+            "summary": "记信陵君下士、窃符救赵、破秦河外与病酒卒。"
+          },
+          {
+            "title": "《魏氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "以魏氏出于毕万之后、以国为氏，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：封信陵君、窃符救赵、破秦军河外见《史记》卷七十七（正史）；约前243 卒年出《魏世家》与今人考订为约年；魏氏得姓以毕万封魏为正史所叙，谱牒所补房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act4_base3",
+      "title": "幕四 · 巨鹿直谏",
+      "era": "唐太宗贞观十七年",
+      "year": 643,
+      "yearLabel": "贞观十七年（643）",
+      "event": "魏徵卒，太宗曰「以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失」",
+      "cd": 3,
+      "period": "suitang",
+      "place": "巨鹿",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_scholar_jinshi",
+        "suitang_farmer_tang",
+        "suitang_maid_tang"
+      ],
+      "season_events": [
+        "春：徵为谏议大夫，前后陈谏二百余事，太宗多所采纳。",
+        "夏：上《十渐不克终疏》，直指太宗之失，帝书于屏风。",
+        "秋：徵卒，帝临哭，废朝五日，自制碑文，书于石。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r4_1",
+          "name": "直谏巨鹿",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随徵公入谏院，掌章奏、封驳。官声与谱牒俱盛，号为「魏氏谏门」；而直言贾祸，太宗晚年亦仆其碑。"
+        },
+        {
+          "id": "bzwei_r4_2",
+          "name": "役官巨鹿",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以明经为州县官，掌学校、赈济。官声渐起；而吏道严峻，坐累者众。"
+        },
+        {
+          "id": "bzwei_r4_3",
+          "name": "守书巨鹿",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预谏职，护徵公奏议、《群书治要》稿本。谱牒与家学俱存，而家计清苦。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谏院之席既虚，本支既无章可奏、无稿可护，又不肯为吏自效；太宗仆碑、取消公主之婚，宗人羞愧，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷七十一《魏徵传》载：魏徵字玄成，巨鹿曲城人也；少孤贫，落拓有大志。太宗时历谏议大夫、秘书监、侍中，前后陈谏二百余事，封郑国公。尝上《十渐不克终疏》，直指太宗之失，帝书于屏风以自警。徵卒，太宗曰「夫以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失」。",
+        "quotes": [
+          {
+            "text": "魏徵字玄成，巨鹿曲城人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十一《魏徵传》"
+          },
+          {
+            "text": "以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷七十一《魏徵传》",
+            "source_type": "正史",
+            "summary": "记魏徵籍贯、历官谏议大夫与太宗「三镜」之语。"
+          },
+          {
+            "title": "《魏郑公谏录》",
+            "volume": "各卷",
+            "source_type": "一手文献",
+            "summary": "唐人所辑魏徵谏辞，可见其直谏之实。"
+          }
+        ],
+        "boundary": "史实边界：魏徵籍贯巨鹿曲城、历官谏议大夫、太宗「三镜」之语，见《旧唐书》卷七一（正史）。太宗晚年仆碑、罢婚事，同见本传。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列魏氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "开封",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列魏氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守巨鹿旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，魏氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r5_1",
+          "name": "守巨鹿旧望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以巨鹿冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzwei_r5_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzwei_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列魏氏郡望，今本为四库辑本之际本支既不能守巨鹿旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于开封。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，魏氏条存巨鹿诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "魏氏：巨鹿诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》魏氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记魏氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，魏氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act6_shizulue",
+      "title": "幕六 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，魏氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，魏氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r6_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzwei_r6_2",
+          "name": "通临安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzwei_r6_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，魏氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，魏氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，巨鹿之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，魏氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，魏氏与焉。"
+          },
+          {
+            "title": "《魏氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，魏氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act7_base4",
+      "title": "幕七 · 蒲江讲学",
+      "era": "宋理宗嘉熙元年",
+      "year": 1237,
+      "yearLabel": "嘉熙元年（1237）",
+      "event": "魏了翁筑鹤山书院于蒲江，讲明理学，蜀中士人宗之",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "成都",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_neo_confucian",
+        "songyuan_scholar_song",
+        "songyuan_child_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：了翁以忤史弥远，谪居靖州，筑鹤山书院，聚书讲学。",
+        "夏：还蜀，筑书院于蒲江，以「正心修身」为教，蜀士宗之。",
+        "秋：官至佥书枢密院事，督视京湖军马，卒于军。",
+        "冬：赐谥文靖，所著《九经要义》行于世。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r7_1",
+          "name": "讲学成都",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支为鹤山之门，习经义、抄《九经要义》。谱牒与声望俱盛，号为「蒲江魏氏」；而蜀中兵火，书院屡毁。"
+        },
+        {
+          "id": "bzwei_r7_2",
+          "name": "守书成都",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预讲席，护了翁手稿、蜀中旧籍。谱牒与家学俱存；而蒙古兵至，书多散亡。"
+        },
+        {
+          "id": "bzwei_r7_3",
+          "name": "役官成都",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支以门荫为州县吏，掌学校、赈济。官声渐起；而蜀中赋重，吏多陷罪。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "鹤山之席既开，本支既无经可授、无稿可护，又不肯为吏自效；蒙古兵入蜀，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十七《儒林传》载：魏了翁字华父，邛州蒲江人；庆元五年进士，官至佥书枢密院事、督视京湖军马。以忤史弥远谪居靖州，筑鹤山书院，聚书讲学；还蜀后筑书院于蒲江，以「正心修身」为教，蜀中士人宗之。著《九经要义》《鹤山集》，卒谥文靖。",
+        "quotes": [
+          {
+            "text": "魏了翁字华父，邛州蒲江人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十七《儒林传》"
+          },
+          {
+            "text": "（了翁）筑鹤山书院，聚书讲学，蜀中士人宗之。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十七《儒林传·魏了翁》",
+            "source_type": "正史",
+            "summary": "记魏了翁籍贯蒲江、谪居筑书院、官至佥枢与所著书。"
+          },
+          {
+            "title": "《鹤山集》",
+            "volume": "文集、讲义卷",
+            "source_type": "一手文献",
+            "summary": "魏了翁自撰，见其讲学之旨。"
+          }
+        ],
+        "boundary": "史实边界：魏了翁籍贯邛州蒲江、筑鹤山书院、官至佥书枢密院事，见《宋史》卷四三七（正史）。蒲江属成都府路，本幕取成都为站。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act8_huangce",
+      "title": "幕八 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，魏氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "开封",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，魏氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通巨鹿市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r8_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzwei_r8_2",
+          "name": "通巨鹿市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以开封米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzwei_r8_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，魏氏诸房按制立户之际本支既不能守黄册户帖、又不能通巨鹿市集，亦不能修洪武新谱，宗支散于开封。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，魏氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《魏氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初魏氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act9_weizhongxian",
+      "title": "幕九 · 阉党定案",
+      "era": "明崇祯元年",
+      "year": 1627,
+      "yearLabel": "约1627（魏忠贤伏诛、逆案定，约年）",
+      "event": "魏忠贤以宦官擅政，《明史》入《宦官传》；天启七年缢死，崇祯初定逆案",
+      "cd": 3,
+      "period": "ming",
+      "place": "河间",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：魏忠贤以宦官擅政，《明史》入《宦官传》；天启七年缢死，崇祯初定逆案",
+        "夏：魏忠贤，肃宁人。少无赖……恚而自宫。（《明史》卷三百五《宦官二》所载）。",
+        "冬：本支或守肃宁旧籍、或通司礼监籍、或录逆案之目，魏忠贤列《明史》卷三〇五《宦官二》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r9_1",
+          "name": "守肃宁旧籍",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守肃宁祖田，谱注《宦官传》之目而不攀附阉党世系。"
+        },
+        {
+          "id": "bzwei_r9_2",
+          "name": "通司礼监籍",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「秉笔兼领东厂」之制通于内廷，官声与忌惮并起。"
+        },
+        {
+          "id": "bzwei_r9_3",
+          "name": "录逆案之目",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录崇祯初定逆案诸条，谱中别立家诫门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "魏忠贤以宦官擅政，《明史》入《宦官传》；天启七年缢死，崇祯初定逆案之际本支既不能守肃宁旧籍、又不能通司礼监籍，亦不能录逆案之目，宗支散于河间。"
+      },
+      "history": {
+        "narrative": "《明史》卷三百五《宦官二》：「魏忠贤，肃宁人。少无赖，与群恶少博，少不胜，为所苦，恚而自宫，变姓名曰李进忠，其后乃复姓，赐名忠贤云」，「天启元年，客氏与忠贤并有宠……司礼监秉笔太监例无兼领东厂者，忠贤以客氏故得兼之」，「忠贤乃劝帝选武阉、练火器于内禁，密结大学士沈㴶为援……一时东林诸君子罹祸尤酷」，本传记天启七年十一月缢死于凤阳途中，崇祯二年定逆案。",
+        "quotes": [
+          {
+            "text": "魏忠贤，肃宁人。少无赖……恚而自宫。",
+            "source_type": "正史",
+            "citation": "《明史》卷三百五《宦官二》"
+          },
+          {
+            "text": "《魏氏宗谱》",
+            "source_type": "谱载·待考",
+            "citation": "卷首·世系"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷三百五《宦官二》",
+            "source_type": "正史",
+            "summary": "记魏忠贤入宫、结客氏、专政与天启七年缢死。"
+          },
+          {
+            "title": "《魏氏宗谱》",
+            "volume": "卷首·世系",
+            "source_type": "谱载·待考",
+            "summary": "晚出谱牒，所述房支与本传互歧。"
+          }
+        ],
+        "boundary": "史实边界：魏忠贤列《明史》卷三〇五《宦官二》（正史）；天启七年（1627）缢死、崇祯二年（1629）定逆案分系，本幕取前一年为锚并标约年；宦官无后，谱牒相附之说标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act10_yiwenzhi",
+      "title": "幕十 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《魏氏宗谱》乾隆修本并录魏氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "开封",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《魏氏宗谱》乾隆修本并录魏氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通巨鹿书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），魏氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r10_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzwei_r10_2",
+          "name": "通巨鹿书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzwei_r10_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《魏氏宗谱》乾隆修本并录魏氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通巨鹿书肆，亦不能立著录凡例，宗支散于开封。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。魏氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《魏氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《魏氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《魏氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记魏氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），魏氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzwei_act11_base5",
+      "title": "幕十一 · 海国图志",
+      "era": "清宣宗道光三十年",
+      "year": 1850,
+      "yearLabel": "道光三十年（1850）",
+      "event": "魏源成《海国图志》百卷，倡「师夷长技以制夷」，为近代开眼看世界之先",
+      "cd": 3,
+      "period": "ming",
+      "place": "邵阳",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_official_ming",
+        "ming_merchant_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：源入贺长龄幕，佐编《皇朝经世文编》，究心时务。",
+        "夏：鸦片战起，源在裕谦幕，亲历定海之役，愤而著书。",
+        "秋：成《海国图志》百卷，倡「师夷长技以制夷」，刊行于世。"
+      ],
+      "routes": [
+        {
+          "id": "bzwei_r11_1",
+          "name": "著书邵阳",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支为源公钞书、绘海图、校刊《图志》。谱牒与声望俱盛，号为「邵阳魏氏」；而时论以「师夷」为可骇，谤议纷然。"
+        },
+        {
+          "id": "bzwei_r11_2",
+          "name": "役官邵阳",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以举业入州县，掌学校、团练。官声渐起；而粤乱方炽，守土者多死。"
+        },
+        {
+          "id": "bzwei_r11_3",
+          "name": "商旅邵阳",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支营资水之舟运，贩木、茶、纸于汉、湘。商资渐丰，而滩险水急，舟多覆没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "著书之志既立，本支既无书可钞、无籍可通，又不肯通商自赡；粤乱及湘，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "魏源（1794—1857），字默深，湖南邵阳人；道光二十五年进士，官高邮知州。尝入贺长龄幕，佐编《皇朝经世文编》；鸦片战争时在裕谦幕，亲历定海之役，愤而著《海国图志》百卷，倡「师夷长技以制夷」，为近代开眼看世界之先。事迹见《清史稿·文苑传》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "是书何以作？曰：为以夷攻夷而作，为以夷款夷而作，为师夷长技以制夷而作。",
+            "source_type": "一手文献",
+            "citation": "《海国图志·叙》"
+          },
+          {
+            "text": "魏源，字默深，湖南邵阳人，著《海国图志》一百卷。",
+            "source_type": "谱载·待考",
+            "citation": "《清史稿·文苑传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《海国图志》",
+            "volume": "叙、各卷",
+            "source_type": "一手文献",
+            "summary": "魏源自撰，见其「师夷长技以制夷」之旨。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "《文苑传》",
+            "source_type": "谱载·待考",
+            "summary": "记魏源籍贯、历官与著书，属官修史传之晚出者。"
+          }
+        ],
+        "boundary": "史实边界：魏源籍贯邵阳、著《海国图志》、倡「师夷长技」，见《清史稿·文苑传》（谱载·待考，晚出史传）与《海国图志》自叙（一手文献）。本幕取道光三十年（1850）百卷本刊行为节。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "魏氏得姓与早期脉络见本档首幕「魏城受封」及《元和姓纂》《通志·氏族略》诸条；《史记》卷四十四《魏世家》载：「魏之先，毕公高之后也。毕公高与周同姓。……其后绝封，为庶人。其苗裔曰毕万，事晋献公。献公",
+    "ancestralSeat": "开封（本贯）；巨鹿为郡望",
+    "commandery": [
+      "巨鹿"
+    ],
+    "hall": "巨鹿堂",
+    "branches": [
+      "惠王十七年（前660） 魏城受封：毕万以军功封于魏，为晋大夫；其后魏犨事晋文公，魏氏遂为晋卿",
+      "显王九年（前361） 大梁徙都：魏惠王徙都大梁，开鸿沟、通宋卫之漕，魏号称「梁」",
+      "贞观十七年（643） 巨鹿直谏：魏徵卒，太宗曰「以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失」",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列魏氏郡望，今本为四库辑本",
+      "嘉熙元年（1237） 蒲江讲学：魏了翁筑鹤山书院于蒲江，讲明理学，蜀中士人宗之"
+    ],
+    "disputed": [
+      "约前243 卒年出《魏世家》与今人考订为约年",
+      "812为成书约年，郡望非世系证明",
+      "1161为约年，魏氏逐代世系正史无连属，谱牒所补标谱载·待考",
+      "本支入籍细目出谱牒，属谱载·待考，二者不可混为一事"
+    ]
+  }
+}

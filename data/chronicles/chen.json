@@ -1,0 +1,2701 @@
+{
+  "meta": {
+    "id": "chen",
+    "version": "1.0.0",
+    "surname": "陈",
+    "reading": "Chén",
+    "era": "西周—清",
+    "place": "淮阳",
+    "default_surname": "chen",
+    "title": "妫陈十九幕",
+    "subtitle": "寻姓：九州迁徙录 · 陈姓篇",
+    "anchorRange": [
+      -1046,
+      1842
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "ch19_fenzhuang",
+      "origin": "宛丘",
+      "places": [
+        "宛丘",
+        "颍川",
+        "建康",
+        "江州德安",
+        "泉州"
+      ],
+      "stay": [
+        "ch19_shou_yimen",
+        "ch19_shou_wanqiu"
+      ],
+      "showActs": [
+        0,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2888
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "妫陈遗绪 · 十九幕终",
+    "text": "自胡公满封陈、陈完奔齐、楚灭陈国、陈胜首事、陈寔德望、霸先建陈、义门分庄，至陈化成吴淞殉国，陈氏脉络横贯二千八百八十八年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "ch19_act1_hugong",
+      "title": "幕一 · 胡公封陈",
+      "era": "周武王克殷后",
+      "year": -1046,
+      "yearLabel": "约前1046（武王克殷）",
+      "event": "武王求舜后得妫满，封之于陈，以奉帝舜祀",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：周武王克殷，求虞舜之后，得妫满。",
+        "夏：封妫满于陈，都宛丘，以奉帝舜之祀。",
+        "冬：陈国立，立宗庙、定田制，陈氏自此得姓。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_wanqiu",
+          "name": "受封宛丘",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支奉胡公之祀，定宛丘田邑，宗庙与谱牒并立；周室东迁后，陈国渐处楚晋之间。"
+        },
+        {
+          "id": "ch19_tong_shangzhou",
+          "name": "通贡宗周",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以陈国贡赋通于周室，商资与礼乐俱兴；路远赋重，转运恒艰。"
+        },
+        {
+          "id": "ch19_xiu_zongmiao",
+          "name": "修明祀典",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以舜后自守，修宗庙礼器，声望著于诸侯；三恪之位亦招大国觊觎。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "胡公之封不立，本支既无宛丘之土，又不能通贡修祀，宗人散于淮汝，陈氏不显。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载：「陈胡公满者，虞帝舜之后也……至于周武王克殷纣，乃复求舜后，得妫满，封之于陈，以奉帝舜祀，是为胡公。」前1046年为武王克殷之现代推定，非《史记》原文纪年。",
+        "quotes": [
+          {
+            "text": "至于周武王克殷纣，乃复求舜后，得妫满，封之于陈，以奉帝舜祀，是为胡公。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "陈胡公满者，虞帝舜之后也。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记胡公满受封、陈国世系与楚灭陈。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "襄公二十五年",
+            "source_type": "正史",
+            "summary": "记虞舜之后与陈国世系，可与世家互证。"
+          }
+        ],
+        "boundary": "史实边界：胡公满为舜后、受封于陈并见《史记·陈杞世家》（正史）；受封确年正史未载，前1046年系夏商周断代工程推定。本幕三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act2_chenwan",
+      "title": "幕二 · 敬仲奔齐",
+      "era": "陈宣公二十一年",
+      "year": -672,
+      "yearLabel": "陈宣公二十一年（前672）",
+      "event": "宣公杀太子御寇，厉公子完惧祸奔齐，齐桓公使为工正",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_noblewoman",
+        "shangzhou_merchant",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：陈宣公杀太子御寇，公子完与御寇素相爱，惧祸及身。",
+        "夏：完弃陈奔齐，齐桓公使为工正，占筮有「代陈有国」之辞。",
+        "冬：完改氏田氏，陈国一支遂播于齐，本支留宛丘守旧祀。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_chensi",
+          "name": "守陈旧祀",
+          "min_text": "谱牒 ≥ 1 且 声望 ≥ 2",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 1
+              },
+              {
+                "field": "prest",
+                "gte": 2
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支留宛丘护胡公宗庙与田邑，以守祀为要；宣公之后内乱频仍。"
+        },
+        {
+          "id": "ch19_ben_qi",
+          "name": "奔齐工正",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支随公子完东奔，以工正营田治器，商资渐起；羁旅之族易受齐卿排挤。"
+        },
+        {
+          "id": "ch19_cang_zongpu",
+          "name": "藏谱别宗",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支于内乱中收谱牒、携幼丁避于淮北，以存宗脉；旧邑多为公族所夺。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "御寇之难中本支既不能守陈祀、又不能奔齐自托，亦不能藏谱避祸，宗支散亡。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载宣公二十一年杀太子御寇，「御寇素爱厉公子完，完惧祸及己，乃奔齐。齐桓公使为工正」；同卷又记周太史筮完，「此其代陈有国乎？不在此，其在异国……必姜姓」。",
+        "quotes": [
+          {
+            "text": "完惧祸及己，乃奔齐。齐桓公使为工正。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "此其代陈有国乎？不在此，其在异国……必姜姓。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记陈完奔齐与周太史占筮。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷四十六《田敬仲完世家》",
+            "source_type": "正史",
+            "summary": "详记陈完奔齐后改氏田氏。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "庄公二十二年",
+            "source_type": "编年",
+            "summary": "载陈完奔齐、齐桓公使为工正。"
+          }
+        ],
+        "boundary": "史实边界：陈完奔齐、为齐工正并见《史记·陈杞世家》《田敬仲完世家》（正史）与《左传·庄公二十二年》（编年）；「代陈有国」为《史记》所载占筮之辞，带预言性质。三路线属推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act3_zhuangwang",
+      "title": "幕三 · 楚庄县陈",
+      "era": "陈成公元年",
+      "year": -598,
+      "yearLabel": "陈成公元年（前598）",
+      "event": "夏征舒杀灵公，楚庄王率诸侯伐陈、县其地，因申叔时谏而复立成公",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_garrison",
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：陈灵公淫于夏姬，夏征舒射杀灵公于厩。",
+        "夏：楚庄王率诸侯伐陈，诛征舒，因县陈而有之，群臣毕贺。",
+        "冬：申叔时独不贺，以「牵牛径人田」为喻，庄王乃迎太子午于晋，复君陈如故。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_wanqiu_m2",
+          "name": "婴城守陈",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支助守宛丘、护灵公太子，以存宗庙；楚师压境，城破几危。"
+        },
+        {
+          "id": "ch19_yingshenshushi",
+          "name": "迎立成公",
+          "min_text": "武备 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支随申叔时之议迎太子午归国，以正君臣之名，官声骤起。"
+        },
+        {
+          "id": "ch19_qianhuai",
+          "name": "迁淮避兵",
+          "min_text": "商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支于楚师入陈时南迁淮滨，以商贾自给，田产尽失于兵。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚师县陈而本支既不能守城、又不能迎君、亦不能迁避，宗庙毁于兵燹，谱牒散佚。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载成公元年冬「楚庄王为夏征舒杀灵公，率诸侯伐陈……已诛征舒，因县陈而有之」，申叔时以「牵牛径人田，田主夺之牛」为谏，楚庄王「乃迎陈灵公太子午于晋而立之，复君陈如故，是为成公」。孔子读史至楚复陈，叹曰「贤哉楚庄王！轻千乘之国而重一言」。",
+        "quotes": [
+          {
+            "text": "已诛征舒，因县陈而有之，群臣毕贺。申叔时使于齐来还，独不贺。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "乃迎陈灵公太子午于晋而立之，复君陈如故，是为成公。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记楚庄王县陈复陈与申叔时之谏。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "宣公十一年",
+            "source_type": "编年",
+            "summary": "载楚入陈、复封陈，与世家互证。"
+          }
+        ],
+        "boundary": "史实边界：楚庄王因夏征舒之乱伐陈、县陈而复立成公并见《史记·陈杞世家》（正史）与《左传·宣公十一年》（编年）；前598年为陈成公元年。三路线属虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act4_lingwang",
+      "title": "幕四 · 楚灵灭陈",
+      "era": "陈哀公三十四年",
+      "year": -534,
+      "yearLabel": "陈哀公三十四年（前534）",
+      "event": "司徒招杀悼太子，楚灵王使弃疾伐陈，十一月灭陈为县",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_garrison",
+        "shangzhou_lord",
+        "shangzhou_child_student",
+        "shangzhou_lady"
+      ],
+      "season_events": [
+        "春：哀公病，司徒招杀悼太子师，立留为太子，哀公自经。",
+        "夏：陈使赴楚，楚灵王杀陈使者，使公子弃疾发兵伐陈，君留奔郑。",
+        "冬：十一月楚灭陈，使弃疾为陈公，悼太子之子吴出奔晋。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_hu_taizi",
+          "name": "护储奔晋",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支护悼太子之子吴出奔晋，以存宗祀；陈国既灭，田邑尽入于楚。"
+        },
+        {
+          "id": "ch19_shou_jiuyi",
+          "name": "守旧邑",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留宛丘奉胡公旧祀于楚县之下，以耕读自守；时受楚国徭役。"
+        },
+        {
+          "id": "ch19_bieji_huaishui",
+          "name": "别籍淮水",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支携谱牒避于淮水之北，以商贾营生，与陈国公族音问暂绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚灵王灭陈而本支既不能护储、又不能守祀，亦不能别籍避祸，宗人殁于兵，谱牒中绝。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载哀公三十四年「招杀悼太子，立留为太子……哀公自经杀」，「楚灵王闻陈乱，乃杀陈使者，使公子弃疾发兵伐陈……十一月，灭陈。使弃疾为陈公」，太子之子吴出奔晋，晋平公问太史赵，对曰「陈，颛顼之族……盛德之后，必百世祀」。",
+        "quotes": [
+          {
+            "text": "九月，楚围陈。十一月，灭陈。使弃疾为陈公。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "盛德之后，必百世祀。虞之世未也，其在齐乎？",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记楚灵王灭陈与太史赵论陈祀。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "昭公八年",
+            "source_type": "编年",
+            "summary": "载楚灭陈、晋侯问太史赵。"
+          }
+        ],
+        "boundary": "史实边界：司徒招之乱、楚灵王灭陈及太子吴奔晋并见《史记·陈杞世家》（正史）与《左传·昭公八年》（编年）；前534年为陈哀公三十四年。三路线属推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act5_huigong",
+      "title": "幕五 · 平王复陈",
+      "era": "陈惠公元年",
+      "year": -529,
+      "yearLabel": "陈惠公元年（前529）",
+      "event": "楚公子弃疾弑灵王代立为平王，求悼太子之子吴，立为陈侯",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：楚公子弃疾弑灵王代立，是为平王，初立欲和诸侯。",
+        "夏：平王求故陈悼太子师之子吴于晋，立为陈侯，是为惠公。",
+        "冬：惠公探续哀公卒时年而改元，空籍五岁，陈国复祀。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_ying_huigong",
+          "name": "迎复陈侯",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支自晋奉惠公归国，复定君位与宗庙，官声大振；国势已弱于楚。"
+        },
+        {
+          "id": "ch19_fu_tianyi",
+          "name": "复垦陈田",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支清复被楚籍没之田邑，招回流民，田产渐起；楚赋仍重。"
+        },
+        {
+          "id": "ch19_xiu_pu",
+          "name": "修谱续世",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支补录灭国五年间宗人世次，谱牒复明，以存陈氏之绪。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "平王不复陈祀，本支既不能奉惠公归国、又不能复田修谱，陈氏宗支散于晋楚，谱牒失传。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载：「楚灵王灭陈五岁，楚公子弃疾弑灵王代立，是为平王。平王初立，欲得和诸侯，乃求故陈悼太子师之子吴，立为陈侯，是为惠公。惠公立，探续哀公卒时年而为元，空籍五岁矣。」",
+        "quotes": [
+          {
+            "text": "乃求故陈悼太子师之子吴，立为陈侯，是为惠公。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "惠公立，探续哀公卒时年而为元，空籍五岁矣。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记楚平王复陈与惠公改元。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "昭公十三年",
+            "source_type": "编年",
+            "summary": "载楚平王封陈、蔡，与世家互证。"
+          }
+        ],
+        "boundary": "史实边界：楚平王复立陈惠公及「空籍五岁」并见《史记·陈杞世家》（正史）与《左传·昭公十三年》（编年）；前529年为陈惠公元年。三路线属推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act6_chumie",
+      "title": "幕六 · 楚终灭陈",
+      "era": "陈湣公二十四年",
+      "year": -479,
+      "yearLabel": "陈湣公二十四年（前479）",
+      "event": "楚惠王北伐杀陈湣公，遂灭陈而有之，是岁孔子卒",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "宛丘",
+      "template_id": "shangzhou_city_gate",
+      "figures": [
+        "shangzhou_garrison",
+        "shangzhou_lord",
+        "shangzhou_village_elder",
+        "shangzhou_child_student"
+      ],
+      "season_events": [
+        "春：吴夫差屡伐陈，取三邑，陈告急于楚，楚昭王来救。",
+        "夏：陈湣公二十四年，楚惠王复国，以兵北伐。",
+        "冬：楚杀湣公，遂灭陈而有之；是岁孔子卒，陈国宗庙不祀。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_cangpu_zongpu",
+          "name": "收谱存宗",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支于国破前收胡公以来谱牒与祭器，携幼丁渡淮，以存宗脉。"
+        },
+        {
+          "id": "ch19_shou_jiuci",
+          "name": "守旧祠",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留宛丘私奉胡公旧祠，隐于闾里，以耕读传家；田邑尽入于楚。"
+        },
+        {
+          "id": "ch19_qian_ying",
+          "name": "北迁依晋",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支北渡淮泗，依晋地旧交寄居，以商贾糊口，宗支遂分。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚惠王灭陈，本支既不能收谱、又不能守祠，亦不能北迁，宗人散亡，陈氏之祀中绝。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十六《陈杞世家》载：「湣公二十四年，楚惠王复国，以兵北伐，杀陈湣公，遂灭陈而有之。是岁，孔子卒。」陈国两度亡于楚，至此遂绝，公族子孙以国为氏，散居淮、颍之间。",
+        "quotes": [
+          {
+            "text": "二十四年，楚惠王复国，以兵北伐，杀陈湣公，遂灭陈而有之。是岁，孔子卒。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          },
+          {
+            "text": "舜之德可谓至矣！禅位于夏，而后世血食者历三代。及楚灭陈，而田常得政于齐，卒为建国，百世不绝。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十六《陈杞世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
+            "source_type": "正史",
+            "summary": "记陈国最终灭亡及太史公论舜后。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "哀公十七年",
+            "source_type": "编年",
+            "summary": "载楚灭陈，与世家互证。"
+          }
+        ],
+        "boundary": "史实边界：前479年楚灭陈、杀湣公，是岁孔子卒，并见《史记·陈杞世家》（正史）与《左传·哀公十七年》（编年）。「以国为氏」为后世姓氏书概括，正史无得姓仪式明文；三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act7_chensheng",
+      "title": "幕七 · 大泽首事",
+      "era": "秦二世元年",
+      "year": -209,
+      "yearLabel": "秦二世元年（前209）",
+      "event": "陈胜、吴广失期当斩，起兵大泽乡，攻陈立为张楚王",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "宛丘",
+      "template_id": "qinhan_army_camp",
+      "figures": [
+        "qinhan_infantry",
+        "qinhan_clan_elder",
+        "qinhan_officer",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：二世元年七月，发闾左适戍渔阳，九百人屯大泽乡，陈胜、吴广为屯长。",
+        "夏：会天大雨道不通，度已失期，失期法皆斩，二人谋举大计。",
+        "秋：丹书帛曰「陈胜王」置鱼腹，夜篝火狐鸣，戍卒皆指目陈胜。",
+        "冬：攻蕲、铚、酂、苦、柘、谯皆下，比至陈，车六七百乘、卒数万人，立为王，号张楚。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_cong_chensheng",
+          "name": "从张楚",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支子弟赴陈投胜，以武备从征，义旗所至响应者众；秦军反扑，旋即败散。"
+        },
+        {
+          "id": "ch19_shou_xiangli",
+          "name": "守乡里",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预兵事，聚乡勇护田庐、输粮秣以自保，田产稍安；赋役仍繁。"
+        },
+        {
+          "id": "ch19_cangdu_shu",
+          "name": "藏牒避秦",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支收旧谱、避乱淮北，以商贾自给；陈胜虽起，宗支不与。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "大泽之变中本支既不能从义、又不能保乡，亦不能藏牒避兵，秦吏按籍捕治，宗人星散。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十八《陈涉世家》载：「陈胜者，阳城人也，字涉……二世元年七月，发闾左适戍渔阳，九百人屯大泽乡……失期，法皆斩」，胜曰「王侯将相宁有种乎」，「比至陈……陈涉乃立为王，号为张楚」。陈胜与陈国陈氏之血缘，《史记》无明文。",
+        "quotes": [
+          {
+            "text": "二世元年七月，发闾左适戍渔阳，九百人屯大泽乡……失期，法皆斩。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十八《陈涉世家》"
+          },
+          {
+            "text": "陈涉乃立为王，号为张楚。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十八《陈涉世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十八《陈涉世家》",
+            "source_type": "正史",
+            "summary": "记大泽乡起义与张楚立国。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十一《陈胜项籍传》",
+            "source_type": "正史",
+            "summary": "载陈胜起兵始末，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：前209年陈胜吴广起义、立张楚并见《史记·陈涉世家》（正史）与《汉书·陈胜传》（正史）。陈胜阳城地望有颍川、汝南、南阳诸说；陈胜与陈国陈氏之世系《史记》无征，本档不作直系认定。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act8_chenping",
+      "title": "幕八 · 陈平奇计",
+      "era": "汉王三年",
+      "year": -203,
+      "yearLabel": "汉王三年（前203）",
+      "event": "陈平以反间离间项羽君臣，又献伪游云梦之策，卒定汉室",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "宛丘",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：陈平自楚亡归汉，说汉王「各去其两短，袭其两长」。",
+        "夏：汉王出黄金四万斤与平，恣所为不问其出入，行反间于楚君臣。",
+        "冬：项羽疑亚父范增而东归，汉卒灭楚；汉六年封平以户牖乡，孝惠时拜左丞相。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_ru_han",
+          "name": "归汉从谋",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈平归汉，以谋略与文书自效，官声渐起；楚汉未决，祸福难料。"
+        },
+        {
+          "id": "ch19_shou_huyou",
+          "name": "守户牖田",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留阳武户牖守先人田庐，以耕读自给，田产不失；战乱频仍。"
+        },
+        {
+          "id": "ch19_xiupu_han",
+          "name": "修谱定宗",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于汉初辑录陈氏世次，谱牒与声望并立，渐成阳武、颍川之望。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚汉之际本支既不能归汉立功、又不能守户牖田庐，亦不能修谱定宗，宗支散于兵燹。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十六《陈丞相世家》载陈平「阳武户牖乡人也」，少时「分肉食甚均」，曰「使平得宰天下，亦如是肉矣」；荥阳之围说汉王出黄金四万斤行反间，「项王为人，意忌信谗，必内相诛」，汉六年封户牖乡，孝惠六年为左丞相。",
+        "quotes": [
+          {
+            "text": "嗟乎，使平得宰天下，亦如是肉矣！",
+            "source_type": "正史",
+            "citation": "《史记》卷五十六《陈丞相世家》"
+          },
+          {
+            "text": "大王诚能出捐数万斤金，行反间，间其君臣，以疑其心……破楚必矣。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十六《陈丞相世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十六《陈丞相世家》",
+            "source_type": "正史",
+            "summary": "记陈平归汉、反间与拜相。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷四十《张陈王周传》",
+            "source_type": "正史",
+            "summary": "载陈平事迹，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：陈平荥阳献反间计、封户牖乡并见《史记·陈丞相世家》（正史）；前203年为汉王三年，反间事《史记》系于荥阳之围，未明书干支，约取此时。陈平与陈国陈氏之直系世次无正史可考。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act9_chenshi",
+      "title": "幕九 · 太丘德政",
+      "era": "东汉中平四年",
+      "year": 187,
+      "yearLabel": "东汉中平四年（187）",
+      "event": "陈寔为太丘长修德清静，党锢之祸不避，时人谥文范先生",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "颍川",
+      "template_id": "qinhan_academy",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_magistrate",
+        "qinhan_clan_elder",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：陈寔少作县吏，好学坐立诵读，县令邓邵奇之，听受业太学。",
+        "夏：再迁除太丘长，修德清静，百姓以安；党人逮捕，事亦连寔。",
+        "冬：寔自引愆以全身，天下服其德；中平四年卒，年八十四，谥文范先生。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_yingchuan",
+          "name": "立颍川宗",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以陈寔德望为宗，定颍川世次、兴家学，子孙陈纪、陈谌并显。"
+        },
+        {
+          "id": "ch19_xue_taixue",
+          "name": "游太学",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支子弟入太学受经，以儒术入仕，官声渐起；党锢之祸亦随之。"
+        },
+        {
+          "id": "ch19_tuntian_taiqiu",
+          "name": "屯田太丘",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随陈寔居太丘，垦田积粟、赈恤乡里，田产与民望俱增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "党锢既起，本支既不能立宗、又不能游学，亦不能屯田自保，颍川陈氏一门散亡。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十二《荀韩钟陈列传》载：「陈寔字仲弓，颍川许人也。出于单微……再迁除太丘长。修德清静，百姓以安……及后逮捕党人，事亦连寔。」《三国志·魏书·陈群传》称「祖父寔，父纪，叔父谌；皆有盛名」，后世颍川陈氏奉为中兴之祖。",
+        "quotes": [
+          {
+            "text": "陈寔字仲弓，颍川许人也。出于单微……再迁除太丘长。修德清静，百姓以安。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十二《荀韩钟陈列传》"
+          },
+          {
+            "text": "祖父寔，父纪，叔父谌；皆有盛名。",
+            "source_type": "正史",
+            "citation": "《三国志》卷二十二《陈群传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十二《荀韩钟陈列传》",
+            "source_type": "正史",
+            "summary": "记陈寔生平、太丘之政与党锢。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷二十二《魏书·陈群传》",
+            "source_type": "正史",
+            "summary": "记陈寔至陈群世次。"
+          }
+        ],
+        "boundary": "史实边界：陈寔太丘长、党锢连及与陈纪、陈谌并显并见《后汉书》卷六二、卷二二《三国志》（正史）；中平四年（187）卒年八十四为《后汉书》本传所载。「天下陈姓多望出颍川」为后世姓氏书归纳，正史无此语；三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act10_baxian",
+      "title": "幕十 · 霸先建陈",
+      "era": "梁太平二年",
+      "year": 557,
+      "yearLabel": "梁太平二年（557）",
+      "event": "陈霸先受梁敬帝禅，即皇帝位，国号陈，改元永定",
+      "cd": 4,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_south_court",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_official_longguan",
+        "weijin_general_liangdang",
+        "weijin_south_scholar"
+      ],
+      "season_events": [
+        "春：陈霸先起自吴兴长城，平李贲之乱，累迁直閤将军，封新安子。",
+        "夏：侯景之乱后，霸先与王僧辩共定建康，后袭杀僧辩，统江南军事。",
+        "秋：梁敬帝逊位，霸先受禅，改元永定，国号陈，都建康。",
+        "冬：立宗庙、追尊祖考，陈氏自颍川南迁之脉遂为帝室。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_jian_chen",
+          "name": "从龙建陈",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随霸先南渡、参预禅代，官声与谱牒俱盛；南朝版图狭小，强敌在北。"
+        },
+        {
+          "id": "ch19_shou_changcheng",
+          "name": "守长城旧庄",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留吴兴长城护先世田宅，以耕读自守；朝代更替，赋役屡变。"
+        },
+        {
+          "id": "ch19_zhen_wubei",
+          "name": "镇守江防",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支领兵镇京口、石头，以武备护新朝；连年征战，丁口耗损。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "梁末之乱中本支既不能从龙定鼎、又不能守长城旧庄，亦不能镇守江防，宗支散于兵燹。"
+      },
+      "history": {
+        "narrative": "《陈书》卷一《高祖本纪上》载：「高祖武皇帝讳霸先，字兴国，小字法生，吴兴长城下若里人，汉太丘长陈寔之后也。世居颍川……达生康，复为丞相掾，咸和中土断，故为长城人。」梁太平二年受禅，改元永定，是为陈武帝。其自述陈寔之后属陈朝官方追述。",
+        "quotes": [
+          {
+            "text": "高祖武皇帝讳霸先，字兴国，小字法生，吴兴长城下若里人，汉太丘长陈寔之后也。",
+            "source_type": "正史",
+            "citation": "《陈书》卷一《高祖本纪上》"
+          },
+          {
+            "text": "永嘉南迁，为丞相掾……出为长城令，悦其山水，遂家焉。",
+            "source_type": "正史",
+            "citation": "《陈书》卷一《高祖本纪上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《陈书》",
+            "volume": "卷一《高祖本纪上》",
+            "source_type": "正史",
+            "summary": "记陈霸先世系、南迁与受禅。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷七十一《宰相世系表》",
+            "source_type": "正史",
+            "summary": "列陈氏颍川至长城世系，可与《陈书》对照。"
+          }
+        ],
+        "boundary": "史实边界：陈霸先吴兴长城人、557年受梁禅改元永定并见《陈书·高祖本纪》（正史）；其「汉太丘长陈寔之后」为陈朝官方追述，逐代世次学界持保留态度。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act11_suichen",
+      "title": "幕十一 · 隋平江南",
+      "era": "陈祯明三年",
+      "year": 589,
+      "yearLabel": "陈祯明三年（589）",
+      "event": "隋军渡江入建康，后主陈叔宝被俘，陈朝亡，宗室入隋",
+      "cd": 3,
+      "period": "suitang",
+      "place": "建康",
+      "template_id": "weijin_south_court",
+      "figures": [
+        "suitang_boatman_tang",
+        "suitang_child_tang",
+        "suitang_clan_elder",
+        "suitang_daoist_tang"
+      ],
+      "season_events": [
+        "春：正月，隋将贺若弼、韩擒虎分渡长江，陈后主倚长江天险不设备。",
+        "夏：隋军入台城，后主与张贵妃入于井，隋军出之，陈朝亡。",
+        "冬：陈宗室多徙长安、洛阳，陈叔达仕绛郡通守，陈氏入隋。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_jiangfang",
+          "name": "守台城",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈军守建康，以武备殉国；隋师四面登城，终不能支。"
+        },
+        {
+          "id": "ch19_qian_changan",
+          "name": "北徙长安",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随陈宗室北迁关中，以文事、译述自效，官声复起于隋。"
+        },
+        {
+          "id": "ch19_cangpu_nandu",
+          "name": "藏谱南归",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于城破前收宗谱、挈老幼南归吴兴、会稽，以存陈氏南支。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "隋军入建康，本支既不能守台城、又不能北徙自托，亦不能藏谱南归，宗人散亡，谱牒不存。"
+      },
+      "history": {
+        "narrative": "《陈书·后妃传》载「及隋军陷台城，妃与后主俱入于井，隋军出之，晋王广命斩贵妃，榜于青溪中桥」；《隋书·高祖纪》系平陈于开皇九年（589）正月。陈亡后宗室入隋，陈叔达后仕唐为相，见《旧唐书》卷六十一。",
+        "quotes": [
+          {
+            "text": "及隋军陷台城，妃与后主俱入于井，隋军出之，晋王广命斩贵妃，榜于青溪中桥。",
+            "source_type": "正史",
+            "citation": "《陈书·后妃传》"
+          },
+          {
+            "text": "叔达，字子聪，陈宣帝子也……入隋，久不试。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十一《陈叔达传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《陈书》",
+            "volume": "卷七《后妃传》",
+            "source_type": "正史",
+            "summary": "记隋军陷台城与后主入井。"
+          },
+          {
+            "title": "《隋书》",
+            "volume": "卷二《高祖纪下》",
+            "source_type": "正史",
+            "summary": "系开皇九年正月平陈。"
+          }
+        ],
+        "boundary": "史实边界：589年隋灭陈、后主被俘并见《陈书·后妃传》与《隋书·高祖纪》（正史）；陈叔达入隋事见《旧唐书》本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act12_shuda",
+      "title": "幕十二 · 叔达纳言",
+      "era": "唐武德四年",
+      "year": 621,
+      "yearLabel": "唐武德四年（621）",
+      "event": "陈宣帝子陈叔达以绛郡归唐，历黄门侍郎、兼纳言、拜侍中",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_changan_court",
+      "figures": [
+        "suitang_official_fei",
+        "suitang_scholar_jinshi",
+        "suitang_clan_elder",
+        "suitang_noblewoman_tang"
+      ],
+      "season_events": [
+        "春：义师至绛郡，陈叔达以郡归款，授丞相府主簿，封汉东郡公。",
+        "夏：武德元年授黄门侍郎，判纳言，封江国公；禅代册诰多出其笔。",
+        "冬：四年拜侍中，以谠言救辩建成、世民之争，太宗后拜礼部尚书。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_guantang",
+          "name": "归唐列卿",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随叔达归唐，以文翰与礼制自效，官声复振于关中。"
+        },
+        {
+          "id": "ch19_shou_jiangzhou",
+          "name": "守江国旧封",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支领江国公食邑，营田庄、奉宗祀，田产与谱牒并立。"
+        },
+        {
+          "id": "ch19_xiu_shixue",
+          "name": "修诗礼",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支以陈朝遗宗习《礼》《诗》，教子弟应科举，文脉绵延。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "武德之际本支既不能归唐、又不能守封，亦不能修学，陈朝遗宗散为编户。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷六十一《陈叔达传》载：陈宣帝之子、后主之弟，「入隋……义师至绛郡，叔达以郡归款……武德元年，授黄门侍郎。二年，兼纳言。四年，拜侍中」，后「拜礼部尚书」，太宗称其「武德内难，卿有谠言，故以此报」。",
+        "quotes": [
+          {
+            "text": "武德元年，授黄门侍郎。二年，兼纳言。四年，拜侍中。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十一《陈叔达传》"
+          },
+          {
+            "text": "武德内难，卿有谠言，故以此报。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十一《陈叔达传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷六十一《陈叔达传》",
+            "source_type": "正史",
+            "summary": "记陈叔达归唐、拜相与谠言。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百一《陈叔达传》",
+            "source_type": "正史",
+            "summary": "与《旧唐书》互考。"
+          }
+        ],
+        "boundary": "史实边界：武德四年陈叔达拜侍中并见《旧唐书》卷六一（正史）；陈叔达为陈宣帝子，《陈书》《唐书》均可核。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act13_chentuan",
+      "title": "幕十三 · 希夷归隐",
+      "era": "北宋雍熙元年",
+      "year": 984,
+      "yearLabel": "太平兴国九年／雍熙元年（984）",
+      "event": "隐士陈抟再朝京师，太宗赐号希夷先生，放还华山",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "长安",
+      "template_id": "songyuan_kaoting_academy",
+      "figures": [
+        "songyuan_neo_confucian",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_daoist_song"
+      ],
+      "season_events": [
+        "春：陈抟字图南，亳州真源人，后唐长兴中举进士不第，隐武当、移华山。",
+        "夏：周世宗显德三年召至禁中，问黄白术，抟对以「当以致治为念」，固辞谏议大夫。",
+        "冬：太平兴国九年复来朝，太宗谓「方外之士」，赐号希夷先生，增葺云台观，数月放还山。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_yin_huashan",
+          "name": "隐华山",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈抟隐云台观，服气读书、不与势利，声望重于方外，田产则赖门人接济。"
+        },
+        {
+          "id": "ch19_jiang_zhou",
+          "name": "讲《易》传家",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支录《指玄篇》《易》说，以象数之学传后，谱牒与文脉并立。"
+        },
+        {
+          "id": "ch19_ying_zhao",
+          "name": "应诏入朝",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随抟入对，以「君臣协心同德、兴化致治」奏对，官声微起；终辞禄归山。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "五代宋初之乱，本支既不能隐居守道、又不能传《易》存文，亦不能应诏自全，宗支散于兵荒。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百五十七《隐逸传上·陈抟》载陈抟「亳州真源人……后唐长兴中，举进士不第，遂不求禄仕，以山水为乐」，「太平兴国中来朝，太宗待之甚厚。九年复来朝……下诏赐号希夷先生，仍赐紫衣一袭」，又记其对宋琪等「正君臣协心同德、兴化致治之秋，勤行修炼，无出于此」。",
+        "quotes": [
+          {
+            "text": "抟独善其身，不干势利，所谓方外之士也。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十七《隐逸传上·陈抟》"
+          },
+          {
+            "text": "正君臣协心同德、兴化致治之秋，勤行修炼，无出于此。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十七《隐逸传上·陈抟》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百五十七《隐逸传上》",
+            "source_type": "正史",
+            "summary": "记陈抟隐居、召对与赐号希夷先生。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷二百八十四《陈尧佐传》",
+            "source_type": "正史",
+            "summary": "附记陈抟谓省华「三子皆当将相」之语。"
+          }
+        ],
+        "boundary": "史实边界：陈抟赐号希夷先生、隐华山并见《宋史·隐逸传》（正史）；太平兴国九年即雍熙元年（984），当年改元。陈抟与颍川陈氏之世系无正史可考。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act14_yimen",
+      "title": "幕十四 · 义门分庄",
+      "era": "宋嘉祐七年",
+      "year": 1062,
+      "yearLabel": "宋嘉祐七年（1062）",
+      "event": "江州义门陈氏十三世同居，奉诏分庄，子孙散迁诸州",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "江州德安",
+      "template_id": "songyuan_branch_disperse",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song",
+        "songyuan_lady_song"
+      ],
+      "season_events": [
+        "春：陈昉家十三世同居，长幼七百余口，不畜仆妾，上下姻睦，人无间言。",
+        "夏：有犬百余，亦置一槽共食，一犬不至，群犬亦皆不食，乡里传为义门。",
+        "秋：义门设东佳书堂，聚书数千卷、田二十顷，延四方学者，江南名士多肄业其家。",
+        "冬：嘉祐七年仁宗下矜存保全之诏，命官监析，按御赐派行分庄散迁各省。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_yimen",
+          "name": "守义门旧宅",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支留德安守陈氏祖宅与东佳书堂，以孝义家法传后；分庄后丁口渐稀。"
+        },
+        {
+          "id": "ch19_fenzhuang",
+          "name": "奉诏分庄",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支领派行分赴外州，挈谱牒、田契与祭器，另立庄堡，宗支遂遍江南。"
+        },
+        {
+          "id": "ch19_congxue_dongjia",
+          "name": "东佳肄业",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支子弟入东佳书堂，以经术应科举，官声继起；书堂经费赖族田维继。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "分庄之诏既下，本支既不能守义门旧宅、又不能领庄外迁，亦不能东佳肄业，家法散而谱牒失。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百五十六《孝义传》载陈昉「家十三世同居，长幼七百余口，不畜仆妾，上下姻睦，人无间言……有犬百余，亦置一槽共食，一犬不至，群犬亦皆不食」。南唐徐锴《陈氏书堂记》记东佳书堂「堂庑数十间，聚书数千卷，田二十顷，以为游学之资」。嘉祐七年奉诏分庄及「291庄」之数出自族谱《分庄记》与地方文献，非《宋史》原文。",
+        "quotes": [
+          {
+            "text": "昉家十三世同居，长幼七百余口，不畜仆妾，上下姻睦，人无间言。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十六《孝义传》"
+          },
+          {
+            "text": "有犬百余，亦置一槽共食，一犬不至，群犬亦皆不食。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十六《孝义传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百五十六《孝义传》",
+            "source_type": "正史",
+            "summary": "记陈昉、陈兢累世同居与百犬同槽。"
+          },
+          {
+            "title": "徐锴《陈氏书堂记》",
+            "volume": "见《全唐文》卷八百八十二",
+            "source_type": "一手文献",
+            "summary": "记东佳书堂聚书、族田与游学之资。"
+          },
+          {
+            "title": "《义门陈氏分庄记》",
+            "volume": "见义门陈族谱",
+            "source_type": "谱载·待考",
+            "summary": "载嘉祐七年奉诏分庄291庄，属谱牒文献。"
+          }
+        ],
+        "boundary": "史实边界：陈昉十三世同居、百犬同槽并见《宋史·孝义传》（正史）；东佳书堂见徐锴《陈氏书堂记》（一手文献）。分庄之年与「291庄」出自族谱与地方文献（谱载·待考），非《宋史》原文。本支三路线属推演。"
+      }
+    },
+    {
+      "id": "ch19_act15_chenliang",
+      "title": "幕十五 · 同父上书",
+      "era": "南宋淳熙五年",
+      "year": 1178,
+      "yearLabel": "南宋淳熙五年（1178）",
+      "event": "陈亮更名同，诣阙上《中兴五论》与万言书，力争恢复，不报而归",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "建康",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_official_song",
+        "songyuan_general_song",
+        "songyuan_neo_confucian"
+      ],
+      "season_events": [
+        "春：陈亮字同父，婺州永康人，著《酌古论》，郡守周葵奇之，授以《中庸》《大学》。",
+        "夏：隆兴初与金约和，亮独持不可，上《中兴五论》，奏入不报。",
+        "冬：淳熙五年更名同，诣阙上书，言「中国天地之正气」「不可安坐而久系」，帝欲官之，亮笑曰「吾欲为社稷开数百年之基，宁用以博一官乎」，亟渡江归。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shang_shuzhongxing",
+          "name": "上书恢复",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈亮诣阙论恢复，以气节显于士林；言论触忌，屡遭摈斥。"
+        },
+        {
+          "id": "ch19_dushu_yongkang",
+          "name": "永康著书",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留婺州永康，聚书校雠、讲《酌古论》，以文脉传家，田产赖族产维继。"
+        },
+        {
+          "id": "ch19_ju_ke",
+          "name": "应举立身",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支以科举入仕，修明家法、营田置产，官声与谱牒并立；党禁起伏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "淳熙之际本支既不能上书言事、又不能著书传家，亦不能应举立身，永康陈氏文脉中辍。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十六《儒林六·陈亮传》载：「陈亮，字同父，婺州永康人……隆兴初，与金人约和，天下忻然幸得苏息，独亮持不可……因上《中兴五论》，奏入，不报」，淳熙五年「亮更名同，诣阙上书」，书既上，「帝欲官之，亮笑曰：『吾欲为社稷开数百年之基，宁用以博一官乎！』亟渡江而归」。",
+        "quotes": [
+          {
+            "text": "隆兴初，与金人约和，天下忻然幸得苏息，独亮持不可。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十六《陈亮传》"
+          },
+          {
+            "text": "吾欲为社稷开数百年之基，宁用以博一官乎！",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十六《陈亮传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十六《儒林六·陈亮传》",
+            "source_type": "正史",
+            "summary": "记陈亮《中兴五论》与淳熙五年上书。"
+          },
+          {
+            "title": "陈亮《龙川文集》",
+            "volume": "《中兴五论》卷",
+            "source_type": "一手文献",
+            "summary": "收陈亮恢复之议，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：陈亮淳熙五年（1178）更名同诣阙上书并见《宋史·陈亮传》（正史）；其《中兴五论》收于《龙川文集》（一手文献）。陈亮与江州义门陈氏之支系关系无正史可证。三路线属推演。"
+      }
+    },
+    {
+      "id": "ch19_act16_youliang",
+      "title": "幕十六 · 鄱阳胜负",
+      "era": "元至正二十三年",
+      "year": 1363,
+      "yearLabel": "元至正二十三年（1363）",
+      "event": "朱元璋与陈友谅战于鄱阳湖，友谅中流矢死，汉政权败亡",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "南昌",
+      "template_id": "songyuan_shu_fort",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_boatman_song",
+        "songyuan_archer_song",
+        "songyuan_mongol_warrior"
+      ],
+      "season_events": [
+        "春：陈友谅本谢氏，祖赘于陈，因从其姓；从徐寿辉起兵，后弑寿辉自立，国号汉。",
+        "夏：友谅率舟师号六十万围洪都，朱元璋自应天来援，遇于鄱阳湖康郎山。",
+        "秋：火攻连环舟，友谅从舟中引首出，骤中流矢，贯睛及颅死，军大溃。",
+        "冬：其子陈理还武昌嗣位，改元德寿；次年明军破武昌，陈理降，汉亡。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_cong_han",
+          "name": "从汉舟师",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支隶陈友谅水军，以舟楫与弓弩从征；鄱阳一战，舟师尽覆。"
+        },
+        {
+          "id": "ch19_shou_xiangyang",
+          "name": "守乡堡",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预群雄之争，聚沔阳乡勇立寨护田庐，以耕读自保；兵燹频仍。"
+        },
+        {
+          "id": "ch19_qian_xin'an",
+          "name": "迁徽歙",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于战前挈谱牒渡江东迁徽州、严州，以商贾重启家业，宗支另立。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "鄱阳之败中本支既不能从汉、又不能守乡，亦不能东迁，宗人殁于湖战，谱牒散失。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十三《陈友谅传》载：「陈友谅，沔阳渔家子也。本谢氏，祖赘于陈，因从其姓……徐寿辉兵起，友谅往从之」，「二十年，陈友谅弑徐寿辉自立」；鄱阳湖之战「友谅从舟中引首出，有所指撝，骤中流矢，贯睛及颅死。军大溃……友谅僭号凡四年」。",
+        "quotes": [
+          {
+            "text": "陈友谅，沔阳渔家子也。本谢氏，祖赘于陈，因从其姓。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十三《陈友谅传》"
+          },
+          {
+            "text": "友谅从舟中引首出，有所指撝，骤中流矢，贯睛及颅死。军大溃。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十三《陈友谅传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十三《陈友谅传》",
+            "source_type": "正史",
+            "summary": "记陈友谅本姓、称帝与鄱阳湖败亡。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷一《太祖本纪》",
+            "source_type": "正史",
+            "summary": "系鄱阳湖之战于至正二十三年。"
+          }
+        ],
+        "boundary": "史实边界：陈友谅本谢氏、1363年鄱阳湖中流矢死并见《明史》卷一二三《陈友谅传》与《太祖本纪》（正史）。此为异姓入陈之正史明例，不可混同胡公满嫡系。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act17_chenxuan",
+      "title": "幕十七 · 清江浦成",
+      "era": "明永乐十三年",
+      "year": 1415,
+      "yearLabel": "明永乐十三年（1415）",
+      "event": "陈瑄总督漕运，凿清江浦二十里、筑四闸，江南漕舟直达于河",
+      "cd": 3,
+      "period": "ming",
+      "place": "淮安",
+      "template_id": "ming_hongwu_capital",
+      "figures": [
+        "ming_official_ming",
+        "ming_general_ming",
+        "ming_merchant_ming",
+        "ming_farmer_ming"
+      ],
+      "season_events": [
+        "春：永乐元年命陈瑄充总兵官，总督海运，输粟四十九万余石，饷北京及辽东。",
+        "夏：宋礼治会通河成，朝廷议罢海运，仍以瑄董漕运，造浅船二千余艘。",
+        "冬：十三年用故老言，自淮安城西管家湖凿渠二十里，为清江浦，导湖水入淮，筑四闸以时宣泄，漕舟直达于河，省费不訾。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_dao_qingjiang",
+          "name": "董漕开渠",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈瑄督漕、董役开渠，官声与田产并增；河工劳费，民力亦困。"
+        },
+        {
+          "id": "ch19_shou_huaian",
+          "name": "守淮安仓",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支掌常盈仓与转输，以商资与仓廪相济，市肆渐盛；漕法屡改。"
+        },
+        {
+          "id": "ch19_xing_jiuyuan",
+          "name": "修谱立庄",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于淮安置祭田、修族谱，以耕读传家，谱牒与声望俱立。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "永乐漕制既改，本支既不能董役、又不能掌仓，亦不能置田修谱，宗支散于淮上。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百五十三《陈瑄传》载：「永乐元年命瑄充总兵官，总督海运，输粟四十九万余石，饷北京及辽东……十三年，瑄用故老言，自淮安城西管家湖，凿渠二十里，为清江浦，导湖水入淮，筑四闸以时宣泄……由是漕舟直达于河，省费不訾」，宣德八年卒，追封平江侯，谥恭襄。",
+        "quotes": [
+          {
+            "text": "永乐元年命瑄充总兵官，总督海运，输粟四十九万余石，饷北京及辽东。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百五十三《陈瑄传》"
+          },
+          {
+            "text": "十三年，瑄用故老言，自淮安城西管家湖，凿渠二十里，为清江浦，导湖水入淮，筑四闸以时宣泄。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百五十三《陈瑄传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百五十三《陈瑄传》",
+            "source_type": "正史",
+            "summary": "记陈瑄海运、清江浦与兑运之法。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷八十六《食货志·漕运》",
+            "source_type": "正史",
+            "summary": "记明代漕运改制，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：永乐十三年（1415）陈瑄开清江浦并见《明史》卷一五三《陈瑄传》（正史）；陈瑄与义门陈氏之支系关系正史无明文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act18_xianzhang",
+      "title": "幕十八 · 白沙静坐",
+      "era": "明弘治十三年",
+      "year": 1500,
+      "yearLabel": "明弘治十三年（1500）",
+      "event": "陈献章以静养出端倪，屡荐不起，卒年七十三，万历初从祀孔庙",
+      "cd": 3,
+      "period": "ming",
+      "place": "广州",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_daopao_scholar",
+        "ming_clan_head",
+        "ming_official_ming"
+      ],
+      "season_events": [
+        "春：陈献章字公甫，新会人，举正统十二年乡试，再上礼部不第，从吴与弼讲学。",
+        "夏：筑阳春台，静坐其中，数年无户外迹；复游太学，邢让和杨时《此日不再得》诗，惊为真儒复出。",
+        "冬：屡辞召不起，授翰林院检讨以归；弘治十三年卒，年七十三，万历初从祀孔庙，追谥文恭。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_baisha_xue",
+          "name": "白沙讲学",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随献章居新会白沙，静坐澄心、教授门徒，文脉与声望并盛。"
+        },
+        {
+          "id": "ch19_yingshao_jiancha",
+          "name": "应诏检讨",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以荐入京、授翰林院检讨，官声微起；终辞禄归里，不竞仕途。"
+        },
+        {
+          "id": "ch19_shou_xinhui",
+          "name": "守新会田",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支留新会护先田与宗祠，以耕读自给，田产安而名不显。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "成化弘治之间本支既不能讲学、又不能应诏，亦不能守田，白沙之绪中绝。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百八十三《儒林二·陈献章传》载：「陈献章，字公甫，新会人。举正统十二年乡试，再上礼部，不第。从吴与弼讲学……筑阳春台，静坐其中，数年无户外迹」，「献章之学，以静为主。其教学者，但令端坐澄心，于静中养出端倪……弘治十三年卒，年七十三。万历初，从祀孔庙，追谥文恭」。",
+        "quotes": [
+          {
+            "text": "献章之学，以静为主。其教学者，但令端坐澄心，于静中养出端倪。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十三《陈献章传》"
+          },
+          {
+            "text": "弘治十三年卒，年七十三。万历初，从祀孔庙，追谥文恭。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十三《陈献章传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百八十三《儒林二·陈献章传》",
+            "source_type": "正史",
+            "summary": "记白沙之学与卒年、从祀。"
+          },
+          {
+            "title": "陈献章《白沙子全集》",
+            "volume": "诗集、文集",
+            "source_type": "一手文献",
+            "summary": "存白沙讲学之文，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：陈献章弘治十三年（1500）卒、年七十三、万历初从祀孔庙并见《明史》卷二八三（正史）；生卒年 1428—1500 为本传卒年逆推。陈献章与义门陈氏支系关系无正史可证。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "ch19_act19_huacheng",
+      "title": "幕十九 · 吴淞殉国",
+      "era": "清道光二十二年",
+      "year": 1842,
+      "yearLabel": "清道光二十二年（1842）",
+      "event": "英军犯吴淞，江南提督陈化成督战中炮阵亡，谥忠愍",
+      "cd": 3,
+      "period": "ming",
+      "place": "上海",
+      "template_id": "ming_frontier_town",
+      "figures": [
+        "ming_general_ming",
+        "ming_soldier_ming",
+        "ming_navy_ming",
+        "ming_courier_ming"
+      ],
+      "season_events": [
+        "春：陈化成字业章，号莲峰，福建同安人，由行伍历嘉庆参将、道光总兵，任江南提督。",
+        "夏：道光二十二年五月，英吉利兵犯吴淞，化成手执红旗，督战益急。",
+        "冬：中炮殁于阵，吴淞失守；清廷赐恤，谥忠愍，论者称「专阃之臣，忘身殉国，义不返踵」。"
+      ],
+      "routes": [
+        {
+          "id": "ch19_shou_wusong",
+          "name": "死守吴淞",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随陈化成守炮台，以武备抵御英舰，炮火压境，全军殉国。"
+        },
+        {
+          "id": "ch19_hu_minnan",
+          "name": "返闽守祠",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支自江南返同安，守陈氏宗祠与祭田，以耕读传家；闻化成殉国，族人大恸。"
+        },
+        {
+          "id": "ch19_qian_haiwai",
+          "name": "渡海谋生",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支挈家渡海赴台、南洋，以商贾自给，另立支派于海外。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "吴淞之役中本支既不能从化成死守、又不能返闽守祠，亦不能渡海谋生，田庐尽毁，谱牒散失。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷三百七十一《陈化成传》载：「陈化成，字业章，号莲峰，福建同安人……道光二十二年五月，英吉利兵犯吴淞……化成手执红旗，督战益急，中炮，殁于阵。」传末论曰：「专阃之臣，忘身殉国，义不返踵，亦各求其心之所安耳。呜呼，烈已！」",
+        "quotes": [
+          {
+            "text": "道光二十二年五月，英吉利兵犯吴淞……化成手执红旗，督战益急，中炮，殁于阵。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百七十一《陈化成传》"
+          },
+          {
+            "text": "专阃之臣，忘身殉国，义不返踵，亦各求其心之所安耳。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百七十一《陈化成传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷三百七十一《陈化成传》",
+            "source_type": "正史",
+            "summary": "记陈化成吴淞殉国与史臣论。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷三百七《陈宏谋传》",
+            "source_type": "正史",
+            "summary": "并载清代陈氏名臣，可参。"
+          }
+        ],
+        "boundary": "史实边界：道光二十二年（1842）陈化成吴淞中炮阵亡并见《清史稿》卷三七一《陈化成传》（正史）。陈化成与胡公满、义门陈氏之具体房支关系无谱证，本幕三路线属虚构推演。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "妫姓陈氏。《史记》卷三十六《陈杞世家》：「陈胡公满者，虞帝舜之后也……至于周武王克殷纣，乃复求舜后，得妫满，封之于陈，以奉帝舜祀，是为胡公。」",
+    "ancestralSeat": "宛丘（今河南淮阳）；颍川、江州义门为后世望族所出",
+    "commandery": [
+      "颍川",
+      "江州",
+      "汝南",
+      "下邳"
+    ],
+    "hall": "颍川堂 · 义门堂 · 百忍堂",
+    "branches": [
+      "陈国公族：胡公满—申公犀侯—……—湣公越，前479年楚灭陈，子孙以国为氏。",
+      "田齐别支：陈完奔齐改田氏，齐亡后田氏有复姓陈者。",
+      "颍川陈氏：陈寔中兴，陈群仕魏，陈霸先《陈书》自称其后，南朝陈亡后宗室入唐。",
+      "江州义门陈：唐开元间陈旺开基德安，十三世同居，宋嘉祐七年奉诏分庄。"
+    ],
+    "disputed": [
+      "胡公满受封确年正史不载，前1046年为夏商周断代工程推定。",
+      "陈胜是否陈国陈氏后裔，《史记》无血缘记载。",
+      "陈霸先世系出《陈书·高祖纪》官方追述，陈寔至陈达逐代传承学界持保留态度。",
+      "义门陈「291庄」出自族谱《分庄记》，《宋史·孝义传》只记同居与百犬同槽，无此数字。"
+    ]
+  }
+}

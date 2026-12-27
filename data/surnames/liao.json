@@ -7,16 +7,16 @@
     "era": "周—明",
     "place": "汝南",
     "default_surname": "liao",
-    "title": "汝南五幕",
+    "title": "汝南十二幕",
     "subtitle": "寻姓：九州迁徙录 · 廖姓篇",
     "anchorRange": [
       -800,
-      1525
+      1932
     ],
     "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
     "migration": {
-      "route": "liao_route",
-      "origin": "汝南",
+      "route": "byliao_r12_1",
+      "origin": "唐河",
       "places": [
         "唐河",
         "宁都",
@@ -25,17 +25,20 @@
         "北京"
       ],
       "stay": [
-        "liao_a1_tian",
-        "liao_a5_tian"
+        "byliao_r1_2",
+        "byliao_r12_3"
       ],
       "showActs": [
         0,
         1,
         2,
-        3,
-        4
+        9,
+        10,
+        11
       ]
-    }
+    },
+    "chronicle": true,
+    "spanYears": 2732
   },
   "initial_state": {
     "field": 2,
@@ -121,12 +124,12 @@
     }
   ],
   "ending": {
-    "title": "汝南遗绪 · 吏部持衡",
-    "text": "五幕已终。自伯廖受氏、虔化开基、世彩堂、世彩堂刻，至吏部持衡，廖氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+    "title": "汝南遗绪 · 十二幕终",
+    "text": "自伯廖受氏至今古学考，廖氏文献脉络横贯2732年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
   },
   "acts": [
     {
-      "id": "liao_act1",
+      "id": "byliao_act1_base1",
       "title": "幕一 · 伯廖受氏",
       "era": "周宣王时",
       "year": -800,
@@ -150,7 +153,7 @@
       ],
       "routes": [
         {
-          "id": "liao_a1_tian",
+          "id": "byliao_r1_1",
           "name": "守田唐河",
           "min_text": "田产 ≥ 4",
           "cond": {
@@ -169,7 +172,7 @@
           "outcome": "本支留唐河，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「廖氏旧门」；而水旱不时，租赋先及。"
         },
         {
-          "id": "liao_a1_shang",
+          "id": "byliao_r1_2",
           "name": "置邸唐河",
           "min_text": "商资 ≥ 4",
           "cond": {
@@ -188,7 +191,7 @@
           "outcome": "唐河当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
         },
         {
-          "id": "liao_a1_guan",
+          "id": "byliao_r1_3",
           "name": "役官唐河",
           "min_text": "官声 ≥ 4",
           "cond": {
@@ -245,12 +248,252 @@
             "summary": "廖氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：周文王之子伯廖之后，以名为氏，为廖氏受姓之始，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；周宣王时之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：周文王之子伯廖之后，以名为氏，为廖氏受姓之始，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；周宣王时之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "liao_act2",
-      "title": "幕二 · 虔化开基",
+      "id": "byliao_act2_liaohua",
+      "title": "幕二 · 元俭内徙",
+      "era": "魏咸熙元年",
+      "year": 264,
+      "yearLabel": "咸熙元年（264）",
+      "event": "廖化字元俭、本名淳，为关羽主簿，后至右车骑将军；咸熙元年春与宗预俱内徙洛阳，道病卒",
+      "cd": 3,
+      "period": "weijin",
+      "place": "襄阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：廖化字元俭、本名淳，为关羽主簿，后至右车骑将军；咸熙元年春与宗预俱内徙洛阳，道病卒",
+        "夏：廖化字元俭，本名淳，襄阳人也。（《三国志》卷四十五裴注引所载）。",
+        "冬：本支或守襄阳旧籍、或通秭归军市、或录果烈之称，廖化事迹见《三国志》卷四十五裴注所引（正史附见，陈寿正文无专传）。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r2_1",
+          "name": "守襄阳旧籍",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支守中乡侯之籍与祖田，谱注本名淳、字元俭。"
+        },
+        {
+          "id": "byliao_r2_2",
+          "name": "通秭归军市",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以携母西行、遇先主东征通于军旅，商资与武备并起。"
+        },
+        {
+          "id": "byliao_r2_3",
+          "name": "录果烈之称",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支录「以果烈称」诸条，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "廖化字元俭、本名淳，为关羽主簿，后至右车骑将军；咸熙元年春与宗预俱内徙洛阳，道病卒之际本支既不能守襄阳旧籍、又不能通秭归军市，亦不能录果烈之称，宗支散于襄阳。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十五《蜀书·邓张宗杨传》裴注引：「廖化字元俭，本名淳，襄阳人也。为前将军关羽主簿，羽败，属吴。思归先主，乃诈死……因携持老母昼夜西行。会先主东征，遇于秭归」，「稍迁至右车骑将军，假节，领并州刺史，封中乡侯，以果烈称」，「咸熙元年春，化、预俱内徙洛阳，道病卒」。",
+        "quotes": [
+          {
+            "text": "廖化字元俭，本名淳，襄阳人也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十五裴注引"
+          },
+          {
+            "text": "「兵不戢，必自焚」，伯约之谓也。",
+            "source_type": "谱载·待考",
+            "citation": "《汉晋春秋》，《三国志》卷四十五裴注引撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十五《蜀书·邓张宗杨传》裴注",
+            "source_type": "正史",
+            "summary": "记廖化诈死归蜀、历官与咸熙元年内徙道卒。"
+          },
+          {
+            "title": "《汉晋春秋》",
+            "volume": "《三国志》卷四十五裴注引",
+            "source_type": "谱载·待考",
+            "summary": "习凿齿所撰，非正史，载廖化论姜维语。"
+          }
+        ],
+        "boundary": "史实边界：廖化事迹见《三国志》卷四十五裴注所引（正史附见，陈寿正文无专传）；咸熙元年（264）道病卒出裴注；「兵不戢，必自焚」出《汉晋春秋》，属后出史籍，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act3_xingzuan",
+      "title": "幕三 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列廖氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "汝南",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列廖氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守汝南旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，廖氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r3_1",
+          "name": "守汝南旧望",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以汝南冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "byliao_r3_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "byliao_r3_3",
+          "name": "立望族凡例",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列廖氏郡望，今本为四库辑本之际本支既不能守汝南旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于汝南。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，廖氏条存汝南诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "廖氏：汝南诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》廖氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记廖氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，廖氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act4_base2",
+      "title": "幕四 · 虔化开基",
       "era": "唐僖宗中和元年",
       "year": 880,
       "yearLabel": "唐僖宗中和元年（880）",
@@ -272,65 +515,69 @@
       ],
       "routes": [
         {
-          "id": "liao_a2_pu",
+          "id": "byliao_r4_1",
           "name": "藏书宁都",
-          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
-          "cond": {
-            "all": [
-              {
-                "field": "arch",
-                "gte": 3
-              },
-              {
-                "field": "prest",
-                "gte": 4
-              }
-            ]
-          },
-          "lean": "archive",
-          "effect": {
-            "prest": 1,
-            "susp": 1,
-            "arch": 1
-          },
-          "outcome": "本支主宁都之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
-        },
-        {
-          "id": "liao_a2_tian",
-          "name": "守田宁都",
-          "min_text": "田产 ≥ 5",
-          "cond": {
-            "all": [
-              {
-                "field": "field",
-                "gte": 5
-              }
-            ]
-          },
-          "lean": "farm",
-          "effect": {
-            "pop": 1,
-            "prest": -1,
-            "susp": -1
-          },
-          "outcome": "本支守宁都之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
-        },
-        {
-          "id": "liao_a2_guan",
-          "name": "役官宁都",
-          "min_text": "官声 ≥ 5",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 5
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
               }
             ]
           },
           "lean": "official",
           "effect": {
+            "trade": 1,
             "office": 1,
-            "susp": -1
+            "susp": 1
+          },
+          "outcome": "本支主宁都之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "byliao_r4_2",
+          "name": "守田宁都",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守宁都之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "byliao_r4_3",
+          "name": "役官宁都",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
           },
           "outcome": "本支由科举、荐辟得官于宁都，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
         }
@@ -373,12 +620,12 @@
             "summary": "廖氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：廖氏一支随光州移民南徙虔化，为闽粤廖氏之祖，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；唐僖宗中和元年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：廖氏一支随光州移民南徙虔化，为闽粤廖氏之祖，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；唐僖宗中和元年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "liao_act3",
-      "title": "幕三 · 世彩堂",
+      "id": "byliao_act5_base3",
+      "title": "幕五 · 世彩堂",
       "era": "宋徽宗宣和二年",
       "year": 1120,
       "yearLabel": "宋徽宗宣和二年（1120）",
@@ -400,62 +647,79 @@
       ],
       "routes": [
         {
-          "id": "liao_a3_guan",
+          "id": "byliao_r5_1",
           "name": "役官顺昌",
-          "min_text": "官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "official",
-          "effect": {
-            "office": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支为顺昌之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
-        },
-        {
-          "id": "liao_a3_wu",
-          "name": "从军顺昌",
-          "min_text": "武备 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arms",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "martial",
-          "effect": {
-            "arms": 1,
-            "susp": 1
-          },
-          "outcome": "本支从大军征戍顺昌，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
-        },
-        {
-          "id": "liao_a3_shang",
-          "name": "置邸顺昌",
-          "min_text": "商资 ≥ 6",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 6
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
               }
             ]
           },
           "lean": "merchant",
-          "effect": {
-            "trade": -1,
-            "susp": -1,
-            "prest": 1
+          "effect": {},
+          "outcome": "本支为顺昌之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "byliao_r5_2",
+          "name": "从军顺昌",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
           },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍顺昌，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "byliao_r5_3",
+          "name": "置邸顺昌",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
           "outcome": "本支以顺昌为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
         }
       ],
@@ -497,12 +761,290 @@
             "summary": "廖氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：廖刚官至工部尚书，一门四世同堂，赐额「世彩堂」，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；宋徽宗宣和二年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：廖刚官至工部尚书，一门四世同堂，赐额「世彩堂」，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；宋徽宗宣和二年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "liao_act4",
-      "title": "幕四 · 世彩堂刻",
+      "id": "byliao_act6_liaogang",
+      "title": "幕六 · 万石廖氏",
+      "era": "南宋绍兴十三年",
+      "year": 1143,
+      "yearLabel": "绍兴十三年（1143）",
+      "event": "廖刚累迁御史中丞，论屯田、亲兵与建国储君之号；绍兴十三年卒，子四人皆秉麾节，邦人号万石廖氏",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "顺昌",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：廖刚累迁御史中丞，论屯田、亲兵与建国储君之号；绍兴十三年卒，子四人皆秉麾节，邦人号万石廖氏",
+        "夏：廖刚，字用中，南剑州顺昌人。（《宋史》卷三百七十四所载）。",
+        "冬：本支或守顺昌乡约、或通行在转饷、或录万石之号，绍兴十三年卒、四子秉麾节见《宋史》卷三七四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r6_1",
+          "name": "守顺昌乡约",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守绍兴初抚定盗贼之乡约与祖田，谱中别立事迹门。"
+        },
+        {
+          "id": "byliao_r6_2",
+          "name": "通行在转饷",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支以屯田三说通于都督府，商资与官声并兴。"
+        },
+        {
+          "id": "byliao_r6_3",
+          "name": "录万石之号",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支录四子仕历，谱中别「著录」「待考」二门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "廖刚累迁御史中丞，论屯田、亲兵与建国储君之号；绍兴十三年卒，子四人皆秉麾节，邦人号万石廖氏之际本支既不能守顺昌乡约、又不能通行在转饷，亦不能录万石之号，宗支散于顺昌。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百七十四《廖刚传》：「廖刚，字用中，南剑州顺昌人。少从陈瓘、杨时学，登崇宁五年进士第……绍兴元年，盗起旁郡，官吏悉逃去，顺昌民以刚为命」，「刚言国不可一日无兵，兵不可一日无食……欲救此患，莫若屯田，因献三说」，「以绍兴十三年卒。子四人：迟、过、遂、遽，仕皆秉麾节，邦人号为万石廖氏」。",
+        "quotes": [
+          {
+            "text": "廖刚，字用中，南剑州顺昌人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百七十四"
+          },
+          {
+            "text": "仕皆秉麾节，邦人号为万石廖氏。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百七十四《廖刚传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百七十四《廖刚传》",
+            "source_type": "正史",
+            "summary": "记廖刚守顺昌、论屯田亲兵与绍兴十三年卒。"
+          },
+          {
+            "title": "《廖氏宗谱》",
+            "volume": "卷首·万石堂",
+            "source_type": "谱载·待考",
+            "summary": "以「万石廖氏」立堂号，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：绍兴十三年卒、四子秉麾节见《宋史》卷三七四（正史）；「万石廖氏」为本传所记乡里之号，后世据以立堂号者标谱载·待考；论奏年次本传多不系确年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act7_shizulue",
+      "title": "幕七 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，廖氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，廖氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r7_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "byliao_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "byliao_r7_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，廖氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，廖氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，汝南之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，廖氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，廖氏与焉。"
+          },
+          {
+            "title": "《廖氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，廖氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act8_base4",
+      "title": "幕八 · 世彩堂刻",
       "era": "宋度宗咸淳六年",
       "year": 1270,
       "yearLabel": "宋度宗咸淳六年（1270）",
@@ -525,69 +1067,79 @@
       ],
       "routes": [
         {
-          "id": "liao_a4_guan",
+          "id": "byliao_r8_1",
           "name": "役官杭州",
-          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
           "cond": {
             "all": [
               {
                 "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
                 "gte": 7
               },
               {
-                "field": "trade",
-                "gte": 7
+                "field": "susp",
+                "lte": 10
               }
             ]
           },
           "lean": "official",
           "effect": {
-            "trade": 1,
             "office": 1,
-            "susp": 1
+            "prest": 1
           },
           "outcome": "本支以文吏入杭州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
         },
         {
-          "id": "liao_a4_tian",
+          "id": "byliao_r8_2",
           "name": "守田杭州",
-          "min_text": "田产 ≥ 6",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留杭州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「廖氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byliao_r8_3",
+          "name": "藏书杭州",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 6
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
               }
             ]
           },
           "lean": "farm",
           "effect": {
             "field": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支留杭州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「廖氏旧门」；而水旱不时，租赋先及。"
-        },
-        {
-          "id": "liao_a4_pu",
-          "name": "藏书杭州",
-          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arch",
-                "gte": 5
-              },
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "archive",
-          "effect": {
-            "arch": 1,
-            "prest": 1
+            "arch": 1
           },
           "outcome": "本支于杭州筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
         }
@@ -630,12 +1182,148 @@
             "summary": "廖氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：廖莹中刻《韩柳集》，为宋末刻书之冠，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；宋度宗咸淳六年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：廖莹中刻《韩柳集》，为宋末刻书之冠，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；宋度宗咸淳六年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "liao_act5",
-      "title": "幕五 · 吏部持衡",
+      "id": "byliao_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，廖氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "汝南",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，廖氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通汝南市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "byliao_r9_2",
+          "name": "通汝南市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以汝南米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "byliao_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，廖氏诸房按制立户之际本支既不能守黄册户帖、又不能通汝南市集，亦不能修洪武新谱，宗支散于汝南。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，廖氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《廖氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初廖氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act10_base5",
+      "title": "幕十 · 吏部持衡",
       "era": "明世宗嘉靖四年",
       "year": 1525,
       "yearLabel": "明世宗嘉靖四年（1525）",
@@ -657,79 +1345,80 @@
       ],
       "routes": [
         {
-          "id": "liao_a5_shang",
+          "id": "byliao_r10_1",
           "name": "置邸北京",
-          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于北京，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "byliao_r10_2",
+          "name": "守田北京",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 8
+                "gte": 9
               },
               {
                 "field": "arms",
                 "gte": 6
               },
               {
-                "field": "arch",
-                "gte": 5
-              },
-              {
                 "field": "pop",
-                "gte": 3
+                "gte": 4
               }
             ]
           },
           "lean": "merchant",
-          "effect": {},
-          "outcome": "本支行贾于北京，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守北京之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
         },
         {
-          "id": "liao_a5_tian",
-          "name": "守田北京",
-          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "id": "byliao_r10_3",
+          "name": "藏书北京",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "office",
-                "gte": 7
-              },
-              {
-                "field": "susp",
-                "lte": 8
-              },
-              {
-                "field": "pop",
-                "gte": 3
+                "field": "prest",
+                "gte": 9
               }
             ]
           },
           "lean": "farm",
-          "effect": {},
-          "outcome": "本支守北京之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
-        },
-        {
-          "id": "liao_a5_pu",
-          "name": "藏书北京",
-          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "field",
-                "gte": 6
-              },
-              {
-                "field": "trade",
-                "gte": 6
-              }
-            ]
+          "effect": {
+            "field": 1,
+            "arch": 1
           },
-          "lean": "archive",
-          "effect": {},
           "outcome": "本支主北京之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
         }
       ],
@@ -771,8 +1460,301 @@
             "summary": "廖氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：廖纪为吏部尚书，清介不阿，时称名卿，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；明世宗嘉靖四年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：廖纪为吏部尚书，清介不阿，时称名卿，其源流背景见《宋史》卷三百七十四《廖刚传》（正史）；明世宗嘉靖四年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《廖氏宗谱》乾隆修本并录廖氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "汝南",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《廖氏宗谱》乾隆修本并录廖氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通汝南书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），廖氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byliao_r11_2",
+          "name": "通汝南书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byliao_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《廖氏宗谱》乾隆修本并录廖氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通汝南书肆，亦不能立著录凡例，宗支散于汝南。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。廖氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《廖氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《廖氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《廖氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记廖氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），廖氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byliao_act12_liaoping",
+      "title": "幕十二 · 今古学考",
+      "era": "民国二十一年",
+      "year": 1932,
+      "yearLabel": "1932（卒年，谱载约年）",
+      "event": "廖平正史无传，以《今古学考》诸书名家；其学见于后人书目与谱牒",
+      "cd": 3,
+      "period": "ming",
+      "place": "井研",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：廖平正史无传，以《今古学考》诸书名家；其学见于后人书目与谱牒",
+        "夏：《今古学考》，廖平撰，分今学、古学二派。（《廖氏宗谱》卷首·艺文撮义所载）。",
+        "冬：本支或守井研讲稿、或通蜀中书肆、或录今古之目，廖平《清史稿》无专传，1932 卒年出后出书目与谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byliao_r12_1",
+          "name": "守井研讲稿",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守经学讲稿与书目，谱中别「著录」「待考」二门。"
+        },
+        {
+          "id": "byliao_r12_2",
+          "name": "通蜀中书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以《今古学考》刻本通于成都书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byliao_r12_3",
+          "name": "录今古之目",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录今学、古学二派之目，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "廖平正史无传，以《今古学考》诸书名家；其学见于后人书目与谱牒之际本支既不能守井研讲稿、又不能通蜀中书肆，亦不能录今古之目，宗支散于井研。"
+      },
+      "history": {
+        "narrative": "廖平（1852—1932）字季平，四川井研人，《清史稿》无专传；《今古学考》《古学考》《知圣篇》等为其经学著述，晚出书目与《廖氏宗谱》卷首艺文录其篇目与讲学始末。民国人物不得冒充正史列传，本档只取书目体例与谱载之目。",
+        "quotes": [
+          {
+            "text": "《今古学考》，廖平撰，分今学、古学二派。",
+            "source_type": "谱载·待考",
+            "citation": "《廖氏宗谱》卷首·艺文撮义"
+          },
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《廖氏宗谱》",
+            "volume": "卷首·艺文、讲学",
+            "source_type": "谱载·待考",
+            "summary": "记廖平著述与井研讲学，晚出谱牒。"
+          },
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "清人目录学文献，为本档著录体例所本。"
+          }
+        ],
+        "boundary": "史实边界：廖平《清史稿》无专传，1932 卒年出后出书目与谱牒（谱载·待考）；《今古学考》为本人著述，本档仅以书目体例列目，不作正史定论；本幕引《四库全书总目》为著录体例之证。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     }
-  ]
+  ],
+  "lineage": {
+    "origin": "廖氏得姓与早期脉络见本档首幕「伯廖受氏」及《元和姓纂》《通志·氏族略》诸条；《宋史》卷三百七十四《廖刚传》载：「廖刚字用中，南剑州顺昌人也」周文王之子伯廖之后，以名为氏，为廖氏受姓之始。唐河当周宣",
+    "ancestralSeat": "汝南（本贯）；汝南为郡望",
+    "commandery": [
+      "汝南"
+    ],
+    "hall": "汝南堂",
+    "branches": [
+      "周宣王时（约前800） 伯廖受氏：周文王之子伯廖之后，以名为氏，为廖氏受姓之始",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列廖氏郡望，今本为四库辑本",
+      "唐僖宗中和元年（880） 虔化开基：廖氏一支随光州移民南徙虔化，为闽粤廖氏之祖",
+      "宋徽宗宣和二年（1120） 世彩堂：廖刚官至工部尚书，一门四世同堂，赐额「世彩堂」",
+      "宋度宗咸淳六年（1270） 世彩堂刻：廖莹中刻《韩柳集》，为宋末刻书之冠"
+    ],
+    "disputed": [
+      "周宣王时之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "「兵不戢，必自焚」出《汉晋春秋》，属后出史籍，标谱载·待考",
+      "812为成书约年，郡望非世系证明",
+      "唐僖宗中和元年之世廖氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
 }

@@ -35,7 +35,7 @@ export const CLUES = [
 ];
 
 // 每幕三条路线的门槛与效果（与陈姓权威包同构，保证平衡基线一致）
-const GATES = [
+export const GATES = [
   [
     { min: "田产 ≥ 4", cond: { all: [{ field: "field", gte: 4 }] }, lean: "farm", effect: { prest: 1, susp: -1 } },
     { min: "商资 ≥ 4", cond: { all: [{ field: "trade", gte: 4 }] }, lean: "merchant", effect: { trade: 1, prest: -1 } },

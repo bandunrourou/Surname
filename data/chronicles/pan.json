@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "id": "pan",
+    "version": "1.0.0",
+    "surname": "潘",
+    "reading": "Pān",
+    "era": "周—明",
+    "place": "荥阳",
+    "default_surname": "pan",
+    "title": "荥阳十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 潘姓篇",
+    "anchorRange": [
+      -1000,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bxpan_r12_1",
+      "origin": "荥阳",
+      "places": [
+        "荥阳",
+        "鄢陵",
+        "洛阳",
+        "太原",
+        "淮安"
+      ],
+      "stay": [
+        "bxpan_r1_2",
+        "bxpan_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2736
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "荥阳遗绪 · 十二幕终",
+    "text": "自潘邑受采至艺文著录，潘氏文献脉络横贯2736年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bxpan_act1_base1",
+      "title": "幕一 · 潘邑受采",
+      "era": "周穆王时",
+      "year": -1000,
+      "yearLabel": "周穆王时（约前1000）",
+      "event": "毕公高之子季孙食采于潘，因以为氏，谱牒以此为始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "荥阳",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：毕公高之子季孙食采于潘，因以为氏，谱牒以此为始，荥阳之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r1_1",
+          "name": "守田荥阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留荥阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「潘氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxpan_r1_2",
+          "name": "置邸荥阳",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "荥阳当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bxpan_r1_3",
+          "name": "役官荥阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入荥阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「毕公高之子季孙食采于潘，因以为氏，谱牒以此为始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」毕公高之子季孙食采于潘，因以为氏，谱牒以此为始。荥阳当周穆王时为潘氏一支所居，后世家望称「荥阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「潘岳字安仁，荥阳中牟人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "「潘氏，姬姓，毕公高之后，食采于潘，因以为氏，望出荥阳、广宗。」",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳籍贯荥阳、文辞与金谷之游。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "潘氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：毕公高之子季孙食采于潘，因以为氏，谱牒以此为始，其源流背景见《晋书》卷五十五《潘岳传》（正史）；周穆王时之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act2_base2",
+      "title": "幕二 · 潘党善射",
+      "era": "周简王十一年",
+      "year": -575,
+      "yearLabel": "周简王十一年（约前575）",
+      "event": "楚大夫潘党从战鄢陵，与养由基较射，穿甲七札",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "鄢陵",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：鄢陵旧籍既更，潘氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r2_1",
+          "name": "藏书鄢陵",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主鄢陵之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bxpan_r2_2",
+          "name": "守田鄢陵",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守鄢陵之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxpan_r2_3",
+          "name": "役官鄢陵",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于鄢陵，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「楚大夫潘党从战鄢陵，与养由基较射，穿甲七札」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」楚大夫潘党从战鄢陵，与养由基较射，穿甲七札。鄢陵当周简王十一年为潘氏一支所居，后世家望称「荥阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「潘岳字安仁，荥阳中牟人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "「潘氏，姬姓，毕公高之后，食采于潘，因以为氏，望出荥阳、广宗。」",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳籍贯荥阳、文辞与金谷之游。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "潘氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：楚大夫潘党从战鄢陵，与养由基较射，穿甲七札，其源流背景见《晋书》卷五十五《潘岳传》（正史）；周简王十一年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act3_base3",
+      "title": "幕三 · 金谷俊游",
+      "era": "晋惠帝元康六年",
+      "year": 296,
+      "yearLabel": "晋惠帝元康六年（296）",
+      "event": "潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」，洛阳人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r3_1",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为洛阳之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bxpan_r3_2",
+          "name": "从军洛阳",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍洛阳，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bxpan_r3_3",
+          "name": "置邸洛阳",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以洛阳为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」。洛阳当晋惠帝元康六年为潘氏一支所居，后世家望称「荥阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「潘岳字安仁，荥阳中牟人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "「潘氏，姬姓，毕公高之后，食采于潘，因以为氏，望出荥阳、广宗。」",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳籍贯荥阳、文辞与金谷之游。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "潘氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」，其源流背景见《晋书》卷五十五《潘岳传》（正史）；晋惠帝元康六年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act4_panyue",
+      "title": "幕四 · 河阳一县花",
+      "era": "晋永康元年",
+      "year": 300,
+      "yearLabel": "永康元年（300）",
+      "event": "潘岳以文名与石崇等附贾谧，赵王伦诛之，《晋书》有传",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：潘岳以文名与石崇等附贾谧，赵王伦诛之，《晋书》有传",
+        "夏：潘岳字安仁，荥阳中牟人也。（《晋书》卷五十五《潘岳传》所载）。",
+        "冬：本支或避洛阳党祸、或守中牟旧田、或录哀诔之目，永康元年被诛、夷三族见《晋书》卷五十五（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r4_1",
+          "name": "避洛阳党祸",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支携谱幼丁避于荥阳，丁口得存而田爵尽失。"
+        },
+        {
+          "id": "bxpan_r4_2",
+          "name": "守中牟旧田",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留河南守祖田与祠，谱中注明附贾谧之戒。"
+        },
+        {
+          "id": "bxpan_r4_3",
+          "name": "录哀诔之目",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录《悼亡诗》《哀永逝文》诸篇，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "潘岳以文名与石崇等附贾谧，赵王伦诛之，《晋书》有传之际本支既不能避洛阳党祸、又不能守中牟旧田，亦不能录哀诔之目，宗支散于洛阳。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》：「潘岳字安仁，荥阳中牟人也。……岳少以才颖见称，乡邑号为奇童，谓终贾之俦也」，「岳美姿仪，辞藻绝丽，尤善为哀诔之文」，「为河阳令，负其才而郁郁不得志……令一县遍植桃李，人号曰『河阳一县花』」；永康元年以贾谧党被诛，夷三族。",
+        "quotes": [
+          {
+            "text": "潘岳字安仁，荥阳中牟人也。",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "岳美姿仪，辞藻绝丽，尤善为哀诔之文。",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳才名、河阳令、附贾谧与永康元年被诛。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷四《惠帝纪》",
+            "source_type": "正史",
+            "summary": "记永康元年赵王伦诛贾谧诸党，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：永康元年被诛、夷三族见《晋书》卷五十五（正史）；「河阳一县花」「掷果盈车」诸事出本传与后世类书所引，本档并存；荥阳为潘氏郡望，世系连属正史不载。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列潘氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "荥阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列潘氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守荥阳旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，潘氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r5_1",
+          "name": "守荥阳旧望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以荥阳冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bxpan_r5_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bxpan_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列潘氏郡望，今本为四库辑本之际本支既不能守荥阳旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于荥阳。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，潘氏条存荥阳诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "潘氏：荥阳诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》潘氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记潘氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，潘氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act6_base4",
+      "title": "幕六 · 平汉之功",
+      "era": "宋太宗太平兴国四年",
+      "year": 979,
+      "yearLabel": "宋太宗太平兴国四年（979）",
+      "event": "潘美为北路都招讨，平北汉，太原归宋",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "太原",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：潘美为北路都招讨，平北汉，太原归宋，太原城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r6_1",
+          "name": "役官太原",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入太原之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bxpan_r6_2",
+          "name": "守田太原",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留太原，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「潘氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxpan_r6_3",
+          "name": "藏书太原",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于太原筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「潘美为北路都招讨，平北汉，太原归宋」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」潘美为北路都招讨，平北汉，太原归宋。太原当宋太宗太平兴国四年为潘氏一支所居，后世家望称「荥阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「潘岳字安仁，荥阳中牟人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "「潘氏，姬姓，毕公高之后，食采于潘，因以为氏，望出荥阳、广宗。」",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳籍贯荥阳、文辞与金谷之游。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "潘氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：潘美为北路都招讨，平北汉，太原归宋，其源流背景见《晋书》卷五十五《潘岳传》（正史）；宋太宗太平兴国四年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act7_panmei",
+      "title": "幕七 · 韩国公薨",
+      "era": "宋雍熙三年",
+      "year": 986,
+      "yearLabel": "雍熙三年（986）",
+      "event": "潘美卒，赠中书令，谥武惠；《宋史》本传记其平南汉、南唐、北汉",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：潘美卒，赠中书令，谥武惠；《宋史》本传记其平南汉、南唐、北汉",
+        "夏：潘美，字仲询，大名人。（《宋史》卷二百五十八《潘美传》所载）。",
+        "冬：本支或守大名旧籍、或通岭南军府、或录陈家谷之辨，雍熙三年北伐、杨业陈家谷之殁，《宋史》潘美传与杨业传互有详略，后世小说以潘美为潘仁美，本档不取。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r7_1",
+          "name": "守大名旧籍",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守河北田庄与祠，将门虽贵而乡贯不改。"
+        },
+        {
+          "id": "bxpan_r7_2",
+          "name": "通岭南军府",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以行营都部署通于岭表，武备与转运并起。"
+        },
+        {
+          "id": "bxpan_r7_3",
+          "name": "录陈家谷之辨",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支并录潘、杨二传异文，谱中别立直书门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "潘美卒，赠中书令，谥武惠；《宋史》本传记其平南汉、南唐、北汉之际本支既不能守大名旧籍、又不能通岭南军府，亦不能录陈家谷之辨，宗支散于汴梁。"
+      },
+      "history": {
+        "narrative": "《宋史》卷二百五十八《潘美传》：「潘美，字仲询，大名人」，「开宝三年，征岭南，以美为贺州道行营诸军都部署……（平南汉）」，「（八年）诏美为升州西南面行营都监，与曹彬偕往平金陵」，「太平兴国四年，命美兼三交都部署，留屯以捍北边」；雍熙三年北伐失利，杨业之死本传与《杨业传》互见，次年卒，谥武惠。",
+        "quotes": [
+          {
+            "text": "潘美，字仲询，大名人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八《潘美传》"
+          },
+          {
+            "text": "命美兼三交都部署，留屯以捍北边。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八《潘美传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷二百五十八《潘美传》",
+            "source_type": "正史",
+            "summary": "记潘美平南汉南唐、捍北边与雍熙北伐。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷二百七十二《杨业传》",
+            "source_type": "正史",
+            "summary": "记陈家谷之役，与潘美传互见，评骘不同。"
+          }
+        ],
+        "boundary": "史实边界：雍熙三年北伐、杨业陈家谷之殁，《宋史》潘美传与杨业传互有详略，后世小说以潘美为潘仁美，本档不取；潘美卒年本传系雍熙北伐后，986兼取其役。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，潘氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，潘氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bxpan_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bxpan_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，潘氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，潘氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，荥阳之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，潘氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，潘氏与焉。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，潘氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，潘氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "荥阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，潘氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通荥阳市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bxpan_r9_2",
+          "name": "通荥阳市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以荥阳米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bxpan_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，潘氏诸房按制立户之际本支既不能守黄册户帖、又不能通荥阳市集，亦不能修洪武新谱，宗支散于荥阳。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，潘氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初潘氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act10_base5",
+      "title": "幕十 · 河工三任",
+      "era": "明神宗万历六年",
+      "year": 1578,
+      "yearLabel": "明神宗万历六年（1578）",
+      "event": "潘季驯三任总理河道，创「束水攻沙」之法",
+      "cd": 3,
+      "period": "ming",
+      "place": "淮安",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：淮安市廛渐复，潘氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r10_1",
+          "name": "置邸淮安",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于淮安，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bxpan_r10_2",
+          "name": "守田淮安",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守淮安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxpan_r10_3",
+          "name": "藏书淮安",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主淮安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「潘季驯三任总理河道，创「束水攻沙」之法」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」潘季驯三任总理河道，创「束水攻沙」之法。淮安当明神宗万历六年为潘氏一支所居，后世家望称「荥阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「潘岳字安仁，荥阳中牟人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷五十五《潘岳传》"
+          },
+          {
+            "text": "「潘氏，姬姓，毕公高之后，食采于潘，因以为氏，望出荥阳、广宗。」",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷五十五《潘岳传》",
+            "source_type": "正史",
+            "summary": "记潘岳籍贯荥阳、文辞与金谷之游。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "潘氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：潘季驯三任总理河道，创「束水攻沙」之法，其源流背景见《晋书》卷五十五《潘岳传》（正史）；明神宗万历六年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act11_panjixun",
+      "title": "幕十一 · 束水攻沙",
+      "era": "明万历二十三年",
+      "year": 1595,
+      "yearLabel": "万历二十三年（1595）",
+      "event": "潘季驯四任河道总督，著《河防一览》，《明史》有传",
+      "cd": 3,
+      "period": "ming",
+      "place": "淮安",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：潘季驯四任河道总督，著《河防一览》，《明史》有传",
+        "夏：潘季驯，字时良，乌程人。（《明史》卷二百二十三《潘季驯传》所载）。",
+        "冬：本支或守乌程书田、或通淮扬河务、或录河防一览，四奉治河命、前后二十七年见《明史》卷二百二十三（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r11_1",
+          "name": "守乌程书田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守浙江族学与河工图籍，谱中别立水利门。"
+        },
+        {
+          "id": "bxpan_r11_2",
+          "name": "通淮扬河务",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以筑堤、缕堤、遥堤诸役通于河道，丁口与案牍并起。"
+        },
+        {
+          "id": "bxpan_r11_3",
+          "name": "录河防一览",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录十四卷篇目与图说，谱牒兼载实学。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "潘季驯四任河道总督，著《河防一览》，《明史》有传之际本支既不能守乌程书田、又不能通淮扬河务，亦不能录河防一览，宗支散于淮安。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百二十三《潘季驯传》：「潘季驯，字时良，乌程人。嘉靖二十九年进士」，「季驯凡四奉治河命，前后二十七年，习知地形险易」，其议曰「河不分流，则势益专，势专则沙益刷……筑堤束水，以水攻沙，此治河之第一义也」；著《河防一览》《河防全书》，万历二十三年卒。",
+        "quotes": [
+          {
+            "text": "潘季驯，字时良，乌程人。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百二十三《潘季驯传》"
+          },
+          {
+            "text": "筑堤束水，以水攻沙。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百二十三《潘季驯传》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百二十三《潘季驯传》",
+            "source_type": "正史",
+            "summary": "记四任总河、束水攻沙之议与著述、卒年。"
+          },
+          {
+            "title": "《河防一览》",
+            "volume": "明潘季驯撰",
+            "source_type": "一手文献",
+            "summary": "十四卷，河防图说与奏议，明人水利著述。"
+          }
+        ],
+        "boundary": "史实边界：四奉治河命、前后二十七年见《明史》卷二百二十三（正史）；「筑堤束水，以水攻沙」为本传撮述其奏议；《河防一览》为一手文献；万历二十三年卒据本传与后人考订。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxpan_act12_yiwenzhi",
+      "title": "幕十二 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《潘氏宗谱》乾隆修本并录潘氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "荥阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《潘氏宗谱》乾隆修本并录潘氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通荥阳书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），潘氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bxpan_r12_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bxpan_r12_2",
+          "name": "通荥阳书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bxpan_r12_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《潘氏宗谱》乾隆修本并录潘氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通荥阳书肆，亦不能立著录凡例，宗支散于荥阳。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。潘氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《潘氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《潘氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《潘氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记潘氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），潘氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "潘氏得姓与早期脉络见本档首幕「潘邑受采」及《元和姓纂》《通志·氏族略》诸条；《晋书》卷五十五《潘岳传》载：「潘岳字安仁，荥阳中牟人也」毕公高之子季孙食采于潘，因以为氏，谱牒以此为始。荥阳当周穆王时",
+    "ancestralSeat": "荥阳（本贯）；荥阳为郡望",
+    "commandery": [
+      "荥阳"
+    ],
+    "hall": "荥阳堂",
+    "branches": [
+      "周穆王时（约前1000） 潘邑受采：毕公高之子季孙食采于潘，因以为氏，谱牒以此为始",
+      "周简王十一年（约前575） 潘党善射：楚大夫潘党从战鄢陵，与养由基较射，穿甲七札",
+      "晋惠帝元康六年（296） 金谷俊游：潘岳为给事黄门侍郎，文辞绮丽，与陆机并称「潘陆」",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列潘氏郡望，今本为四库辑本",
+      "宋太宗太平兴国四年（979） 平汉之功：潘美为北路都招讨，平北汉，太原归宋"
+    ],
+    "disputed": [
+      "周穆王时之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "周简王十一年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "晋惠帝元康六年之世潘氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "荥阳为潘氏郡望，世系连属正史不载"
+    ]
+  }
+}

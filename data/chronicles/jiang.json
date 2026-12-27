@@ -1,0 +1,2013 @@
+{
+  "meta": {
+    "id": "jiang",
+    "version": "1.0.0",
+    "surname": "蒋",
+    "reading": "Jiǎng",
+    "era": "周—清",
+    "place": "乐安",
+    "default_surname": "jiang",
+    "title": "乐安十四幕",
+    "subtitle": "寻姓：九州迁徙录 · 蒋姓篇",
+    "anchorRange": [
+      -1046,
+      1785
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "jg15_r3_1",
+      "origin": "蒋",
+      "places": [
+        "蒋",
+        "乐安",
+        "零陵湘乡",
+        "宜兴",
+        "铅山"
+      ],
+      "stay": [
+        "jg15_r1_2",
+        "jg15_r14_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2831
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "乐安堂遗绪 · 十四幕终",
+    "text": "自伯龄封蒋、周公之胤，历蒋琬秉政、竹山词、全州入阁，至忠雅堂诗文与藏园九种曲，蒋氏文献脉络横贯二千八百余年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "jg15_act1_boling",
+      "title": "幕一 · 伯龄封蒋",
+      "era": "周初",
+      "year": -1046,
+      "yearLabel": "约前1046（周初，约年）",
+      "event": "周公第三子伯龄封于蒋，后以国为氏，与凡、邢、茅、胙、祭并为周公之胤",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "蒋",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：周公第三子伯龄封于蒋，后以国为氏，与凡、邢、茅、胙、祭并为周公之胤",
+        "夏：凡、蒋、邢、茅、胙、祭，周公之胤也。（《左传》僖公二十四年所载）。",
+        "冬：本支或守蒋国宗祀、或通宗周贡路、或录六国之目，周公之胤见《左传·僖公二十四年》（编年），伯龄封蒋出宋人姓氏书（一手文献）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r1_1",
+          "name": "守蒋国宗祀",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支守蒋邑宗庙与田籍，谱录周公之胤而不妄溯世代。"
+        },
+        {
+          "id": "jg15_r1_2",
+          "name": "通宗周贡路",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以蒋地贡赋通于周室，商资与礼籍并兴。"
+        },
+        {
+          "id": "jg15_r1_3",
+          "name": "录六国之目",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支录凡、蒋、邢、茅、胙、祭之名，别其与姬姓诸国。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "周公第三子伯龄封于蒋，后以国为氏，与凡、邢、茅、胙、祭并为周公之胤之际本支既不能守蒋国宗祀、又不能通宗周贡路，亦不能录六国之目，宗支散于蒋。"
+      },
+      "history": {
+        "narrative": "《左传·僖公二十四年》富辰谏襄王：「凡、蒋、邢、茅、胙、祭，周公之胤也」；《通志·氏族略》：「蒋氏，周公之第三子伯龄所封之国……子孙以国为氏」，并记其地望与楚灭之事。周初受封确年正史无征。",
+        "quotes": [
+          {
+            "text": "凡、蒋、邢、茅、胙、祭，周公之胤也。",
+            "source_type": "编年",
+            "citation": "《左传》僖公二十四年"
+          },
+          {
+            "text": "蒋氏，周公之第三子伯龄所封之国……子孙以国为氏。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "僖公二十四年",
+            "source_type": "编年",
+            "summary": "记蒋为周公之胤，得姓之编年依据。"
+          },
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "明伯龄封蒋与以国为氏。"
+          }
+        ],
+        "boundary": "史实边界：周公之胤见《左传·僖公二十四年》（编年），伯龄封蒋出宋人姓氏书（一手文献）；前1046为周初约年，受封确年与世系正史无征。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act2_chumie",
+      "title": "幕二 · 楚灭蒋国",
+      "era": "春秋",
+      "year": -617,
+      "yearLabel": "约前617（春秋，谱载约年）",
+      "event": "谱载楚灭蒋，伯龄之后以国为氏，望出乐安",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "乐安",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：谱载楚灭蒋，伯龄之后以国为氏，望出乐安",
+        "夏：蒋氏……楚灭之，子孙以国为氏。（郑樵《通志·氏族略》撮义所载）。",
+        "冬：本支或避楚师北徙、或守期思旧籍、或录灭国之辨，灭蒋确年与期思沿革出方志谱牒，正史编年无明文。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r2_1",
+          "name": "避楚师北徙",
+          "min_text": "谱牒 ≥ 1 且 声望 ≥ 2",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 1
+              },
+              {
+                "field": "prest",
+                "gte": 2
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支携谱幼丁避于淮汝，丁口得存而宗庙不守。"
+        },
+        {
+          "id": "jg15_r2_2",
+          "name": "守期思旧籍",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留故地守田籍与谱，以国为氏而不复称侯。"
+        },
+        {
+          "id": "jg15_r2_3",
+          "name": "录灭国之辨",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首注「正史无确年」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谱载楚灭蒋，伯龄之后以国为氏，望出乐安之际本支既不能避楚师北徙、又不能守期思旧籍，亦不能录灭国之辨，宗支散于乐安。"
+      },
+      "history": {
+        "narrative": "《通志·氏族略》记蒋国为楚所灭，子孙以国为氏；明清《蒋氏宗谱》与《固始县志》多系其事于楚穆王、庄王之际，或称「楚灭蒋而置期思邑」，然《左传》《史记》无明文灭蒋之年，故本幕只取文献推源与谱载之目。",
+        "quotes": [
+          {
+            "text": "蒋氏……楚灭之，子孙以国为氏。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          },
+          {
+            "text": "楚灭蒋，其地为期思邑，子孙散处，以国为氏。",
+            "source_type": "谱载·待考",
+            "citation": "《蒋氏宗谱·受姓源流》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "记楚灭蒋与以国为氏，宋人姓氏书。"
+          },
+          {
+            "title": "《固始县志》",
+            "volume": "沿革、氏族门",
+            "source_type": "谱载·待考",
+            "summary": "明清方志记蒋国故地与期思沿革，晚出文献。"
+          }
+        ],
+        "boundary": "史实边界：灭蒋确年与期思沿革出方志谱牒，正史编年无明文；前617为约年，本幕并列姓氏书与谱载之目而不坐实。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act3_jiangwan",
+      "title": "幕三 · 安阳亭侯",
+      "era": "蜀汉建兴十二年",
+      "year": 234,
+      "yearLabel": "建兴十二年（234）",
+      "event": "诸葛亮卒，蒋琬为尚书令、迁大将军、录尚书事，封安阳亭侯",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：诸葛亮卒，蒋琬为尚书令、迁大将军、录尚书事，封安阳亭侯",
+        "夏：蒋琬字公琰，零陵湘乡人也。（《三国志》卷四十四《蒋琬传》所载）。",
+        "冬：本支或守录尚书事、或通益州府籍、或录出类拔萃，秉政在亮卒后即建兴十二年（234），延熙元年（238）另为诏屯汉中、开府之年。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r3_1",
+          "name": "守录尚书事",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支录「神守举止，有如平日」之文，以镇定为族训。"
+        },
+        {
+          "id": "jg15_r3_2",
+          "name": "通益州府籍",
+          "min_text": "武备 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以尚书令通于益州诸曹，官声与案牍并起。"
+        },
+        {
+          "id": "jg15_r3_3",
+          "name": "录出类拔萃",
+          "min_text": "商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录本传评语，谱中别立德行门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "诸葛亮卒，蒋琬为尚书令、迁大将军、录尚书事，封安阳亭侯之际本支既不能守录尚书事、又不能通益州府籍，亦不能录出类拔萃，宗支散于成都。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四《蒋琬传》：「蒋琬字公琰，零陵湘乡人也」，「亮卒，以琬为尚书令，俄而加行都护，假节，领益州刺史，迁大将军，录尚书事，封安阳亭侯。时新丧元帅，远近危悚。琬出类拔萃，处群僚之右，既无戚容，又无喜色，神守举止，有如平日，由是众望渐服」。",
+        "quotes": [
+          {
+            "text": "蒋琬字公琰，零陵湘乡人也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "既无戚容，又无喜色，神守举止，有如平日，由是众望渐服。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记亮卒后蒋琬嗣政、封安阳亭侯。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十五《诸葛亮传》",
+            "source_type": "正史",
+            "summary": "记建兴十二年亮卒于五丈原，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：秉政在亮卒后即建兴十二年（234），延熙元年（238）另为诏屯汉中、开府之年；本幕取《三国志》本传明文，不取「延熙元年始秉政」之说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act4_yanxi",
+      "title": "幕四 · 汉中开府",
+      "era": "蜀汉延熙元年",
+      "year": 238,
+      "yearLabel": "延熙元年（238）",
+      "event": "诏蒋琬总帅诸军屯汉中，与吴东西掎角；又命开府，明年加大司马",
+      "cd": 3,
+      "period": "weijin",
+      "place": "汉中",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：诏蒋琬总帅诸军屯汉中，与吴东西掎角；又命开府，明年加大司马",
+        "夏：君其治严，总帅诸军屯住汉中，须吴举动，东西掎角，以乘其衅。（《三国志》卷四十四《蒋琬传》所载）。",
+        "冬：本支或从汉中屯戍、或通吴蜀掎角、或录舟师之议，延熙元年诏与开府见《三国志》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r4_1",
+          "name": "从汉中屯戍",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随诸军屯汉中，武备与丁口并起，转运艰阻。"
+        },
+        {
+          "id": "jg15_r4_2",
+          "name": "通吴蜀掎角",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以东西掎角之约通于江汉，商资与军谋并进。"
+        },
+        {
+          "id": "jg15_r4_3",
+          "name": "录舟师之议",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录「不若乘水东下」之论，谱中别立军谋门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "诏蒋琬总帅诸军屯汉中，与吴东西掎角；又命开府，明年加大司马之际本支既不能从汉中屯戍、又不能通吴蜀掎角，亦不能录舟师之议，宗支散于汉中。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四：「延熙元年，诏琬曰：『寇难未弭，曹叡骄凶，辽东三郡苦其暴虐……君其治严，总帅诸军屯住汉中，须吴举动，东西掎角，以乘其衅。』又命琬开府。明年，就加为大司马」；本传又载其「以为昔诸葛亮数窥秦川，道险运艰，竟不能克，不若乘水东下」，多作舟船欲由汉、沔袭魏兴、上庸。",
+        "quotes": [
+          {
+            "text": "君其治严，总帅诸军屯住汉中，须吴举动，东西掎角，以乘其衅。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "又命琬开府。明年，就加为大司马。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记延熙元年诏、开府与舟师之议。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十三《后主传》",
+            "source_type": "正史",
+            "summary": "记延熙元年、二年官制，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：延熙元年诏与开府见《三国志》本传（正史）；加大司马在明年（239），舟师之议因旧疾连动未行，本幕兼叙而不改锚年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act5_jiangwanzu",
+      "title": "幕五 · 恭侯之谥",
+      "era": "蜀汉延熙九年",
+      "year": 246,
+      "yearLabel": "延熙九年（246）",
+      "event": "蒋琬疾剧还涪，至九年卒，谥曰恭",
+      "cd": 3,
+      "period": "weijin",
+      "place": "涪",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：蒋琬疾剧还涪，至九年卒，谥曰恭",
+        "夏：由是琬遂还住涪。疾转增剧，至九年卒。谥曰恭。（《三国志》卷四十四《蒋琬传》所载）。",
+        "冬：本支或守涪县旧籍、或通费祎交代、或录好恶存道，「至九年卒」承延熙而言，246为换算。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r5_1",
+          "name": "守涪县旧籍",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守蜀中田庄与谱，卒后祠祀不废。"
+        },
+        {
+          "id": "jg15_r5_2",
+          "name": "通费祎交代",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以尚书令更代通于成都，官声与案牍并起。"
+        },
+        {
+          "id": "jg15_r5_3",
+          "name": "录好恶存道",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录杨戏、杨敏二事，谱中别立德行门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蒋琬疾剧还涪，至九年卒，谥曰恭之际本支既不能守涪县旧籍、又不能通费祎交代，亦不能录好恶存道，宗支散于涪。"
+      },
+      "history": {
+        "narrative": "《三国志》卷四十四：「琬以为昔诸葛亮数窥秦川……会旧疾连动，未时得行……于是遣尚书令费祎、中监军姜维等喻指」，「由是琬遂还住涪。疾转增剧，至九年卒。谥曰恭」；本传又记其待杨戏、杨敏诸事，谓「其好恶存道，皆此类也」。",
+        "quotes": [
+          {
+            "text": "由是琬遂还住涪。疾转增剧，至九年卒。谥曰恭。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          },
+          {
+            "text": "其好恶存道，皆此类也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷四十四《蒋琬传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《蒋琬传》",
+            "source_type": "正史",
+            "summary": "记蒋琬还涪、卒与谥恭、待人之量。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷四十四《费祎传》",
+            "source_type": "正史",
+            "summary": "记费祎代蒋琬为尚书令，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：「至九年卒」承延熙而言，246为换算；本传不书生年；「人心不同，各如其面」之语亦出本传，为待杨戏事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act6_xingzuan",
+      "title": "幕六 · 乐安列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "《元和姓纂》列蒋氏乐安诸望，唐人姓氏书定其郡望",
+      "cd": 3,
+      "period": "suitang",
+      "place": "乐安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：《元和姓纂》列蒋氏乐安诸望，唐人姓氏书定其郡望",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守乐安郡望、或通零陵旧望、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r6_1",
+          "name": "守乐安郡望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以乐安冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "jg15_r6_2",
+          "name": "通零陵旧望",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支与湘乡蒋氏通谱问名，声望与考订并进。"
+        },
+        {
+          "id": "jg15_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《元和姓纂》列蒋氏乐安诸望，唐人姓氏书定其郡望之际本支既不能守乐安郡望、又不能通零陵旧望，亦不能立望族凡例，宗支散于乐安。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》分韵列姓氏郡望，蒋氏条存乐安、零陵诸望，并及汉唐间蒋氏仕宦；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "蒋氏：乐安、零陵诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》蒋氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "唐人官修姓氏书，列蒋氏郡望。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act7_shizulue",
+      "title": "幕七 · 氏族定望",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》定蒋氏为周公之胤、以国为氏，乐安诸望并列",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》定蒋氏为周公之胤、以国为氏，乐安诸望并列",
+        "夏：蒋氏，周公之第三子伯龄所封之国……子孙以国为氏。（郑樵《通志·氏族略》撮义所载）。",
+        "冬：本支或守国氏旧解、或通临安书肆、或立国氏凡例，以国为氏、郡望出宋人姓氏书（一手文献）与《左传》（编年），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r7_1",
+          "name": "守国氏旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以「周公之胤」冠谱首，注明出《左传》与姓氏书。"
+        },
+        {
+          "id": "jg15_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "jg15_r7_3",
+          "name": "立国氏凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」与「房望」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》定蒋氏为周公之胤、以国为氏，乐安诸望并列之际本支既不能守国氏旧解、又不能通临安书肆，亦不能立国氏凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》以蒋氏入「以国为氏」，谓周公第三子伯龄所封，楚灭之而子孙以国为氏；与《左传·僖公二十四年》「周公之胤」及《元和姓纂》乐安之目互证。宋人姓氏书与正史列传各明一端，房支世系仍不可逐代考。",
+        "quotes": [
+          {
+            "text": "蒋氏，周公之第三子伯龄所封之国……子孙以国为氏。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          },
+          {
+            "text": "凡、蒋、邢、茅、胙、祭，周公之胤也。",
+            "source_type": "编年",
+            "citation": "《左传》僖公二十四年"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "定蒋氏以国为氏之例与郡望。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "僖公二十四年",
+            "source_type": "编年",
+            "summary": "记凡、蒋、邢、茅、胙、祭为周公之胤。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋元间重修，引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：以国为氏、郡望出宋人姓氏书（一手文献）与《左传》（编年），属文献推源；1161为约年，谱牒重修之年无确证。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act8_jiangjie",
+      "title": "幕八 · 樱桃进士",
+      "era": "宋咸淳十年",
+      "year": 1274,
+      "yearLabel": "咸淳十年（1274，谱载待考）",
+      "event": "谱载蒋捷以咸淳十年末科进士及第，宋亡遁迹不仕，号竹山",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "宜兴",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：谱载蒋捷以咸淳十年末科进士及第，宋亡遁迹不仕，号竹山",
+        "夏：捷字胜欲，自号竹山，宜兴人。（《四库全书总目·竹山词》条撮义所载）。",
+        "冬：本支或守义兴旧族、或通临安末科、或录竹山之号，蒋捷正史无传，字号出《四库全书总目》（一手文献），科第与隐逸出方志谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r8_1",
+          "name": "守义兴旧族",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守宜兴祖田与祠，宋亡之后以不仕自守。"
+        },
+        {
+          "id": "jg15_r8_2",
+          "name": "通临安末科",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以末科进士通于士林，官声未显而谱牒益重。"
+        },
+        {
+          "id": "jg15_r8_3",
+          "name": "录竹山之号",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「自号竹山」与《竹山词》之目，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谱载蒋捷以咸淳十年末科进士及第，宋亡遁迹不仕，号竹山之际本支既不能守义兴旧族、又不能通临安末科，亦不能录竹山之号，宗支散于宜兴。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》称「捷字胜欲，自号竹山，宜兴人」，元湖滨散人题《竹山词》「竹山先生出义兴巨族」；《宜兴县志》与《蒋氏家乘》记其咸淳十年进士、丙子后遁迹不仕，或作「德祐进士」，二说并存。《宋史》《元史》皆无蒋捷传。",
+        "quotes": [
+          {
+            "text": "捷字胜欲，自号竹山，宜兴人。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·竹山词》条撮义"
+          },
+          {
+            "text": "宋德祐进士，丙子后遁迹不仕。",
+            "source_type": "谱载·待考",
+            "citation": "《宜兴县志·隐逸》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "集部·词曲类",
+            "source_type": "一手文献",
+            "summary": "记蒋捷字号、籍贯与《竹山词》。"
+          },
+          {
+            "title": "《蒋氏家乘》",
+            "volume": "世系、科第门",
+            "source_type": "谱载·待考",
+            "summary": "记咸淳十年进士与世系，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：蒋捷正史无传，字号出《四库全书总目》（一手文献），科第与隐逸出方志谱牒（谱载·待考）；咸淳十年与德祐二说并存，生卒无征。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act9_zhushanci",
+      "title": "幕九 · 竹山不就",
+      "era": "元大德六年",
+      "year": 1302,
+      "yearLabel": "大德六年（1302，谱载约年）",
+      "event": "谱载臧梦解、陆垕荐蒋捷不就，晚年设馆课徒，《竹山词》传于世",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "宜兴",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：谱载臧梦解、陆垕荐蒋捷不就，晚年设馆课徒，《竹山词》传于世",
+        "夏：炼字精深，调音谐畅，为倚声家之矩矱。（《四库全书总目·竹山词》条撮义所载）。",
+        "冬：本支或守竺山讲席、或通词集钞本、或录荐而不就，词集与四库评出目录学一手文献。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r9_1",
+          "name": "守竺山讲席",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守宜兴书田与词稿，谱中别立学门。"
+        },
+        {
+          "id": "jg15_r9_2",
+          "name": "通词集钞本",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以《竹山词》钞刻通于吴越书肆，商资与校雠并兴。"
+        },
+        {
+          "id": "jg15_r9_3",
+          "name": "录荐而不就",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「遁迹不仕」之文，以守节为训。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谱载臧梦解、陆垕荐蒋捷不就，晚年设馆课徒，《竹山词》传于世之际本支既不能守竺山讲席、又不能通词集钞本，亦不能录荐而不就，宗支散于宜兴。"
+      },
+      "history": {
+        "narrative": "元湖滨散人题《竹山词》称「竹山先生出义兴巨族」；方志与谱牒记元大德六年臧梦解、陆垕荐之不就，晚岁隐居竺山福善寺设馆课徒，词集元至正间自唐士牧家藏本抄得、明毛晋刻入《宋六十名家词》，《四库全书》称其「炼字精深，调音谐畅」。",
+        "quotes": [
+          {
+            "text": "炼字精深，调音谐畅，为倚声家之矩矱。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·竹山词》条撮义"
+          },
+          {
+            "text": "大德间荐之不起，隐居竺山，设馆课徒。",
+            "source_type": "谱载·待考",
+            "citation": "《宜兴县志·隐逸》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《竹山词》",
+            "volume": "宋蒋捷撰",
+            "source_type": "一手文献",
+            "summary": "词集，清《四库全书》著录。"
+          },
+          {
+            "title": "《宜兴县志》",
+            "volume": "隐逸、艺文门",
+            "source_type": "谱载·待考",
+            "summary": "记荐举不就与竺山讲学，晚出方志。"
+          }
+        ],
+        "boundary": "史实边界：词集与四库评出目录学一手文献；荐举不就、竺山设馆出方志谱牒（谱载·待考）；1302为大德六年约年，生卒与葬地两说并存。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act10_jiangmian",
+      "title": "幕十 · 全州入阁",
+      "era": "明嘉靖初",
+      "year": 1524,
+      "yearLabel": "约1524（嘉靖初，约年）",
+      "event": "蒋冕以议大礼忤旨罢，《明史》卷一百九十有传",
+      "cd": 3,
+      "period": "ming",
+      "place": "全州",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：蒋冕以议大礼忤旨罢，《明史》卷一百九十有传",
+        "夏：蒋冕，字敬之，全州人。成化二十三年进士。（《明史》卷一百九十《蒋冕传》撮义所载）。",
+        "冬：本支或守全州祖田、或通礼部仪注、或录乞休诸疏，蒋冕本传见《明史》卷一百九十（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r10_1",
+          "name": "守全州祖田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守桂林田庄与祠，阁臣虽贵而乡贯不改。"
+        },
+        {
+          "id": "jg15_r10_2",
+          "name": "通礼部仪注",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以大礼之议通于朝章，官声与忌惮并生。"
+        },
+        {
+          "id": "jg15_r10_3",
+          "name": "录乞休诸疏",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录力争、累疏乞休之目，谱中别立奏议门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蒋冕以议大礼忤旨罢，《明史》卷一百九十有传之际本支既不能守全州祖田、又不能通礼部仪注，亦不能录乞休诸疏，宗支散于全州。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百九十《蒋冕传》：「蒋冕，字敬之，全州人。成化二十三年进士，选庶吉士，授编修」，记其累迁至礼部尚书、兼文渊阁大学士，嘉靖初「大礼」议起，「冕与杨廷和等力争，数忤上意」，后累疏乞休，以议礼罢归；本传称其「有古大臣风」。",
+        "quotes": [
+          {
+            "text": "蒋冕，字敬之，全州人。成化二十三年进士。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十《蒋冕传》撮义"
+          },
+          {
+            "text": "有古大臣风。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十传赞撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百九十《蒋冕传》",
+            "source_type": "正史",
+            "summary": "记蒋冕科第、入阁、议礼与罢归。"
+          },
+          {
+            "title": "《明史纪事本末》",
+            "volume": "卷五十《大礼议》",
+            "source_type": "编年",
+            "summary": "记嘉靖初阁臣力争与去位，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：蒋冕本传见《明史》卷一百九十（正史）；入阁确年、致仕月分本纪、宰辅年表与本传可互校，1524据嘉靖初大礼议推拟为约年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act11_shiquan",
+      "title": "幕十一 · 忠雅登第",
+      "era": "清乾隆二十二年",
+      "year": 1757,
+      "yearLabel": "乾隆二十二年（1757）",
+      "event": "蒋士铨成进士，授编修；《清史稿》称其文名藉甚、诗词雄杰",
+      "cd": 3,
+      "period": "ming",
+      "place": "铅山",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：蒋士铨成进士，授编修；《清史稿》称其文名藉甚、诗词雄杰",
+        "夏：蒋士铨，字心余，铅山人。（《清史稿》卷四百八十五《文苑二》所载）。",
+        "冬：本支或守铅山母训、或通江西两名士、或录登科之年，乾隆二十二年成进士见《清史稿·文苑二》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r11_1",
+          "name": "守铅山母训",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支录「断竹篾为点画」之文，以母教为族训。"
+        },
+        {
+          "id": "jg15_r11_2",
+          "name": "通江西两名士",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以荐才通于馆阁，官声与声望并起。"
+        },
+        {
+          "id": "jg15_r11_3",
+          "name": "录登科之年",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录乾隆二十二年鼎甲之牒，谱中别立科第门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蒋士铨成进士，授编修；《清史稿》称其文名藉甚、诗词雄杰之际本支既不能守铅山母训、又不能通江西两名士，亦不能录登科之年，宗支散于铅山。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十五《文苑二》：「蒋士铨，字心余，铅山人。家故贫，四岁，母钟氏授书，断竹篾为点画，攒簇成字教之……由举人官中书。乾隆二十二年，成进士，授编修」，「文名藉甚，裘曰修、彭元瑞并荐其才」，帝赐诗彭元瑞有「江西两名士」之句。",
+        "quotes": [
+          {
+            "text": "蒋士铨，字心余，铅山人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          },
+          {
+            "text": "乾隆二十二年，成进士，授编修。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十五《文苑二》",
+            "source_type": "正史",
+            "summary": "记蒋士铨母授书、科第、荐才与乞病归。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "《艺文志》",
+            "source_type": "正史",
+            "summary": "著录《忠雅堂集》，可参其著述。"
+          }
+        ],
+        "boundary": "史实边界：乾隆二十二年成进士见《清史稿·文苑二》（正史）；「江西两名士」出本传所载御制诗句，非本支房支之证。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act12_zhongya",
+      "title": "幕十二 · 忠雅堂集",
+      "era": "清乾隆间",
+      "year": 1770,
+      "yearLabel": "约1770（乾隆间，约年）",
+      "event": "蒋士铨诗词雄杰，叙述节烈能使读者感泣，著《忠雅堂集》",
+      "cd": 3,
+      "period": "ming",
+      "place": "南昌",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：蒋士铨诗词雄杰，叙述节烈能使读者感泣，著《忠雅堂集》",
+        "夏：诗词雄杰，至叙述节烈，能使读者感泣。（《清史稿》卷四百八十五《文苑二》所载）。",
+        "冬：本支或守忠雅堂稿、或通江西士林、或录节烈诸篇，文名与《忠雅堂集》见《清史稿》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r12_1",
+          "name": "守忠雅堂稿",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守诗文集版片与铅山祠田，谱牒兼载艺文。"
+        },
+        {
+          "id": "jg15_r12_2",
+          "name": "通江西士林",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以汪轫、杨垕之交通于南昌，声望与商资并起。"
+        },
+        {
+          "id": "jg15_r12_3",
+          "name": "录节烈诸篇",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「能使读者感泣」之评，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蒋士铨诗词雄杰，叙述节烈能使读者感泣，著《忠雅堂集》之际本支既不能守忠雅堂稿、又不能通江西士林，亦不能录节烈诸篇，宗支散于南昌。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十五：「士铨赋性悱恻，以古贤者自励，急人之难如不及。诗词雄杰，至叙述节烈，能使读者感泣。着《忠雅堂集》」，又记「少时与武宁汪轫、南昌杨垕为昆弟交，出入必偕，财物与共」；其戏曲诸作清人曲目著录为「藏园九种」。",
+        "quotes": [
+          {
+            "text": "诗词雄杰，至叙述节烈，能使读者感泣。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          },
+          {
+            "text": "着《忠雅堂集》。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十五《文苑二》",
+            "source_type": "正史",
+            "summary": "记蒋士铨性情、诗词与《忠雅堂集》。"
+          },
+          {
+            "title": "《蒋氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记铅山蒋氏著述与交游，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：文名与《忠雅堂集》见《清史稿》本传（正史）；1770为乾隆间约年，本传不书成书确年；「藏园九种曲」之目出清人曲目著录。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act13_zangyuan",
+      "title": "幕十三 · 藏园九种",
+      "era": "清乾隆间",
+      "year": 1780,
+      "yearLabel": "约1780（曲目著录，约年）",
+      "event": "清人曲目著录蒋士铨《藏园九种曲》，为清中叶戏曲大家",
+      "cd": 3,
+      "period": "ming",
+      "place": "扬州",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人曲目著录蒋士铨《藏园九种曲》，为清中叶戏曲大家",
+        "夏：《藏园九种曲》，蒋士铨撰。（《藏园九种曲》清人曲目著录撮义所载）。",
+        "冬：本支或守红雪楼稿、或通扬州剧肆、或录曲目异同，曲目出清人曲目著录（谱载·待考），《清史稿》本传不列其目。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r13_1",
+          "name": "守红雪楼稿",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守九种曲稿本与铅山祠田，谱中别立艺文门。"
+        },
+        {
+          "id": "jg15_r13_2",
+          "name": "通扬州剧肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以曲本刊演通于江南，商资与声望并起。"
+        },
+        {
+          "id": "jg15_r13_3",
+          "name": "录曲目异同",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支并列《藏园》《红雪楼》二名，注明待考。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人曲目著录蒋士铨《藏园九种曲》，为清中叶戏曲大家之际本支既不能守红雪楼稿、又不能通扬州剧肆，亦不能录曲目异同，宗支散于扬州。"
+      },
+      "history": {
+        "narrative": "清人曲目、剧话著录蒋士铨《藏园九种曲》（又名《红雪楼九种曲》），含《一片石》《第二碑》《四弦秋》《冬青树》《临川梦》诸作；《清史稿》本传称其「诗词雄杰」、性悱恻而叙述节烈，与戏曲以忠孝节义立意相表里。曲目著录为晚出文献，本传不列其目。",
+        "quotes": [
+          {
+            "text": "《藏园九种曲》，蒋士铨撰。",
+            "source_type": "谱载·待考",
+            "citation": "《藏园九种曲》清人曲目著录撮义"
+          },
+          {
+            "text": "士铨赋性悱恻，以古贤者自励。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《藏园九种曲》",
+            "volume": "清蒋士铨撰",
+            "source_type": "谱载·待考",
+            "summary": "九种曲总目与剧话著录，晚出文献。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十五《文苑二》",
+            "source_type": "正史",
+            "summary": "本传记其文名与《忠雅堂集》，不列曲目。"
+          }
+        ],
+        "boundary": "史实边界：曲目出清人曲目著录（谱载·待考），《清史稿》本传不列其目；1780为乾隆间约年，剧目篇数各本略有出入。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "jg15_act14_shiquanzu",
+      "title": "幕十四 · 心余之殁",
+      "era": "清乾隆末",
+      "year": 1785,
+      "yearLabel": "约1785（后人考订，谱载待考）",
+      "event": "蒋士铨以病乞休遂卒，年六十二，通行生卒1725—1785",
+      "cd": 3,
+      "period": "ming",
+      "place": "铅山",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：蒋士铨以病乞休遂卒，年六十二，通行生卒1725—1785",
+        "夏：未几，仍以病乞休，遂卒，年六十二。（《清史稿》卷四百八十五《文苑二》所载）。",
+        "冬：本支或守铅山祠田、或通三家之目、或录乞休之由，「卒，年六十二」见《清史稿》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "jg15_r14_1",
+          "name": "守铅山祠田",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守祖田与祠，谱录科第、著述而不改乡贯。"
+        },
+        {
+          "id": "jg15_r14_2",
+          "name": "通三家之目",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以袁、蒋、赵齐名之评通于士林，声望与考订并进。"
+        },
+        {
+          "id": "jg15_r14_3",
+          "name": "录乞休之由",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「以病乞休」与年六十二之文，谱中别立宦迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蒋士铨以病乞休遂卒，年六十二，通行生卒1725—1785之际本支既不能守铅山祠田、又不能通三家之目，亦不能录乞休之由，宗支散于铅山。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十五：「旋乞病归……未几，仍以病乞休，遂卒，年六十二」；同卷赵翼传记「同时袁枚、蒋士铨与翼齐名，而翼有经世之略，未尽其用」，三人并称乾隆间江右、江左诗文名家。本传不书生卒之年，通行1725—1785出后人考订。",
+        "quotes": [
+          {
+            "text": "未几，仍以病乞休，遂卒，年六十二。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《文苑二》"
+          },
+          {
+            "text": "同时袁枚、蒋士铨与翼齐名。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十五《赵翼传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十五《文苑二》",
+            "source_type": "正史",
+            "summary": "记蒋士铨乞休、卒年六十二与袁、蒋、赵齐名。"
+          },
+          {
+            "title": "《铅山县志》",
+            "volume": "人物、艺文门",
+            "source_type": "谱载·待考",
+            "summary": "记士铨生卒与《忠雅堂集》，晚出方志。"
+          }
+        ],
+        "boundary": "史实边界：「卒，年六十二」见《清史稿》本传（正史）；1785由年六十二与通行生年考订而来，非史文直书，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "周公之胤，伯龄封蒋，以国为氏。《左传·僖公二十四年》：「凡、蒋、邢、茅、胙、祭，周公之胤也」；《通志·氏族略》：「蒋氏，周公之第三子伯龄所封之国……子孙以国为氏」，望出乐安。",
+    "ancestralSeat": "蒋（今河南固始、淮滨一带）；乐安为郡望，零陵湘乡（蒋琬）、宜兴（蒋捷）、全州（蒋冕）、铅山（蒋士铨）诸支并著",
+    "commandery": [
+      "乐安",
+      "零陵",
+      "晋陵",
+      "汝南"
+    ],
+    "hall": "乐安堂 · 忠雅堂 · 九侯堂",
+    "branches": [
+      "周公之胤：伯龄封蒋，楚灭后以国为氏，见《左传》与《通志·氏族略》。",
+      "零陵湘乡蒋氏：蒋琬继诸葛亮秉政，见《三国志》卷四十四。",
+      "宜兴蒋氏：蒋捷宋末进士、入元不仕，事出《四库全书总目》与方志谱牒。",
+      "全州、铅山诸支：蒋冕嘉靖初入阁，蒋士铨以诗文戏曲名，见《明史》《清史稿》文苑传。"
+    ],
+    "disputed": [
+      "蒋国受封与楚灭确年正史无明文，前1046、前617皆为约年，灭国事出姓氏书与方志。",
+      "蒋琬秉政在建兴十二年（234）亮卒之后，延熙元年（238）为诏屯汉中、开府之年，二者不可混同。",
+      "蒋捷《宋史》《元史》皆无传，咸淳十年进士与生卒出《四库全书总目》、方志与谱牒，异说并存。",
+      "《清史稿》蒋士铨本传只书「卒，年六十二」，通行1725—1785为后人考订。"
+    ]
+  }
+}

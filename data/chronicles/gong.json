@@ -1,0 +1,2007 @@
+{
+  "meta": {
+    "id": "gong",
+    "version": "1.0.0",
+    "surname": "龚",
+    "reading": "Gōng",
+    "era": "上古—清",
+    "place": "武陵",
+    "default_surname": "gong",
+    "title": "武陵十四幕",
+    "subtitle": "寻姓：九州迁徙录 · 龚姓篇",
+    "anchorRange": [
+      -2000,
+      1841
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "gg15_r7_1",
+      "origin": "彭城",
+      "places": [
+        "彭城",
+        "山阳",
+        "武陵",
+        "吴下",
+        "合肥",
+        "仁和"
+      ],
+      "stay": [
+        "gg15_r3_2",
+        "gg15_r14_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 3841
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "武陵堂遗绪 · 十四幕终",
+    "text": "自共工受氏之文献推源、渤海卖剑买牛、楚两龚绝食守节，历宋末遗民、江左三家，至定庵己亥之吟，龚氏可考者横贯三千八百余年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "gg15_act1_gonggong",
+      "title": "幕一 · 共工受氏",
+      "era": "上古",
+      "year": -2000,
+      "yearLabel": "约前2000（上古传说层，约年）",
+      "event": "共工氏之后以「共」为氏，后加水为龚，见宋人姓氏书",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "武陵",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：共工氏之后以「共」为氏，后加水为龚，见宋人姓氏书",
+        "夏：共工方鸠僝功。（《尚书·尧典》所载）。",
+        "冬：本支或守共工旧号、或通四岳贡路、或立加水之例，共工见《尚书》《史记》，而「共」加水为龚出宋人姓氏书（一手文献）与谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r1_1",
+          "name": "守共工旧号",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支录共工之名而不攀世系，谱首注其为推源之说。"
+        },
+        {
+          "id": "gg15_r1_2",
+          "name": "通四岳贡路",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以水土之利通于诸部，商资渐起，职守亦重。"
+        },
+        {
+          "id": "gg15_r1_3",
+          "name": "立加水之例",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支于谱首别「共」「龚」二体，明其字形递变之由。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "共工氏之后以「共」为氏，后加水为龚，见宋人姓氏书之际本支既不能守共工旧号、又不能通四岳贡路，亦不能立加水之例，宗支散于武陵。"
+      },
+      "history": {
+        "narrative": "《尚书·尧典》记「共工方鸠僝功」，帝曰「静言庸违，象恭滔天」；《史记》卷一《五帝本纪》亦列共工于四罪。宋郑樵《通志·氏族略》：「龚氏，共工氏之后，其后加水为龚」，明清龚氏谱牒多祖此说，然共工至龚氏之逐代世系正史无征。",
+        "quotes": [
+          {
+            "text": "共工方鸠僝功。",
+            "source_type": "一手文献",
+            "citation": "《尚书·尧典》"
+          },
+          {
+            "text": "龚氏，共工氏之后，其后加水为龚。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《尚书》",
+            "volume": "《尧典》",
+            "source_type": "一手文献",
+            "summary": "记共工其人，为姓氏推源之文献。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷一《五帝本纪》",
+            "source_type": "正史",
+            "summary": "记舜流共工于幽陵，可参传说层。"
+          }
+        ],
+        "boundary": "史实边界：共工见《尚书》《史记》，而「共」加水为龚出宋人姓氏书（一手文献）与谱牒；前2000为上古约年，逐代世系标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act2_gongsui",
+      "title": "幕二 · 卖剑买牛",
+      "era": "汉宣帝地节、元康间",
+      "year": -66,
+      "yearLabel": "约前66（宣帝中，约年）",
+      "event": "龚遂为渤海太守，劝民农桑，「使卖剑买牛，卖刀买犊」",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "渤海",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：龚遂为渤海太守，劝民农桑，「使卖剑买牛，卖刀买犊」",
+        "夏：民有带持刀剑者，使卖剑买牛，卖刀买犊，曰：何为带牛佩犊！（《汉书》卷八十九《循吏传》所载）。",
+        "冬：本支或劝民务农桑、或守山阳旧田、或录循吏之目，龚遂治渤海见《汉书·循吏传》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r2_1",
+          "name": "劝民务农桑",
+          "min_text": "谱牒 ≥ 1 且 声望 ≥ 2",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 1
+              },
+              {
+                "field": "prest",
+                "gte": 2
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支助行榆薤葱韭之令，田产与丁口俱增。"
+        },
+        {
+          "id": "gg15_r2_2",
+          "name": "守山阳旧田",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留南平阳守祖田与经籍，以明经传家。"
+        },
+        {
+          "id": "gg15_r2_3",
+          "name": "录循吏之目",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支录《汉书》循吏传赞之语，谱中以务本为训。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚遂为渤海太守，劝民农桑，「使卖剑买牛，卖刀买犊」之际本支既不能劝民务农桑、又不能守山阳旧田，亦不能录循吏之目，宗支散于渤海。"
+      },
+      "history": {
+        "narrative": "《汉书》卷八十九《循吏传》：「龚遂字少卿，山阳南平阳人也。以明经为官，至昌邑郎中令，事王贺」，「遂见齐俗奢侈，好末技，不田作，乃躬率以俭约，劝民务农桑……民有带持刀剑者，使卖剑买牛，卖刀买犊，曰：『何为带牛佩犊！』」",
+        "quotes": [
+          {
+            "text": "民有带持刀剑者，使卖剑买牛，卖刀买犊，曰：『何为带牛佩犊！』",
+            "source_type": "正史",
+            "citation": "《汉书》卷八十九《循吏传》"
+          },
+          {
+            "text": "龚遂字少卿，山阳南平阳人也。以明经为官，至昌邑郎中令。",
+            "source_type": "正史",
+            "citation": "《汉书》卷八十九《循吏传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷八十九《循吏传》",
+            "source_type": "正史",
+            "summary": "记龚遂治渤海、劝农桑与狱讼止息。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷八《宣帝纪》",
+            "source_type": "正史",
+            "summary": "记宣帝朝循吏之选与二千石之制。"
+          }
+        ],
+        "boundary": "史实边界：龚遂治渤海见《汉书·循吏传》（正史）；本传不书确年，约前66据宣帝朝推拟；晚年拜水衡都尉亦见本传。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act3_lianggong",
+      "title": "幕三 · 楚两龚",
+      "era": "西汉末",
+      "year": -1,
+      "yearLabel": "约前1（西汉末，约年）",
+      "event": "龚胜、龚舍相友并著名节，世谓「楚两龚」，居彭城廉里",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "彭城",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：龚胜、龚舍相友并著名节，世谓「楚两龚」，居彭城廉里",
+        "夏：两龚皆楚人也，胜字君宾，舍字君倩。二人相友，并著名节，故世谓之楚两龚。（《汉书》卷七十二《王贡两龚鲍传》所载）。",
+        "冬：本支或守彭城廉里、或通《鲁诗》之学、或录两龚之名，楚两龚见《汉书》卷七十二（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r3_1",
+          "name": "守彭城廉里",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守廉里旧居与经籍，名节重于禄位。"
+        },
+        {
+          "id": "gg15_r3_2",
+          "name": "通《鲁诗》之学",
+          "min_text": "武备 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以五经教授通于乡国，声望与谱学并显。"
+        },
+        {
+          "id": "gg15_r3_3",
+          "name": "录两龚之名",
+          "min_text": "商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「并著名节」之语，谱首别胜、舍二支。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚胜、龚舍相友并著名节，世谓「楚两龚」，居彭城廉里之际本支既不能守彭城廉里、又不能通《鲁诗》之学，亦不能录两龚之名，宗支散于彭城。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十二《王贡两龚鲍传》：「两龚皆楚人也，胜字君宾，舍字君倩。二人相友，并著名节，故世谓之楚两龚」，记胜「为郡吏，三举孝廉，以王国人不得宿卫」，舍「通《五经》，以《鲁诗》教授」，俱以不附权贵、屡征不起见称。",
+        "quotes": [
+          {
+            "text": "两龚皆楚人也，胜字君宾，舍字君倩。二人相友，并著名节，故世谓之楚两龚。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十二《王贡两龚鲍传》"
+          },
+          {
+            "text": "胜居彭城廉里，后世刻石表其里门。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十二《王贡两龚鲍传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十二《王贡两龚鲍传》",
+            "source_type": "正史",
+            "summary": "记楚两龚名节、仕历与里门。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷十二《平帝纪》",
+            "source_type": "正史",
+            "summary": "记元始间征聘名士，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：楚两龚见《汉书》卷七十二（正史）；元始二年（2年）白遣归老，本幕约前1为二人并著之约年，非确年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act4_gongsheng",
+      "title": "幕四 · 不事二姓",
+      "era": "新莽始建国后",
+      "year": 11,
+      "yearLabel": "约11（据七十九岁逆推）",
+      "event": "龚胜拒不赴莽征，绝食十四日死，彭城廉里刻石表其门",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "彭城",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：龚胜拒不赴莽征，绝食十四日死，彭城廉里刻石表其门",
+        "夏：吾受汉家厚恩，亡以报，今年老矣，旦暮入地，谊岂以一身事二姓，下见故主哉？（《汉书》卷七十二《王贡两龚鲍传》所载）。",
+        "冬：本支或守廉里石表、或避莽征远徙、或录绝食始末，拒征、绝食见《汉书》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r4_1",
+          "name": "守廉里石表",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守彭城里门与墓祀，谱录不事二姓之训。"
+        },
+        {
+          "id": "gg15_r4_2",
+          "name": "避莽征远徙",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支携幼丁避地江淮，丁口得存而田产尽失。"
+        },
+        {
+          "id": "gg15_r4_3",
+          "name": "录绝食始末",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录使者、门人问答与十四日之节，谱中立「守节」一门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚胜拒不赴莽征，绝食十四日死，彭城廉里刻石表其门之际本支既不能守廉里石表、又不能避莽征远徙，亦不能录绝食始末，宗支散于彭城。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十二记莽篡后遣使者奉玺书、印绶、安车驷马迎胜，胜称病笃、辄推不受，谓门人高晖等：「吾受汉家厚恩，亡以报，今年老矣，旦暮入地，谊岂以一身事二姓，下见故主哉？」「语毕，遂不复开口饮食，积十四日死，死时七十九矣」。",
+        "quotes": [
+          {
+            "text": "吾受汉家厚恩，亡以报，今年老矣，旦暮入地，谊岂以一身事二姓，下见故主哉？",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十二《王贡两龚鲍传》"
+          },
+          {
+            "text": "语毕，遂不复开口饮食，积十四日死，死时七十九矣。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十二《王贡两龚鲍传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十二《王贡两龚鲍传》",
+            "source_type": "正史",
+            "summary": "记莽征、绝食与刻石表里门。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷九十九《王莽传》",
+            "source_type": "正史",
+            "summary": "记莽篡后遣使存问耆老，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：拒征、绝食见《汉书》本传（正史）；卒年11由「死时七十九」与莽篡后诸事逆推，本传不书确年；里门刻石为后世追记。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列龚氏郡望，武陵一望始见于官修姓氏书",
+      "cd": 3,
+      "period": "suitang",
+      "place": "武陵",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列龚氏郡望，武陵一望始见于官修姓氏书",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守武陵郡望、或通彭城旧望、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑自《永乐大典》、龚氏条残阙。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r5_1",
+          "name": "守武陵郡望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以武陵冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "gg15_r5_2",
+          "name": "通彭城旧望",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支与彭城廉里之裔通谱问名，声望与考订并进。"
+        },
+        {
+          "id": "gg15_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列龚氏郡望，武陵一望始见于官修姓氏书之际本支既不能守武陵郡望、又不能通彭城旧望，亦不能立望族凡例，宗支散于武陵。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕纂修，分韵列姓氏郡望与人物，龚氏条存武陵、彭城诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，龚氏条已非完帙，故只可为郡望之证，不可为世系之证。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "龚氏：武陵、彭城诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》龚氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "唐人官修姓氏书，列龚氏郡望。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑自《永乐大典》、龚氏条残阙；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act6_shizulue",
+      "title": "幕六 · 加水为龚",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》明「共工之后加水为龚」，龚氏源流定例",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》明「共工之后加水为龚」，龚氏源流定例",
+        "夏：龚氏，共工氏之后，其后加水为龚。（郑樵《通志·氏族略》撮义所载）。",
+        "冬：本支或守加水旧解、或通临安书肆、或修南渡新谱，加水为龚出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r6_1",
+          "name": "守加水旧解",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以「共」「龚」递变之说冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "gg15_r6_2",
+          "name": "通临安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "gg15_r6_3",
+          "name": "修南渡新谱",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支重修族谱，列迁徙与房支，丁口与谱牒俱增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》明「共工之后加水为龚」，龚氏源流定例之际本支既不能守加水旧解、又不能通临安书肆，亦不能修南渡新谱，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》于姓氏得名立「以国」「以邑」「以字」「以名为氏」诸例，龚氏条谓共工氏之后以共为氏、后加水为龚；与《姓解》《元和姓纂》互证，可见宋人以字形增省别族之例，然共工至两龚之世系终无正史连属。",
+        "quotes": [
+          {
+            "text": "龚氏，共工氏之后，其后加水为龚。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          },
+          {
+            "text": "凡氏族之书，必辨其得姓之由与其望。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "立得姓分类之例，明龚氏加水之说。"
+          },
+          {
+            "title": "《龚氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "宋元间重修，引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：加水为龚出宋人姓氏书（一手文献），属文献推源；1161为约年，宋元间谱牒重修之年无确证。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act7_gongkai",
+      "title": "幕七 · 翠岩遗民",
+      "era": "宋元之际",
+      "year": 1279,
+      "yearLabel": "约1279（宋亡后，谱载约年）",
+      "event": "龚开宋亡不仕，居吴下，作《宋文丞相传》《宋陆君实传》并善画马",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "吴下",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：龚开宋亡不仕，居吴下，作《宋文丞相传》《宋陆君实传》并善画马",
+        "夏：宋亡，来居吴下，节愈孤峻。（《宋史翼》卷三十五引《苏州府志》撮义所载）。",
+        "冬：本支或守吴下遗籍、或通李庭芝幕、或录文陆二传，龚开《宋史》无传，事出《宋史翼》与明清方志（一手文献）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r7_1",
+          "name": "守吴下遗籍",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守淮阴旧籍与画稿，宋亡之后以不仕自守。"
+        },
+        {
+          "id": "gg15_r7_2",
+          "name": "通李庭芝幕",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以幕职通于两淮，武备与谱牒并录，兵燹渐迫。"
+        },
+        {
+          "id": "gg15_r7_3",
+          "name": "录文陆二传",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录《宋文丞相传》《宋陆君实传》，谱中别立忠义门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚开宋亡不仕，居吴下，作《宋文丞相传》《宋陆君实传》并善画马之际本支既不能守吴下遗籍、又不能通李庭芝幕，亦不能录文陆二传，宗支散于吴下。"
+      },
+      "history": {
+        "narrative": "《宋史翼》卷三十五引卢熊《苏州府志》：「龚开，字圣予，号翠岩，淮阴人……少负才气，与陆秀夫同居李庭芝幕。景定间，任两淮制置司监。宋亡，来居吴下，节愈孤峻」，又记其尝作文天祥、陆秀夫传，吴渊颖以为不减迁固；正史《宋史》无龚开传。",
+        "quotes": [
+          {
+            "text": "宋亡，来居吴下，节愈孤峻。",
+            "source_type": "一手文献",
+            "citation": "《宋史翼》卷三十五引《苏州府志》撮义"
+          },
+          {
+            "text": "尝作文天祥、陆秀夫传，吴渊颖以为不减迁固。",
+            "source_type": "一手文献",
+            "citation": "《宋史翼》卷三十五撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史翼》",
+            "volume": "卷三十五",
+            "source_type": "一手文献",
+            "summary": "清人辑补史，记龚开字号、宋亡不仕与撰述。"
+          },
+          {
+            "title": "《龚氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记淮阴龚氏书画与遗民事，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：龚开《宋史》无传，事出《宋史翼》与明清方志（一手文献）；生卒1221/1222—1304/1305诸本互歧，本幕取宋亡后为约年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act8_gongkaizu",
+      "title": "幕八 · 龟城叟",
+      "era": "元大德间",
+      "year": 1304,
+      "yearLabel": "约1304（大德间，谱载约年）",
+      "event": "龚开晚号龟城叟，客游钱塘，年八十余卒，画马与诗文并传",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "钱塘",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：龚开晚号龟城叟，客游钱塘，年八十余卒，画马与诗文并传",
+        "夏：老无所用，浮湛俗间，年八十余而卒。（《宋史翼》卷三十五撮义所载）。",
+        "冬：本支或守钱塘画稿、或通湖东题跋、或录唐马图法，卒年只书「大德间」「年八十余」，1304为后人考订约年。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r8_1",
+          "name": "守钱塘画稿",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守龟城叟遗稿与画目，谱牒兼载艺文。"
+        },
+        {
+          "id": "gg15_r8_2",
+          "name": "通湖东题跋",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书画通于吴越士林，声望与商资并起。"
+        },
+        {
+          "id": "gg15_r8_3",
+          "name": "录唐马图法",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「就背按纸」之画法，以存遗民艺事之实。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚开晚号龟城叟，客游钱塘，年八十余卒，画马与诗文并传之际本支既不能守钱塘画稿、又不能通湖东题跋，亦不能录唐马图法，宗支散于钱塘。"
+      },
+      "history": {
+        "narrative": "《宋史翼》卷三十五与《江南通志》记龚开别号翠岩、龟城叟，「大德间，客游钱塘湖东……时时为好事者吟诗作书画」，「老无所用，浮湛俗间，年八十余而卒」；又记「家贫……每作画，辄令其子伏榻上，就背按纸作唐马图」。",
+        "quotes": [
+          {
+            "text": "老无所用，浮湛俗间，年八十余而卒。",
+            "source_type": "一手文献",
+            "citation": "《宋史翼》卷三十五撮义"
+          },
+          {
+            "text": "大德间，客游钱塘湖东。",
+            "source_type": "一手文献",
+            "citation": "《江南通志》卷一百六十八撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史翼》",
+            "volume": "卷三十五",
+            "source_type": "一手文献",
+            "summary": "记龚开晚岁游踪、卒年约数与画马之法。"
+          },
+          {
+            "title": "《龚氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记翠岩、龟城叟诸号与画目，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：卒年只书「大德间」「年八十余」，1304为后人考订约年；《中山出游图》题跋与画目出后世著录，属谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act9_dingzi",
+      "title": "幕九 · 合肥登第",
+      "era": "明崇祯七年",
+      "year": 1634,
+      "yearLabel": "崇祯七年（1634）",
+      "event": "龚鼎孳成进士，授兵科给事中，后入清累迁左都御史、刑部尚书",
+      "cd": 3,
+      "period": "ming",
+      "place": "合肥",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：龚鼎孳成进士，授兵科给事中，后入清累迁左都御史、刑部尚书",
+        "夏：龚鼎孳，字孝升，合肥人。明崇祯七年进士，授兵科给事中。（《清史稿》卷四百八十四《文苑一》附所载）。",
+        "冬：本支或守合肥旧田、或通兵科章奏、或录定山堂集目，崇祯七年进士、授兵科给事中见《清史稿》附传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r9_1",
+          "name": "守合肥旧田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守庐州祖田与祠，鼎革之际以耕读自保。"
+        },
+        {
+          "id": "gg15_r9_2",
+          "name": "通兵科章奏",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以给事中通于朝章，官声骤显，忌惮亦随言路而生。"
+        },
+        {
+          "id": "gg15_r9_3",
+          "name": "录定山堂集目",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录《定山堂集》书目，谱牒由世系而兼艺文。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚鼎孳成进士，授兵科给事中，后入清累迁左都御史、刑部尚书之际本支既不能守合肥旧田、又不能通兵科章奏，亦不能录定山堂集目，宗支散于合肥。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十四《文苑一·钱谦益传》附：「龚鼎孳，字孝升，合肥人。明崇祯七年进士，授兵科给事中」，记李自成陷都城后迎降、授吏科给事中，康熙初「起左都御史，迁刑部尚书。卒，谥端毅。乾隆三十四年，诏削其谥」。",
+        "quotes": [
+          {
+            "text": "龚鼎孳，字孝升，合肥人。明崇祯七年进士，授兵科给事中。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十四《文苑一》附"
+          },
+          {
+            "text": "自谦益卒后，在朝有文藻负士林之望者，推鼎孳云。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十四《文苑一》附"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十四《文苑一》附传",
+            "source_type": "正史",
+            "summary": "记鼎孳科第、仕历、谥号与削谥。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷七十《选举志》",
+            "source_type": "正史",
+            "summary": "记崇祯七年贡举之制，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：崇祯七年进士、授兵科给事中见《清史稿》附传（正史）；谥「端毅」后于乾隆三十四年诏削，本幕不径称定谥。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act10_gongfen",
+      "title": "幕十 · 赣州同殉",
+      "era": "清顺治三年",
+      "year": 1646,
+      "yearLabel": "顺治三年／隆武二年（1646）",
+      "event": "《明史》载吏部主事龚棻与黎遂球募水师四千，赣州城破被戮",
+      "cd": 3,
+      "period": "ming",
+      "place": "赣州",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史》载吏部主事龚棻与黎遂球募水师四千，赣州城破被戮",
+        "夏：吏部主事龚棻、兵部主事黎遂球募水师四千，皆屯南安，不敢下。（《明史》卷二百七十八所载）。",
+        "冬：本支或守赣州祠籍、或募水师四千、或录同殉姓名，龚棻之名与殉难见《明史》卷二百七十八（正史）附见，本传不立专条。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r10_1",
+          "name": "守赣州祠籍",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守赣南田庄与祠，城破之后谱牒多毁。"
+        },
+        {
+          "id": "gg15_r10_2",
+          "name": "募水师四千",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随龚棻募水师屯南安，武备粗立而舟械尽失。"
+        },
+        {
+          "id": "gg15_r10_3",
+          "name": "录同殉姓名",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录《明史》殉难名单，谱中别立忠义门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史》载吏部主事龚棻与黎遂球募水师四千，赣州城破被戮之际本支既不能守赣州祠籍、又不能募水师四千，亦不能录同殉姓名，宗支散于赣州。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百七十八《杨廷麟、万元吉传》：「吏部主事龚棻、兵部主事黎遂球募水师四千，皆屯南安，不敢下」，又于殉难名单中列「吏部主事龚棻……皆被戮」；同卷记「十月初，大兵用向导夜登城，乡勇犹巷战。黎明，兵大至，城遂破」。",
+        "quotes": [
+          {
+            "text": "吏部主事龚棻、兵部主事黎遂球募水师四千，皆屯南安，不敢下。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百七十八"
+          },
+          {
+            "text": "一时同殉者……吏部主事龚棻……皆被戮。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百七十八"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百七十八《杨廷麟、万元吉传》",
+            "source_type": "正史",
+            "summary": "记赣州守城、募水师与同殉诸臣。"
+          },
+          {
+            "title": "《明史纪事本末》",
+            "volume": "顺治间江西兵事诸卷",
+            "source_type": "编年",
+            "summary": "参证顺治三年赣州城破。"
+          }
+        ],
+        "boundary": "史实边界：龚棻之名与殉难见《明史》卷二百七十八（正史）附见，本传不立专条；其籍贯房支正史不载，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act11_dingzizu",
+      "title": "幕十一 · 定山堂集",
+      "era": "清康熙间",
+      "year": 1673,
+      "yearLabel": "约1673（康熙间，约年）",
+      "event": "龚鼎孳卒，著《定山堂集》；《清史稿》称其天才宏肆、资给寒士",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：龚鼎孳卒，著《定山堂集》；《清史稿》称其天才宏肆、资给寒士",
+        "夏：鼎孳天才宏肆，千言立就。（《清史稿》卷四百八十四《文苑一》附所载）。",
+        "冬：本支或守合肥祠田、或通京师文宴、或录资给诸人，《定山堂集》与文名见《清史稿》附传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r11_1",
+          "name": "守合肥祠田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守庐州旧田与祠，仕清之后乡籍不改。"
+        },
+        {
+          "id": "gg15_r11_2",
+          "name": "通京师文宴",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文藻通于馆阁，商资与声望并起，物议亦随之。"
+        },
+        {
+          "id": "gg15_r11_3",
+          "name": "录资给诸人",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录朱、陈、傅、阎诸人受助之事，谱中别立交游门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚鼎孳卒，著《定山堂集》；《清史稿》称其天才宏肆、资给寒士之际本支既不能守合肥祠田、又不能通京师文宴，亦不能录资给诸人，宗支散于北京。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十四附传：「鼎孳天才宏肆，千言立就。世祖在禁中见其文，叹曰：『真才子也！』」，又记「朱彝尊、陈维崧游京师，贫甚，资给之。傅山、阎尔梅陷狱，皆赖其力得免」，「着有《定山堂集》」；卒谥端毅，乾隆三十四年诏削。",
+        "quotes": [
+          {
+            "text": "鼎孳天才宏肆，千言立就。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十四《文苑一》附"
+          },
+          {
+            "text": "着有《定山堂集》。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十四《文苑一》附"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十四《文苑一》附传",
+            "source_type": "正史",
+            "summary": "记鼎孳文名、资给寒士与《定山堂集》。"
+          },
+          {
+            "title": "《龚氏宗谱》",
+            "volume": "卷首·宦迹",
+            "source_type": "谱载·待考",
+            "summary": "记合肥龚氏仕历与卒年，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：《定山堂集》与文名见《清史稿》附传（正史）；卒年本传但言「卒」，1673据康熙间诸事推拟为约年，削谥另系一幕。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act12_xiaoshi",
+      "title": "幕十二 · 诏削其谥",
+      "era": "清乾隆三十四年",
+      "year": 1769,
+      "yearLabel": "乾隆三十四年（1769）",
+      "event": "乾隆三十四年诏削龚鼎孳谥，清廷于贰臣诸人别立褒贬",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：乾隆三十四年诏削龚鼎孳谥，清廷于贰臣诸人别立褒贬",
+        "夏：乾隆三十四年，诏削其谥。（《清史稿》卷四百八十四《文苑一》附所载）。",
+        "冬：本支或守旧谱直书、或通馆阁书目、或立褒贬凡例，削谥见《清史稿》附传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r12_1",
+          "name": "守旧谱直书",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支于谱中直书削谥之由，不为先人讳。"
+        },
+        {
+          "id": "gg15_r12_2",
+          "name": "通馆阁书目",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文集版本通于书肆，商资与考订并进。"
+        },
+        {
+          "id": "gg15_r12_3",
+          "name": "立褒贬凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「仕历」与「定论」两门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "乾隆三十四年诏削龚鼎孳谥，清廷于贰臣诸人别立褒贬之际本支既不能守旧谱直书、又不能通馆阁书目，亦不能立褒贬凡例，宗支散于北京。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十四附传明记「乾隆三十四年，诏削其谥」；《清史稿》又立《贰臣传》甲乙编，以明季降附诸臣分列，鼎孳虽列文苑附传，其谥之削与一代褒贬之制相表里，《清高宗实录》乾隆三十四年诸条载其谕旨。",
+        "quotes": [
+          {
+            "text": "乾隆三十四年，诏削其谥。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十四《文苑一》附"
+          },
+          {
+            "text": "明季降附诸臣，分甲乙编列之。",
+            "source_type": "正史",
+            "citation": "《清史稿·贰臣传》序撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十四《文苑一》附传",
+            "source_type": "正史",
+            "summary": "记乾隆三十四年削谥。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "《贰臣传》序",
+            "source_type": "正史",
+            "summary": "记清廷分甲乙编褒降臣之制。"
+          }
+        ],
+        "boundary": "史实边界：削谥见《清史稿》附传（正史）；《贰臣传》编次与本幕所述褒贬之制为史书体例，不指本支任何房支仕清事实。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act13_jihai",
+      "title": "幕十三 · 己亥杂诗",
+      "era": "清道光十九年",
+      "year": 1839,
+      "yearLabel": "道光十九年（1839）",
+      "event": "龚自珍辞官南归，作《己亥杂诗》三百十五首；《清史稿》以龚巩祚立目",
+      "cd": 3,
+      "period": "ming",
+      "place": "仁和",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：龚自珍辞官南归，作《己亥杂诗》三百十五首；《清史稿》以龚巩祚立目",
+        "夏：龚巩祚，原名自珍，字璱人，仁和人。（《清史稿》卷四百八十六《文苑三》所载）。",
+        "冬：本支或守仁和旧学、或通西北舆地、或录己亥诸咏，《清史稿》本传无「己亥杂诗」三字，组诗纪年出诗自注与后人系年。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r13_1",
+          "name": "守仁和旧学",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守杭州族学与段氏小学之传，以经训课子弟。"
+        },
+        {
+          "id": "gg15_r13_2",
+          "name": "通西北舆地",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以《一统志》订补之议通于馆阁，官声与考订并显。"
+        },
+        {
+          "id": "gg15_r13_3",
+          "name": "录己亥诸咏",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录组诗自注与篇目，谱牒由世系而兼艺文。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚自珍辞官南归，作《己亥杂诗》三百十五首；《清史稿》以龚巩祚立目之际本支既不能守仁和旧学、又不能通西北舆地，亦不能录己亥诸咏，宗支散于仁和。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十六《文苑三》：「龚巩祚，原名自珍，字璱人，仁和人」，记其「官中书时，上书总裁论西北塞外部落源流、山川形势，订《一统志》之疏漏，凡五千言」，「其文字骜桀，出入诸子百家，自成学派」；本传无「己亥杂诗」字样，组诗系年出诗自注「以己亥岁四月二十三日出都」。",
+        "quotes": [
+          {
+            "text": "龚巩祚，原名自珍，字璱人，仁和人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十六《文苑三》"
+          },
+          {
+            "text": "以己亥岁四月二十三日出都。",
+            "source_type": "一手文献",
+            "citation": "《己亥杂诗》第十首自注"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十六《文苑三》",
+            "source_type": "正史",
+            "summary": "以龚巩祚立目，记其舆地之学与文风。"
+          },
+          {
+            "title": "《己亥杂诗》",
+            "volume": "清龚自珍撰",
+            "source_type": "一手文献",
+            "summary": "三百十五首，己亥岁辞官南归往返途中作。"
+          }
+        ],
+        "boundary": "史实边界：《清史稿》本传无「己亥杂诗」三字，组诗纪年出诗自注与后人系年；道光十九年（1839）为己亥，本幕不据诗推衍房支世系。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "gg15_act14_dingan",
+      "title": "幕十四 · 定庵之殁",
+      "era": "清道光二十一年",
+      "year": 1841,
+      "yearLabel": "道光二十一年（1841，谱载待考）",
+      "event": "龚自珍卒于丹阳书院，年五十，《定庵诗文集》行世",
+      "cd": 3,
+      "period": "ming",
+      "place": "丹阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：龚自珍卒于丹阳书院，年五十，《定庵诗文集》行世",
+        "夏：年五十，卒于丹阳书院。（《清史稿》卷四百八十六《文苑三》所载）。",
+        "冬：本支或守定庵遗集、或通龚魏之学、或录两生行，「年五十，卒于丹阳书院」见《清史稿》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "gg15_r14_1",
+          "name": "守定庵遗集",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《定庵诗文集》稿本与仁和祠田，谱牒兼载艺文。"
+        },
+        {
+          "id": "gg15_r14_2",
+          "name": "通龚魏之学",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以公羊、舆地之学通于士林，声望与考订并进。"
+        },
+        {
+          "id": "gg15_r14_3",
+          "name": "录两生行",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录《两生行》故实，谱中别立交游门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "龚自珍卒于丹阳书院，年五十，《定庵诗文集》行世之际本支既不能守定庵遗集、又不能通龚魏之学，亦不能录两生行，宗支散于丹阳。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十六《文苑三》：「其文字骜桀，出入诸子百家，自成学派。所至必惊众，名声藉藉，顾仕宦不达。年五十，卒于丹阳书院。着有……《定庵诗文集》」；同卷魏源传记「刘逢禄赋《两生行》惜之。两生者，谓源及龚巩祚」，二人并称龚魏。",
+        "quotes": [
+          {
+            "text": "年五十，卒于丹阳书院。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十六《文苑三》"
+          },
+          {
+            "text": "两生者，谓源及龚巩祚。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十六《魏源传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十六《文苑三》",
+            "source_type": "正史",
+            "summary": "记龚巩祚卒年五十、著述与龚魏并称。"
+          },
+          {
+            "title": "《龚氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记仁和龚氏著述与卒葬，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：「年五十，卒于丹阳书院」见《清史稿》本传（正史）；1841由年五十与生年考订而来，非史文直书，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "共工氏之后，「共」加水为龚。《尚书·尧典》记共工；《通志·氏族略》：「龚氏，共工氏之后，其后加水为龚」，望出武陵、彭城；《汉书》卷七十二「楚两龚」为最早正史可征之龚氏人物。",
+    "ancestralSeat": "武陵为郡望；彭城廉里（龚胜所居）、山阳南平阳（龚遂）与合肥、仁和诸支并著",
+    "commandery": [
+      "武陵",
+      "彭城",
+      "山阳",
+      "晋陵"
+    ],
+    "hall": "武陵堂 · 六桂堂 · 中隐堂",
+    "branches": [
+      "共工之裔：以「共」为氏、后加水为龚，出宋人姓氏书与谱牒，早期世系无正史。",
+      "楚两龚：龚胜、龚舍并著名节，居彭城廉里，见《汉书》卷七十二。",
+      "山阳龚氏：龚遂以明经为昌邑郎中令、渤海太守，见《汉书·循吏传》。",
+      "合肥、仁和、山阴诸支：龚鼎孳、龚自珍及宋末遗民龚开，正史文苑传与辑补史互见。"
+    ],
+    "disputed": [
+      "共工氏与龚氏之连属出《通志·氏族略》等姓氏书，属文献推源，非正史世系。",
+      "龚开正史无传，事见《宋史翼》《江南通志》，生卒两说并存。",
+      "龚鼎孳《清史稿》附钱谦益传，谥号乾隆三十四年诏削，不可径称定谥。",
+      "《清史稿》以「龚巩祚」立目，本传无「己亥杂诗」字样，组诗纪年出诗自注。"
+    ]
+  }
+}

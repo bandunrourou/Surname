@@ -993,7 +993,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .app[data-screen="home"] > .storage-warn,
 .app[data-screen="home"] > [data-overlay-root] { display: none; }
 
-.home-scroll { width: min(1180px, 100%); margin: 0 auto; padding: 28px 30px 32px; }
+.home-scroll { width: min(1180px, 100%); margin: 0 auto; padding: 32px 30px 36px; }
 
 .home-hero {
   position: relative;
@@ -1014,7 +1014,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 13px;
+  justify-content: center;
+  gap: 18px;
   padding: 6px 0 6px;
   min-width: 0;
 }
@@ -1156,7 +1157,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 24px 22px 28px;
+  padding: 30px 28px 28px 32px;
   border: 1px solid var(--gold-75);
   border-radius: 8px;
   background: linear-gradient(180deg, var(--paper-97), var(--paper-80));
@@ -1182,7 +1183,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-poem p {
   padding-right: 22px;
   font-size: 15px;
-  line-height: 2;
+  line-height: 2.1;
   letter-spacing: 0.2px;
   color: var(--ink-80);
 }
@@ -1220,7 +1221,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .home-panorama {
-  height: 128px;
+  height: 136px;
   margin: 20px -32px 0;
   border-top: 1px solid var(--gold-45);
   background: linear-gradient(180deg, var(--paper-60), var(--ochre-25));
@@ -1242,8 +1243,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   align-items: baseline;
   flex-wrap: wrap;
   gap: 4px 12px;
-  margin-bottom: 12px;
-  padding-bottom: 7px;
+  margin-bottom: 16px;
+  padding-bottom: 9px;
   border-bottom: 1.5px solid var(--gold-45);
 }
 .home-block-head h2 {
@@ -1258,13 +1259,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .home-block-head h2::before { content: ""; width: 5px; height: 22px; border-radius: 1px; background: var(--cinnabar); }
 .home-block-head span { font-size: 12.5px; letter-spacing: 1.5px; color: var(--ink-55); }
 
-.home-features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .feature-card {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 14px 14px 15px;
+  gap: 13px;
+  padding: 18px 16px 19px;
   border: 1px solid var(--gold-45);
   border-radius: 8px;
   background: linear-gradient(180deg, var(--paper-92), var(--paper-80));
@@ -1314,12 +1315,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .feature-body p { margin-top: 4px; font-size: 12.5px; line-height: 1.72; color: var(--ink-70); }
 
-.howto-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.howto-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .howto-step {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 13px 13px 14px;
+  gap: 11px;
+  padding: 16px 15px 17px;
   border: 1px solid var(--gold-45);
   border-radius: 8px;
   background: var(--paper-80);
@@ -1344,10 +1345,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .howto-step h3 { font-family: var(--font-title); font-size: 17px; font-weight: 700; letter-spacing: 1px; line-height: 1.3; }
 .howto-step p { margin-top: 3px; font-size: 12.5px; line-height: 1.72; color: var(--ink-70); }
 
-.home-timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.home-timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .tl-item {
   position: relative;
-  padding: 32px 10px 11px;
+  padding: 36px 12px 14px;
   border: 1px solid var(--gold-45);
   border-radius: 8px;
   background: var(--paper-80);
@@ -1423,8 +1424,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: 14px;
-  margin-top: 28px;
-  padding: 16px 20px;
+  margin-top: 32px;
+  padding: 20px 24px;
   border-top: 2px solid var(--gold);
   border-bottom: 1px solid var(--gold-45);
   background: linear-gradient(180deg, var(--paper-60), var(--ochre-25));
@@ -1682,7 +1683,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ————————————————— 卷首三页（R-021）：卷首（首屏）+ 攻略（特点/四步）+ 择姓（列谱/随姓年表），右上页签导航 ————————————————— */
-.home-page { animation: home-page-in 0.26s ease; }
+/* 三页各自纵向铺满视口：区块间均匀留白，页签置顶、页脚落底，不聚于上半屏 */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  justify-content: space-between;
+  gap: clamp(14px, 2.4vh, 28px);
+  animation: home-page-in 0.26s ease;
+}
+.home-page > .home-pager { margin-bottom: 0; }
+.home-page > .home-block,
+.home-page > .home-teaser,
+.home-page > .home-page-footnote,
+.home-page > .home-foot { margin-top: 0; }
 @keyframes home-page-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
@@ -1766,7 +1780,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   justify-content: space-between;
   gap: 10px 14px;
   margin-top: 14px;
-  padding: 10px 14px;
+  padding: 14px 18px;
   border: 1px solid var(--gold-45);
   border-radius: 10px;
   background: linear-gradient(180deg, var(--paper-92), var(--paper-80));
@@ -1791,32 +1805,49 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .teaser-chip:nth-child(4) b { color: var(--teal); }
 .home-page-footnote {
   margin-top: 10px;
+  padding-bottom: 4px;
   text-align: center;
   font-size: 12px;
   letter-spacing: 1px;
   color: var(--ink-55);
 }
 
-/* 择姓 */
+/* 择姓：按拼音排序，每页固定 2 行 × 4 列，滚轮翻页 */
 .surname-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  max-height: 400px;
-  overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold-75) transparent;
+  grid-template-rows: repeat(2, minmax(0, auto));
+  gap: 14px;
 }
-.surname-grid::-webkit-scrollbar { width: 8px; }
-.surname-grid::-webkit-scrollbar-thumb { background: var(--gold-75); border-radius: 999px; }
+.surname-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+.surname-pager-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--gold-75);
+  border-radius: 999px;
+  background: var(--paper-80);
+  color: var(--ink-80);
+  font-family: var(--font-title);
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.surname-pager-btn:hover:not(:disabled) { background: var(--ochre-25); border-color: var(--cinnabar); color: var(--cinnabar); }
+.surname-pager-btn:disabled { opacity: 0.4; cursor: default; }
+.surname-pager-info { font-size: 12px; letter-spacing: 1px; color: var(--ink-55); white-space: nowrap; }
 .surname-card {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 11px 11px 12px;
+  padding: 14px 13px 15px;
   border: 1.5px solid var(--gold-45);
   border-radius: 10px;
   background: linear-gradient(180deg, var(--paper-92), var(--paper-80));
@@ -2021,12 +2052,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* 卷首三页与择姓响应式 */
 @media (max-width: 1180px) {
-  .surname-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .surname-grid { gap: 12px; }
   .surname-route { font-size: 11px; }
 }
 @media (max-width: 980px) {
   .home-pager { margin-bottom: 10px; }
-  .surname-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .surname-grid { gap: 10px; }
+  .surname-card { padding: 12px 10px 13px; gap: 9px; }
+  .surname-seal { width: 36px; height: 36px; font-size: 20px; }
+  .surname-name { font-size: 16px; }
+  .surname-route { font-size: 10.5px; }
   .home-teaser { padding: 9px 11px; }
 }
 @media (max-width: 760px) {
@@ -2043,15 +2078,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .home-acts-note { margin-top: 8px; padding: 6px 9px; gap: 2px 6px; font-size: 11px; line-height: 1.6; }
   .home-acts-note b { font-size: 11px; padding: 0 6px; }
   .home-acts-note .han-route { font-size: 12px; }
-  .surname-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .surname-card { padding: 9px 8px 10px; gap: 7px; }
+  .surname-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .surname-card { flex-direction: column; align-items: center; padding: 8px 4px; gap: 4px; text-align: center; }
   .surname-seal { width: 34px; height: 34px; font-size: 19px; border-radius: 6px; }
-  .surname-name { font-size: 16px; }
-  .surname-xw { font-size: 10px; padding: 0 4px; }
-  .surname-tang { font-size: 10.5px; }
-  .surname-route { font-size: 10.5px; line-height: 1.5; }
-  .surname-state { top: 5px; right: 5px; padding: 0 5px; font-size: 9.5px; }
-  .surname-card.is-open .surname-state { font-size: 10.5px; }
+  .surname-name { font-size: 15px; }
+  .surname-xw, .surname-tang, .surname-route, .surname-state { display: none; }
+  .surname-line { justify-content: center; }
+  .surname-pager { margin-top: 8px; gap: 6px 8px; }
+  .surname-pager-btn { padding: 3px 9px; font-size: 11.5px; }
+  .surname-pager-info { font-size: 11px; }
   .surname-pick-bar { padding: 8px 10px; gap: 9px; margin-top: 9px; }
   .surname-pick-seal { width: 34px; height: 34px; font-size: 19px; }
   .surname-pick-text { font-size: 12px; line-height: 1.6; }
@@ -2077,7 +2112,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .toast-layer { bottom: 74px; }
 }
 @media (max-width: 370px) {
-  .surname-grid { grid-template-columns: minmax(0, 1fr); }
+  .surname-grid { gap: 5px; }
+  .surname-seal { width: 30px; height: 30px; font-size: 17px; }
+  .surname-name { font-size: 14px; }
   .seal-btn { width: 52px; height: 52px; font-size: 13px; right: 6px; }
   .dock { height: 60px; padding-right: 66px; gap: 4px; }
   .dock-btn { width: 42px; height: 42px; }

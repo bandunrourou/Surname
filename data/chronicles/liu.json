@@ -1,0 +1,2157 @@
+{
+  "meta": {
+    "id": "liu",
+    "version": "1.0.0",
+    "surname": "刘",
+    "reading": "Liú",
+    "era": "夏代传说—清",
+    "place": "彭城",
+    "default_surname": "liu",
+    "title": "彭城十六幕",
+    "subtitle": "寻姓：九州迁徙录 · 刘姓篇",
+    "anchorRange": [
+      -1800,
+      1804
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "lw16_an_guotai",
+      "origin": "沛",
+      "places": [
+        "鲁县",
+        "彭城",
+        "沛",
+        "长安",
+        "南阳",
+        "涿郡",
+        "建康",
+        "青田",
+        "诸城"
+      ],
+      "stay": [
+        "lw16_shou_pengcheng",
+        "lw16_shou_zhucheng"
+      ],
+      "showActs": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        10,
+        12,
+        13
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 3604
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "彭城遗绪 · 十六幕终",
+    "text": "自刘累豢龙、刘邦开汉、刘交王楚、武纪改历、光武中兴、先主称蜀、刘裕代晋、刘晏理盐、禹锡诗文、刘基佐明至刘统勋刘墉父子为清名臣，刘姓脉络横贯三千六百零九年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "lw16_act1_liulei",
+      "title": "幕一 · 豢龙受氏",
+      "era": "夏后孔甲时（约前1800）",
+      "year": -1800,
+      "yearLabel": "夏孔甲时（约前1800）",
+      "event": "刘累学扰龙于豢龙氏，事孔甲，赐氏曰御龙，以更豕韦之后",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "鲁县",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_archer",
+        "shangzhou_armor_infantry",
+        "shangzhou_bronze_smith",
+        "shangzhou_charioteer"
+      ],
+      "season_events": [
+        "春：陶唐氏既衰，其后有刘累，学扰龙于豢龙氏，以事夏后孔甲。",
+        "夏：天降乘龙，孔甲不能食，刘累能饮食之，夏后嘉之，赐氏曰御龙，以更豕韦之后。",
+        "冬：龙一雌死，潜醢以食夏后；夏后既飨而使求之，累惧而迁于鲁县，范氏其后也。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_yulong",
+          "name": "世掌御龙",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支承御龙之职，守豢龙之术与宗祀，声望著于夏室；龙死祸起，惧而迁鲁。"
+        },
+        {
+          "id": "lw16_qian_luxian",
+          "name": "迁鲁筑邑",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支随刘累南迁鲁县，垦荒立邑、畜牧自给，田产初立而旧职遂失。"
+        },
+        {
+          "id": "lw16_cang_zong",
+          "name": "藏谱存祀",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支于迁鲁之际奉陶唐旧祀、藏系牒，以待后世，谱牒传于范、刘之间。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "孔甲求龙之际本支既不能供御龙之职、又不能迁鲁立邑，亦不能存祀，宗支散亡。"
+      },
+      "history": {
+        "narrative": "《左传·昭公二十九年》载蔡墨之言：「有陶唐氏既衰，其后有刘累，学扰龙于豢龙氏，以事孔甲，能饮食之。夏后嘉之，赐氏曰御龙，以更豕韦之后。龙一雌死，潜醢以食夏后。夏后飨之，既而使求之。惧而迁于鲁县，范氏其后也。」《史记·夏本纪》亦采此事。刘累属夏代传说人物，无绝对纪年。",
+        "quotes": [
+          {
+            "text": "有陶唐氏既衰，其后有刘累，学扰龙于豢龙氏，以事孔甲，能饮食之。",
+            "source_type": "编年",
+            "citation": "《左传》卷二十九《昭公二十九年》"
+          },
+          {
+            "text": "夏后嘉之，赐氏曰御龙，以更豕韦之后。",
+            "source_type": "编年",
+            "citation": "《左传》卷二十九《昭公二十九年》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "卷二十九《昭公二十九年》",
+            "source_type": "编年",
+            "summary": "蔡墨论豢龙氏、御龙氏，最早见刘累之名。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷二《夏本纪》",
+            "source_type": "正史",
+            "summary": "载孔甲时刘累事，无绝对纪年。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷一上《高帝纪上》赞",
+            "source_type": "正史",
+            "summary": "整合蔡墨、范宣子、刘向说，立汉帝祖源之论。"
+          }
+        ],
+        "boundary": "史实边界：刘累豢龙、赐氏御龙、迁鲁见《左传·昭公二十九年》（编年）与《史记·夏本纪》（正史），《左传》传文系于前513年，非刘累生活年代；约前1800年属传说层经营锚点，不作信史纪年。「刘氏出自唐帝」完整世系链为《汉书·高帝纪》赞所立（正史追述）。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act2_gaozu",
+      "title": "幕二 · 沛中开汉",
+      "era": "汉高帝五年",
+      "year": -202,
+      "yearLabel": "汉高帝五年（前202）",
+      "event": "刘邦姓刘氏，起沛中，破秦灭楚，即皇帝位，定汉室",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "沛",
+      "template_id": "qinhan_qi_court",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_magistrate",
+        "qinhan_clan_elder",
+        "qinhan_officer"
+      ],
+      "season_events": [
+        "春：高祖沛丰邑中阳里人，姓刘氏，字季，父曰太公，母曰刘媪；仁而爱人，喜施，意豁如也。",
+        "夏：秦二世三年沛公略韩地、战洛阳东，后与项羽分兵入关，约法三章，秦民大悦。",
+        "秋：楚汉相争，以萧何、韩信、张良佐之，垓下破项羽。",
+        "冬：汉五年即皇帝位于定陶汜水之阳，定都长安，封功臣、立宗庙，刘氏遂为国姓。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_qi_pei",
+          "name": "从沛起兵",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随刘邦起丰沛、从入关中，以军功得田爵，武备与丁口俱盛；秦楚兵燹，宗亲亦多阵没。"
+        },
+        {
+          "id": "lw16_shou_fengyi",
+          "name": "守丰邑田",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留沛县丰邑护太公旧田与宗祠，以耕读自保，田安而名未显。"
+        },
+        {
+          "id": "lw16_li_zongmiao",
+          "name": "立汉宗籍",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支隶宗正、录属籍，以皇族支属奉祀，官声与谱牒大备；宗室法度日严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "秦汉之际本支既不能从沛起兵、又不能守丰邑田，亦不能入宗籍，宗支散于兵燹。"
+      },
+      "history": {
+        "narrative": "《史记》卷八《高祖本纪》载：「高祖，沛丰邑中阳里人，姓刘氏，字季。父曰太公，母曰刘媪……仁而爱人，喜施，意豁如也。常有大度，不事家人生产作业」，汉五年「甲午，乃即皇帝位氾水之阳」。《史记》本纪不言刘累世系，此链见《汉书·高帝纪》赞。",
+        "quotes": [
+          {
+            "text": "高祖，沛丰邑中阳里人，姓刘氏，字季。父曰太公，母曰刘媪。",
+            "source_type": "正史",
+            "citation": "《史记》卷八《高祖本纪》"
+          },
+          {
+            "text": "汉帝本系，出自唐帝，降及于周，在秦作刘，涉魏而东，遂为丰公。",
+            "source_type": "正史",
+            "citation": "《汉书》卷一上《高帝纪上》赞"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八《高祖本纪》",
+            "source_type": "正史",
+            "summary": "记刘邦起沛、入关、称帝。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷一《高帝纪》",
+            "source_type": "正史",
+            "summary": "与《史记》互证并载刘氏祖源论。"
+          }
+        ],
+        "boundary": "史实边界：前202年刘邦称帝、姓刘氏并见《史记·高祖本纪》《汉书·高帝纪》（正史）；「出自唐帝」为《汉书》赞整合旧说之追述，非《史记》原文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act3_chuyuan",
+      "title": "幕三 · 楚元王彭城",
+      "era": "汉高帝六年",
+      "year": -201,
+      "yearLabel": "汉高帝六年（前201）",
+      "event": "刘交以高祖少弟封楚王，都彭城，王薛郡、东海、彭城三十六县",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "彭城",
+      "template_id": "qinhan_kingdom_fief",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_magistrate",
+        "qinhan_clan_elder",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：楚元王刘交，高祖同母少弟也，字游，好书多材艺，少与鲁穆生、白生、申公俱受《诗》于浮丘伯。",
+        "夏：高祖六年已禽楚王韩信于陈，乃以弟交为楚王，都彭城，王薛郡、东海、彭城三十六县。",
+        "冬：元王既至楚，以穆生、白生、申公为中大夫，申公始为《诗传》号「鲁诗」，元王亦次《诗传》号「元王诗」；立二十三年薨。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_wang_pengcheng",
+          "name": "王楚都彭",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随刘交就国彭城，定宗籍、兴鲁诗，田赋与官学并立，彭城遂成刘氏大望。"
+        },
+        {
+          "id": "lw16_xue_lushi",
+          "name": "传鲁诗",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从申公、穆生习《诗》，以经学传家，谱牒与学脉并修。"
+        },
+        {
+          "id": "lw16_shou_pei",
+          "name": "守沛旧田",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支留沛县守丰邑祖田，以耕读自保，不随就国，南北支系由此分。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "汉初封楚而本支既不能就国、又不能传经，亦不能守沛旧田，宗支散于淮泗。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十《楚元王世家》载：「楚元王刘交者，高祖之同母少弟也，字游……高祖六年，已禽楚王韩信于陈，乃以弟交为楚王，都彭城。即位二十三年卒，子夷王郢立。」《汉书》卷三十六《楚元王传》作「同父少弟」并载「元王好诗，诸子皆读诗，申公始为诗传，号鲁诗」。",
+        "quotes": [
+          {
+            "text": "高祖六年，已禽楚王韩信于陈，乃以弟交为楚王，都彭城。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十《楚元王世家》"
+          },
+          {
+            "text": "元王好诗，诸子皆读诗，申公始为诗传，号鲁诗。",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十六《楚元王传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十《楚元王世家》",
+            "source_type": "正史",
+            "summary": "记刘交封楚、都彭城与世次。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十六《楚元王传》",
+            "source_type": "正史",
+            "summary": "记鲁诗之传与「醴酒不设」事。"
+          }
+        ],
+        "boundary": "史实边界：前201年刘交封楚王都彭城并见《史记·楚元王世家》《汉书·楚元王传》（正史）；「同母／同父少弟」二书异文并存。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act4_wangwu",
+      "title": "幕四 · 七国楚祸",
+      "era": "汉景帝三年",
+      "year": -154,
+      "yearLabel": "汉景帝三年（前154）",
+      "event": "楚王刘戊与吴王濞反，兵败自杀；景帝立元王子刘礼续楚，奉元王宗庙",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "彭城",
+      "template_id": "shangzhou_wu_capital",
+      "figures": [
+        "qinhan_alchemist",
+        "qinhan_archer_qin",
+        "qinhan_child_han",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：楚元王敬礼穆生，为设醴；及王戊即位常设后忘设，穆生曰「可以逝矣」，遂谢病去。",
+        "夏：吴楚七国反，楚王戊与吴王濞合兵，景帝命周亚夫等讨之。",
+        "冬：吴楚兵败，王戊自杀；汉已平吴楚，景帝欲以德侯子续吴，窦太后不许，乃立宗正平陆侯刘礼为楚王，奉元王后，是为楚文王。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_quan_wang",
+          "name": "从王举兵",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随楚王戊起兵，以武备从吴楚之乱；兵败王死，宗支坐罪流散。"
+        },
+        {
+          "id": "lw16_shou_zongmiao",
+          "name": "守元王庙",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预叛乱，护楚元王宗庙与谱牒，迎立刘礼，以存奉祀。"
+        },
+        {
+          "id": "lw16_yin_huaibei",
+          "name": "隐淮北",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于乱前避居淮北，以耕商自给，田庐得全而宗籍中绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "七国之乱中本支既不能从王、又不能守宗庙，亦不能隐淮北，宗支坐反诛而绝。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十《楚元王世家》载：「王戊稍淫暴……与吴王濞谋反……汉已平吴楚，孝景帝欲以德侯子续吴，以元王子礼续楚。窦太后曰：『吴王，老人也，宜为宗室顺善。今乃首率七国，纷乱天下，奈何续其后！』不许吴，许立楚后。是时礼为汉宗正。乃拜礼为楚王，奉元王宗庙，是为楚文王。」《汉书·楚元王传》载穆生「醴酒不设，王之意怠」而去。",
+        "quotes": [
+          {
+            "text": "醴酒不设，王之意怠，不去，楚人将钳我于市。",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十六《楚元王传》"
+          },
+          {
+            "text": "乃拜礼为楚王，奉元王宗庙，是为楚文王。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十《楚元王世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十《楚元王世家》",
+            "source_type": "正史",
+            "summary": "记楚王戊反与刘礼续楚。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十六《楚元王传》",
+            "source_type": "正史",
+            "summary": "记穆生见几与楚文王世系。"
+          }
+        ],
+        "boundary": "史实边界：景帝三年（前154）楚王刘戊从吴楚反、刘礼续楚并见《史记·楚元王世家》《汉书·楚元王传》（正史）。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act5_wudi",
+      "title": "幕五 · 武纪改历",
+      "era": "汉武帝后元二年",
+      "year": -87,
+      "yearLabel": "汉武帝后元二年（前87）",
+      "event": "武帝罢黜百家、表章六经、太初改正朔，立皇子弗陵为太子，崩于五柞宫",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_scholar_official",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：后三年正月景帝崩，甲子太子即皇帝位，尊皇太后窦氏曰太皇太后。",
+        "夏：建元元年诏举贤良方正直言极谏之士，丞相绾奏申商韩非苏秦张仪之言皆罢，奏可；太初元年夏五月正历，以正月为岁首，色上黄，数用五，定官名，协音律。",
+        "冬：后元二年二月行幸盩厔五柞宫，乙丑立皇子弗陵为皇太子，丁卯帝崩于五柞宫，三月甲申葬茂陵。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_fu_taixue",
+          "name": "兴太学",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以经学入仕、参议礼乐，官声清显；儒术既尊，宗室子弟亦务经术。"
+        },
+        {
+          "id": "lw16_xie_lishu",
+          "name": "协律改历",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支参太初改历、定正朔与音律，以术数名于朝，谱牒与历算并录。"
+        },
+        {
+          "id": "lw16_shou_pengcheng",
+          "name": "守楚旧邑",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支留彭城守刘氏宗田，以耕读自给；诸侯势削，封邑日蹙。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "武帝更制之际本支既不能兴学、又不能参历，亦不能守彭城旧邑，宗支散于郡国。"
+      },
+      "history": {
+        "narrative": "《汉书》卷六《武帝纪》载：「建元元年冬十月，诏丞相、御史、列侯……举贤良方正直言极谏之士。丞相绾奏：『所举贤良，或治申、商、韩非、苏秦、张仪之言，乱国政，请皆罢。』奏可」，「太初元年……夏五月，正历，以正月为岁首，色上黄，数用五，定官名，协音律」，赞曰「孝武初立，卓然罢黜百家，表章六经……号令文章，焕焉可述」。",
+        "quotes": [
+          {
+            "text": "孝武初立，卓然罢黜百家，表章六经。",
+            "source_type": "正史",
+            "citation": "《汉书》卷六《武帝纪》赞"
+          },
+          {
+            "text": "太初元年……夏五月，正历，以正月为岁首，色上黄，数用五，定官名，协音律。",
+            "source_type": "正史",
+            "citation": "《汉书》卷六《武帝纪》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷六《武帝纪》",
+            "source_type": "正史",
+            "summary": "记建元举贤良、太初改历与后元二年崩。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷十二《孝武本纪》",
+            "source_type": "正史",
+            "summary": "可与《汉书》互考。"
+          }
+        ],
+        "boundary": "史实边界：太初改历（前104）、后元二年（前87）武帝崩并见《汉书·武帝纪》（正史）；本幕以武帝终局为锚，兼叙建元、太初诸制。三路线属虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act6_guangwu",
+      "title": "幕六 · 光武中兴",
+      "era": "东汉建武元年",
+      "year": 25,
+      "yearLabel": "东汉建武元年（25）",
+      "event": "刘秀出自长沙定王发一系，地皇三年起兵，六月己未即皇帝位，改元建武",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "南阳",
+      "template_id": "qinhan_kingdom_fief",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_magistrate",
+        "qinhan_farmer_daitian",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：世祖光武皇帝讳秀，字文叔，南阳蔡阳人，高祖九世之孙，出自景帝生长沙定王发；发生舂陵节侯买，买生郁林太守外，外生钜鹿都尉回，回生南顿令钦，钦生光武。",
+        "夏：地皇三年南阳荒饥，宛人李通等以图谶说光武「刘氏复起，李氏为辅」，十月与李通从弟轶等起于宛，时年二十八。",
+        "秋：昆阳一战破王莽百万之众，遂定河北，削平群雄。",
+        "冬：建武元年六月己未即皇帝位，燔燎告天，建元建武，改鄗为高邑；中元二年二月戊戌崩于南宫前殿，年六十二。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_zhongxing",
+          "name": "从光武",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘秀起舂陵、定河北，以军功受封，官声与田庄并盛；天下初定，度田令严。"
+        },
+        {
+          "id": "lw16_shou_caiyang",
+          "name": "守蔡阳旧田",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留南阳蔡阳守刘氏祖田与宗祠，以耕读自给，闻光武兴而复通宗籍。"
+        },
+        {
+          "id": "lw16_xiu_zongpu",
+          "name": "修宗谱",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支核定长沙定王发以下世次，修谱奉祀，谱牒与官籍相证。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "王莽末本支既不能从光武、又不能守蔡阳田，亦不能修谱，宗支散于南阳兵荒。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷一上《光武帝纪上》载：「世祖光武皇帝讳秀，字文叔，南阳蔡阳人，高祖九世之孙也，出自景帝生长沙定王发。发生舂陵节侯买，买生郁林太守外，外生钜鹿都尉回，回生南顿令钦，钦生光武……地皇三年，南阳荒饥……十月，与李通从弟轶等起于宛，时年二十八」，建武元年六月己未「即皇帝位，燔燎告天……于是建元为建武，大赦天下，改鄗为高邑」。",
+        "quotes": [
+          {
+            "text": "世祖光武皇帝讳秀，字文叔，南阳蔡阳人，高祖九世之孙也，出自景帝生长沙定王发。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷一上《光武帝纪上》"
+          },
+          {
+            "text": "六月己未，即皇帝位，燔燎告天……于是建元为建武，大赦天下，改鄗为高邑。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷一上《光武帝纪上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷一上、一下《光武帝纪》",
+            "source_type": "正史",
+            "summary": "记刘秀世系、起兵与即位。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷一上《高帝纪上》",
+            "source_type": "正史",
+            "summary": "可考汉室世系源流。"
+          }
+        ],
+        "boundary": "史实边界：建武元年（25）刘秀称帝、改元建武并见《后汉书·光武帝纪》（正史）；世系「高祖九世之孙、出长沙定王发」为本纪明文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act7_xiande",
+      "title": "幕七 · 蜀汉承祚",
+      "era": "蜀汉章武元年",
+      "year": 221,
+      "yearLabel": "蜀汉章武元年（221）",
+      "event": "刘备自叙中山靖王胜之后，即皇帝位于成都武担之南，国号汉",
+      "cd": 4,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_shu_fort",
+      "figures": [
+        "weijin_general_liangdang",
+        "weijin_official_longguan",
+        "weijin_clan_head",
+        "weijin_south_scholar"
+      ],
+      "season_events": [
+        "春：先主姓刘，讳备，字玄德，涿郡涿县人，汉景帝子中山靖王胜之后；胜子贞封涿县陆城亭侯，坐酎金失侯，因家焉。",
+        "夏：先主少孤，与母贩履织席为业；与关羽、张飞恩若兄弟，得中山大商张世平、苏双金财，合徒众。",
+        "秋：从曹操破吕布，后依袁绍、刘表，得诸葛亮辅之，取益州、汉中。",
+        "冬：章武元年夏四月大赦改年，即皇帝位于成都武担之南；三年夏四月癸巳殂于永安宫，时年六十三。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_xing_shuhan",
+          "name": "佐蜀汉",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘备入蜀，以军政自效，官声与田庄并立；夷陵一败，国力大损。"
+        },
+        {
+          "id": "lw16_shou_zhuojun",
+          "name": "守涿郡旧籍",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留涿郡守刘氏祖田与宗祠，以耕读自保，南北宗支音问久绝。"
+        },
+        {
+          "id": "lw16_xiu_zongpu_m7",
+          "name": "辨宗室世次",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支考订中山靖王胜以下属籍，以宗正旧牒修谱，谱牒与碑刻相参。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "汉末群雄中本支既不能从先主、又不能守涿郡旧籍，亦不能修谱，宗支散于华北兵乱。"
+      },
+      "history": {
+        "narrative": "《三国志》卷三十二《蜀书·先主传》载：「先主姓刘，讳备，字玄德，涿郡涿县人，汉景帝子中山靖王胜之后也。胜子贞，元狩六年封涿县陆城亭侯，坐酎金失侯，因家焉……先主少孤，与母贩履织席为业」，「章武元年夏四月，大赦，改年……即皇帝位于成都武担之南」，「三年……夏四月癸巳，先主殂于永安宫，时年六十三」。",
+        "quotes": [
+          {
+            "text": "先主姓刘，讳备，字玄德，涿郡涿县人，汉景帝子中山靖王胜之后也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十二《蜀书·先主传》"
+          },
+          {
+            "text": "章武元年夏四月，大赦，改年……即皇帝位于成都武担之南。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十二《蜀书·先主传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷三十二《蜀书·先主传》",
+            "source_type": "正史",
+            "summary": "记刘备世系、称帝与殂年。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十六《蜀书·关羽张飞传》",
+            "source_type": "正史",
+            "summary": "可考涿郡起兵旧谊。"
+          }
+        ],
+        "boundary": "史实边界：章武元年（221）刘备称帝并见《三国志·先主传》（正史）；「元狩六年／元朔二年」封亭侯有版本异文，章武三年四月癸巳朔闰有疑，本档照录原文并两存。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act8_liuyu",
+      "title": "幕八 · 寄奴代晋",
+      "era": "南朝宋永初元年",
+      "year": 420,
+      "yearLabel": "南朝宋永初元年（420）",
+      "event": "刘裕自叙楚元王交二十一世孙，代晋即皇帝位，改元永初",
+      "cd": 4,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_south_court",
+      "figures": [
+        "weijin_general_mingguang",
+        "weijin_official_longguan",
+        "weijin_clan_head",
+        "weijin_south_scholar"
+      ],
+      "season_events": [
+        "春：高祖武皇帝讳裕，字德舆，小字寄奴，彭城县绥舆里人，姓刘氏，汉楚元王交之二十一世孙也；彭城楚都，故苗裔家焉。",
+        "夏：晋氏东迁，刘氏移居晋陵丹徒之京口里；裕以平孙恩、卢循、桓玄及北伐关洛之功，累迁太尉、相国，封宋公。",
+        "秋：晋元熙二年六月丁卯，设坛于南郊，即皇帝位，柴燎告天，策曰「晋帝以卜世告终，历数有归……以命于裕」。",
+        "冬：改晋元熙二年为永初元年，大赦天下，封晋帝为零陵王，奉晋正朔；永初三年五月癸亥崩于西殿，时年六十。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_dai_jin",
+          "name": "从龙建宋",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘裕起京口、北伐南征，以军功列勋贵，官声与田庄并盛。"
+        },
+        {
+          "id": "lw16_shou_pengcheng_m8",
+          "name": "守彭城故里",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留彭城绥舆里守旧田与宗祠，以耕读自保，宗支与南朝宗室分途。"
+        },
+        {
+          "id": "lw16_xiu_chuwang",
+          "name": "修楚元王谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支据楚元王交以下世系修谱，以彭城郡望自明，谱牒与官籍相证。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "晋宋鼎革中本支既不能从裕建功、又不能守彭城故里，亦不能修谱，宗支散于江左。"
+      },
+      "history": {
+        "narrative": "《宋书》卷一《武帝纪上》载：「高祖武皇帝讳裕，字德舆，小字寄奴，彭城县绥舆里人，姓刘氏，汉楚元王交之二十一世孙也。彭城，楚都，故苗裔家焉。晋氏东迁，刘氏移居晋陵丹徒之京口里。」卷三《武帝纪下》载永初元年夏六月丁卯设坛南郊即皇帝位，改元永初，「永初三年五月癸亥，上崩于西殿，时年六十」（校勘记据《御览》《通鉴》胡注订「六十七」为「六十」）。",
+        "quotes": [
+          {
+            "text": "高祖武皇帝讳裕，字德舆，小字寄奴，彭城县绥舆里人，姓刘氏，汉楚元王交之二十一世孙也。",
+            "source_type": "正史",
+            "citation": "《宋书》卷一《武帝纪上》"
+          },
+          {
+            "text": "永初元年夏六月丁卯，设坛于南郊，即皇帝位，柴燎告天。",
+            "source_type": "正史",
+            "citation": "《宋书》卷三《武帝纪下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷一至三《武帝纪》",
+            "source_type": "正史",
+            "summary": "记刘裕世系、受禅与崩年。"
+          },
+          {
+            "title": "《南史》",
+            "volume": "卷一《宋本纪上》",
+            "source_type": "正史",
+            "summary": "与《宋书》互证「二十一世孙」。"
+          }
+        ],
+        "boundary": "史实边界：永初元年（420）刘裕代晋称帝并见《宋书·武帝纪》（正史）；享年「六十／六十七」有校勘异文，本档从点校本校勘记。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act9_liuyan",
+      "title": "幕九 · 刘晏榷盐",
+      "era": "唐宝应二年",
+      "year": 763,
+      "yearLabel": "唐宝应二年（763）",
+      "event": "刘晏迁吏部尚书平章事，领度支盐铁转运租庸使，理漕运、榷盐法",
+      "cd": 4,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_canal_trade",
+      "figures": [
+        "suitang_official_fei",
+        "suitang_boatman_tang",
+        "suitang_sogdian_merchant",
+        "suitang_farmer_tang"
+      ],
+      "season_events": [
+        "春：刘晏字士安，曹州南华人，年七岁举神童，授秘书省正字；累授夏县令，有能名。",
+        "夏：宝应二年迁吏部尚书、平章事，领度支盐铁转运租庸使；坐与程元振交通罢相，寻授御史大夫，领东都、河南、江淮、山南等道转运租庸盐铁使如故。",
+        "秋：至江淮，以书遗元载，言「浮于淮、泗，达于汴，入于河……漕引潇、湘、洞庭，万里几日，沦波挂席，西指长安」，尽究利病之由。",
+        "冬：代第五琦榷盐，法益精密，官无遗利；初岁入钱六十万贯，季年所入逾十倍，大历末一岁征赋一千二百万贯而盐利且过半；大历十三年十二月受诛，时年六十六，天下冤之。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_li_caoyun",
+          "name": "理漕运",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支佐刘晏疏浚汴河、造漕船、分纲转输，以转输之劳得官；兵戈之后，漕路久淤。"
+        },
+        {
+          "id": "lw16_que_yanshi",
+          "name": "行榷盐",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支预盐铁使司，董场灶、平盐价，以商资与吏干并进；法密而民无厌苦。"
+        },
+        {
+          "id": "lw16_shou_nanhua",
+          "name": "守南华田",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支留曹州南华守刘氏旧田，以耕读自保，不预朝中党争。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "广德大历之间本支既不能理漕、又不能榷盐，亦不能守南华田，宗支困于财政党祸。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百二十三《刘晏传》载：「刘晏，字士安，曹州南华人。年七岁，举神童，授秘书省正字……宝应二年，迁吏部尚书、平章事，领度支盐铁转运租庸使」，「时新承兵戈之后，中外艰食，京师米价斗至一千……晏受命后，以转运为己任，凡所经历，必究利病之由」，「初，岁入钱六十万贯，季年所入逾十倍，而人无厌苦。大历末，通计一岁征赋所入总一千二百万贯，而盐利且过半」。",
+        "quotes": [
+          {
+            "text": "宝应二年，迁吏部尚书、平章事，领度支盐铁转运租庸使。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百二十三《刘晏传》"
+          },
+          {
+            "text": "初，岁入钱六十万贯，季年所入逾十倍，而人无厌苦。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百二十三《刘晏传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百二十三《刘晏传》",
+            "source_type": "正史",
+            "summary": "记漕运、榷盐与受诛。"
+          },
+          {
+            "title": "刘晏《与元载书》",
+            "volume": "见《旧唐书》本传",
+            "source_type": "一手文献",
+            "summary": "陈漕运利病，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：宝应二年（763）刘晏拜相领盐铁转运使并见《旧唐书》卷一二三（正史）；大历十二年三月鞫元载、十三年十二月庚午受诛亦本传所载。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act10_yongzhen",
+      "title": "幕十 · 永贞贬谪",
+      "era": "唐永贞元年",
+      "year": 805,
+      "yearLabel": "唐永贞元年（805）",
+      "event": "刘禹锡附王叔文预永贞革新，顺宗疾不任政，旋贬朗州司马",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_changan_court",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_scholar_jinshi",
+        "suitang_musician_tang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：刘禹锡字梦得，彭城人，祖云、父溆仕历州县令佐，世以儒学称；贞元九年擢进士第，又登宏辞科。",
+        "夏：顺宗即位，久疾不任政事，禁中文诰皆出于王叔文；引禹锡及柳宗元入禁中，与之图议，言无不从，转屯田员外郎、判度支盐铁案。",
+        "冬：叔文败，禹锡贬朗州司马；太和二年自和州刺史征还为主客郎中，再作《游玄都观诗序》，会昌二年七月卒，时年七十一，赠户部尚书。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_yu_yongzhen",
+          "name": "预永贞议",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随禹锡参预革新，以文辞与财政案牍自效；叔文败，党人尽贬，宗支受累。"
+        },
+        {
+          "id": "lw16_yin_langzhou",
+          "name": "贬朗州",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随禹锡南贬朗州，以诗文自遣、讲学蛮荒，文脉远播湘沅。"
+        },
+        {
+          "id": "lw16_shou_pengcheng_m10",
+          "name": "守彭城旧田",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支留彭城守先世田庐，以耕读自保，不预永贞之祸。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "永贞之变中本支既不能参议、又不能随贬自全，亦不能守彭城田，宗支散于湘楚。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十《刘禹锡传》载：「刘禹锡，字梦得，彭城人……禹锡贞元九年擢进士第，又登宏辞科……顺宗即位，久疾不任政事，禁中文诰，皆出于叔文。引禹锡及柳宗元入禁中，与之图议，言无不从……会昌二年七月卒，时年七十一，赠户部尚书。」白居易序其诗曰「彭城刘梦得，诗豪者也」。",
+        "quotes": [
+          {
+            "text": "顺宗即位，久疾不任政事，禁中文诰，皆出于叔文。引禹锡及柳宗元入禁中，与之图议，言无不从。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《刘禹锡传》"
+          },
+          {
+            "text": "彭城刘梦得，诗豪者也。其锋森然，少敢当者。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《刘禹锡传》引白居易序"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十《刘禹锡传》",
+            "source_type": "正史",
+            "summary": "记永贞革新、贬谪与诗名。"
+          },
+          {
+            "title": "刘禹锡《刘宾客文集》",
+            "volume": "《子刘子自传》",
+            "source_type": "一手文献",
+            "summary": "自叙家世「中山靖王后」，可与本传并观。"
+          }
+        ],
+        "boundary": "史实边界：永贞元年（805）王叔文用事、刘禹锡入禁中参议并见《旧唐书》卷一六〇（正史）；刘禹锡《子刘子自传》自称中山靖王后（一手文献），正史本传仅称「彭城人」。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "lw16_act11_bowang",
+      "title": "幕十一 · 诗豪考终",
+      "era": "唐会昌二年",
+      "year": 842,
+      "yearLabel": "唐会昌二年（842）",
+      "event": "刘禹锡以太子宾客分司东都，与白居易唱和，卒年七十一，赠户部尚书",
+      "cd": 3,
+      "period": "suitang",
+      "place": "洛阳",
+      "template_id": "suitang_ward_gate",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_qing",
+        "suitang_clan_elder",
+        "suitang_musician_tang"
+      ],
+      "season_events": [
+        "春：禹锡秩满入朝，授汝州刺史，迁太子宾客，分司东都。",
+        "夏：晚年与少傅白居易友善，诗笔文章时无在其右者；白集其唱和诗一百三十八首，序称「沉舟侧畔千帆过，病树前头万木春」真谓神妙。",
+        "冬：开成初复为太子宾客分司，俄授同州刺史，秩满检校礼部尚书、太子宾客分司；会昌二年七月卒，时年七十一，赠户部尚书。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_changhe_luoyang",
+          "name": "洛下唱和",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随禹锡居东都，与白氏诸老诗酒往来，以文名显于洛阳；官位不达而声望甚高。"
+        },
+        {
+          "id": "lw16_shou_pengcheng_m11",
+          "name": "归彭城",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支自洛阳归彭城，守祖田与宗祠，以经术教子弟，谱牒复明。"
+        },
+        {
+          "id": "lw16_chuan_wenji",
+          "name": "传《宾客集》",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑录禹锡诗文与《子刘子自传》，藏于家塾，文脉传于江南、中原。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "会昌之际本支既不能守文脉、又不能归彭城，亦不能传集，诗豪之绪散于东都。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十《刘禹锡传》载：「秩满入朝，授汝州刺史，迁太子宾客，分司东都。禹锡晚年与少傅白居易友善，诗笔文章，时无在其右者……开成初，复为太子宾客分司，俄授同州刺史。秩满，检校礼部尚书、太子宾客分司。会昌二年七月卒，时年七十一，赠户部尚书。」",
+        "quotes": [
+          {
+            "text": "禹锡晚年与少傅白居易友善，诗笔文章，时无在其右者。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《刘禹锡传》"
+          },
+          {
+            "text": "会昌二年七月卒，时年七十一，赠户部尚书。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《刘禹锡传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十《刘禹锡传》",
+            "source_type": "正史",
+            "summary": "记晚年唱和、卒年与赠官。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百六十八《刘禹锡传》",
+            "source_type": "正史",
+            "summary": "与旧书互证。"
+          }
+        ],
+        "boundary": "史实边界：会昌二年（842）刘禹锡卒、年七十一并见《旧唐书·刘禹锡传》（正史）；生年据卒年逆推为772年，本传未书。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act12_liuji",
+      "title": "幕十二 · 青田佐命",
+      "era": "明洪武元年",
+      "year": 1368,
+      "yearLabel": "明洪武元年（1368）",
+      "event": "刘基以时务十八策佐太祖定天下，奏立军卫法，定处州税粮",
+      "cd": 4,
+      "period": "ming",
+      "place": "南京",
+      "template_id": "ming_hongwu_capital",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_general_ming",
+        "ming_daopao_scholar"
+      ],
+      "season_events": [
+        "春：刘基字伯温，青田人，元至顺间举进士，除高安丞，有廉直声；弃官还青田，著《郁离子》以见志。",
+        "夏：太祖下金华、定括苍，以币聘基，孙炎再致书固邀之，基始出，陈时务十八策，太祖大喜，筑礼贤馆以处之。",
+        "秋：陈友谅陷太平，诸将或议降或议奔，基奋曰「主降及奔者，可斩也」，请用伏兵诱敌，又请移军湖口扼之，友谅走死；鄱阳湖战斗中基趣太祖更舟，飞礮击碎旧舟。",
+        "冬：吴元年以基为太史令，上《戊申大统历》；太祖即皇帝位，基奏立军卫法，初定处州税粮，视宋制亩加五合，惟青田命毋加，曰「令伯温乡里世世为美谈也」。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_zuoming",
+          "name": "翊赞开国",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘基参预鄱阳、平吴、北伐诸谋，以帷幄功受知，官声极盛；性刚嫉恶，与物多忤。"
+        },
+        {
+          "id": "lw16_shou_qingtian",
+          "name": "守青田旧庄",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留青田护祖田与宗祠，太祖特免加赋，乡里传为美谈，田产安而名不竞。"
+        },
+        {
+          "id": "lw16_jin_tianwen",
+          "name": "掌太史令",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支佐基修《戊申大统历》、司天象、议礼制，以象纬之学传家，谱牒与历书并藏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "元明鼎革中本支既不能佐命、又不能守青田田，亦不能掌历，宗支散于括苍兵乱。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十八《刘基传》载：「刘基，字伯温，青田人……太祖下金华，定括苍，闻基及宋濂等名，以币聘……基始出。既至，陈时务十八策。太祖大喜，筑礼贤馆以处基等」，「吴元年以基为太史令，上《戊申大统历》」，「太祖即皇帝位，基奏立军卫法，初定处州税粮，视宋制亩加五合，惟青田命毋加，曰：『令伯温乡里世世为美谈也。』」",
+        "quotes": [
+          {
+            "text": "既至，陈时务十八策。太祖大喜，筑礼贤馆以处基等，宠礼甚至。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十八《刘基传》"
+          },
+          {
+            "text": "惟青田命毋加，曰：令伯温乡里世世为美谈也。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十八《刘基传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十八《刘基传》",
+            "source_type": "正史",
+            "summary": "记时务十八策、鄱阳之战与立军卫法。"
+          },
+          {
+            "title": "刘基《郁离子》",
+            "volume": "二卷",
+            "source_type": "一手文献",
+            "summary": "存元末著述，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：洪武元年（1368）刘基奏立军卫法并见《明史》卷一二八（正史）；「吴元年为太史令、上《戊申大统历》」亦本传明文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act13_wencheng",
+      "title": "幕十三 · 文成考终",
+      "era": "明洪武八年",
+      "year": 1375,
+      "yearLabel": "明洪武八年（1375）",
+      "event": "刘基为胡惟庸所中，忧愤疾作，帝亲制文赐之归里，居一月而卒，年六十五",
+      "cd": 3,
+      "period": "ming",
+      "place": "青田",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_official_ming",
+        "ming_clan_head",
+        "ming_physician_ming"
+      ],
+      "season_events": [
+        "春：基言瓯括间谈洋为盐盗薮，请设巡检司；奸民弗便，胡惟庸挟前憾，使吏讦基「图地为墓」，帝颇动摇，遂夺基禄。",
+        "夏：基惧入谢，留京不敢归；未几惟庸相，基大慼曰「使吾言不验，苍生福也」，忧愤疾作。",
+        "冬：八年三月帝亲制文赐之，遣使护归；抵家疾笃，以《天文书》授子璉曰「亟上之，毋令后人习也」，又戒次子璟以「修德省刑、祈天永命」，居一月而卒，年六十五；正德八年加赠太师谥文成，嘉靖十年侑享太庙。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_shang_tianwen",
+          "name": "进《天文书》",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘璉奉《天文书》入京，以秘学与家训相承，官声慎密；帝命毋令后人习，遂藏于内府。"
+        },
+        {
+          "id": "lw16_shou_qingtian_m13",
+          "name": "守青田墓庐",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留青田护刘基墓庐与宗祠，以耕读自守，宗支得全于胡惟庸之狱。"
+        },
+        {
+          "id": "lw16_xiu_yulizi",
+          "name": "辑《诚意伯集》",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑《郁离子》《覆瓿集》遗文，以文脉传家，谱牒与文集并修。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "洪武八年之后本支既不能进书、又不能守墓庐，亦不能辑遗文，青田刘氏文脉中辍。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十八《刘基传》载：「会基有妻丧，遂请告归……八年三月，帝亲制文赐之，遣使护归。抵家，疾笃，以《天文书》授子璉曰：『亟上之，毋令后人习也。』……居一月而卒，年六十五……正德八年加赠基太师，谥文成。嘉靖十年……基宜侑享太庙……制曰：可。」",
+        "quotes": [
+          {
+            "text": "八年三月，帝亲制文赐之，遣使护归。抵家，疾笃，以《天文书》授子璉曰：亟上之，毋令后人习也。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十八《刘基传》"
+          },
+          {
+            "text": "正德八年加赠基太师，谥文成。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十八《刘基传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十八《刘基传》",
+            "source_type": "正史",
+            "summary": "记谈洋之谮、卒年与追赠侑享。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷三百八《胡惟庸传》",
+            "source_type": "正史",
+            "summary": "可考胡刘之隙。"
+          }
+        ],
+        "boundary": "史实边界：洪武八年（1375）刘基卒、年六十五，正德八年谥文成、嘉靖十年侑享太庙并见《明史》卷一二八（正史）；「惟庸以药毒基」出本传附载，与「忧愤疾作」并存。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act14_tongxun",
+      "title": "幕十四 · 诸城清名",
+      "era": "清乾隆三十八年",
+      "year": 1773,
+      "yearLabel": "清乾隆三十八年（1773）",
+      "event": "刘统勋卒，赠太傅、祀贤良祠、谥文正，乾隆帝哭称「朕失一股肱」",
+      "cd": 3,
+      "period": "ming",
+      "place": "山东",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_courier_ming"
+      ],
+      "season_events": [
+        "春：刘统勋字延清，山东诸城人，父棨官四川布政使；雍正二年进士，选庶吉士，授编修，乾隆元年擢内阁学士。",
+        "夏：历刑部侍郎、左都御史、东阁大学士，疏劾张廷玉、讷亲，又主勘海塘、河工与军务；三十八年十一月卒于京。",
+        "冬：赠太傅，祀贤良祠，谥文正；上临其丧，见其俭素，为之恸，回跸至乾清门流涕谓诸臣「朕失一股肱」「如统勋乃不愧真宰相」。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_zhen_chaogang",
+          "name": "立朝纠劾",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随统勋任台谏、掌部务，以刚正清节受知，官声峻整；权臣当朝，争议恒多。"
+        },
+        {
+          "id": "lw16_shou_zhucheng",
+          "name": "守诸城祖田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留山东诸城护刘氏祖田与宗祠，以耕读传家，田产安而名不竞。"
+        },
+        {
+          "id": "lw16_dong_hegong",
+          "name": "督河工海塘",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支佐统勋勘浙江海塘、治黄河决口，以工务得官，劳费甚巨。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "乾隆中本支既不能立朝、又不能守诸城田，亦不能董河工，宗支散于齐鲁。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷三百二《刘统勋传》载：「刘统勋，字延清，山东诸城人。父棨，官四川布政使。统勋，雍正二年进士，选庶吉士，授编修……乾隆元年，擢内阁学士」，「三十八年十一月，卒……赠太傅，祀贤良祠，谥文正。上临其丧，见其俭素，为之恸。回跸至乾清门，流涕谓诸臣曰：『朕失一股肱！』既而曰：『如统勋乃不愧真宰相。』」",
+        "quotes": [
+          {
+            "text": "朕失一股肱！……如统勋乃不愧真宰相。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百二《刘统勋传》"
+          },
+          {
+            "text": "赠太傅，祀贤良祠，谥文正。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百二《刘统勋传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷三百二《刘统勋传附刘墉传》",
+            "source_type": "正史",
+            "summary": "记诸城刘氏父子宦履。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百八十八《张廷玉传》",
+            "source_type": "正史",
+            "summary": "可考刘统勋疏劾张廷玉事。"
+          }
+        ],
+        "boundary": "史实边界：乾隆三十八年（1773）刘统勋卒、谥文正并见《清史稿》卷三〇二（正史）；诸城刘氏与彭城、青田刘氏之支系关系无正史可证。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "lw16_act15_wengong",
+      "title": "幕十五 · 文清工书",
+      "era": "清嘉庆九年",
+      "year": 1804,
+      "yearLabel": "清嘉庆九年（1804）",
+      "event": "刘墉授体仁阁大学士、加太子少保，卒年八十五，谥文清，工书有名于时",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_yamen_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_matron_ming"
+      ],
+      "season_events": [
+        "春：墉字崇如，乾隆十六年进士，自编修再迁侍讲；二十年统勋得罪，并夺墉官下狱，事解，赏编修，督安徽学政。",
+        "夏：历山西太原知府、江苏江宁知府、湖南巡抚、左都御史、工部尚书；命偕和珅如山东按巡抚国泰贪纵状，得实；五十四年以诸皇子师傅久不入书房降侍郎衔，寻三迁吏部尚书。",
+        "冬：嘉庆二年授体仁阁大学士，四年加太子少保，疏陈漕政佥丁诸弊；九年卒，年八十五，赠太子太保，祀贤良祠，谥文清，工书有名于时。"
+      ],
+      "routes": [
+        {
+          "id": "lw16_an_guotai",
+          "name": "按国泰狱",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随刘墉赴山东按国泰贪纵，以执法不阿显名，官声清峻；和珅当国，动辄掣肘。"
+        },
+        {
+          "id": "lw16_chen_caozheng",
+          "name": "条陈漕政",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐墉疏陈漕丁盗米、凿舟自沉诸弊，以吏治见长，官声与谱牒并立。"
+        },
+        {
+          "id": "lw16_chuan_shufa",
+          "name": "传书学",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支承诸城刘氏书学，临帖授徒、藏弆法书，以文脉传后，宗支绵延。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "嘉庆之初本支既不能执法按狱、又不能条陈漕政，亦不能传书学，诸城刘氏一门零落。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷三百二附《刘墉传》载：「墉，字崇如，乾隆十六年进士，自编修再迁侍讲……命偕尚书和珅如山东按巡抚国泰贪纵状，得实，授工部尚书，充上书房总师傅……嘉庆二年，授体仁阁大学士……四年，加太子少保。疏陈漕政……九年，卒，年八十五，赠太子太保，祀贤良祠，谥文清。墉工书，有名于时。」",
+        "quotes": [
+          {
+            "text": "嘉庆二年，授体仁阁大学士……四年，加太子少保。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百二《刘墉传》"
+          },
+          {
+            "text": "九年，卒，年八十五，赠太子太保，祀贤良祠，谥文清。墉工书，有名于时。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷三百二《刘墉传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷三百二附《刘墉传》",
+            "source_type": "正史",
+            "summary": "记刘墉宦履、按国泰狱与卒谥。"
+          },
+          {
+            "title": "刘墉《刘文清公遗集》",
+            "volume": "清刻本",
+            "source_type": "一手文献",
+            "summary": "存诗文与书迹，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：嘉庆九年（1804）刘墉卒、年八十五、谥文清并见《清史稿》卷三〇二（正史）；生年据卒年逆推为1720年，本传未书。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "祁姓刘氏与姬姓刘氏并流。《左传·昭公二十九年》蔡墨言「有陶唐氏既衰，其后有刘累，学扰龙于豢龙氏，以事孔甲……赐氏曰御龙，以更豕韦之后」，为最早见载之刘累；《汉书·高帝纪》赞整合蔡墨、范宣子、刘向三说，确立「汉帝本系，出自唐帝，降及于周，在秦作刘，涉魏而东，遂为丰公」之链。另《通志·氏族略》载周匡王封少子于刘邑为刘康公，属姬姓刘氏。",
+    "ancestralSeat": "沛县丰邑中阳里、彭城、南阳蔡阳、涿郡涿县、彭城绥舆里、青田、诸城",
+    "commandery": [
+      "彭城",
+      "沛国",
+      "南阳",
+      "中山",
+      "河间"
+    ],
+    "hall": "彭城堂 · 汉室堂 · 藜照堂",
+    "branches": [
+      "汉宗室：刘邦建汉，刘交封楚元王都彭城，长沙定王发一系出汉光武帝，中山靖王胜一系出蜀汉刘备。",
+      "南朝刘宋：刘裕自叙楚元王交二十一世孙，代晋建宋。",
+      "唐代刘晏（曹州南华）、刘禹锡（彭城，自叙中山靖王后）。",
+      "明刘基（青田）、清刘统勋与刘墉（山东诸城）。"
+    ],
+    "disputed": [
+      "刘累事在夏后孔甲之世，绝对年代不可考，约前1800年仅为传说层锚点；《左传》传文系于鲁昭公二十九年（前513），非刘累生活年代。",
+      "《史记·楚元王世家》作「同母少弟」，《汉书·楚元王传》作「同父少弟」；《三国志·先主传》「元狩六年封涿县陆城亭侯」与点校本「元朔二年」异文。",
+      "《宋书·武帝纪》刘裕享年各本作「六十七」，中华书局校勘记据《御览》《通鉴》胡注订为「六十」。",
+      "唐刘晏、刘禹锡、明刘基、清刘统勋刘墉正史本传均未上溯刘累，郡望与汉宗室分门无连续谱牒。"
+    ]
+  }
+}

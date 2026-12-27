@@ -7,16 +7,16 @@
     "era": "周—明",
     "place": "许昌",
     "default_surname": "cao",
-    "title": "沛国五幕",
+    "title": "沛国十二幕",
     "subtitle": "寻姓：九州迁徙录 · 曹姓篇",
     "anchorRange": [
       -1000,
-      1434
+      1763
     ],
     "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
     "migration": {
-      "route": "cao_jiangxue_luoyang",
-      "origin": "沛",
+      "route": "bycao_r12_1",
+      "origin": "定陶",
       "places": [
         "定陶",
         "沛县",
@@ -25,17 +25,20 @@
         "洛阳"
       ],
       "stay": [
-        "cao_shoutian_dingtao",
-        "cao_zhidi_xuchang"
+        "bycao_r1_2",
+        "bycao_r12_3"
       ],
       "showActs": [
         0,
         1,
         2,
-        3,
-        4
+        9,
+        10,
+        11
       ]
-    }
+    },
+    "chronicle": true,
+    "spanYears": 2763
   },
   "initial_state": {
     "field": 2,
@@ -121,12 +124,12 @@
     }
   ],
   "ending": {
-    "title": "沛国遗绪 · 渑池讲学",
-    "text": "五幕已终。自陶丘受封、沛上起兵、许都定鼎、汴梁平蜀，至渑池讲学，曹氏一支的每一次去留都系于军功与治道。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+    "title": "沛国遗绪 · 十二幕终",
+    "text": "自陶丘受封至黄叶著书，曹氏文献脉络横贯2763年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
   },
   "acts": [
     {
-      "id": "cao_act1_dingtao",
+      "id": "bycao_act1_base1",
       "title": "幕一 · 陶丘受封",
       "era": "周成王时",
       "year": -1000,
@@ -150,7 +153,7 @@
       ],
       "routes": [
         {
-          "id": "cao_shoutian_dingtao",
+          "id": "bycao_r1_1",
           "name": "受田陶丘",
           "min_text": "田产 ≥ 4",
           "cond": {
@@ -169,7 +172,7 @@
           "outcome": "本支留曹，受田于陶丘之野，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「曹氏旧门」；而曹小而介晋楚，岁被兵。"
         },
         {
-          "id": "cao_tongshang_dingtao",
+          "id": "bycao_r1_2",
           "name": "通商陶丘",
           "min_text": "商资 ≥ 4",
           "cond": {
@@ -188,7 +191,7 @@
           "outcome": "本支营陶丘之市，通菏济之漕，贩盐、粟、漆器于齐宋。商资渐丰，而兵燹一至，货与仓俱焚。"
         },
         {
-          "id": "cao_taoshe_dingtao",
+          "id": "bycao_r1_3",
           "name": "治陶陶丘",
           "min_text": "官声 ≥ 4",
           "cond": {
@@ -239,11 +242,11 @@
             "summary": "曹国之诗，见其国小而困于大国之状。"
           }
         ],
-        "boundary": "史实边界：曹叔振铎受封、曹之世系与宋灭曹，见《史记》卷三五（正史）；曹风诸诗见《诗经》（一手文献）。受封之年，诸书不系确年，本包约取前1000年。曹氏以国为氏见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曹叔振铎受封、曹之世系与宋灭曹，见《史记》卷三五（正史）；曹风诸诗见《诗经》（一手文献）。受封之年，诸书不系确年，本包约取前1000年。曹氏以国为氏见姓氏书（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "cao_act2_pei",
+      "id": "bycao_act2_base2",
       "title": "幕二 · 沛上从龙",
       "era": "汉高祖五年",
       "year": -202,
@@ -266,18 +269,18 @@
       ],
       "routes": [
         {
-          "id": "cao_congjun_pei",
+          "id": "bycao_r2_1",
           "name": "从军沛上",
-          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
           "cond": {
             "all": [
               {
                 "field": "arch",
-                "gte": 3
+                "gte": 2
               },
               {
                 "field": "prest",
-                "gte": 4
+                "gte": 3
               }
             ]
           },
@@ -290,14 +293,14 @@
           "outcome": "本支随参公转战，主斥候、掌军簿。武备与官声俱起；而战阵无常，父子兄弟多没于行。"
         },
         {
-          "id": "cao_yiguan_pei",
+          "id": "bycao_r2_2",
           "name": "役官沛上",
-          "min_text": "田产 ≥ 5",
+          "min_text": "田产 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -310,14 +313,14 @@
           "outcome": "本支以军功为县吏，掌户版、狱讼。官声渐起，谱牒因之而显；而汉法严苛，坐法者众。"
         },
         {
-          "id": "cao_gengtian_pei",
+          "id": "bycao_r2_3",
           "name": "耕田沛上",
-          "min_text": "官声 ≥ 5",
+          "min_text": "官声 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -361,12 +364,130 @@
             "summary": "所记与《史记》互见，可参校军功之数。"
           }
         ],
-        "boundary": "史实边界：曹参籍贯沛、从高祖起沛、功居第二、为齐相与汉相，见《史记》卷五四（正史），《汉书》卷三九互见。本支与曹参的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曹参籍贯沛、从高祖起沛、功居第二、为齐相与汉相，见《史记》卷五四（正史），《汉书》卷三九互见。本支与曹参的房支关系无文献可征（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "cao_act3_xuchang",
-      "title": "幕三 · 许都定鼎",
+      "id": "bycao_act3_caocan",
+      "title": "幕三 · 萧规曹随",
+      "era": "西汉孝惠五年",
+      "year": -190,
+      "yearLabel": "孝惠五年（前190）",
+      "event": "曹参代萧何为汉相国，举事无所变更，一遵约束，百姓歌之",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "平阳",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：曹参代萧何为汉相国，举事无所变更，一遵约束，百姓歌之",
+        "夏：参功：凡下二国，县一百二十二；得王二人，相三人，将军六人。（《史记》卷五十四《曹相国世家》所载）。",
+        "冬：本支或守平阳侯籍、或通齐都市易、或录清净之政，高祖六年封平阳侯、孝惠元年相齐九年见《史记》卷五十四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r3_1",
+          "name": "守平阳侯籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守剖符之籍与平阳田庄，谱注食邑而不增伪世系。"
+        },
+        {
+          "id": "bycao_r3_2",
+          "name": "通齐都市易",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以盖公黄老之治通于齐七十城，商资与官声并起。"
+        },
+        {
+          "id": "bycao_r3_3",
+          "name": "录清净之政",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「举事无所变更」诸条，谱中别立政论门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曹参代萧何为汉相国，举事无所变更，一遵约束，百姓歌之之际本支既不能守平阳侯籍、又不能通齐都市易，亦不能录清净之政，宗支散于平阳。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十四《曹相国世家》：「平阳侯曹参者，沛人也……以高祖六年赐爵列侯，与诸侯剖符，世世勿绝。食邑平阳万六百三十户，号曰平阳侯」，「孝惠帝元年，除诸侯相国法，更以参为齐丞相。参之相齐，齐七十城……其治要用黄老术，故相齐九年，齐国安集，大称贤相」，太史公曰「参为汉相国，清静极言合道」。",
+        "quotes": [
+          {
+            "text": "参功：凡下二国，县一百二十二；得王二人，相三人，将军六人。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十四《曹相国世家》"
+          },
+          {
+            "text": "其治要用黄老术，故相齐九年，齐国安集，大称贤相。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十四《曹相国世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十四《曹相国世家》",
+            "source_type": "正史",
+            "summary": "记曹参战功、封平阳侯与相齐用黄老术。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷五十三《萧相国世家》",
+            "source_type": "正史",
+            "summary": "记萧何收秦律令图书，可与曹参守成互证。"
+          }
+        ],
+        "boundary": "史实边界：高祖六年封平阳侯、孝惠元年相齐九年见《史记》卷五十四（正史）；代为汉相国在孝惠五年（前190）出《汉书·惠帝纪》与《通鉴》系年，本世家不书确年，标约年。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act4_base3",
+      "title": "幕四 · 许都定鼎",
       "era": "汉献帝建安五年",
       "year": 200,
       "yearLabel": "建安五年（200）",
@@ -388,60 +509,68 @@
       ],
       "routes": [
         {
-          "id": "cao_tuntian_xuchang",
+          "id": "bycao_r4_1",
           "name": "屯田许下",
-          "min_text": "官声 ≥ 6",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 6
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
               }
             ]
           },
           "lean": "official",
           "effect": {
+            "trade": 1,
             "office": 1,
-            "prest": 1,
             "susp": 1
           },
           "outcome": "本支为典农之吏，案田亩、督耕稼，岁输军粮。田产与官声俱进；而屯田客世役于官，不得自由。"
         },
         {
-          "id": "cao_congjun_xuchang",
+          "id": "bycao_r4_2",
           "name": "从军许都",
-          "min_text": "武备 ≥ 6",
+          "min_text": "田产 ≥ 3",
           "cond": {
             "all": [
               {
-                "field": "arms",
-                "gte": 6
+                "field": "field",
+                "gte": 3
               }
             ]
           },
-          "lean": "martial",
+          "lean": "farm",
           "effect": {
-            "arms": 1,
+            "field": 1,
+            "prest": 1,
             "susp": 1
           },
           "outcome": "本支入操之军，为部曲、掌斥候。武备与官声俱起；而军法严峻，退者立斩。"
         },
         {
-          "id": "cao_zhidi_xuchang",
+          "id": "bycao_r4_3",
           "name": "置邸许都",
-          "min_text": "商资 ≥ 6",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
           "cond": {
             "all": [
               {
-                "field": "trade",
-                "gte": 6
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
               }
             ]
           },
-          "lean": "merchant",
+          "lean": "archive",
           "effect": {
-            "trade": -1,
-            "susp": -1,
+            "arch": 1,
             "prest": 1
           },
           "outcome": "本支不预屯、不赴军，置邸于许市，通盐铁、贩马于河北。商资大进，而兵兴则货道断绝。"
@@ -479,12 +608,147 @@
             "summary": "记献帝都许与建安初政，可与此互证。"
           }
         ],
-        "boundary": "史实边界：曹操籍贯沛国谯、汉相国参之后、迎帝都许、屯田许下、官渡破袁绍，见《三国志》卷一（正史）。「汉相国参之后」为陈寿所记，曹氏世系中间有阙，不可尽考。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+        "boundary": "史实边界：曹操籍贯沛国谯、汉相国参之后、迎帝都许、屯田许下、官渡破袁绍，见《三国志》卷一（正史）。「汉相国参之后」为陈寿所记，曹氏世系中间有阙，不可尽考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "cao_act4_bianliang",
-      "title": "幕四 · 汴梁平蜀",
+      "id": "bycao_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列曹氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "许昌",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列曹氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守沛国旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，曹氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r5_1",
+          "name": "守沛国旧望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以沛国冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bycao_r5_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bycao_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列曹氏郡望，今本为四库辑本之际本支既不能守沛国旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于许昌。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，曹氏条存沛国诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "曹氏：沛国诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》曹氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记曹氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，曹氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act6_base4",
+      "title": "幕六 · 汴梁平蜀",
       "era": "宋太祖乾德二年",
       "year": 964,
       "yearLabel": "乾德二年（964）",
@@ -507,9 +771,9 @@
       ],
       "routes": [
         {
-          "id": "cao_congjun_bianliang",
+          "id": "bycao_r6_1",
           "name": "从军汴梁",
-          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
           "cond": {
             "all": [
               {
@@ -517,59 +781,75 @@
                 "gte": 7
               },
               {
-                "field": "trade",
+                "field": "prest",
                 "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
               }
             ]
           },
           "lean": "official",
           "effect": {
-            "trade": 1,
             "office": 1,
-            "susp": 1
+            "prest": 1
           },
           "outcome": "本支为彬公部曲，掌粮运、斥候。武备与官声俱起，号为「曹氏军门」；而南征北伐，父子多不返。"
         },
         {
-          "id": "cao_yiguan_bianliang",
+          "id": "bycao_r6_2",
           "name": "役官汴梁",
-          "min_text": "田产 ≥ 6",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支以门荫入三司，掌钱谷、勾稽州县。官声渐起，谱牒因之而显；而三司事繁，坐累者众。"
+        },
+        {
+          "id": "bycao_r6_3",
+          "name": "置邸汴梁",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 6
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
               }
             ]
           },
           "lean": "farm",
           "effect": {
             "field": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支以门荫入三司，掌钱谷、勾稽州县。官声渐起，谱牒因之而显；而三司事繁，坐累者众。"
-        },
-        {
-          "id": "cao_zhidi_bianliang",
-          "name": "置邸汴梁",
-          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arch",
-                "gte": 5
-              },
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "archive",
-          "effect": {
-            "arch": 1,
-            "prest": 1
+            "trade": 1,
+            "susp": -1
           },
           "outcome": "本支不赴军、不入署，置邸于汴河之侧，通漕运、贩茶盐。商资大进，而漕役繁重，舟人常逃。"
         }
@@ -606,12 +886,420 @@
             "summary": "记后蜀之降与宋军掠蜀事，可与本传互证。"
           }
         ],
-        "boundary": "史实边界：曹彬籍贯真定灵寿、平蜀平唐、戒勿妄杀，见《宋史》卷二五八（正史）。本支与真定曹氏的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曹彬籍贯真定灵寿、平蜀平唐、戒勿妄杀，见《宋史》卷二五八（正史）。本支与真定曹氏的房支关系无文献可征（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "cao_act5_luoyang",
-      "title": "幕五 · 渑池讲学",
+      "id": "bycao_act7_caobin",
+      "title": "幕七 · 金陵不杀",
+      "era": "北宋开宝八年",
+      "year": 975,
+      "yearLabel": "开宝八年（975）",
+      "event": "曹彬伐江南，城垂克称疾，要诸将誓「不妄杀一人」，明日城陷，李煜君臣卒赖保全",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "金陵",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：曹彬伐江南，城垂克称疾，要诸将誓「不妄杀一人」，明日城陷，李煜君臣卒赖保全",
+        "夏：余之疾非药石所能愈，惟须诸公诚心自誓，以克城之日，不妄杀一人，则自愈矣。（《宋史》卷二百五十八《曹彬传》所载）。",
+        "冬：本支或守灵寿祖田、或通江南降表、或录焚香之誓，开宝七年受命、八年克金陵称疾誓不妄杀见《宋史》卷二五八（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r7_1",
+          "name": "守灵寿祖田",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守真定祖田与武惠祠，谱中别立祠祀门。"
+        },
+        {
+          "id": "bycao_r7_2",
+          "name": "通江南降表",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以李煜君臣之礼通于军门，官声与商资并显。"
+        },
+        {
+          "id": "bycao_r7_3",
+          "name": "录焚香之誓",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「不妄杀一人」之誓，谱中别立军令门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曹彬伐江南，城垂克称疾，要诸将誓「不妄杀一人」，明日城陷，李煜君臣卒赖保全之际本支既不能守灵寿祖田、又不能通江南降表，亦不能录焚香之誓，宗支散于金陵。"
+      },
+      "history": {
+        "narrative": "《宋史》卷二百五十八《曹彬传》：「曹彬，字国华，真定灵寿人」，「七年，将伐江南……十月，诏以彬为升州西南路行营马步军战棹都部署」，「城垂克，彬忽称疾不视事，诸将皆来问疾。彬曰：余之疾非药石所能愈，惟须诸公诚心自誓，以克城之日，不妄杀一人，则自愈矣。诸将许诺，共焚香为誓……又明日，城陷。煜与其臣百余人诣军门请罪」，论曰「唯彬为宋良将第一」。",
+        "quotes": [
+          {
+            "text": "余之疾非药石所能愈，惟须诸公诚心自誓，以克城之日，不妄杀一人，则自愈矣。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八《曹彬传》"
+          },
+          {
+            "text": "唯彬为宋良将第一。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八论曰"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷二百五十八《曹彬传》",
+            "source_type": "正史",
+            "summary": "记开宝七年受命伐江南、焚香誓与克金陵。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷二百五十八《潘美传》",
+            "source_type": "正史",
+            "summary": "同卷附记潘美与曹彬偕往、进次秦淮，可互证。"
+          }
+        ],
+        "boundary": "史实边界：开宝七年受命、八年克金陵称疾誓不妄杀见《宋史》卷二五八（正史）；「良将第一」出本卷论曰，非纪事原文；曹彬谥武惠、与潘美同卷，谱牒以二人同宗之说标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，曹氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，曹氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bycao_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bycao_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，曹氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，曹氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，沛国之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，曹氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，曹氏与焉。"
+          },
+          {
+            "title": "《曹氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，曹氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，曹氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "许昌",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，曹氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通沛国市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bycao_r9_2",
+          "name": "通沛国市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以许昌米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bycao_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，曹氏诸房按制立户之际本支既不能守黄册户帖、又不能通沛国市集，亦不能修洪武新谱，宗支散于许昌。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，曹氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《曹氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初曹氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act10_base5",
+      "title": "幕十 · 渑池讲学",
       "era": "明宣宗宣德九年",
       "year": 1434,
       "yearLabel": "宣德九年（1434）",
@@ -633,79 +1321,80 @@
       ],
       "routes": [
         {
-          "id": "cao_jiangxue_luoyang",
+          "id": "bycao_r10_1",
           "name": "讲学洛阳",
-          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支为月川书院供膳舍、抄经义，助端公授徒。谱牒与声望俱盛，洛中称「曹氏学门」；而书院田租常绌，赖族人输粟。"
+        },
+        {
+          "id": "bycao_r10_2",
+          "name": "义庄洛阳",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 8
+                "gte": 9
               },
               {
                 "field": "arms",
                 "gte": 6
               },
               {
-                "field": "arch",
-                "gte": 5
-              },
-              {
                 "field": "pop",
-                "gte": 3
+                "gte": 4
               }
             ]
           },
           "lean": "merchant",
-          "effect": {},
-          "outcome": "本支为月川书院供膳舍、抄经义，助端公授徒。谱牒与声望俱盛，洛中称「曹氏学门」；而书院田租常绌，赖族人输粟。"
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支置义田、立乡约，赡族中孤寡、助婚丧。声望大起，而规约既严，族人有怨其偏者。"
         },
         {
-          "id": "cao_yizhuang_luoyang",
-          "name": "义庄洛阳",
-          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "id": "bycao_r10_3",
+          "name": "商旅洛阳",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "office",
-                "gte": 7
-              },
-              {
-                "field": "susp",
-                "lte": 8
-              },
-              {
-                "field": "pop",
-                "gte": 3
+                "field": "prest",
+                "gte": 9
               }
             ]
           },
           "lean": "farm",
-          "effect": {},
-          "outcome": "本支置义田、立乡约，赡族中孤寡、助婚丧。声望大起，而规约既严，族人有怨其偏者。"
-        },
-        {
-          "id": "cao_shanglv_luoyang",
-          "name": "商旅洛阳",
-          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "field",
-                "gte": 6
-              },
-              {
-                "field": "trade",
-                "gte": 6
-              }
-            ]
+          "effect": {
+            "field": 1,
+            "arch": 1
           },
-          "lean": "archive",
-          "effect": {},
           "outcome": "本支不预讲席，营洛、陕之间盐布之运。商资渐丰，而关津税重，货多折阅。"
         }
       ],
@@ -741,8 +1430,301 @@
             "summary": "曹端自撰，见其「理一分殊」之旨。"
           }
         ],
-        "boundary": "史实边界：曹端籍贯渑池、为学正、著书与私谥，见《明史》卷二八二（正史）；《太极图说述解》为本人所撰（一手文献）。卒年本传作宣德九年（1434）。本支与渑池曹氏的关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曹端籍贯渑池、为学正、著书与私谥，见《明史》卷二八二（正史）；《太极图说述解》为本人所撰（一手文献）。卒年本传作宣德九年（1434）。本支与渑池曹氏的关系属本包假定（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《曹氏宗谱》乾隆修本并录曹氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "许昌",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《曹氏宗谱》乾隆修本并录曹氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通沛国书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），曹氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bycao_r11_2",
+          "name": "通沛国书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bycao_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《曹氏宗谱》乾隆修本并录曹氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通沛国书肆，亦不能立著录凡例，宗支散于许昌。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。曹氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《曹氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《曹氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《曹氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记曹氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），曹氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bycao_act12_caoxueqin",
+      "title": "幕十二 · 黄叶著书",
+      "era": "清乾隆间",
+      "year": 1763,
+      "yearLabel": "约1763（卒年壬午／癸未两说，约年）",
+      "event": "曹雪芹移居西郊，敦诚寄诗「不如著书黄叶村」；《红楼梦》以抄本流传",
+      "cd": 3,
+      "period": "ming",
+      "place": "黄叶村",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：曹雪芹移居西郊，敦诚寄诗「不如著书黄叶村」；《红楼梦》以抄本流传",
+        "夏：不如著书黄叶村。（敦诚《四松堂集》卷上《寄怀曹雪芹》所载）。",
+        "冬：本支或守西郊稿本、或通京师书贾、或录黄叶之句，曹雪芹正史无传（《清史稿》不载专传），卒年约 1763 有壬午／癸未两说，学界未定。"
+      ],
+      "routes": [
+        {
+          "id": "bycao_r12_1",
+          "name": "守西郊稿本",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守脂评抄本与旧箧，谱中别「著录」「待考」二门。"
+        },
+        {
+          "id": "bycao_r12_2",
+          "name": "通京师书贾",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以抄本传写通于都中书肆，商资与校雠并兴。"
+        },
+        {
+          "id": "bycao_r12_3",
+          "name": "录黄叶之句",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录敦诚寄怀之诗，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曹雪芹移居西郊，敦诚寄诗「不如著书黄叶村」；《红楼梦》以抄本流传之际本支既不能守西郊稿本、又不能通京师书贾，亦不能录黄叶之句，宗支散于黄叶村。"
+      },
+      "history": {
+        "narrative": "敦诚《四松堂集》卷上《寄怀曹雪芹》题下自注「霑」，诗云「劝君莫弹食客铗，劝君莫扣富儿门。残羹冷炙有德色，不如著书黄叶村」；明义《绿烟琐窗集·题红楼梦》小序云「曹子雪芹，出所撰《红楼梦》一部，备风月繁华之盛」。曹雪芹正史无传，《清史稿》无《曹雪芹传》，卒年有乾隆壬午、癸未两说。",
+        "quotes": [
+          {
+            "text": "不如著书黄叶村。",
+            "source_type": "一手文献",
+            "citation": "敦诚《四松堂集》卷上《寄怀曹雪芹》"
+          },
+          {
+            "text": "曹子雪芹，出所撰《红楼梦》一部，备风月繁华之盛。",
+            "source_type": "谱载·待考",
+            "citation": "明义《绿烟琐窗集·题红楼梦》小序撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四松堂集》",
+            "volume": "卷上《寄怀曹雪芹》",
+            "source_type": "一手文献",
+            "summary": "敦诚寄怀之作，题下自注「霑」，可征其人与西郊著书。"
+          },
+          {
+            "title": "《曹氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记曹氏房支与《红楼梦》抄本流传，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：曹雪芹正史无传（《清史稿》不载专传），卒年约 1763 有壬午／癸未两说，学界未定；敦诚诗、明义题序为同时人一手文献，谱牒所述房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     }
-  ]
+  ],
+  "lineage": {
+    "origin": "曹氏得姓与早期脉络见本档首幕「陶丘受封」及《元和姓纂》《通志·氏族略》诸条；《史记》卷三十五《管蔡世家》载：「曹叔振铎者，周武王弟也。武王已克殷纣，封叔振铎于曹。」曹都陶丘，在今山东定陶，处河济之",
+    "ancestralSeat": "许昌（本贯）；沛国为郡望",
+    "commandery": [
+      "沛国"
+    ],
+    "hall": "沛国堂",
+    "branches": [
+      "成王时（约前1000） 陶丘受封：曹叔振铎封于曹，都陶丘，传二十三世，为宋所灭",
+      "高祖五年（前202） 沛上从龙：曹参以中涓从刘邦起沛，身被七十创，攻城略地，功居第一",
+      "建安五年（200） 许都定鼎：曹操迎献帝都许，屯田许下，官渡破袁绍",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列曹氏郡望，今本为四库辑本",
+      "乾德二年（964） 汴梁平蜀：曹彬为都监伐蜀，秋毫无犯，蜀人德之"
+    ],
+    "disputed": [
+      "曹风诸诗见《诗经》（一手文献）。受封之年，诸书不系确年，本包约取前1000年。曹氏以国为氏见姓氏书（谱载·待考）",
+      "曹参籍贯沛、从高祖起沛、功居第二、为齐相与汉相，见《史记》卷五四（正史），《汉书》卷三九互见。本支与曹参的房支关系无文献可征（谱载·待考）",
+      "代为汉相国在孝惠五年（前190）出《汉书·惠帝纪》与《通鉴》系年，本世家不书确年，标约年",
+      "812为成书约年，郡望非世系证明"
+    ]
+  }
 }

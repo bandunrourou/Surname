@@ -1,5 +1,6 @@
 // M-04 史实钩沉渲染器（纯字符串生成，Node 测试与浏览器共用）
 import { FIELD_LABELS, LEAN_LABELS, clueFor } from "./engine.js";
+import { actCountLabel } from "./numerals.js";
 
 export function esc(s) {
   return String(s ?? "")
@@ -148,7 +149,7 @@ export function renderBibliography(acts, unlocked = acts.length) {
 <section class="bibliography" data-bibliography="1" data-unlocked="${unlockedActCount}">
   <header class="bib-head">
     <h3>史实书目总览</h3>
-    <p>五幕已阅 ${unlockedActCount} 幕，累计文献 <b data-bib-count>${items.length}</b> 种；谱载·待考与正史分列，不相混淆。</p>
+    <p>幕次已阅 ${unlockedActCount} / ${acts.length} 幕，累计文献 <b data-bib-count>${items.length}</b> 种；谱载·待考与正史分列，不相混淆。</p>
   </header>
   <ol class="bib-list">${rows}</ol>
 </section>`;
@@ -219,7 +220,10 @@ export function renderCodex(acts, unlocked = 0) {
 
 /** 终局卷轴（成功通关）：终局辞 + 书目总览 */
 export function renderEnding(pack, run) {
-  const ending = pack.ending || { title: "终局", text: "五幕已终。" };
+  const ending = pack.ending || {
+    title: "终局",
+    text: `${actCountLabel((pack.acts || []).length) || "全幕"}已终。`,
+  };
   return `
 <article class="scroll ending-scroll" data-history="ending" data-outcome="success">
   <header class="scroll-head">

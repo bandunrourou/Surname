@@ -1,0 +1,1759 @@
+{
+  "meta": {
+    "id": "tao",
+    "version": "1.0.0",
+    "surname": "陶",
+    "reading": "Táo",
+    "era": "上古—元",
+    "place": "济阳",
+    "default_surname": "tao",
+    "title": "济阳十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 陶姓篇",
+    "anchorRange": [
+      -1100,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bytao_r12_1",
+      "origin": "定陶",
+      "places": [
+        "定陶",
+        "彭泽",
+        "句容",
+        "松江"
+      ],
+      "stay": [
+        "bytao_r1_2",
+        "bytao_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2836
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "济阳遗绪 · 十二幕终",
+    "text": "自陶唐受氏至艺文著录，陶氏文献脉络横贯2836年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bytao_act1_base1",
+      "title": "幕一 · 陶唐受氏",
+      "era": "上古",
+      "year": -1100,
+      "yearLabel": "上古（约前1100）",
+      "event": "尧居陶丘，号陶唐氏，后世以陶为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "定陶",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：尧居陶丘，号陶唐氏，后世以陶为氏，定陶之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r1_1",
+          "name": "守田定陶",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留定陶，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「陶氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bytao_r1_2",
+          "name": "置邸定陶",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "定陶当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bytao_r1_3",
+          "name": "役官定陶",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入定陶之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「尧居陶丘，号陶唐氏，后世以陶为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」尧居陶丘，号陶唐氏，后世以陶为氏。定陶当上古为陶氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「陶潜字渊明，浔阳柴桑人也」",
+            "source_type": "正史",
+            "citation": "《宋书》卷九十三《隐逸传》"
+          },
+          {
+            "text": "「陶氏，陶唐氏之后，尧居陶丘，以陶为氏，望出济阳、丹阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷九十三《隐逸传》",
+            "source_type": "正史",
+            "summary": "记陶潜为彭泽令、赋《归去来》而去。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "陶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：尧居陶丘，号陶唐氏，后世以陶为氏，其源流背景见《宋书》卷九十三《隐逸传》（正史）；上古之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act2_base2",
+      "title": "幕二 · 陶朱治产",
+      "era": "周敬王时",
+      "year": -500,
+      "yearLabel": "周敬王时（约前500）",
+      "event": "范蠡去越适陶，号陶朱公，三致千金，世传治生之术",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "定陶",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：定陶旧籍既更，陶氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r2_1",
+          "name": "藏书定陶",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主定陶之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bytao_r2_2",
+          "name": "守田定陶",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守定陶之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bytao_r2_3",
+          "name": "役官定陶",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于定陶，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「范蠡去越适陶，号陶朱公，三致千金，世传治生之术」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」范蠡去越适陶，号陶朱公，三致千金，世传治生之术。定陶当周敬王时为陶氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「陶潜字渊明，浔阳柴桑人也」",
+            "source_type": "正史",
+            "citation": "《宋书》卷九十三《隐逸传》"
+          },
+          {
+            "text": "「陶氏，陶唐氏之后，尧居陶丘，以陶为氏，望出济阳、丹阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷九十三《隐逸传》",
+            "source_type": "正史",
+            "summary": "记陶潜为彭泽令、赋《归去来》而去。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "陶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：范蠡去越适陶，号陶朱公，三致千金，世传治生之术，其源流背景见《宋书》卷九十三《隐逸传》（正史）；周敬王时之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act3_taokan",
+      "title": "幕三 · 运甓惜阴",
+      "era": "东晋咸和九年",
+      "year": 334,
+      "yearLabel": "约334（本传卒年七十六，约年）",
+      "event": "陶侃朝运百甓于斋外、暮运于斋内，尝语人「大禹圣者，乃惜寸阴」",
+      "cd": 3,
+      "period": "weijin",
+      "place": "寻阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：陶侃朝运百甓于斋外、暮运于斋内，尝语人「大禹圣者，乃惜寸阴」",
+        "夏：侃在州无事，辄朝运百甓于斋外，暮运于斋内。（《晋书》卷六十六《陶侃传》所载）。",
+        "冬：本支或守寻阳旧田、或通荆江舟师、或录惜阴之训，运甓、惜寸阴之语见《晋书》卷六十六（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r3_1",
+          "name": "守寻阳旧田",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守鄱阳徙寻阳之籍与祖田，谱注其迁徙而不增伪世系。"
+        },
+        {
+          "id": "bytao_r3_2",
+          "name": "通荆江舟师",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以造船木屑竹头之积通于军府，商资与武备并兴。"
+        },
+        {
+          "id": "bytao_r3_3",
+          "name": "录惜阴之训",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「惜分阴」诸语，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "陶侃朝运百甓于斋外、暮运于斋内，尝语人「大禹圣者，乃惜寸阴」之际本支既不能守寻阳旧田、又不能通荆江舟师，亦不能录惜阴之训，宗支散于寻阳。"
+      },
+      "history": {
+        "narrative": "《晋书》卷六十六《陶侃传》：「陶侃，字士行，本鄱阳人也。吴平，徙家庐江之寻阳」，「侃在州无事，辄朝运百甓于斋外，暮运于斋内。人问其故，答曰：吾方致力中原，过尔优逸，恐不堪事」，又记「常语人曰：大禹圣者，乃惜寸阴，至于众人，当惜分阴」。",
+        "quotes": [
+          {
+            "text": "侃在州无事，辄朝运百甓于斋外，暮运于斋内。",
+            "source_type": "正史",
+            "citation": "《晋书》卷六十六《陶侃传》"
+          },
+          {
+            "text": "大禹圣者，乃惜寸阴，至于众人，当惜分阴。",
+            "source_type": "正史",
+            "citation": "《晋书》卷六十六《陶侃传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷六十六《陶侃传》",
+            "source_type": "正史",
+            "summary": "记陶侃家世、运甓、平苏峻与都督荆江。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷六十六传末史臣曰",
+            "source_type": "正史",
+            "summary": "论其「综理微密」之治。"
+          }
+        ],
+        "boundary": "史实边界：运甓、惜寸阴之语见《晋书》卷六十六（正史）；334 由本传「年七十六」与通行生卒考订，本传不书确年；陶侃本鄱阳人徙寻阳，与谱牒所标「浔阳郡望」非一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act4_base3",
+      "title": "幕四 · 彭泽归去",
+      "era": "晋安帝义熙元年",
+      "year": 405,
+      "yearLabel": "晋安帝义熙元年（405）",
+      "event": "陶渊明为彭泽令八十余日，赋《归去来兮辞》而归",
+      "cd": 3,
+      "period": "weijin",
+      "place": "彭泽",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：陶渊明为彭泽令八十余日，赋《归去来兮辞》而归，彭泽人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r4_1",
+          "name": "役官彭泽",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为彭泽之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bytao_r4_2",
+          "name": "从军彭泽",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍彭泽，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bytao_r4_3",
+          "name": "置邸彭泽",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以彭泽为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「陶渊明为彭泽令八十余日，赋《归去来兮辞》而归」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」陶渊明为彭泽令八十余日，赋《归去来兮辞》而归。彭泽当晋安帝义熙元年为陶氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「陶潜字渊明，浔阳柴桑人也」",
+            "source_type": "正史",
+            "citation": "《宋书》卷九十三《隐逸传》"
+          },
+          {
+            "text": "「陶氏，陶唐氏之后，尧居陶丘，以陶为氏，望出济阳、丹阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷九十三《隐逸传》",
+            "source_type": "正史",
+            "summary": "记陶潜为彭泽令、赋《归去来》而去。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "陶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：陶渊明为彭泽令八十余日，赋《归去来兮辞》而归，其源流背景见《宋书》卷九十三《隐逸传》（正史）；晋安帝义熙元年之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act5_taohongjing",
+      "title": "幕五 · 华阳辞禄",
+      "era": "齐永明十年",
+      "year": 492,
+      "yearLabel": "永明十年（492）",
+      "event": "陶弘景上表辞禄，止于句容之句曲山，自号华阳隐居",
+      "cd": 3,
+      "period": "weijin",
+      "place": "句容",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：陶弘景上表辞禄，止于句容之句曲山，自号华阳隐居",
+        "夏：陶弘景，字通明，丹阳秣陵人也。（《梁书》卷五十一《处士传》所载）。",
+        "冬：本支或守句曲山馆、或通建康书问、或录本草之目，永明十年（492）上表辞禄、自号华阳隐居见《梁书》卷五十一（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r5_1",
+          "name": "守句曲山馆",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守句曲山馆舍与丹阳祖田，谱中别立隐逸门。"
+        },
+        {
+          "id": "bytao_r5_2",
+          "name": "通建康书问",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以朝仪故事之咨访通于朝省，族望与物议并生。"
+        },
+        {
+          "id": "bytao_r5_3",
+          "name": "录本草之目",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录《本草经集注》诸目，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "陶弘景上表辞禄，止于句容之句曲山，自号华阳隐居之际本支既不能守句曲山馆、又不能通建康书问，亦不能录本草之目，宗支散于句容。"
+      },
+      "history": {
+        "narrative": "《梁书》卷五十一《处士传》：「陶弘景，字通明，丹阳秣陵人也……未弱冠，齐高帝作相，引为诸王侍读，除奉朝请。虽在朱门闭影，不交外物，唯以披阅为务，朝仪故事，多取决焉」，「永明十年，上表辞禄，诏许之……于是止于句容之句曲山，自号华阳隐居」。",
+        "quotes": [
+          {
+            "text": "陶弘景，字通明，丹阳秣陵人也。",
+            "source_type": "正史",
+            "citation": "《梁书》卷五十一《处士传》"
+          },
+          {
+            "text": "永明十年，上表辞禄，诏许之。",
+            "source_type": "正史",
+            "citation": "《梁书》卷五十一《处士传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷五十一《处士传》",
+            "source_type": "正史",
+            "summary": "记陶弘景辞禄、隐句曲山与朝仪咨访。"
+          },
+          {
+            "title": "《本草经集注》",
+            "volume": "陶弘景自序",
+            "source_type": "一手文献",
+            "summary": "自述整理《神农本草经》之例，本人著述。"
+          }
+        ],
+        "boundary": "史实边界：永明十年（492）上表辞禄、自号华阳隐居见《梁书》卷五十一（正史）；「山中宰相」之号为后世追称，本传不载；《本草经集注》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act6_base4",
+      "title": "幕六 · 山中宰相",
+      "era": "梁武帝天监十四年",
+      "year": 515,
+      "yearLabel": "梁武帝天监十四年（515）",
+      "event": "陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相",
+      "cd": 4,
+      "period": "weijin",
+      "place": "句容",
+      "template_id": "weijin_monastery_archive",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_general_liangdang",
+        "weijin_village_woman"
+      ],
+      "season_events": [
+        "春：陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相，句容城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r6_1",
+          "name": "役官句容",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入句容之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bytao_r6_2",
+          "name": "守田句容",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留句容，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「陶氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bytao_r6_3",
+          "name": "藏书句容",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于句容筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相。句容当梁武帝天监十四年为陶氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「陶潜字渊明，浔阳柴桑人也」",
+            "source_type": "正史",
+            "citation": "《宋书》卷九十三《隐逸传》"
+          },
+          {
+            "text": "「陶氏，陶唐氏之后，尧居陶丘，以陶为氏，望出济阳、丹阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷九十三《隐逸传》",
+            "source_type": "正史",
+            "summary": "记陶潜为彭泽令、赋《归去来》而去。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "陶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相，其源流背景见《宋书》卷九十三《隐逸传》（正史）；梁武帝天监十四年之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act7_xingzuan",
+      "title": "幕七 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列陶氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "济阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列陶氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守济阳旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，陶氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r7_1",
+          "name": "守济阳旧望",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以济阳冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bytao_r7_2",
+          "name": "通长安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bytao_r7_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列陶氏郡望，今本为四库辑本之际本支既不能守济阳旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，陶氏条存济阳诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "陶氏：济阳诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》陶氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记陶氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，陶氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，陶氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，陶氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bytao_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bytao_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，陶氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，陶氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，济阳之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，陶氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，陶氏与焉。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，陶氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act9_base5",
+      "title": "幕九 · 辍耕之录",
+      "era": "元顺帝至正二十六年",
+      "year": 1366,
+      "yearLabel": "元顺帝至正二十六年（1366）",
+      "event": "陶宗仪隐居松江，著《南村辍耕录》，记元代掌故",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "松江",
+      "template_id": "songyuan_sea_migration",
+      "figures": [
+        "songyuan_merchant_song",
+        "songyuan_lady_song",
+        "songyuan_boatman_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：松江市廛渐复，陶氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r9_1",
+          "name": "置邸松江",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于松江，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bytao_r9_2",
+          "name": "守田松江",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守松江之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bytao_r9_3",
+          "name": "藏书松江",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主松江之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「陶宗仪隐居松江，著《南村辍耕录》，记元代掌故」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」陶宗仪隐居松江，著《南村辍耕录》，记元代掌故。松江当元顺帝至正二十六年为陶氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「陶潜字渊明，浔阳柴桑人也」",
+            "source_type": "正史",
+            "citation": "《宋书》卷九十三《隐逸传》"
+          },
+          {
+            "text": "「陶氏，陶唐氏之后，尧居陶丘，以陶为氏，望出济阳、丹阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷九十三《隐逸传》",
+            "source_type": "正史",
+            "summary": "记陶潜为彭泽令、赋《归去来》而去。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "陶氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：陶宗仪隐居松江，著《南村辍耕录》，记元代掌故，其源流背景见《宋书》卷九十三《隐逸传》（正史）；元顺帝至正二十六年之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act10_huangce",
+      "title": "幕十 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，陶氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "济阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，陶氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通济阳市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r10_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bytao_r10_2",
+          "name": "通济阳市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以济阳米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bytao_r10_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，陶氏诸房按制立户之际本支既不能守黄册户帖、又不能通济阳市集，亦不能修洪武新谱，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，陶氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初陶氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act11_taozongyi",
+      "title": "幕十一 · 辍耕著录",
+      "era": "明洪武二十九年",
+      "year": 1396,
+      "yearLabel": "洪武二十九年（1396）",
+      "event": "陶宗仪率诸生赴礼部试，读大诰赐钞归；所著有《辍耕录》三十卷，又葺《说郛》",
+      "cd": 3,
+      "period": "ming",
+      "place": "黄岩",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：陶宗仪率诸生赴礼部试，读大诰赐钞归；所著有《辍耕录》三十卷，又葺《说郛》",
+        "夏：二十九年率诸生赴礼部试，读大诰，赐钞归。（《明史》卷二百八十五《文苑一》所载）。",
+        "冬：本支或守黄岩稿叶、或通浙东书肆、或录大诰之试，洪武二十九年赴礼部试、所著《辍耕录》三十卷见《明史》卷二八五（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r11_1",
+          "name": "守黄岩稿叶",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守辍耕稿叶与祠田，谱中别立艺文门。"
+        },
+        {
+          "id": "bytao_r11_2",
+          "name": "通浙东书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以《说郛》辑本通于书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bytao_r11_3",
+          "name": "录大诰之试",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录赴礼部试、读大诰赐钞之事，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "陶宗仪率诸生赴礼部试，读大诰赐钞归；所著有《辍耕录》三十卷，又葺《说郛》之际本支既不能守黄岩稿叶、又不能通浙东书肆，亦不能录大诰之试，宗支散于黄岩。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百八十五《文苑一》：「陶宗仪字九成，黄岩人……少试有司，一不中即弃去，务古学，无所不窥」，「洪武四年诏征天下儒士，六年命有司举人才，皆及宗仪，引疾不赴……二十九年率诸生赴礼部试，读大诰，赐钞归，久之卒。所著有辍耕录三十卷，又葺说郛、书史会要、四书备遗，并传于世」。",
+        "quotes": [
+          {
+            "text": "二十九年率诸生赴礼部试，读大诰，赐钞归。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十五《文苑一》"
+          },
+          {
+            "text": "所著有辍耕录三十卷，又葺说郛、书史会要、四书备遗，并传于世。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十五《文苑一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百八十五《文苑一》",
+            "source_type": "正史",
+            "summary": "记陶宗仪屡征不赴、赴礼部试与著述。"
+          },
+          {
+            "title": "《南村辍耕录》",
+            "volume": "陶宗仪自序",
+            "source_type": "一手文献",
+            "summary": "自述积叶成书之由与所录朝野掌故。"
+          }
+        ],
+        "boundary": "史实边界：洪武二十九年赴礼部试、所著《辍耕录》三十卷见《明史》卷二八五（正史）；卒年本传只云「久之卒」，谱牒系年标谱载·待考；《南村辍耕录》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bytao_act12_yiwenzhi",
+      "title": "幕十二 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《陶氏宗谱》乾隆修本并录陶氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "济阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《陶氏宗谱》乾隆修本并录陶氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通济阳书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），陶氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bytao_r12_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bytao_r12_2",
+          "name": "通济阳书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bytao_r12_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《陶氏宗谱》乾隆修本并录陶氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通济阳书肆，亦不能立著录凡例，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。陶氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《陶氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《陶氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《陶氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记陶氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），陶氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "陶氏得姓与早期脉络见本档首幕「陶唐受氏」及《元和姓纂》《通志·氏族略》诸条；《宋书》卷九十三《隐逸传》载：「陶潜字渊明，浔阳柴桑人也」尧居陶丘，号陶唐氏，后世以陶为氏。定陶当上古为陶氏一支所居，后",
+    "ancestralSeat": "济阳（本贯）；济阳为郡望",
+    "commandery": [
+      "济阳"
+    ],
+    "hall": "济阳堂",
+    "branches": [
+      "上古（约前1100） 陶唐受氏：尧居陶丘，号陶唐氏，后世以陶为氏",
+      "周敬王时（约前500） 陶朱治产：范蠡去越适陶，号陶朱公，三致千金，世传治生之术",
+      "晋安帝义熙元年（405） 彭泽归去：陶渊明为彭泽令八十余日，赋《归去来兮辞》而归",
+      "梁武帝天监十四年（515） 山中宰相：陶弘景隐居句曲山，梁武帝每有大事辄咨询，时称山中宰相",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列陶氏郡望，今本为四库辑本"
+    ],
+    "disputed": [
+      "上古之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "周敬王时之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "晋安帝义熙元年之世陶氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "「山中宰相」之号为后世追称，本传不载"
+    ]
+  }
+}

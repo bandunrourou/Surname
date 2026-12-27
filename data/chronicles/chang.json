@@ -1,0 +1,1624 @@
+{
+  "meta": {
+    "id": "chang",
+    "version": "1.0.0",
+    "surname": "常",
+    "reading": "Cháng",
+    "era": "周—明",
+    "place": "平原",
+    "default_surname": "chang",
+    "title": "平原十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 常姓篇",
+    "anchorRange": [
+      -1000,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bxchang_r11_1",
+      "origin": "新乡",
+      "places": [
+        "新乡",
+        "成都",
+        "盱眙",
+        "开平",
+        "平原"
+      ],
+      "stay": [
+        "bxchang_r1_2",
+        "bxchang_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2736
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "平原遗绪 · 十一幕终",
+    "text": "自常邑受氏至艺文著录，常氏文献脉络横贯2736年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bxchang_act1_base1",
+      "title": "幕一 · 常邑受氏",
+      "era": "周康王时",
+      "year": -1000,
+      "yearLabel": "周康王时（约前1000）",
+      "event": "卫康叔支庶食采于常，以邑为氏，为常氏受姓之始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "新乡",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：卫康叔支庶食采于常，以邑为氏，为常氏受姓之始，新乡之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r1_1",
+          "name": "守田新乡",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留新乡，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「常氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxchang_r1_2",
+          "name": "置邸新乡",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "新乡当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bxchang_r1_3",
+          "name": "役官新乡",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入新乡之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卫康叔支庶食采于常，以邑为氏，为常氏受姓之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」卫康叔支庶食采于常，以邑为氏，为常氏受姓之始。新乡当周康王时为常氏一支所居，后世家望称「平原」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「常遇春，字伯仁，怀远人」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十五《常遇春传》"
+          },
+          {
+            "text": "「常氏，姬姓，卫康叔支庶食采于常，以邑为氏，望出平原、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十五《常遇春传》",
+            "source_type": "正史",
+            "summary": "记常遇春从太祖、北伐克开平之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "常氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卫康叔支庶食采于常，以邑为氏，为常氏受姓之始，其源流背景见《明史》卷一百二十五《常遇春传》（正史）；周康王时之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act2_changhui",
+      "title": "幕二 · 持节乌孙",
+      "era": "汉宣帝本始三年",
+      "year": -71,
+      "yearLabel": "本始三年（前71）",
+      "event": "常惠以校尉持节护乌孙兵击匈奴，《汉书》有传",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "敦煌",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：常惠以校尉持节护乌孙兵击匈奴，《汉书》有传",
+        "夏：常惠，太原人也。（《汉书》卷七十《常惠传》所载）。",
+        "冬：本支或守太原旧籍、或通西域节旄、或录长罗侯封，遣惠使乌孙在本始二年、合兵破匈奴在三年，《汉书》卷七十与《匈奴传》互见。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r2_1",
+          "name": "守太原旧籍",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支守并州田庄与谱，以「自奋应募」为族训。"
+        },
+        {
+          "id": "bxchang_r2_2",
+          "name": "通西域节旄",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以持节乌孙通于边郡，武备与商资并起，转运艰阻。"
+        },
+        {
+          "id": "bxchang_r2_3",
+          "name": "录长罗侯封",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支录获名王、封长罗侯之文，谱中别立武勋门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "常惠以校尉持节护乌孙兵击匈奴，《汉书》有传之际本支既不能守太原旧籍、又不能通西域节旄，亦不能录长罗侯封，宗支散于敦煌。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十《常惠传》：「常惠，太原人也。少时家贫，自奋应募，随栘中监苏武使匈奴，并见拘留十余年，昭帝时乃还」，「本始二年，遣惠使乌孙……惠与乌孙兵俱进，至右谷蠡庭，获单于父行及嫂居次、名王骑将以下三万九千人，得马牛驴骡橐佗五万余匹」，后封长罗侯。",
+        "quotes": [
+          {
+            "text": "常惠，太原人也。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十《常惠传》"
+          },
+          {
+            "text": "随栘中监苏武使匈奴，并见拘留十余年。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十《常惠传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十《常惠传》",
+            "source_type": "正史",
+            "summary": "记常惠随苏武、使乌孙、封长罗侯与后事。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷九十四《匈奴传》",
+            "source_type": "正史",
+            "summary": "记本始间汉与乌孙夹击匈奴，可互证。"
+          }
+        ],
+        "boundary": "史实边界：遣惠使乌孙在本始二年、合兵破匈奴在三年，《汉书》卷七十与《匈奴传》互见；本幕取前71为锚，兼叙苏武同留之事；常氏与太原郡望相合而世系无正史连属。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act3_changqu",
+      "title": "幕三 · 华阳国志",
+      "era": "东晋永和间",
+      "year": 347,
+      "yearLabel": "约347（永和间，约年）",
+      "event": "常璩撰《华阳国志》，为巴蜀方志之祖，正史无传",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：常璩撰《华阳国志》，为巴蜀方志之祖，正史无传",
+        "夏：《华阳国志》十二卷，常璩撰。（《隋书》卷三十三《经籍志》所载）。",
+        "冬：本支或守蜀郡旧籍、或通巴蜀郡县志、或录十二卷目，《华阳国志》著录见《隋书·经籍志》（正史），其书为一手文献。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r3_1",
+          "name": "守蜀郡旧籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守成都田庄与谱，谱中别立舆地门。"
+        },
+        {
+          "id": "bxchang_r3_2",
+          "name": "通巴蜀郡县志",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以山川、郡县之记通于州府，考订与商资并兴。"
+        },
+        {
+          "id": "bxchang_r3_3",
+          "name": "录十二卷目",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录《华阳国志》篇目与《隋志》著录，谱中别立著述门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "常璩撰《华阳国志》，为巴蜀方志之祖，正史无传之际本支既不能守蜀郡旧籍、又不能通巴蜀郡县志，亦不能录十二卷目，宗支散于成都。"
+      },
+      "history": {
+        "narrative": "《华阳国志》十二卷，常璩撰，分《巴志》《汉中志》《蜀志》《南中志》及先贤士女、后贤志诸篇，记梁、益、宁三州山川、郡县、人物与风俗；《隋书》卷三十三《经籍志》著录「《华阳国志》十二卷，常璩撰」，《四库全书总目》入史部载记类，常璩本人生平附见后人题跋与方志。",
+        "quotes": [
+          {
+            "text": "《华阳国志》十二卷，常璩撰。",
+            "source_type": "正史",
+            "citation": "《隋书》卷三十三《经籍志》"
+          },
+          {
+            "text": "巴志、汉中志、蜀志、南中志，各纪其山川、郡县、先贤。",
+            "source_type": "一手文献",
+            "citation": "《华阳国志》篇目撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《隋书》",
+            "volume": "卷三十三《经籍志》",
+            "source_type": "正史",
+            "summary": "著录《华阳国志》十二卷，题常璩撰。"
+          },
+          {
+            "title": "《华阳国志》",
+            "volume": "晋常璩撰",
+            "source_type": "一手文献",
+            "summary": "十二卷，记巴蜀汉中南中地理人物，方志一手文献。"
+          }
+        ],
+        "boundary": "史实边界：《华阳国志》著录见《隋书·经籍志》（正史），其书为一手文献；常璩正史无传，成书约永和间（约347）出后人考订，本幕不据成书年推衍房支。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act4_base2",
+      "title": "幕四 · 华阳国志",
+      "era": "晋穆帝永和四年",
+      "year": 348,
+      "yearLabel": "晋穆帝永和四年（348）",
+      "event": "常璩撰《华阳国志》，为现存最早之方志",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_fortified_village",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_hermit",
+        "weijin_river_merchant",
+        "weijin_monk"
+      ],
+      "season_events": [
+        "春：成都旧籍既更，常氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r4_1",
+          "name": "藏书成都",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支主成都之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bxchang_r4_2",
+          "name": "守田成都",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守成都之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxchang_r4_3",
+          "name": "役官成都",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支由科举、荐辟得官于成都，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「常璩撰《华阳国志》，为现存最早之方志」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」常璩撰《华阳国志》，为现存最早之方志。成都当晋穆帝永和四年为常氏一支所居，后世家望称「平原」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「常遇春，字伯仁，怀远人」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十五《常遇春传》"
+          },
+          {
+            "text": "「常氏，姬姓，卫康叔支庶食采于常，以邑为氏，望出平原、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十五《常遇春传》",
+            "source_type": "正史",
+            "summary": "记常遇春从太祖、北伐克开平之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "常氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：常璩撰《华阳国志》，为现存最早之方志，其源流背景见《明史》卷一百二十五《常遇春传》（正史）；晋穆帝永和四年之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act5_base3",
+      "title": "幕五 · 曲径通幽",
+      "era": "唐玄宗天宝九载",
+      "year": 750,
+      "yearLabel": "唐玄宗天宝九载（750）",
+      "event": "常建为盱眙尉，诗「曲径通幽处」为世所传",
+      "cd": 3,
+      "period": "suitang",
+      "place": "盱眙",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：常建为盱眙尉，诗「曲径通幽处」为世所传，盱眙人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r5_1",
+          "name": "役官盱眙",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为盱眙之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bxchang_r5_2",
+          "name": "从军盱眙",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍盱眙，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bxchang_r5_3",
+          "name": "置邸盱眙",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支以盱眙为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「常建为盱眙尉，诗「曲径通幽处」为世所传」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」常建为盱眙尉，诗「曲径通幽处」为世所传。盱眙当唐玄宗天宝九载为常氏一支所居，后世家望称「平原」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「常遇春，字伯仁，怀远人」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十五《常遇春传》"
+          },
+          {
+            "text": "「常氏，姬姓，卫康叔支庶食采于常，以邑为氏，望出平原、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十五《常遇春传》",
+            "source_type": "正史",
+            "summary": "记常遇春从太祖、北伐克开平之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "常氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：常建为盱眙尉，诗「曲径通幽处」为世所传，其源流背景见《明史》卷一百二十五《常遇春传》（正史）；唐玄宗天宝九载之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列常氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "平原",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列常氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守平原旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，常氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r6_1",
+          "name": "守平原旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以平原冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bxchang_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bxchang_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列常氏郡望，今本为四库辑本之际本支既不能守平原旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于平原。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，常氏条存平原诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "常氏：平原诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》常氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记常氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，常氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act7_shizulue",
+      "title": "幕七 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，常氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，常氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r7_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bxchang_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bxchang_r7_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，常氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，常氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，平原之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，常氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，常氏与焉。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，常氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act8_base4",
+      "title": "幕八 · 开平之役",
+      "era": "明太祖洪武二年",
+      "year": 1369,
+      "yearLabel": "明太祖洪武二年（1369）",
+      "event": "常遇春与徐达北伐，克开平，元帝北遁",
+      "cd": 4,
+      "period": "ming",
+      "place": "开平",
+      "template_id": "ming_memory_archway",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：常遇春与徐达北伐，克开平，元帝北遁，开平城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r8_1",
+          "name": "役官开平",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入开平之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bxchang_r8_2",
+          "name": "守田开平",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留开平，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「常氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxchang_r8_3",
+          "name": "藏书开平",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于开平筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「常遇春与徐达北伐，克开平，元帝北遁」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」常遇春与徐达北伐，克开平，元帝北遁。开平当明太祖洪武二年为常氏一支所居，后世家望称「平原」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「常遇春，字伯仁，怀远人」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十五《常遇春传》"
+          },
+          {
+            "text": "「常氏，姬姓，卫康叔支庶食采于常，以邑为氏，望出平原、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十五《常遇春传》",
+            "source_type": "正史",
+            "summary": "记常遇春从太祖、北伐克开平之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "常氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：常遇春与徐达北伐，克开平，元帝北遁，其源流背景见《明史》卷一百二十五《常遇春传》（正史）；明太祖洪武二年之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，常氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "平原",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，常氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通平原市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bxchang_r9_2",
+          "name": "通平原市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以平原米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bxchang_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，常氏诸房按制立户之际本支既不能守黄册户帖、又不能通平原市集，亦不能修洪武新谱，宗支散于平原。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，常氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初常氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act10_base5",
+      "title": "幕十 · 平原经术",
+      "era": "明光宗泰昌元年",
+      "year": 1620,
+      "yearLabel": "明光宗泰昌元年（1620）",
+      "event": "常氏世居平原，明世以经术显，为鲁北望族",
+      "cd": 3,
+      "period": "ming",
+      "place": "平原",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：平原市廛渐复，常氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r10_1",
+          "name": "置邸平原",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于平原，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bxchang_r10_2",
+          "name": "守田平原",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守平原之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxchang_r10_3",
+          "name": "藏书平原",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主平原之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「常氏世居平原，明世以经术显，为鲁北望族」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」常氏世居平原，明世以经术显，为鲁北望族。平原当明光宗泰昌元年为常氏一支所居，后世家望称「平原」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「常遇春，字伯仁，怀远人」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百二十五《常遇春传》"
+          },
+          {
+            "text": "「常氏，姬姓，卫康叔支庶食采于常，以邑为氏，望出平原、河南。」",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百二十五《常遇春传》",
+            "source_type": "正史",
+            "summary": "记常遇春从太祖、北伐克开平之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "常氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：常氏世居平原，明世以经术显，为鲁北望族，其源流背景见《明史》卷一百二十五《常遇春传》（正史）；明光宗泰昌元年之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxchang_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《常氏宗谱》乾隆修本并录常氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "平原",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《常氏宗谱》乾隆修本并录常氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通平原书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），常氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bxchang_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bxchang_r11_2",
+          "name": "通平原书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bxchang_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《常氏宗谱》乾隆修本并录常氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通平原书肆，亦不能立著录凡例，宗支散于平原。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。常氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《常氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《常氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《常氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记常氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），常氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "常氏得姓与早期脉络见本档首幕「常邑受氏」及《元和姓纂》《通志·氏族略》诸条；《明史》卷一百二十五《常遇春传》载：「常遇春，字伯仁，怀远人」卫康叔支庶食采于常，以邑为氏，为常氏受姓之始。新乡当周康王",
+    "ancestralSeat": "平原（本贯）；平原为郡望",
+    "commandery": [
+      "平原"
+    ],
+    "hall": "平原堂",
+    "branches": [
+      "周康王时（约前1000） 常邑受氏：卫康叔支庶食采于常，以邑为氏，为常氏受姓之始",
+      "晋穆帝永和四年（348） 华阳国志：常璩撰《华阳国志》，为现存最早之方志",
+      "唐玄宗天宝九载（750） 曲径通幽：常建为盱眙尉，诗「曲径通幽处」为世所传",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列常氏郡望，今本为四库辑本",
+      "明太祖洪武二年（1369） 开平之役：常遇春与徐达北伐，克开平，元帝北遁"
+    ],
+    "disputed": [
+      "周康王时之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "常璩正史无传，成书约永和间（约347）出后人考订，本幕不据成书年推衍房支",
+      "晋穆帝永和四年之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "唐玄宗天宝九载之世常氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

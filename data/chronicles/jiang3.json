@@ -1,0 +1,1759 @@
+{
+  "meta": {
+    "id": "jiang3",
+    "version": "1.0.0",
+    "surname": "江",
+    "reading": "Jiāng",
+    "era": "周—清",
+    "place": "济阳",
+    "default_surname": "jiang3",
+    "title": "济阳十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 江姓篇",
+    "anchorRange": [
+      -1050,
+      1750
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bxjiang3_r12_1",
+      "origin": "正阳",
+      "places": [
+        "正阳",
+        "建康",
+        "饶州",
+        "婺源"
+      ],
+      "stay": [
+        "bxjiang3_r1_2",
+        "bxjiang3_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2800
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "济阳遗绪 · 十二幕终",
+    "text": "自江国受封至礼书纲目，江氏文献脉络横贯2800年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bxjiang3_act1_base1",
+      "title": "幕一 · 江国受封",
+      "era": "周穆王时",
+      "year": -1050,
+      "yearLabel": "周穆王时（约前1050）",
+      "event": "伯益之后封于江，为江国，后以国为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "正阳",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：伯益之后封于江，为江国，后以国为氏，正阳之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r1_1",
+          "name": "守田正阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留正阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「江氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxjiang3_r1_2",
+          "name": "置邸正阳",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "正阳当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bxjiang3_r1_3",
+          "name": "役官正阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入正阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「伯益之后封于江，为江国，后以国为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」伯益之后封于江，为江国，后以国为氏。正阳当周穆王时为江氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「江万里字子远，都昌人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "「江氏，嬴姓，伯益之后封于江，为楚所灭，子孙以国为氏，望出济阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里为相、德祐间投水殉国之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "江氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：伯益之后封于江，为江国，后以国为氏，其源流背景见《宋史》卷四百一十八《江万里传》（正史）；周穆王时之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act2_base2",
+      "title": "幕二 · 楚灭江国",
+      "era": "周襄王二十九年",
+      "year": -623,
+      "yearLabel": "周襄王二十九年（约前623）",
+      "event": "楚穆王灭江，江子奔，子孙以国为氏，望出济阳",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "正阳",
+      "template_id": "shangzhou_clan_ritual",
+      "figures": [
+        "shangzhou_diviner",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：正阳旧籍既更，江氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r2_1",
+          "name": "藏书正阳",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主正阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bxjiang3_r2_2",
+          "name": "守田正阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守正阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxjiang3_r2_3",
+          "name": "役官正阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于正阳，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「楚穆王灭江，江子奔，子孙以国为氏，望出济阳」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」楚穆王灭江，江子奔，子孙以国为氏，望出济阳。正阳当周襄王二十九年为江氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「江万里字子远，都昌人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "「江氏，嬴姓，伯益之后封于江，为楚所灭，子孙以国为氏，望出济阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里为相、德祐间投水殉国之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "江氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：楚穆王灭江，江子奔，子孙以国为氏，望出济阳，其源流背景见《宋史》卷四百一十八《江万里传》（正史）；周襄王二十九年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act3_jiangchong",
+      "title": "幕三 · 巫蛊之祸",
+      "era": "汉武帝征和二年",
+      "year": -91,
+      "yearLabel": "征和二年（前91）",
+      "event": "江充治巫蛊，掘蛊太子宫，戾太子收斩充，后武帝夷充三族",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：江充治巫蛊，掘蛊太子宫，戾太子收斩充，后武帝夷充三族",
+        "夏：遂掘蛊于太子宫，得桐木人。（《汉书》卷四十五《江充传》所载）。",
+        "冬：本支或避长安之祸、或守邯郸旧籍、或录造蛊之戒，巫蛊之祸见《汉书》卷四十五本传与卷六十三《武五子传》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r3_1",
+          "name": "避长安之祸",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支携谱幼丁避于赵地，丁口得存而田爵尽失。"
+        },
+        {
+          "id": "bxjiang3_r3_2",
+          "name": "守邯郸旧籍",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支留赵国守祖田与谱，以耕读自晦。"
+        },
+        {
+          "id": "bxjiang3_r3_3",
+          "name": "录造蛊之戒",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「赵虏……乃复乱吾父子」之骂，谱中立「避祸」一门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "江充治巫蛊，掘蛊太子宫，戾太子收斩充，后武帝夷充三族之际本支既不能避长安之祸、又不能守邯郸旧籍，亦不能录造蛊之戒，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《汉书》卷四十五《蒯伍江息夫传》：「江充字次倩，赵国邯郸人也」，「充见上年老，恐晏驾后为太子所诛，因是为奸，奏言上疾祟在巫蛊」，「遂掘蛊于太子宫，得桐木人。太子惧，不能自明，收充，自临斩之」，「后武帝知充有诈，夷充三族」。",
+        "quotes": [
+          {
+            "text": "遂掘蛊于太子宫，得桐木人。",
+            "source_type": "正史",
+            "citation": "《汉书》卷四十五《江充传》"
+          },
+          {
+            "text": "后武帝知充有诈，夷充三族。",
+            "source_type": "正史",
+            "citation": "《汉书》卷四十五《江充传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷四十五《蒯伍江息夫传》",
+            "source_type": "正史",
+            "summary": "记江充告赵太子、治巫蛊与夷三族。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷六十三《武五子传》",
+            "source_type": "正史",
+            "summary": "记戾太子据起兵与败亡，可互证。"
+          }
+        ],
+        "boundary": "史实边界：巫蛊之祸见《汉书》卷四十五本传与卷六十三《武五子传》（正史）；征和二年据《武帝纪》系之；江氏后裔与此支连属正史不载。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act4_base3",
+      "title": "幕四 · 江郎才尽",
+      "era": "齐明帝建武二年",
+      "year": 495,
+      "yearLabel": "齐明帝建武二年（495）",
+      "event": "江淹历仕三朝，文名早著，晚有「才尽」之叹",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：江淹历仕三朝，文名早著，晚有「才尽」之叹，建康人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r4_1",
+          "name": "役官建康",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为建康之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bxjiang3_r4_2",
+          "name": "从军建康",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍建康，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bxjiang3_r4_3",
+          "name": "置邸建康",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以建康为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「江淹历仕三朝，文名早著，晚有「才尽」之叹」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」江淹历仕三朝，文名早著，晚有「才尽」之叹。建康当齐明帝建武二年为江氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「江万里字子远，都昌人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "「江氏，嬴姓，伯益之后封于江，为楚所灭，子孙以国为氏，望出济阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里为相、德祐间投水殉国之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "江氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：江淹历仕三朝，文名早著，晚有「才尽」之叹，其源流背景见《宋史》卷四百一十八《江万里传》（正史）；齐明帝建武二年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act5_jiangyan",
+      "title": "幕五 · 醴陵之谥",
+      "era": "梁天监四年",
+      "year": 505,
+      "yearLabel": "天监四年（505）",
+      "event": "江淹卒，年六十二，谥宪伯；《梁书》《南史》并有传",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：江淹卒，年六十二，谥宪伯；《梁书》《南史》并有传",
+        "夏：四年卒，时年六十二。高祖为素服举哀。（《梁书》卷十四《江淹传》所载）。",
+        "冬：本支或守建康遗集、或通兰台诏册、或录止足之训，天监四年卒、年六十二见《梁书》本传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r5_1",
+          "name": "守建康遗集",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守前后集与自序传，谱中别立艺文门。"
+        },
+        {
+          "id": "bxjiang3_r5_2",
+          "name": "通兰台诏册",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以「参掌诏册，并典国史」通于馆阁，官声与校雠并显。"
+        },
+        {
+          "id": "bxjiang3_r5_3",
+          "name": "录止足之训",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录「正欲归身草莱」之语，谱中以知止为训。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "江淹卒，年六十二，谥宪伯；《梁书》《南史》并有传之际本支既不能守建康遗集、又不能通兰台诏册，亦不能录止足之训，宗支散于建康。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《江淹传》：「天监元年，为散骑常侍、左卫将军，封临沮县开国伯」，「淹乃谓子弟曰：『吾本素宦，不求富贵……正欲归身草莱耳』」，「四年卒，时年六十二。高祖为素服举哀……谥曰宪伯」；《南史》卷五十九记「晚节才思微退」及梦还锦、五色笔诸事。",
+        "quotes": [
+          {
+            "text": "四年卒，时年六十二。高祖为素服举哀。",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《江淹传》"
+          },
+          {
+            "text": "吾本素宦，不求富贵。",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《江淹传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《江淹传》",
+            "source_type": "正史",
+            "summary": "记江淹历仕宋齐梁、封醴陵侯与卒谥。"
+          },
+          {
+            "title": "《南史》",
+            "volume": "卷五十九《江淹传》",
+            "source_type": "正史",
+            "summary": "记「江郎才尽」梦锦、还笔诸说，可参其异。"
+          }
+        ],
+        "boundary": "史实边界：天监四年卒、年六十二见《梁书》本传（正史）；「江郎才尽」出《南史》与《诗品》所记梦事，属传说层，本档并存不坐实。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列江氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "济阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列江氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守济阳旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，江氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r6_1",
+          "name": "守济阳旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以济阳冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bxjiang3_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bxjiang3_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列江氏郡望，今本为四库辑本之际本支既不能守济阳旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，江氏条存济阳诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "江氏：济阳诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》江氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记江氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，江氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act7_shizulue",
+      "title": "幕七 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，江氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，江氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r7_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bxjiang3_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bxjiang3_r7_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，江氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，江氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，济阳之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，江氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，江氏与焉。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，江氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act8_jiangwanli",
+      "title": "幕八 · 止水之志",
+      "era": "宋咸淳十年",
+      "year": 1274,
+      "yearLabel": "咸淳十年（1274）",
+      "event": "江万里拜左丞相兼枢密使，先凿芝山后圃「止水」池以待国难",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "饶州",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：江万里拜左丞相兼枢密使，先凿芝山后圃「止水」池以待国难",
+        "夏：凿池芝山后圃，扁其亭曰止水。（《宋史》卷四百一十八《江万里传》所载）。",
+        "冬：本支或守白鹭洲学、或通左揆之议、或录止水之扁，咸淳十年拜左丞相、德祐元年（1275）赴止水死，《宋史》卷四百一十八分叙。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r8_1",
+          "name": "守白鹭洲学",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守吉州书院讲籍与都昌祠田，谱中别立学门。"
+        },
+        {
+          "id": "bxjiang3_r8_2",
+          "name": "通左揆之议",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以参知政事通于朝章，官声骤显而忌惮亦生。"
+        },
+        {
+          "id": "bxjiang3_r8_3",
+          "name": "录止水之扁",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「当与国为存亡」之语，谱中别立忠节门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "江万里拜左丞相兼枢密使，先凿芝山后圃「止水」池以待国难之际本支既不能守白鹭洲学、又不能通左揆之议，亦不能录止水之扁，宗支散于饶州。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》：「江万里，字子远，都昌人」，「召拜参知政事，进封南康郡公，既至，拜左丞相兼枢密使」，「时咸淳九年，万里年七十有六矣。明年，大元兵渡江……先是，万里闻襄樊失守，凿池芝山后圃，扁其亭曰『止水』」；及饶州城破，竟赴止水死，谥文忠。",
+        "quotes": [
+          {
+            "text": "凿池芝山后圃，扁其亭曰「止水」。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "大势不可支，余虽不在位，当与国为存亡。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里拜相、创白鹭洲书院与赴止水。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《文天祥传》",
+            "source_type": "正史",
+            "summary": "记咸淳九年天祥见万里、以世道相托。"
+          }
+        ],
+        "boundary": "史实边界：咸淳十年拜左丞相、德祐元年（1275）赴止水死，《宋史》卷四百一十八分叙；本幕取1274为锚兼叙止水之志，不连书殉国；谥文忠为身后追赠。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act9_base4",
+      "title": "幕九 · 止水殉国",
+      "era": "宋恭帝德祐元年",
+      "year": 1275,
+      "yearLabel": "宋恭帝德祐元年（1275）",
+      "event": "江万里罢相居饶州，元兵至，投止水死",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "饶州",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：江万里罢相居饶州，元兵至，投止水死，饶州城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r9_1",
+          "name": "役官饶州",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入饶州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bxjiang3_r9_2",
+          "name": "守田饶州",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留饶州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「江氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxjiang3_r9_3",
+          "name": "藏书饶州",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于饶州筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「江万里罢相居饶州，元兵至，投止水死」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」江万里罢相居饶州，元兵至，投止水死。饶州当宋恭帝德祐元年为江氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「江万里字子远，都昌人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "「江氏，嬴姓，伯益之后封于江，为楚所灭，子孙以国为氏，望出济阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里为相、德祐间投水殉国之事。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "江氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：江万里罢相居饶州，元兵至，投止水死，其源流背景见《宋史》卷四百一十八《江万里传》（正史）；宋恭帝德祐元年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act10_huangce",
+      "title": "幕十 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，江氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "济阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，江氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通济阳市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r10_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bxjiang3_r10_2",
+          "name": "通济阳市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以济阳米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bxjiang3_r10_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，江氏诸房按制立户之际本支既不能守黄册户帖、又不能通济阳市集，亦不能修洪武新谱，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，江氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初江氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《江氏宗谱》乾隆修本并录江氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "济阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《江氏宗谱》乾隆修本并录江氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通济阳书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），江氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bxjiang3_r11_2",
+          "name": "通济阳书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bxjiang3_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《江氏宗谱》乾隆修本并录江氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通济阳书肆，亦不能立著录凡例，宗支散于济阳。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。江氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《江氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记江氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），江氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxjiang3_act12_base5",
+      "title": "幕十二 · 礼书纲目",
+      "era": "清高宗乾隆十五年",
+      "year": 1750,
+      "yearLabel": "清高宗乾隆十五年（1750）",
+      "event": "江永著《礼书纲目》《近思录集注》，为皖派朴学之先",
+      "cd": 3,
+      "period": "ming",
+      "place": "婺源",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：婺源市廛渐复，江氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bxjiang3_r12_1",
+          "name": "置邸婺源",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于婺源，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bxjiang3_r12_2",
+          "name": "守田婺源",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守婺源之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxjiang3_r12_3",
+          "name": "藏书婺源",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主婺源之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「江永著《礼书纲目》《近思录集注》，为皖派朴学之先」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」江永著《礼书纲目》《近思录集注》，为皖派朴学之先。婺源当清高宗乾隆十五年为江氏一支所居，后世家望称「济阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「江万里字子远，都昌人也」",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十八《江万里传》"
+          },
+          {
+            "text": "「江氏，嬴姓，伯益之后封于江，为楚所灭，子孙以国为氏，望出济阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《江氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十八《江万里传》",
+            "source_type": "正史",
+            "summary": "记江万里为相、德祐间投水殉国之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《江氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "江氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：江永著《礼书纲目》《近思录集注》，为皖派朴学之先，其源流背景见《宋史》卷四百一十八《江万里传》（正史）；清高宗乾隆十五年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "江氏得姓与早期脉络见本档首幕「江国受封」及《元和姓纂》《通志·氏族略》诸条；《宋史》卷四百一十八《江万里传》载：「江万里字子远，都昌人也」伯益之后封于江，为江国，后以国为氏。正阳当周穆王时为江氏一",
+    "ancestralSeat": "济阳（本贯）；济阳为郡望",
+    "commandery": [
+      "济阳"
+    ],
+    "hall": "济阳堂",
+    "branches": [
+      "周穆王时（约前1050） 江国受封：伯益之后封于江，为江国，后以国为氏",
+      "周襄王二十九年（约前623） 楚灭江国：楚穆王灭江，江子奔，子孙以国为氏，望出济阳",
+      "齐明帝建武二年（495） 江郎才尽：江淹历仕三朝，文名早著，晚有「才尽」之叹",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列江氏郡望，今本为四库辑本",
+      "宋恭帝德祐元年（1275） 止水殉国：江万里罢相居饶州，元兵至，投止水死"
+    ],
+    "disputed": [
+      "周穆王时之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "周襄王二十九年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "江氏后裔与此支连属正史不载",
+      "齐明帝建武二年之世江氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

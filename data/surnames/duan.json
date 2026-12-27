@@ -7,16 +7,16 @@
     "era": "周—清",
     "place": "京兆",
     "default_surname": "duan",
-    "title": "京兆五幕",
+    "title": "京兆十二幕",
     "subtitle": "寻姓：九州迁徙录 · 段姓篇",
     "anchorRange": [
       -722,
-      1800
+      1815
     ],
     "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
     "migration": {
-      "route": "duan_route",
-      "origin": "京兆",
+      "route": "byduan_r12_1",
+      "origin": "新郑",
       "places": [
         "新郑",
         "长安",
@@ -24,17 +24,20 @@
         "金坛"
       ],
       "stay": [
-        "duan_a1_tian",
-        "duan_a5_tian"
+        "byduan_r1_2",
+        "byduan_r12_3"
       ],
       "showActs": [
         0,
         1,
         2,
-        3,
-        4
+        9,
+        10,
+        11
       ]
-    }
+    },
+    "chronicle": true,
+    "spanYears": 2537
   },
   "initial_state": {
     "field": 2,
@@ -120,12 +123,12 @@
     }
   ],
   "ending": {
-    "title": "京兆遗绪 · 说文解字注",
-    "text": "五幕已终。自共叔奔共、三使西域、酉阳杂俎、大理立国，至说文解字注，段氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+    "title": "京兆遗绪 · 十二幕终",
+    "text": "自共叔奔共至说文注成，段氏文献脉络横贯2537年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
   },
   "acts": [
     {
-      "id": "duan_act1",
+      "id": "byduan_act1_base1",
       "title": "幕一 · 共叔奔共",
       "era": "周平王四十九年",
       "year": -722,
@@ -149,7 +152,7 @@
       ],
       "routes": [
         {
-          "id": "duan_a1_tian",
+          "id": "byduan_r1_1",
           "name": "守田新郑",
           "min_text": "田产 ≥ 4",
           "cond": {
@@ -168,7 +171,7 @@
           "outcome": "本支留新郑，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「段氏旧门」；而水旱不时，租赋先及。"
         },
         {
-          "id": "duan_a1_shang",
+          "id": "byduan_r1_2",
           "name": "置邸新郑",
           "min_text": "商资 ≥ 4",
           "cond": {
@@ -187,7 +190,7 @@
           "outcome": "新郑当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
         },
         {
-          "id": "duan_a1_guan",
+          "id": "byduan_r1_3",
           "name": "役官新郑",
           "min_text": "官声 ≥ 4",
           "cond": {
@@ -244,11 +247,11 @@
             "summary": "段氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：郑庄公之弟段出奔共，其后以段为氏，为段氏受姓之始，其源流背景见《汉书》卷七十《段会宗传》（正史）；周平王四十九年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：郑庄公之弟段出奔共，其后以段为氏，为段氏受姓之始，其源流背景见《汉书》卷七十《段会宗传》（正史）；周平王四十九年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "duan_act2",
+      "id": "byduan_act2_base2",
       "title": "幕二 · 三使西域",
       "era": "汉成帝鸿嘉元年",
       "year": -20,
@@ -271,18 +274,18 @@
       ],
       "routes": [
         {
-          "id": "duan_a2_pu",
+          "id": "byduan_r2_1",
           "name": "藏书长安",
-          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
           "cond": {
             "all": [
               {
                 "field": "arch",
-                "gte": 3
+                "gte": 2
               },
               {
                 "field": "prest",
-                "gte": 4
+                "gte": 3
               }
             ]
           },
@@ -295,14 +298,14 @@
           "outcome": "本支主长安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
         },
         {
-          "id": "duan_a2_tian",
+          "id": "byduan_r2_2",
           "name": "守田长安",
-          "min_text": "田产 ≥ 5",
+          "min_text": "田产 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -315,14 +318,14 @@
           "outcome": "本支守长安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
         },
         {
-          "id": "duan_a2_guan",
+          "id": "byduan_r2_3",
           "name": "役官长安",
-          "min_text": "官声 ≥ 5",
+          "min_text": "官声 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -372,12 +375,256 @@
             "summary": "段氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：段会宗三使西域，定乌孙之乱，为汉室功臣，其源流背景见《汉书》卷七十《段会宗传》（正史）；汉成帝鸿嘉元年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：段会宗三使西域，定乌孙之乱，为汉室功臣，其源流背景见《汉书》卷七十《段会宗传》（正史）；汉成帝鸿嘉元年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "duan_act3",
-      "title": "幕三 · 酉阳杂俎",
+      "id": "byduan_act3_duanjiong",
+      "title": "幕三 · 护羌受命",
+      "era": "东汉延熹二年",
+      "year": 159,
+      "yearLabel": "延熹二年（159）",
+      "event": "段颎迁护羌校尉，出湟谷击破烧当诸羌，前后百战，京师称为「凉州三明」",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "武威",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：段颎迁护羌校尉，出湟谷击破烧当诸羌，前后百战，京师称为「凉州三明」",
+        "夏：段颎字纪明，武威姑臧人也。（《后汉书》卷六十五《皇甫张段列传》所载）。",
+        "冬：本支或守姑臧旧田、或通湟中义从、或录平羌奏议，延熹二年迁护羌校尉、世出郑共叔段并见《后汉书》卷六十五（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r3_1",
+          "name": "守姑臧旧田",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守武威祖田与祠，谱注「其先出郑共叔段」而不攀附世系。"
+        },
+        {
+          "id": "byduan_r3_2",
+          "name": "通湟中义从",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以义从羌骑通于边塞，武备与商资并起。"
+        },
+        {
+          "id": "byduan_r3_3",
+          "name": "录平羌奏议",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「欲绝其本根」诸疏，谱中别立奏议门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "段颎迁护羌校尉，出湟谷击破烧当诸羌，前后百战，京师称为「凉州三明」之际本支既不能守姑臧旧田、又不能通湟中义从，亦不能录平羌奏议，宗支散于武威。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十五《皇甫张段列传》：「段颎字纪明，武威姑臧人也。其先出郑共叔段，西域都护会宗之从曾孙也」，「延熹二年，迁护羌校尉。会烧当、烧何、当煎、勒姐等八种羌，寇陇西、金城塞，颎将兵及湟中义从羌万二千骑出湟谷，击破之」，末云「初，颎与皇甫威明、张然明，并知名显达，京师称为『凉州三明』云」。",
+        "quotes": [
+          {
+            "text": "段颎字纪明，武威姑臧人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十五《皇甫张段列传》"
+          },
+          {
+            "text": "延熹二年，迁护羌校尉。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十五《皇甫张段列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十五《皇甫张段列传》",
+            "source_type": "正史",
+            "summary": "记段颎世系、延熹二年受命与平羌战事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷五十四《汉纪四十六》",
+            "source_type": "编年",
+            "summary": "可参延熹间羌事系年。"
+          }
+        ],
+        "boundary": "史实边界：延熹二年迁护羌校尉、世出郑共叔段并见《后汉书》卷六十五（正史）；本传「颎」亦作「熲」，异体字而非两人；光和二年（179）下狱死另系，本幕不取。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act4_xingzuan",
+      "title": "幕四 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列段氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "京兆",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列段氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守京兆旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，段氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r4_1",
+          "name": "守京兆旧望",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以京兆冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "byduan_r4_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "byduan_r4_3",
+          "name": "立望族凡例",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列段氏郡望，今本为四库辑本之际本支既不能守京兆旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于京兆。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，段氏条存京兆诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "段氏：京兆诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》段氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记段氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，段氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act5_base3",
+      "title": "幕五 · 酉阳杂俎",
       "era": "唐宣宗大中四年",
       "year": 850,
       "yearLabel": "唐宣宗大中四年（850）",
@@ -399,62 +646,79 @@
       ],
       "routes": [
         {
-          "id": "duan_a3_guan",
+          "id": "byduan_r5_1",
           "name": "役官长安",
-          "min_text": "官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "official",
-          "effect": {
-            "office": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支为长安之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
-        },
-        {
-          "id": "duan_a3_wu",
-          "name": "从军长安",
-          "min_text": "武备 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arms",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "martial",
-          "effect": {
-            "arms": 1,
-            "susp": 1
-          },
-          "outcome": "本支从大军征戍长安，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
-        },
-        {
-          "id": "duan_a3_shang",
-          "name": "置邸长安",
-          "min_text": "商资 ≥ 6",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 6
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
               }
             ]
           },
           "lean": "merchant",
-          "effect": {
-            "trade": -1,
-            "susp": -1,
-            "prest": 1
+          "effect": {},
+          "outcome": "本支为长安之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "byduan_r5_2",
+          "name": "从军长安",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
           },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍长安，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "byduan_r5_3",
+          "name": "置邸长安",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
           "outcome": "本支以长安为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
         }
       ],
@@ -496,12 +760,160 @@
             "summary": "段氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：段成式著《酉阳杂俎》，为唐人说部之冠，其源流背景见《汉书》卷七十《段会宗传》（正史）；唐宣宗大中四年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：段成式著《酉阳杂俎》，为唐人说部之冠，其源流背景见《汉书》卷七十《段会宗传》（正史）；唐宣宗大中四年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "duan_act4",
-      "title": "幕四 · 大理立国",
+      "id": "byduan_act6_duanchengshi",
+      "title": "幕六 · 酉阳成书",
+      "era": "唐咸通四年",
+      "year": 863,
+      "yearLabel": "咸通四年（863）",
+      "event": "段成式卒于长安；《酉阳杂俎》前二十卷、续十卷，为唐人笔记之翘楚",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：段成式卒于长安；《酉阳杂俎》前二十卷、续十卷，为唐人笔记之翘楚",
+        "夏：《酉阳杂俎》二十卷、续集十卷，唐段成式撰。（《四库全书总目·子部·小说家类》撮义所载）。",
+        "冬：本支或守荆州书箧、或通长安书肆、或录酉阳篇目，段成式附见《旧唐书》卷一六七、《新唐书》卷八九（正史附传），非独立专传。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r6_1",
+          "name": "守荆州书箧",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守段氏旧藏与秘阁校雠之籍，谱中别立艺文门。"
+        },
+        {
+          "id": "byduan_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支以笔记刊本通于两京书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byduan_r6_3",
+          "name": "录酉阳篇目",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支录前集、续集篇目，谱中别「著录」「待考」二门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "段成式卒于长安；《酉阳杂俎》前二十卷、续十卷，为唐人笔记之翘楚之际本支既不能守荆州书箧、又不能通长安书肆，亦不能录酉阳篇目，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十七《段文昌传》附成式，《新唐书》卷八十九《段志玄传》亦附；成式字柯古，以父荫入仕为校书、集贤学士，历吉州、处州、江州刺史，终太常少卿，咸通四年六月卒于长安。《酉阳杂俎》前集二十卷、续集十卷，《四库全书总目》谓其「遗文秘籍，亦往往错出其中……自唐以来，推为小说之翘楚」。",
+        "quotes": [
+          {
+            "text": "《酉阳杂俎》二十卷、续集十卷，唐段成式撰。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·子部·小说家类》撮义"
+          },
+          {
+            "text": "段成式，字柯古，宰相文昌子，博学精敏，文章冠于一时。",
+            "source_type": "谱载·待考",
+            "citation": "《新唐书》卷八十九《段志玄传》附传撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十七《段文昌传》附",
+            "source_type": "正史",
+            "summary": "记段成式以父荫入仕、历刺史与太常少卿。"
+          },
+          {
+            "title": "《四库全书总目》",
+            "volume": "子部·小说家类",
+            "source_type": "一手文献",
+            "summary": "著录《酉阳杂俎》前集、续集并论其体例。"
+          },
+          {
+            "title": "《段氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记段文昌父子著述与科第，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：段成式附见《旧唐书》卷一六七、《新唐书》卷八九（正史附传），非独立专传；咸通四年卒出今人年谱考订，本传不书确年；《酉阳杂俎》为本人所撰，属一手文献，引「文章冠于一时」之评语仅作谱载撮义。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act7_base4",
+      "title": "幕七 · 大理立国",
       "era": "后晋高祖天福二年",
       "year": 937,
       "yearLabel": "后晋高祖天福二年（937）",
@@ -524,69 +936,79 @@
       ],
       "routes": [
         {
-          "id": "duan_a4_guan",
+          "id": "byduan_r7_1",
           "name": "役官大理",
-          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "trade",
-                "gte": 7
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
               }
             ]
           },
           "lean": "official",
           "effect": {
-            "trade": 1,
             "office": 1,
-            "susp": 1
+            "prest": 1
           },
           "outcome": "本支以文吏入大理之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
         },
         {
-          "id": "duan_a4_tian",
+          "id": "byduan_r7_2",
           "name": "守田大理",
-          "min_text": "田产 ≥ 6",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留大理，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「段氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byduan_r7_3",
+          "name": "藏书大理",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 6
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
               }
             ]
           },
           "lean": "farm",
           "effect": {
             "field": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支留大理，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「段氏旧门」；而水旱不时，租赋先及。"
-        },
-        {
-          "id": "duan_a4_pu",
-          "name": "藏书大理",
-          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arch",
-                "gte": 5
-              },
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "archive",
-          "effect": {
-            "arch": 1,
-            "prest": 1
+            "arch": 1
           },
           "outcome": "本支于大理筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
         }
@@ -629,12 +1051,420 @@
             "summary": "段氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：段思平建大理国，段氏世为云南之主，凡三百余年，其源流背景见《汉书》卷七十《段会宗传》（正史）；后晋高祖天福二年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：段思平建大理国，段氏世为云南之主，凡三百余年，其源流背景见《汉书》卷七十《段会宗传》（正史）；后晋高祖天福二年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "duan_act5",
-      "title": "幕五 · 说文解字注",
+      "id": "byduan_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，段氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，段氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "byduan_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "byduan_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，段氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，段氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，京兆之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，段氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，段氏与焉。"
+          },
+          {
+            "title": "《段氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，段氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，段氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "京兆",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，段氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通京兆市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "byduan_r9_2",
+          "name": "通京兆市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以京兆米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "byduan_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，段氏诸房按制立户之际本支既不能守黄册户帖、又不能通京兆市集，亦不能修洪武新谱，宗支散于京兆。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，段氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《段氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初段氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act10_yiwenzhi",
+      "title": "幕十 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《段氏宗谱》乾隆修本并录段氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "京兆",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《段氏宗谱》乾隆修本并录段氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通京兆书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），段氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r10_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byduan_r10_2",
+          "name": "通京兆书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byduan_r10_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《段氏宗谱》乾隆修本并录段氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通京兆书肆，亦不能立著录凡例，宗支散于京兆。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。段氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《段氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《段氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《段氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记段氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），段氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act11_base5",
+      "title": "幕十一 · 说文解字注",
       "era": "清仁宗嘉庆五年",
       "year": 1800,
       "yearLabel": "清仁宗嘉庆五年（1800）",
@@ -656,79 +1486,80 @@
       ],
       "routes": [
         {
-          "id": "duan_a5_shang",
+          "id": "byduan_r11_1",
           "name": "置邸金坛",
-          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于金坛，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "byduan_r11_2",
+          "name": "守田金坛",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 8
+                "gte": 9
               },
               {
                 "field": "arms",
                 "gte": 6
               },
               {
-                "field": "arch",
-                "gte": 5
-              },
-              {
                 "field": "pop",
-                "gte": 3
+                "gte": 4
               }
             ]
           },
           "lean": "merchant",
-          "effect": {},
-          "outcome": "本支行贾于金坛，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守金坛之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
         },
         {
-          "id": "duan_a5_tian",
-          "name": "守田金坛",
-          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "id": "byduan_r11_3",
+          "name": "藏书金坛",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "office",
-                "gte": 7
-              },
-              {
-                "field": "susp",
-                "lte": 8
-              },
-              {
-                "field": "pop",
-                "gte": 3
+                "field": "prest",
+                "gte": 9
               }
             ]
           },
           "lean": "farm",
-          "effect": {},
-          "outcome": "本支守金坛之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
-        },
-        {
-          "id": "duan_a5_pu",
-          "name": "藏书金坛",
-          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "field",
-                "gte": 6
-              },
-              {
-                "field": "trade",
-                "gte": 6
-              }
-            ]
+          "effect": {
+            "field": 1,
+            "arch": 1
           },
-          "lean": "archive",
-          "effect": {},
           "outcome": "本支主金坛之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
         }
       ],
@@ -770,8 +1601,165 @@
             "summary": "段氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：段玉裁著《说文解字注》，为小学之圭臬，其源流背景见《汉书》卷七十《段会宗传》（正史）；清仁宗嘉庆五年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：段玉裁著《说文解字注》，为小学之圭臬，其源流背景见《汉书》卷七十《段会宗传》（正史）；清仁宗嘉庆五年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byduan_act12_duanyucai",
+      "title": "幕十二 · 说文注成",
+      "era": "清嘉庆二十年",
+      "year": 1815,
+      "yearLabel": "嘉庆二十年（1815）",
+      "event": "段玉裁卒，年八十一；《说文解字注》三十卷，为清代小学之宗",
+      "cd": 3,
+      "period": "ming",
+      "place": "金坛",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：段玉裁卒，年八十一；《说文解字注》三十卷，为清代小学之宗",
+        "夏：段玉裁，字若膺，金坛人。（《清史稿》卷四百八十一《儒林二》所载）。",
+        "冬：本支或守金坛书版、或通江南刻局、或录六书之例，段玉裁列《清史稿》卷四八一《儒林二》而非卷四八〇《儒林一》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byduan_r12_1",
+          "name": "守金坛书版",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《说文解字注》版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byduan_r12_2",
+          "name": "通江南刻局",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以小学刻本通于书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byduan_r12_3",
+          "name": "录六书之例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「以字考经、以经考字」诸条，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "段玉裁卒，年八十一；《说文解字注》三十卷，为清代小学之宗之际本支既不能守金坛书版、又不能通江南刻局，亦不能录六书之例，宗支散于金坛。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十一《儒林二》：「段玉裁，字若膺，金坛人……于是积数十年精力，专说说文，著说文解字注三十卷」；同卷《戴震传》称「震卒后，其小学，则高邮王念孙、金坛段玉裁传之」，戴、段同列《儒林二》。",
+        "quotes": [
+          {
+            "text": "段玉裁，字若膺，金坛人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          },
+          {
+            "text": "著说文解字注三十卷。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《儒林二》",
+            "source_type": "正史",
+            "summary": "记段玉裁治说文、卷数与师承。"
+          },
+          {
+            "title": "《说文解字注》",
+            "volume": "段玉裁自序",
+            "source_type": "一手文献",
+            "summary": "自述分「以字考经、以经考字」之例。"
+          }
+        ],
+        "boundary": "史实边界：段玉裁列《清史稿》卷四八一《儒林二》而非卷四八〇《儒林一》（正史）；卒年八十一、嘉庆二十年系年出本传与今人考订；《说文解字注》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     }
-  ]
+  ],
+  "lineage": {
+    "origin": "段氏得姓与早期脉络见本档首幕「共叔奔共」及《元和姓纂》《通志·氏族略》诸条；《汉书》卷七十《段会宗传》载：「段会宗字子松，天水上邽人也」郑庄公之弟段出奔共，其后以段为氏，为段氏受姓之始。新郑当周平",
+    "ancestralSeat": "京兆（本贯）；京兆为郡望",
+    "commandery": [
+      "京兆"
+    ],
+    "hall": "京兆堂",
+    "branches": [
+      "周平王四十九年（约前722） 共叔奔共：郑庄公之弟段出奔共，其后以段为氏，为段氏受姓之始",
+      "汉成帝鸿嘉元年（约前20） 三使西域：段会宗三使西域，定乌孙之乱，为汉室功臣",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列段氏郡望，今本为四库辑本",
+      "唐宣宗大中四年（850） 酉阳杂俎：段成式著《酉阳杂俎》，为唐人说部之冠",
+      "后晋高祖天福二年（937） 大理立国：段思平建大理国，段氏世为云南之主，凡三百余年"
+    ],
+    "disputed": [
+      "周平王四十九年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "汉成帝鸿嘉元年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "812为成书约年，郡望非世系证明",
+      "唐宣宗大中四年之世段氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
 }

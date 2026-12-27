@@ -7,16 +7,16 @@
     "era": "周—清",
     "place": "鲁国",
     "default_surname": "zeng",
-    "title": "鲁国五幕",
+    "title": "鲁国十二幕",
     "subtitle": "寻姓：九州迁徙录 · 曾姓篇",
     "anchorRange": [
       -505,
-      1853
+      1874
     ],
     "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
     "migration": {
-      "route": "zeng_route",
-      "origin": "鲁国",
+      "route": "byzeng_r12_1",
+      "origin": "武城",
       "places": [
         "武城",
         "南丰",
@@ -24,17 +24,20 @@
         "湘乡"
       ],
       "stay": [
-        "zeng_a1_tian",
-        "zeng_a5_tian"
+        "byzeng_r1_2",
+        "byzeng_r12_3"
       ],
       "showActs": [
         0,
         1,
         2,
-        3,
-        4
+        9,
+        10,
+        11
       ]
-    }
+    },
+    "chronicle": true,
+    "spanYears": 2379
   },
   "initial_state": {
     "field": 2,
@@ -120,12 +123,12 @@
     }
   ],
   "ending": {
-    "title": "鲁国遗绪 · 湘军初建",
-    "text": "五幕已终。自曾子受学、武城设教、南丰文章、绍圣宰执，至湘军初建，曾氏一支的每一次去留皆系于时势与家计。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+    "title": "鲁国遗绪 · 十二幕终",
+    "text": "自曾子受学至文正薨位，曾氏文献脉络横贯2379年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
   },
   "acts": [
     {
-      "id": "zeng_act1",
+      "id": "byzeng_act1_base1",
       "title": "幕一 · 曾子受学",
       "era": "周敬王十五年",
       "year": -505,
@@ -149,7 +152,7 @@
       ],
       "routes": [
         {
-          "id": "zeng_a1_tian",
+          "id": "byzeng_r1_1",
           "name": "守田武城",
           "min_text": "田产 ≥ 4",
           "cond": {
@@ -168,7 +171,7 @@
           "outcome": "本支留武城，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「曾氏旧门」；而水旱不时，租赋先及。"
         },
         {
-          "id": "zeng_a1_shang",
+          "id": "byzeng_r1_2",
           "name": "置邸武城",
           "min_text": "商资 ≥ 4",
           "cond": {
@@ -187,7 +190,7 @@
           "outcome": "武城当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
         },
         {
-          "id": "zeng_a1_guan",
+          "id": "byzeng_r1_3",
           "name": "役官武城",
           "min_text": "官声 ≥ 4",
           "cond": {
@@ -244,11 +247,11 @@
             "summary": "曾氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：曾参事孔子，以孝著称，述《大学》，后世尊为宗圣，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；周敬王十五年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曾参事孔子，以孝著称，述《大学》，后世尊为宗圣，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；周敬王十五年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "zeng_act2",
+      "id": "byzeng_act2_base2",
       "title": "幕二 · 武城设教",
       "era": "周敬王四十年",
       "year": -480,
@@ -271,18 +274,18 @@
       ],
       "routes": [
         {
-          "id": "zeng_a2_pu",
+          "id": "byzeng_r2_1",
           "name": "藏书武城",
-          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
           "cond": {
             "all": [
               {
                 "field": "arch",
-                "gte": 3
+                "gte": 2
               },
               {
                 "field": "prest",
-                "gte": 4
+                "gte": 3
               }
             ]
           },
@@ -295,14 +298,14 @@
           "outcome": "本支主武城之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
         },
         {
-          "id": "zeng_a2_tian",
+          "id": "byzeng_r2_2",
           "name": "守田武城",
-          "min_text": "田产 ≥ 5",
+          "min_text": "田产 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -315,14 +318,14 @@
           "outcome": "本支守武城之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
         },
         {
-          "id": "zeng_a2_guan",
+          "id": "byzeng_r2_3",
           "name": "役官武城",
-          "min_text": "官声 ≥ 5",
+          "min_text": "官声 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 5
+                "gte": 4
               }
             ]
           },
@@ -372,12 +375,256 @@
             "summary": "曾氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：曾子设教武城，门人七十，子思学于其门，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；周敬王四十年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曾子设教武城，门人七十，子思学于其门，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；周敬王四十年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "zeng_act3",
-      "title": "幕三 · 南丰文章",
+      "id": "byzeng_act3_zengcan",
+      "title": "幕三 · 子舆受业",
+      "era": "春秋鲁哀公间",
+      "year": -436,
+      "yearLabel": "约前436（少孔子四十六岁，约年）",
+      "event": "曾参南武城人，字子舆，孔子以为能通孝道故授之业，作《孝经》",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "南武城",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：曾参南武城人，字子舆，孔子以为能通孝道故授之业，作《孝经》",
+        "夏：曾参，南武城人，字子舆。少孔子四十六岁。（《史记》卷六十七《仲尼弟子列传》所载）。",
+        "冬：本支或守南武城籍、或通洙泗讲席、或录孝经之目，少孔子四十六岁、作《孝经》见《史记》卷六十七（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r3_1",
+          "name": "守南武城籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守鲁地旧田与弟子之籍，谱中别立经籍门。"
+        },
+        {
+          "id": "byzeng_r3_2",
+          "name": "通洙泗讲席",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以孝道之讲授通于孔门，族望与经术并显。"
+        },
+        {
+          "id": "byzeng_r3_3",
+          "name": "录孝经之目",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录《孝经》篇目与「参也鲁」之评，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曾参南武城人，字子舆，孔子以为能通孝道故授之业，作《孝经》之际本支既不能守南武城籍、又不能通洙泗讲席，亦不能录孝经之目，宗支散于南武城。"
+      },
+      "history": {
+        "narrative": "《史记》卷六十七《仲尼弟子列传》：「曾参，南武城人，字子舆。少孔子四十六岁。孔子以为能通孝道，故授之业。作《孝经》。死于鲁」；同卷又记「孔子曰：受业身通者七十有七人，皆异能之士也……师也辟，参也鲁」。",
+        "quotes": [
+          {
+            "text": "曾参，南武城人，字子舆。少孔子四十六岁。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          },
+          {
+            "text": "孔子以为能通孝道，故授之业。作《孝经》。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷六十七《仲尼弟子列传》",
+            "source_type": "正史",
+            "summary": "记曾参籍里、年齿与受业作《孝经》。"
+          },
+          {
+            "title": "《曾氏宗谱》",
+            "volume": "卷首·世系",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒以曾参为宗圣、列世系，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：少孔子四十六岁、作《孝经》见《史记》卷六十七（正史）；前436 由生年通行考订为约年，本传不书；《孝经》作者汉人已多异说，谱牒所补世系标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act4_xingzuan",
+      "title": "幕四 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列曾氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "鲁国",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列曾氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守鲁国旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，曾氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r4_1",
+          "name": "守鲁国旧望",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以鲁国冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "byzeng_r4_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "byzeng_r4_3",
+          "name": "立望族凡例",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列曾氏郡望，今本为四库辑本之际本支既不能守鲁国旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于鲁国。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，曾氏条存鲁国诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "曾氏：鲁国诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》曾氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记曾氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，曾氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act5_base3",
+      "title": "幕五 · 南丰文章",
       "era": "宋神宗元丰三年",
       "year": 1080,
       "yearLabel": "宋神宗元丰三年（1080）",
@@ -399,62 +646,79 @@
       ],
       "routes": [
         {
-          "id": "zeng_a3_guan",
+          "id": "byzeng_r5_1",
           "name": "役官南丰",
-          "min_text": "官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "official",
-          "effect": {
-            "office": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支为南丰之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
-        },
-        {
-          "id": "zeng_a3_wu",
-          "name": "从军南丰",
-          "min_text": "武备 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arms",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "martial",
-          "effect": {
-            "arms": 1,
-            "susp": 1
-          },
-          "outcome": "本支从大军征戍南丰，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
-        },
-        {
-          "id": "zeng_a3_shang",
-          "name": "置邸南丰",
-          "min_text": "商资 ≥ 6",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 6
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
               }
             ]
           },
           "lean": "merchant",
-          "effect": {
-            "trade": -1,
-            "susp": -1,
-            "prest": 1
+          "effect": {},
+          "outcome": "本支为南丰之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "byzeng_r5_2",
+          "name": "从军南丰",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
           },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍南丰，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "byzeng_r5_3",
+          "name": "置邸南丰",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
           "outcome": "本支以南丰为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
         }
       ],
@@ -496,12 +760,154 @@
             "summary": "曾氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：曾巩知福州，文革典雅，为唐宋八大家之一，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；宋神宗元丰三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曾巩知福州，文革典雅，为唐宋八大家之一，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；宋神宗元丰三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "zeng_act4",
-      "title": "幕四 · 绍圣宰执",
+      "id": "byzeng_act6_zenggong",
+      "title": "幕六 · 南丰卒官",
+      "era": "北宋元丰六年",
+      "year": 1083,
+      "yearLabel": "元丰六年（1083）",
+      "event": "曾巩以《三朝》《两朝国史》合为一书加史馆修撰，寻拜中书舍人，又数月而卒年六十五",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "南丰",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：曾巩以《三朝》《两朝国史》合为一书加史馆修撰，寻拜中书舍人，又数月而卒年六十五",
+        "夏：曾巩，字子固，建昌南丰人。（《宋史》卷三百一十九所载）。",
+        "冬：本支或守南丰书版、或通馆阁校雠、或录国史之议，嘉祐二年登第、卒年六十五见《宋史》卷三一九（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r6_1",
+          "name": "守南丰书版",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《元丰类稿》版片与祠田，谱中别立著录门。"
+        },
+        {
+          "id": "byzeng_r6_2",
+          "name": "通馆阁校雠",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支以编校史馆书籍通于馆阁，官声与考订并显。"
+        },
+        {
+          "id": "byzeng_r6_3",
+          "name": "录国史之议",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支录合《三朝》《两朝国史》为一之奏，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曾巩以《三朝》《两朝国史》合为一书加史馆修撰，寻拜中书舍人，又数月而卒年六十五之际本支既不能守南丰书版、又不能通馆阁校雠，亦不能录国史之议，宗支散于南丰。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百一十九《曾巩传》：「曾巩，字子固，建昌南丰人。生而警敏，读书数百言，脱口辄诵……欧阳修见其文，奇之」，「中嘉祐二年进士第……召编校史馆书籍」，「帝以《三朝》《两朝国史》各自为书，将合而为一，加巩史馆修撰，专典之……会官制行，拜中书舍人……又数月而卒，年六十五」，论曰「曾巩立言于欧阳修、王安石间，纡徐而不烦，简奥而不晦」。",
+        "quotes": [
+          {
+            "text": "曾巩，字子固，建昌南丰人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百一十九"
+          },
+          {
+            "text": "又数月而卒，年六十五。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百一十九"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百一十九《曾巩传》",
+            "source_type": "正史",
+            "summary": "记曾巩编校史馆、典修国史与卒年六十五。"
+          },
+          {
+            "title": "《元丰类稿》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "曾巩自编文集，可参其篇目。"
+          }
+        ],
+        "boundary": "史实边界：嘉祐二年登第、卒年六十五见《宋史》卷三一九（正史）；元丰六年（1083）由年六十五逆推，本传不书确年；谱牒以南丰房支上接曾参者标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act7_base4",
+      "title": "幕七 · 绍圣宰执",
       "era": "宋哲宗元符三年",
       "year": 1100,
       "yearLabel": "宋哲宗元符三年（1100）",
@@ -524,69 +930,79 @@
       ],
       "routes": [
         {
-          "id": "zeng_a4_guan",
+          "id": "byzeng_r7_1",
           "name": "役官开封",
-          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
           "cond": {
             "all": [
               {
                 "field": "office",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "trade",
-                "gte": 7
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
               }
             ]
           },
           "lean": "official",
           "effect": {
-            "trade": 1,
             "office": 1,
-            "susp": 1
+            "prest": 1
           },
           "outcome": "本支以文吏入开封之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
         },
         {
-          "id": "zeng_a4_tian",
+          "id": "byzeng_r7_2",
           "name": "守田开封",
-          "min_text": "田产 ≥ 6",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留开封，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「曾氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byzeng_r7_3",
+          "name": "藏书开封",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 6
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
               }
             ]
           },
           "lean": "farm",
           "effect": {
             "field": 1,
-            "prest": 1,
-            "susp": 1
-          },
-          "outcome": "本支留开封，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「曾氏旧门」；而水旱不时，租赋先及。"
-        },
-        {
-          "id": "zeng_a4_pu",
-          "name": "藏书开封",
-          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "arch",
-                "gte": 5
-              },
-              {
-                "field": "office",
-                "gte": 6
-              }
-            ]
-          },
-          "lean": "archive",
-          "effect": {
-            "arch": 1,
-            "prest": 1
+            "arch": 1
           },
           "outcome": "本支于开封筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
         }
@@ -629,12 +1045,420 @@
             "summary": "曾氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：曾布为尚书右仆射，主持绍述之政，兄弟异趣，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；宋哲宗元符三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曾布为尚书右仆射，主持绍述之政，兄弟异趣，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；宋哲宗元符三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     },
     {
-      "id": "zeng_act5",
-      "title": "幕五 · 湘军初建",
+      "id": "byzeng_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，曾氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，曾氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "byzeng_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "byzeng_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，曾氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，曾氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，鲁国之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，曾氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，曾氏与焉。"
+          },
+          {
+            "title": "《曾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，曾氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，曾氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "鲁国",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，曾氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通鲁国市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "byzeng_r9_2",
+          "name": "通鲁国市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以鲁国米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "byzeng_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，曾氏诸房按制立户之际本支既不能守黄册户帖、又不能通鲁国市集，亦不能修洪武新谱，宗支散于鲁国。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，曾氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《曾氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初曾氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act10_yiwenzhi",
+      "title": "幕十 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《曾氏宗谱》乾隆修本并录曾氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "鲁国",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《曾氏宗谱》乾隆修本并录曾氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通鲁国书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），曾氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r10_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byzeng_r10_2",
+          "name": "通鲁国书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byzeng_r10_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《曾氏宗谱》乾隆修本并录曾氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通鲁国书肆，亦不能立著录凡例，宗支散于鲁国。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。曾氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《曾氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《曾氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《曾氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记曾氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），曾氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act11_base5",
+      "title": "幕十一 · 湘军初建",
       "era": "清文宗咸丰三年",
       "year": 1853,
       "yearLabel": "清文宗咸丰三年（1853）",
@@ -656,79 +1480,80 @@
       ],
       "routes": [
         {
-          "id": "zeng_a5_shang",
+          "id": "byzeng_r11_1",
           "name": "置邸湘乡",
-          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于湘乡，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "byzeng_r11_2",
+          "name": "守田湘乡",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
           "cond": {
             "all": [
               {
                 "field": "trade",
-                "gte": 8
+                "gte": 9
               },
               {
                 "field": "arms",
                 "gte": 6
               },
               {
-                "field": "arch",
-                "gte": 5
-              },
-              {
                 "field": "pop",
-                "gte": 3
+                "gte": 4
               }
             ]
           },
           "lean": "merchant",
-          "effect": {},
-          "outcome": "本支行贾于湘乡，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守湘乡之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
         },
         {
-          "id": "zeng_a5_tian",
-          "name": "守田湘乡",
-          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "id": "byzeng_r11_3",
+          "name": "藏书湘乡",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
           "cond": {
             "all": [
               {
                 "field": "field",
-                "gte": 7
+                "gte": 8
               },
               {
-                "field": "office",
-                "gte": 7
-              },
-              {
-                "field": "susp",
-                "lte": 8
-              },
-              {
-                "field": "pop",
-                "gte": 3
+                "field": "prest",
+                "gte": 9
               }
             ]
           },
           "lean": "farm",
-          "effect": {},
-          "outcome": "本支守湘乡之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
-        },
-        {
-          "id": "zeng_a5_pu",
-          "name": "藏书湘乡",
-          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
-          "cond": {
-            "all": [
-              {
-                "field": "field",
-                "gte": 6
-              },
-              {
-                "field": "trade",
-                "gte": 6
-              }
-            ]
+          "effect": {
+            "field": 1,
+            "arch": 1
           },
-          "lean": "archive",
-          "effect": {},
           "outcome": "本支主湘乡之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
         }
       ],
@@ -770,8 +1595,165 @@
             "summary": "曾氏受姓、迁徙与房支之谱说，与史传互有出入。"
           }
         ],
-        "boundary": "史实边界：曾国藩练湘军于长沙，以书生治军，门生故吏遍东南，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；清文宗咸丰三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。本幕三条路线及其效果属推演。"
+        "boundary": "史实边界：曾国藩练湘军于长沙，以书生治军，门生故吏遍东南，其源流背景见《史记》卷六十七《仲尼弟子列传》（正史）；清文宗咸丰三年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byzeng_act12_zengguofan",
+      "title": "幕十二 · 文正薨位",
+      "era": "清同治十三年",
+      "year": 1874,
+      "yearLabel": "同治十三年（1874）",
+      "event": "曾国藩以湘勇平东南，同治十三年薨于位年六十二，赠太傅谥文正",
+      "cd": 3,
+      "period": "ming",
+      "place": "湘乡",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：曾国藩以湘勇平东南，同治十三年薨于位年六十二，赠太傅谥文正",
+        "夏：曾国籓，初名子城，字涤生，湖南湘乡人。（《清史稿》卷四百五所载）。",
+        "冬：本支或守湘乡田籍、或通衡州船局、或录湘勇之制，咸丰三年办团练、同治十三年薨年六十二谥文正见《清史稿》卷四〇五（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byzeng_r12_1",
+          "name": "守湘乡田籍",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守湘乡祖田与文正祠，谱中别立祠祀门。"
+        },
+        {
+          "id": "byzeng_r12_2",
+          "name": "通衡州船局",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以造战舰、治水师通于军府，商资与武备并兴。"
+        },
+        {
+          "id": "byzeng_r12_3",
+          "name": "录湘勇之制",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「将领率用诸生，统众数不逾五百」诸条，谱中别立军制门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曾国藩以湘勇平东南，同治十三年薨于位年六十二，赠太傅谥文正之际本支既不能守湘乡田籍、又不能通衡州船局，亦不能录湘勇之制，宗支散于湘乡。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百五《曾国藩传》：「曾国籓，初名子城，字涤生，湖南湘乡人。家世农……道光十八年进士」，「三年，粤寇破江宁，据为伪都……而国籓已前奉旨办团练于长沙。取明戚继光遗法，募农民朴实壮健者，朝夕训练之……号『湘勇』」，「同治十三年，薨于位，年六十二。百姓巷哭，绘像祀之……赠太傅，谥文正」。",
+        "quotes": [
+          {
+            "text": "曾国籓，初名子城，字涤生，湖南湘乡人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百五"
+          },
+          {
+            "text": "同治十三年，薨于位，年六十二。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百五"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百五《曾国藩传》",
+            "source_type": "正史",
+            "summary": "记曾国藩办团练、治水师与薨谥。"
+          },
+          {
+            "title": "《曾文正公全集》",
+            "volume": "卷首·奏稿",
+            "source_type": "一手文献",
+            "summary": "录其奏疏、书札，可参本传所载。"
+          }
+        ],
+        "boundary": "史实边界：咸丰三年办团练、同治十三年薨年六十二谥文正见《清史稿》卷四〇五（正史）；《清史稿》作「曾国籓」为异体写法；《全集》为其著述汇编，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
       }
     }
-  ]
+  ],
+  "lineage": {
+    "origin": "曾氏得姓与早期脉络见本档首幕「曾子受学」及《元和姓纂》《通志·氏族略》诸条；《史记》卷六十七《仲尼弟子列传》载：「曾参，南武城人，字子舆，孔子以为能通孝道」曾参事孔子，以孝著称，述《大学》，后世尊",
+    "ancestralSeat": "鲁国（本贯）；鲁国为郡望",
+    "commandery": [
+      "鲁国"
+    ],
+    "hall": "鲁国堂",
+    "branches": [
+      "周敬王十五年（约前505） 曾子受学：曾参事孔子，以孝著称，述《大学》，后世尊为宗圣",
+      "周敬王四十年（约前480） 武城设教：曾子设教武城，门人七十，子思学于其门",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列曾氏郡望，今本为四库辑本",
+      "宋神宗元丰三年（1080） 南丰文章：曾巩知福州，文革典雅，为唐宋八大家之一",
+      "宋哲宗元符三年（1100） 绍圣宰执：曾布为尚书右仆射，主持绍述之政，兄弟异趣"
+    ],
+    "disputed": [
+      "周敬王十五年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "周敬王四十年之世曾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "前436 由生年通行考订为约年，本传不书",
+      "812为成书约年，郡望非世系证明"
+    ]
+  }
 }

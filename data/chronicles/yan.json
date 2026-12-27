@@ -1,0 +1,1605 @@
+{
+  "meta": {
+    "id": "yan",
+    "version": "1.0.0",
+    "surname": "颜",
+    "reading": "Yán",
+    "era": "春秋—唐",
+    "place": "临沂",
+    "default_surname": "yan",
+    "title": "琅琊十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 颜姓篇",
+    "anchorRange": [
+      -521,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzyan_r11_1",
+      "origin": "邹城",
+      "places": [
+        "邹城",
+        "临淄",
+        "邺",
+        "长安",
+        "蔡州"
+      ],
+      "stay": [
+        "bzyan_r1_2",
+        "bzyan_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2257
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "琅琊遗绪 · 十一幕终",
+    "text": "自陋巷受学至艺文著录，颜氏文献脉络横贯2257年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzyan_act1_base1",
+      "title": "幕一 · 陋巷受学",
+      "era": "周景王二十四年",
+      "year": -521,
+      "yearLabel": "景王二十四年（前521）",
+      "event": "颜回少孔子三十岁，受学于阙里，居陋巷而不改其乐",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "邹城",
+      "template_id": "shangzhou_school",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_child_student",
+        "shangzhou_field_farmer",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：鲁人颜回年十三，入孔子之门，居陋巷，箪食瓢饮。",
+        "夏：回好学，不迁怒、不贰过，孔子称其「不愚」。",
+        "秋：陈蔡之间绝粮，从者病，回独不失其守。",
+        "冬：回年二十九而发白，四十一而蚤死，孔子哭之恸。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r1_1",
+          "name": "守礼邹城",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支世居鲁之阙里，守先人之庐，教授乡里子弟。谱牒与声望俱立，乡人称为「颜氏旧门」；而鲁国弱小，屡役于三桓。"
+        },
+        {
+          "id": "bzyan_r1_2",
+          "name": "受书邹城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支不专教授，聚弟子抄经、录夫子之言，成一家之书。谱牒因之而显，士人争相传写；而竹帛之费不赀。"
+        },
+        {
+          "id": "bzyan_r1_3",
+          "name": "耕田邹城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不赴讲席，耕尼山之田，艺黍稷、莳桑麻。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "夫子之门既开，本支既无庐可守、无书可录，又不肯耕田自赡；乡里以「无与于学」削其籍，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷六十七《仲尼弟子列传》载：「颜回者，鲁人也，字子渊。少孔子三十岁。」回居陋巷，箪食瓢饮，人不堪其忧，回也不改其乐；孔子称其好学，「不迁怒，不贰过」，年二十九发尽白，蚤死，孔子哭之恸。后世颜氏以「琅琊」为望，奉回为始祖。",
+        "quotes": [
+          {
+            "text": "颜回者，鲁人也，字子渊。少孔子三十岁。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          },
+          {
+            "text": "回年二十九，发尽白，蚤死。孔子哭之恸。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          },
+          {
+            "text": "贤哉，回也！一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐。",
+            "source_type": "一手文献",
+            "citation": "《论语·雍也》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷六十七《仲尼弟子列传》",
+            "source_type": "正史",
+            "summary": "记颜回籍贯、字、年岁与蚤死，为颜氏奉回为祖之正史依据。"
+          },
+          {
+            "title": "《论语》",
+            "volume": "《雍也》《先进》诸篇",
+            "source_type": "一手文献",
+            "summary": "记颜回好学、安贫、「不迁怒不贰过」及「柴也愚」等语。"
+          }
+        ],
+        "boundary": "史实边界：颜回籍贯、年岁、蚤死，见《史记》卷六七（正史）；「箪食瓢饮」「不迁怒不贰过」见《论语》（一手文献）。颜氏望出琅琊、奉回为始祖，见姓氏书与族谱（谱载·待考）。本支为颜氏旁支的设定属本包假定。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act2_yanhui",
+      "title": "幕二 · 颜回陋巷",
+      "era": "春秋鲁哀公间",
+      "year": -481,
+      "yearLabel": "约前481（颜回卒，约年）",
+      "event": "颜回字子渊，鲁人，孔子称「一箪食、一瓢饮，在陋巷，人不堪其忧，回也不改其乐」",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "曲阜",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_bronze_smith"
+      ],
+      "season_events": [
+        "春：颜回字子渊，鲁人，孔子称「一箪食、一瓢饮，在陋巷，人不堪其忧，回也不改其乐」",
+        "夏：颜回者，鲁人也，字子渊。少孔子三十岁。（《史记》卷六十七《仲尼弟子列传》所载）。",
+        "冬：本支或守鲁邑旧简、或通洙泗讲席、或录箪瓢之训，颜回少孔子三十岁、蚤死见《史记》卷六十七（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r2_1",
+          "name": "守鲁邑旧简",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支守孔门弟子之目与祖田，谱中别立经籍门。"
+        },
+        {
+          "id": "bzyan_r2_2",
+          "name": "通洙泗讲席",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以「不迁怒、不贰过」通于孔门，族望与经术并显。"
+        },
+        {
+          "id": "bzyan_r2_3",
+          "name": "录箪瓢之训",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支录「不改其乐」诸章，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "颜回字子渊，鲁人，孔子称「一箪食、一瓢饮，在陋巷，人不堪其忧，回也不改其乐」之际本支既不能守鲁邑旧简、又不能通洙泗讲席，亦不能录箪瓢之训，宗支散于曲阜。"
+      },
+      "history": {
+        "narrative": "《史记》卷六十七《仲尼弟子列传》：「颜回者，鲁人也，字子渊。少孔子三十岁」，「回年二十九，发尽白，蚤死。孔子哭之恸，曰：自吾有回，门人益亲」，「鲁哀公问：弟子孰为好学？孔子对曰：有颜回者好学，不迁怒，不贰过。不幸短命死矣，今也则亡」；《论语·雍也》「一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐。贤哉回也」，本档以《论语》为一手文献。",
+        "quotes": [
+          {
+            "text": "颜回者，鲁人也，字子渊。少孔子三十岁。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          },
+          {
+            "text": "一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐。",
+            "source_type": "一手文献",
+            "citation": "《论语·雍也》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷六十七《仲尼弟子列传》",
+            "source_type": "正史",
+            "summary": "记颜回籍里、年齿、蚤死与孔子之哭。"
+          },
+          {
+            "title": "《论语》",
+            "volume": "《雍也》《先进》",
+            "source_type": "一手文献",
+            "summary": "孔门弟子所记，录颜回好学、不改其乐诸章。"
+          }
+        ],
+        "boundary": "史实边界：颜回少孔子三十岁、蚤死见《史记》卷六十七（正史）；约前481 卒年由年齿与今人考订为约年；《论语》为一手文献，琅琊颜氏以颜回为祖之谱系晚出，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act3_base2",
+      "title": "幕三 · 临淄抗礼",
+      "era": "周赧王十五年",
+      "year": -300,
+      "yearLabel": "赧王十五年（前300）",
+      "event": "齐宣王见颜斶，命「斶前」，斶亦曰「王前」，士人不为势屈",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "临淄",
+      "template_id": "shangzhou_qi_court",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_lord",
+        "shangzhou_musician",
+        "shangzhou_merchant"
+      ],
+      "season_events": [
+        "春：齐宣王招文学之士于稷下，颜斶以布衣见。",
+        "夏：王曰「斶前」，斶亦曰「王前」，左右以为不逊。",
+        "秋：斶陈「士贵耳，王者不贵」之义，王谢之，请为弟子。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r3_1",
+          "name": "抗礼临淄",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以士节自守，赴稷下之招而不屈于势。声望大起，诸侯争致之；而直言贾祸，齐之贵臣多忌其名。"
+        },
+        {
+          "id": "bzyan_r3_2",
+          "name": "著书临淄",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不赴王庭，居稷下著书、论治乱，教授生徒。谱牒与声望俱盛，而束脩微薄，常赖弟子之馈。"
+        },
+        {
+          "id": "bzyan_r3_3",
+          "name": "通商临淄",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不预士列，营齐地鱼盐、贩于赵魏。商资渐丰，而「以士门为贾」之讥，乡论不免。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "稷下之门既开，本支既无士节可称、无书可著，又不肯通商自赡；王庭召而不至，乡里削其籍，本支除名。"
+      },
+      "history": {
+        "narrative": "《战国策·齐策四》载：齐宣王见颜斶曰「斶前」，斶亦曰「王前」，王不悦，左右曰「王，人君也；斶，人臣也」，斶对以「士贵耳，王者不贵」，举秦攻齐令曰「有能得齐王头者，封万户侯」，而士之节不可屈；王乃请受为弟子。颜斶之名，后世颜氏族谱列为先世之一（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "齐宣王见颜斶曰：「斶前！」斶亦曰：「王前！」",
+            "source_type": "一手文献",
+            "citation": "《战国策·齐策四》"
+          },
+          {
+            "text": "斶曰：「士贵耳，王者不贵。」",
+            "source_type": "一手文献",
+            "citation": "《战国策·齐策四》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《战国策》",
+            "volume": "齐策四",
+            "source_type": "一手文献",
+            "summary": "记颜斶见齐宣王、抗礼而陈「士贵」之义。"
+          },
+          {
+            "title": "《颜氏家谱》",
+            "volume": "琅琊世系卷",
+            "source_type": "谱载·待考",
+            "summary": "列颜斶为先世之一，属族谱追叙。"
+          }
+        ],
+        "boundary": "史实边界：颜斶见齐宣王、抗礼陈「士贵」之说，见《战国策·齐策四》（一手文献）。颜斶与颜回之世系关系，仅见族谱（谱载·待考），先秦文献无征。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act4_base3",
+      "title": "幕四 · 邺下传家",
+      "era": "北齐后主隆化元年",
+      "year": 576,
+      "yearLabel": "隆化元年（576）",
+      "event": "北齐将亡，颜之推自邺奔陈，著《颜氏家训》以训子孙",
+      "cd": 3,
+      "period": "weijin",
+      "place": "邺",
+      "template_id": "weijin_clan_manor",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_village_woman"
+      ],
+      "season_events": [
+        "春：周师逼晋阳，北齐诸州望风而溃。",
+        "夏：之推自邺夜遁，携家渡河，奔于陈。",
+        "秋：乱定，之推念家门之败，著《家训》二十篇。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r4_1",
+          "name": "传家邺下",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守之推公之训，立家法、置义田、课子弟。谱牒与声望俱盛，颜氏家训遂为士族范式；而家法既严，族人亦有怨其苛者。"
+        },
+        {
+          "id": "bzyan_r4_2",
+          "name": "避乱南渡",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随之推南奔建康，侨居江左，习南朝文义。官声渐起，谱牒随行；而侨籍之争，江左士族常加排抑。"
+        },
+        {
+          "id": "bzyan_r4_3",
+          "name": "守书邺下",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不去邺城，护先世书卷、碑版于兵火。谱牒得存，而北周括户，书卷几为吏所夺。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "邺城既破，本支既无家法可守、无书可护，又不肯南奔；周师括户，宗人散为奴婢，谱牒亡于兵，本支除名。"
+      },
+      "history": {
+        "narrative": "《北齐书》卷四十五《颜之推传》载：颜之推字介，琅邪临沂人也；世善《周官》《左氏》，之推早传家业，历仕梁、北齐、周、隋，遭离乱而志不衰。齐亡入周，后为隋学士，著《颜氏家训》二十篇，教子弟以立身、治家、勉学。",
+        "quotes": [
+          {
+            "text": "颜之推字介，琅邪临沂人也。世善《周官》《左氏》学。",
+            "source_type": "正史",
+            "citation": "《北齐书》卷四十五《颜之推传》"
+          },
+          {
+            "text": "夫风化者，自上而行于下者也，自先而施于后者也。",
+            "source_type": "一手文献",
+            "citation": "《颜氏家训·治家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《北齐书》",
+            "volume": "卷四十五《颜之推传》",
+            "source_type": "正史",
+            "summary": "记颜之推籍贯、家学与历仕诸朝、著《家训》。"
+          },
+          {
+            "title": "《颜氏家训》",
+            "volume": "治家、勉学诸篇",
+            "source_type": "一手文献",
+            "summary": "之推自撰，为颜氏家法之原典。"
+          }
+        ],
+        "boundary": "史实边界：颜之推籍贯琅琊临沂、家学与仕历，见《北齐书》卷四五（正史）；《家训》文句为本人所撰（一手文献）。之推奔陈之年、路线，诸书所记互异，本包取隆化元年（576）北齐将亡之时。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act5_base4",
+      "title": "幕五 · 长安注史",
+      "era": "唐太宗贞观十五年",
+      "year": 641,
+      "yearLabel": "贞观十五年（641）",
+      "event": "颜师古奉诏注《汉书》，集诸家之说，为世所重",
+      "cd": 4,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_library",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_qing",
+        "suitang_maid_tang",
+        "suitang_child_tang"
+      ],
+      "season_events": [
+        "春：太子承乾好《汉书》，诏师古为之注。",
+        "夏：师古集服虔、应劭以下二十余家之说，刊正得失。",
+        "秋：书成，学者称其「该博」，诏藏秘阁，赐帛有差。",
+        "冬：师古又撰《匡谬正俗》，考订字义，为后世所宗。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r5_1",
+          "name": "述学长安",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为师古公缮写、校勘，聚书数万卷。谱牒与声望俱盛，号为「颜氏书堂」；而校书之役，一字之误即干吏议。"
+        },
+        {
+          "id": "bzyan_r5_2",
+          "name": "译官长安",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以门荫入仕，历州县、掌文簿。官声渐起，谱牒因之而显；而吏事繁剧，子弟多废学。"
+        },
+        {
+          "id": "bzyan_r5_3",
+          "name": "置邸长安",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不预书事，置邸于东市，贩纸墨、书籍于诸道。商资大进，而士论以「书贾」少之。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "诏注《汉书》，本支既无书可校、无官可效，又不肯置邸自赡；书成而他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷七十三《颜师古传》载：颜籀字师古，雍州万年人，北齐黄门侍郎之推之孙；少传家业，博览群书，尤精训诂。贞观中奉诏注《汉书》，集诸家音义，刊正得失，书成，学者称之；又撰《匡谬正俗》八卷。师古为颜氏入关之祖，其后世居京兆。",
+        "quotes": [
+          {
+            "text": "颜籀字师古，雍州万年人，北齐黄门侍郎之推孙也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十三《颜师古传》"
+          },
+          {
+            "text": "（师古）注《汉书》，集诸家音义，刊正得失，学者称之。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十三《颜师古传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷七十三《颜师古传》",
+            "source_type": "正史",
+            "summary": "记师古家世出颜之推、注《汉书》与《匡谬正俗》。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百九十八《儒学传·颜师古》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，可参校注《汉书》始末。"
+          }
+        ],
+        "boundary": "史实边界：颜师古出颜之推之孙、注《汉书》，见《旧唐书》卷七三（正史），《新唐书》卷一九八互见。注书之年，本传与《唐会要》所记略有先后，本包取贞观十五年（641）成书之时。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act6_yanshigu",
+      "title": "幕六 · 师古定五经",
+      "era": "唐贞观十九年",
+      "year": 645,
+      "yearLabel": "贞观十九年（645）",
+      "event": "颜师古注《汉书》、考定五经文字，官至秘书监、弘文馆学士，是岁卒年六十五",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：颜师古注《汉书》、考定五经文字，官至秘书监、弘文馆学士，是岁卒年六十五",
+        "夏：颜籀，字师古，雍州万年人，齐黄门侍郎之推孙也。（《旧唐书》卷七十三《颜师古传》所载）。",
+        "冬：本支或守万年经版、或通秘书省署、或录诂训之目，贞观间考定《五经》、贞观十九年（645）卒年六十五见《旧唐书》卷七十三（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r6_1",
+          "name": "守万年经版",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《五经》定本与《汉书注》版片，谱中别立著录门。"
+        },
+        {
+          "id": "bzyan_r6_2",
+          "name": "通秘书省署",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「多所厘正」通于馆阁，官声与考订并显。"
+        },
+        {
+          "id": "bzyan_r6_3",
+          "name": "录诂训之目",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支录《匡谬正俗》诸篇，谱中别立校雠门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "颜师古注《汉书》、考定五经文字，官至秘书监、弘文馆学士，是岁卒年六十五之际本支既不能守万年经版、又不能通秘书省署，亦不能录诂训之目，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷七十三《颜师古传》：「颜籀，字师古，雍州万年人，齐黄门侍郎之推孙也。其先本居琅邪，世仕江左……师古少传家业，博览群书，尤精诂训，善属文」，「太宗以经籍去圣久远，文字讹谬，令师古于秘书省考定《五经》，师古多所厘正……颁其所定之书于天下，令学者习焉」，「又奉诏与太子左庶子于志宁等撰《五礼》，成，进爵为子」，「师古注《汉书》，解释详明，深为学者所重」，本传记贞观十九年从驾东巡，道病卒，年六十五。",
+        "quotes": [
+          {
+            "text": "颜籀，字师古，雍州万年人，齐黄门侍郎之推孙也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十三《颜师古传》"
+          },
+          {
+            "text": "令师古于秘书省考定《五经》，师古多所厘正。",
+            "source_type": "谱载·待考",
+            "citation": "《旧唐书》卷七十三《颜师古传》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷七十三《颜师古传》",
+            "source_type": "正史",
+            "summary": "记颜师古家世、考定五经、注汉书与卒年。"
+          },
+          {
+            "title": "《颜氏宗谱》",
+            "volume": "卷首·琅琊世系",
+            "source_type": "谱载·待考",
+            "summary": "记琅琊颜氏南徙北归一脉，晚出谱牒。"
+          },
+          {
+            "title": "《汉书注》",
+            "volume": "卷首·叙例",
+            "source_type": "一手文献",
+            "summary": "颜师古自述集注之例，本人著述。"
+          }
+        ],
+        "boundary": "史实边界：贞观间考定《五经》、贞观十九年（645）卒年六十五见《旧唐书》卷七十三（正史）；「其先本居琅邪，世仕江左」为本传所述郡望；《汉书注》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act7_base5",
+      "title": "幕七 · 蔡州殉节",
+      "era": "唐德宗贞元元年",
+      "year": 785,
+      "yearLabel": "贞元元年（785）",
+      "event": "颜真卿奉使宣慰李希烈，为所拘胁，不屈而死",
+      "cd": 3,
+      "period": "suitang",
+      "place": "蔡州",
+      "template_id": "suitang_army_camp",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi",
+        "suitang_farmer_tang"
+      ],
+      "season_events": [
+        "春：李希烈陷汝州，卢杞忌真卿，请遣之宣慰。",
+        "夏：真卿至许州，希烈胁之使称帝，真卿叱之。",
+        "秋：幽于龙兴寺，自度必死，作遗表、墓志，遂缢杀之。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r7_1",
+          "name": "殉节蔡州",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随真卿公奉使，掌书记、护印节。声望与谱牒俱盛，颜氏忠烈之名著于天下；而使者一门，几无生还。"
+        },
+        {
+          "id": "bzyan_r7_2",
+          "name": "避乱江左",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支不赴使幕，先期奉母南徙，侨居升、润之间。丁口得全，谱牒随行；而「避事」之名，乡论不免。"
+        },
+        {
+          "id": "bzyan_r7_3",
+          "name": "守碑蔡州",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支不去，护真卿所书碑版、手迹于乱中。谱牒与家学俱存，后世得摹其书；而藩镇苛敛，田产日削。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "宣慰之行既发，本支既无印节可护、无碑版可守，又不肯避地；淮西既乱，宗人骈死，谱牒亡于营，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百二十八《颜真卿传》载：颜真卿字清臣，琅邪临沂人也；开元中举进士，历监察御史，以忤杨国忠出为平原太守；安禄山反，倡义讨贼，河北十七郡响应。后历刑部尚书、太子太师，封鲁郡公，世称「颜鲁公」。建中四年（783）李希烈陷汝州，宰相卢杞忌其直，请遣宣慰；真卿至许州，为希烈所拘，胁之使称帝，不屈，贞元元年（785）遇害于蔡州。",
+        "quotes": [
+          {
+            "text": "颜真卿字清臣，琅邪临沂人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百二十八《颜真卿传》"
+          },
+          {
+            "text": "（真卿）为希烈所拘，胁之，不屈，遂遇害。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百二十八《颜真卿传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百二十八《颜真卿传》",
+            "source_type": "正史",
+            "summary": "记真卿籍贯、平原倡义、宣慰淮西与不屈遇害。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百五十三《颜真卿传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于书法与使淮西诸事。"
+          }
+        ],
+        "boundary": "史实边界：颜真卿籍贯、平原倡义、宣慰淮西不屈遇害，见《旧唐书》卷一二八（正史），《新唐书》卷一五三互见。遇害之年，本传作贞元元年（785），《通鉴》系于兴元元年（784）后，本包取本传。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act8_xingzuan",
+      "title": "幕八 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列颜氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "临沂",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列颜氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守琅琊旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，颜氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r8_1",
+          "name": "守琅琊旧望",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以琅琊冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzyan_r8_2",
+          "name": "通长安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzyan_r8_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列颜氏郡望，今本为四库辑本之际本支既不能守琅琊旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于临沂。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，颜氏条存琅琊诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "颜氏：琅琊诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》颜氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记颜氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，颜氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act9_shizulue",
+      "title": "幕九 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，颜氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，颜氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r9_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzyan_r9_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzyan_r9_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，颜氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，颜氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，琅琊之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，颜氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，颜氏与焉。"
+          },
+          {
+            "title": "《颜氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，颜氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act10_huangce",
+      "title": "幕十 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，颜氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "临沂",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，颜氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通琅琊市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r10_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzyan_r10_2",
+          "name": "通琅琊市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以临沂米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzyan_r10_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，颜氏诸房按制立户之际本支既不能守黄册户帖、又不能通琅琊市集，亦不能修洪武新谱，宗支散于临沂。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，颜氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《颜氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初颜氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzyan_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《颜氏宗谱》乾隆修本并录颜氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "临沂",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《颜氏宗谱》乾隆修本并录颜氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通琅琊书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），颜氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzyan_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzyan_r11_2",
+          "name": "通琅琊书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzyan_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《颜氏宗谱》乾隆修本并录颜氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通琅琊书肆，亦不能立著录凡例，宗支散于临沂。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。颜氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《颜氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《颜氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《颜氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记颜氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），颜氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "颜氏得姓与早期脉络见本档首幕「陋巷受学」及《元和姓纂》《通志·氏族略》诸条；《史记》卷六十七《仲尼弟子列传》载：「颜回者，鲁人也，字子渊。少孔子三十岁。」回居陋巷，箪食瓢饮，人不堪其忧，回也不改其",
+    "ancestralSeat": "临沂（本贯）；琅琊为郡望",
+    "commandery": [
+      "琅琊"
+    ],
+    "hall": "琅琊堂",
+    "branches": [
+      "景王二十四年（前521） 陋巷受学：颜回少孔子三十岁，受学于阙里，居陋巷而不改其乐",
+      "赧王十五年（前300） 临淄抗礼：齐宣王见颜斶，命「斶前」，斶亦曰「王前」，士人不为势屈",
+      "隆化元年（576） 邺下传家：北齐将亡，颜之推自邺奔陈，著《颜氏家训》以训子孙",
+      "贞观十五年（641） 长安注史：颜师古奉诏注《汉书》，集诸家之说，为世所重",
+      "贞元元年（785） 蔡州殉节：颜真卿奉使宣慰李希烈，为所拘胁，不屈而死"
+    ],
+    "disputed": [
+      "「箪食瓢饮」「不迁怒不贰过」见《论语》（一手文献）。颜氏望出琅琊、奉回为始祖，见姓氏书与族谱（谱载·待考）。本支为颜氏旁支的设定属本包假定",
+      "约前481 卒年由年齿与今人考订为约年",
+      "颜斶见齐宣王、抗礼陈「士贵」之说，见《战国策·齐策四》（一手文献）。颜斶与颜回之世系关系，仅见族谱（谱载·待考），先秦文献无征",
+      "812为成书约年，郡望非世系证明"
+    ]
+  }
+}

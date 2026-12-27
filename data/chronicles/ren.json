@@ -1,0 +1,1624 @@
+{
+  "meta": {
+    "id": "ren",
+    "version": "1.0.0",
+    "surname": "任",
+    "reading": "Rén",
+    "era": "上古—元",
+    "place": "乐安",
+    "default_surname": "ren",
+    "title": "乐安十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 任姓篇",
+    "anchorRange": [
+      -1100,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "byren_r11_1",
+      "origin": "济宁",
+      "places": [
+        "济宁",
+        "长安",
+        "建康",
+        "开封",
+        "松江"
+      ],
+      "stay": [
+        "byren_r1_2",
+        "byren_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2836
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "乐安遗绪 · 十一幕终",
+    "text": "自任国受封至艺文著录，任氏文献脉络横贯2836年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "byren_act1_base1",
+      "title": "幕一 · 任国受封",
+      "era": "黄帝时",
+      "year": -1100,
+      "yearLabel": "黄帝时（约前1100）",
+      "event": "黄帝少子禺阳受封于任，为任氏受姓之始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "济宁",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：黄帝少子禺阳受封于任，为任氏受姓之始，济宁之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r1_1",
+          "name": "守田济宁",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留济宁，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「任氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byren_r1_2",
+          "name": "置邸济宁",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "济宁当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "byren_r1_3",
+          "name": "役官济宁",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入济宁之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「黄帝少子禺阳受封于任，为任氏受姓之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」黄帝少子禺阳受封于任，为任氏受姓之始。济宁当黄帝时为任氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「任昉字彦升，乐安博昌人也」",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "「任氏，风姓，黄帝少子禺阳封于任，以国为氏，望出乐安、河东。」",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉世系乐安、文笔与《文章缘起》。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "任氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：黄帝少子禺阳受封于任，为任氏受姓之始，其源流背景见《梁书》卷十四《任昉传》（正史）；黄帝时之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act2_base2",
+      "title": "幕二 · 汉初功臣",
+      "era": "汉高祖十一年",
+      "year": -196,
+      "yearLabel": "汉高祖十一年（约前196）",
+      "event": "任敖为御史大夫，从高祖起沛，为汉初功臣",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：长安旧籍既更，任氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r2_1",
+          "name": "藏书长安",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主长安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "byren_r2_2",
+          "name": "守田长安",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守长安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "byren_r2_3",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于长安，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「任敖为御史大夫，从高祖起沛，为汉初功臣」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」任敖为御史大夫，从高祖起沛，为汉初功臣。长安当汉高祖十一年为任氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「任昉字彦升，乐安博昌人也」",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "「任氏，风姓，黄帝少子禺阳封于任，以国为氏，望出乐安、河东。」",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉世系乐安、文笔与《文章缘起》。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "任氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：任敖为御史大夫，从高祖起沛，为汉初功臣，其源流背景见《梁书》卷十四《任昉传》（正史）；汉高祖十一年之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act3_renao",
+      "title": "幕三 · 沛狱旧吏",
+      "era": "西汉高后时",
+      "year": -184,
+      "yearLabel": "约高后时（前187—前184，约年）",
+      "event": "任敖以客从高祖为御史守丰二岁，高后时为御史大夫，三岁免",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "沛",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：任敖以客从高祖为御史守丰二岁，高后时为御史大夫，三岁免",
+        "夏：任敖者，故沛狱吏。（《史记》卷九十六《张丞相列传》所载）。",
+        "冬：本支或守沛县旧籍、或通长安台省、或录守丰之岁，任敖以沛狱吏从高祖、高后时为御史大夫见《史记》卷九十六（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r3_1",
+          "name": "守沛县旧籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守沛狱吏之籍与丰邑田庄，谱注「以客从」而不增伪世系。"
+        },
+        {
+          "id": "byren_r3_2",
+          "name": "通长安台省",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以御史大夫之任通于朝省，官声与案牍并起。"
+        },
+        {
+          "id": "byren_r3_3",
+          "name": "录守丰之岁",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「守丰二岁」「三岁免」诸条，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "任敖以客从高祖为御史守丰二岁，高后时为御史大夫，三岁免之际本支既不能守沛县旧籍、又不能通长安台省，亦不能录守丰之岁，宗支散于沛。"
+      },
+      "history": {
+        "narrative": "《史记》卷九十六《张丞相列传》：「任敖者，故沛狱吏……及高祖初起，敖以客从为御史，守丰二岁」，「高后时为御史大夫，三岁免」；《汉书》卷四十二《张周赵任申屠传》同载其事，文字略异。",
+        "quotes": [
+          {
+            "text": "任敖者，故沛狱吏。",
+            "source_type": "正史",
+            "citation": "《史记》卷九十六《张丞相列传》"
+          },
+          {
+            "text": "高后时为御史大夫，三岁免。",
+            "source_type": "正史",
+            "citation": "《史记》卷九十六《张丞相列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷九十六《张丞相列传》",
+            "source_type": "正史",
+            "summary": "记任敖从沛、守丰与高后时任御史大夫。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷四十二《张周赵任申屠传》",
+            "source_type": "正史",
+            "summary": "同载任敖事，可与《史记》互校。"
+          }
+        ],
+        "boundary": "史实边界：任敖以沛狱吏从高祖、高后时为御史大夫见《史记》卷九十六（正史）；前 187—前 184 据《汉书·高后纪》系年为约年，本传只云「高后时」「三岁免」。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act4_renfang",
+      "title": "幕四 · 彦升卒郡",
+      "era": "梁天监七年",
+      "year": 508,
+      "yearLabel": "天监七年（508）",
+      "event": "任昉卒于新安太守任，年四十九；所著文章数十万言，盛行于世",
+      "cd": 3,
+      "period": "weijin",
+      "place": "新安",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：任昉卒于新安太守任，年四十九；所著文章数十万言，盛行于世",
+        "夏：性至孝，居丧尽礼……哭泣之地，草为不生。（《梁书》卷十四《任昉传》所载）。",
+        "冬：本支或守博昌旧田、或通建康文会、或录孝行之训，天监六年出守新安、卒年四十九见《梁书》卷十四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r4_1",
+          "name": "守博昌旧田",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守乐安祖田与祠，谱中别立祠祀门。"
+        },
+        {
+          "id": "byren_r4_2",
+          "name": "通建康文会",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文章数十万言通于朝士，族望与校雠并兴。"
+        },
+        {
+          "id": "byren_r4_3",
+          "name": "录孝行之训",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录「哭泣之地，草为不生」诸条，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "任昉卒于新安太守任，年四十九；所著文章数十万言，盛行于世之际本支既不能守博昌旧田、又不能通建康文会，亦不能录孝行之训，宗支散于新安。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》：「任昉，字彦升，乐安博昌人……性至孝，居丧尽礼……哭泣之地，草为不生」，「天监二年，出为义兴太守」，「六年，出为宁朔将军、新安太守……视事期岁，卒于官舍，时年四十九」，「所著文章数十万言，盛行于世」。",
+        "quotes": [
+          {
+            "text": "性至孝，居丧尽礼……哭泣之地，草为不生。",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "所著文章数十万言，盛行于世。",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉孝行、历守义兴新安与卒年四十九。"
+          },
+          {
+            "title": "《文章缘起》",
+            "volume": "卷首题辞",
+            "source_type": "一手文献",
+            "summary": "旧题任昉撰，录文体之目，可参其著述。"
+          }
+        ],
+        "boundary": "史实边界：天监六年出守新安、卒年四十九见《梁书》卷十四（正史）；508 由「视事期岁」与通行生卒推为约年；《文章缘起》旧题任昉撰而真伪有争议，本档只取篇目不取作者定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act5_base3",
+      "title": "幕五 · 文章缘起",
+      "era": "梁武帝普通元年",
+      "year": 520,
+      "yearLabel": "梁武帝普通元年（520）",
+      "event": "任昉为梁秘书监，文笔冠时，著《文章缘起》",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：任昉为梁秘书监，文笔冠时，著《文章缘起》，建康人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r5_1",
+          "name": "役官建康",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为建康之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "byren_r5_2",
+          "name": "从军建康",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍建康，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "byren_r5_3",
+          "name": "置邸建康",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支以建康为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「任昉为梁秘书监，文笔冠时，著《文章缘起》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」任昉为梁秘书监，文笔冠时，著《文章缘起》。建康当梁武帝普通元年为任氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「任昉字彦升，乐安博昌人也」",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "「任氏，风姓，黄帝少子禺阳封于任，以国为氏，望出乐安、河东。」",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉世系乐安、文笔与《文章缘起》。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "任氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：任昉为梁秘书监，文笔冠时，著《文章缘起》，其源流背景见《梁书》卷十四《任昉传》（正史）；梁武帝普通元年之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列任氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "乐安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列任氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守乐安旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，任氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r6_1",
+          "name": "守乐安旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以乐安冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "byren_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "byren_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列任氏郡望，今本为四库辑本之际本支既不能守乐安旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于乐安。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，任氏条存乐安诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "任氏：乐安诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》任氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记任氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，任氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act7_base4",
+      "title": "幕七 · 谠议直臣",
+      "era": "宋徽宗崇宁元年",
+      "year": 1102,
+      "yearLabel": "宋徽宗崇宁元年（1102）",
+      "event": "任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍，开封城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r7_1",
+          "name": "役官开封",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入开封之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "byren_r7_2",
+          "name": "守田开封",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留开封，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「任氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byren_r7_3",
+          "name": "藏书开封",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于开封筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍。开封当宋徽宗崇宁元年为任氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「任昉字彦升，乐安博昌人也」",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "「任氏，风姓，黄帝少子禺阳封于任，以国为氏，望出乐安、河东。」",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉世系乐安、文笔与《文章缘起》。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "任氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍，其源流背景见《梁书》卷十四《任昉传》（正史）；宋徽宗崇宁元年之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，任氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，任氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "byren_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "byren_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，任氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，任氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，乐安之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，任氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，任氏与焉。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，任氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act9_base5",
+      "title": "幕九 · 浙西治水",
+      "era": "元英宗至治元年",
+      "year": 1320,
+      "yearLabel": "元英宗至治元年（1320）",
+      "event": "任仁发以都水监丞治吴淞江，著《浙西水利议答录》",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "松江",
+      "template_id": "songyuan_sea_migration",
+      "figures": [
+        "songyuan_merchant_song",
+        "songyuan_lady_song",
+        "songyuan_boatman_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：松江市廛渐复，任氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r9_1",
+          "name": "置邸松江",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于松江，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "byren_r9_2",
+          "name": "守田松江",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守松江之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "byren_r9_3",
+          "name": "藏书松江",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主松江之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「任仁发以都水监丞治吴淞江，著《浙西水利议答录》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」任仁发以都水监丞治吴淞江，著《浙西水利议答录》。松江当元英宗至治元年为任氏一支所居，后世家望称「乐安」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「任昉字彦升，乐安博昌人也」",
+            "source_type": "正史",
+            "citation": "《梁书》卷十四《任昉传》"
+          },
+          {
+            "text": "「任氏，风姓，黄帝少子禺阳封于任，以国为氏，望出乐安、河东。」",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《梁书》",
+            "volume": "卷十四《任昉传》",
+            "source_type": "正史",
+            "summary": "记任昉世系乐安、文笔与《文章缘起》。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "任氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：任仁发以都水监丞治吴淞江，著《浙西水利议答录》，其源流背景见《梁书》卷十四《任昉传》（正史）；元英宗至治元年之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act10_huangce",
+      "title": "幕十 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，任氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "乐安",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，任氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通乐安市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r10_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "byren_r10_2",
+          "name": "通乐安市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以乐安米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "byren_r10_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，任氏诸房按制立户之际本支既不能守黄册户帖、又不能通乐安市集，亦不能修洪武新谱，宗支散于乐安。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，任氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初任氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byren_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《任氏宗谱》乾隆修本并录任氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "乐安",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《任氏宗谱》乾隆修本并录任氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通乐安书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），任氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byren_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byren_r11_2",
+          "name": "通乐安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byren_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《任氏宗谱》乾隆修本并录任氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通乐安书肆，亦不能立著录凡例，宗支散于乐安。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。任氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《任氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《任氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《任氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记任氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），任氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "任氏得姓与早期脉络见本档首幕「任国受封」及《元和姓纂》《通志·氏族略》诸条；《梁书》卷十四《任昉传》载：「任昉字彦升，乐安博昌人也」黄帝少子禺阳受封于任，为任氏受姓之始。济宁当黄帝时为任氏一支所居",
+    "ancestralSeat": "乐安（本贯）；乐安为郡望",
+    "commandery": [
+      "乐安"
+    ],
+    "hall": "乐安堂",
+    "branches": [
+      "黄帝时（约前1100） 任国受封：黄帝少子禺阳受封于任，为任氏受姓之始",
+      "汉高祖十一年（约前196） 汉初功臣：任敖为御史大夫，从高祖起沛，为汉初功臣",
+      "梁武帝普通元年（520） 文章缘起：任昉为梁秘书监，文笔冠时，著《文章缘起》",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列任氏郡望，今本为四库辑本",
+      "宋徽宗崇宁元年（1102） 谠议直臣：任伯雨为右正言，论章惇、蔡卞之罪，遂入元祐党籍"
+    ],
+    "disputed": [
+      "黄帝时之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "汉高祖十一年之世任氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "前 187—前 184 据《汉书·高后纪》系年为约年，本传只云「高后时」「三岁免」",
+      "508 由「视事期岁」与通行生卒推为约年"
+    ]
+  }
+}

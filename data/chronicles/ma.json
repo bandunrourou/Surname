@@ -1,0 +1,1594 @@
+{
+  "meta": {
+    "id": "ma",
+    "version": "1.0.0",
+    "surname": "马",
+    "reading": "Mǎ",
+    "era": "战国—明",
+    "place": "长安",
+    "default_surname": "ma",
+    "title": "扶风十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 马姓篇",
+    "anchorRange": [
+      -270,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzma_r11_1",
+      "origin": "邯郸",
+      "places": [
+        "邯郸",
+        "长安",
+        "洛阳",
+        "汝州",
+        "开封"
+      ],
+      "stay": [
+        "bzma_r1_2",
+        "bzma_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2006
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "扶风遗绪 · 十一幕终",
+    "text": "自马服受号至艺文著录，马氏文献脉络横贯2006年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzma_act1_base1",
+      "title": "幕一 · 马服受号",
+      "era": "周赧王四十五年",
+      "year": -270,
+      "yearLabel": "赧王四十五年（前270）",
+      "event": "赵奢破秦于阏与，赐号马服君，子孙以「马服」为氏，后去「服」为马",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "邯郸",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_charioteer",
+        "shangzhou_armor_infantry",
+        "shangzhou_archer",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：秦伐韩，军于阏与，赵廷议救否。",
+        "夏：赵奢卷甲而趋，大破秦军，解阏与之围。",
+        "秋：王赐奢号马服君，其子括袭号，后败于长平。",
+        "冬：马服之族分散，或去「服」为马氏，居于邯郸、扶风。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r1_1",
+          "name": "受田邯郸",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留邯郸，受田于邯西之野，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「马服旧门」；而长平一败，赵之丁壮尽。"
+        },
+        {
+          "id": "bzma_r1_2",
+          "name": "牧马邯郸",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支世掌牧圉，为赵之校人，岁贡良驹。声望因马政而起；而马疫一起，责在牧人。"
+        },
+        {
+          "id": "bzma_r1_3",
+          "name": "从军邯郸",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支入赵之车右、甲士，从征伐。武备渐起，而战阵无常，父子多没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "马服之号既受，本支既无田可守、无马可牧，又不肯从军自效；长平既败，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷八十一《廉颇蔺相如列传》载：赵奢破秦于阏与，赐号马服君；其子括袭号，长平之役为秦所坑，赵人死者四十五万。马服君之后，或去「服」为马氏。马氏望出扶风，见《后汉书》本传与《通志·氏族略》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "（赵奢）赐号马服君，其子括袭号。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十一《廉颇蔺相如列传》（节引）"
+          },
+          {
+            "text": "马服君之子赵括，自少学兵法，言兵事，以天下莫能当。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八十一《廉颇蔺相如列传》",
+            "source_type": "正史",
+            "summary": "记赵奢号马服君、赵括长平之败。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "以邑为氏",
+            "source_type": "谱载·待考",
+            "summary": "记马氏出马服君之后，望出扶风，属姓氏书追叙。"
+          }
+        ],
+        "boundary": "史实边界：赵奢赐号马服君、赵括长平之败，见《史记》卷八一（正史）。马氏出马服君、去「服」为马，见姓氏书（谱载·待考），中间世系多阙。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act2_base2",
+      "title": "幕二 · 伏波定边",
+      "era": "汉光武帝建武二十五年",
+      "year": 49,
+      "yearLabel": "建武二十五年（49）",
+      "event": "马援南征武陵五溪蛮，卒于军中，前有「马革裹尸」之语",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_frontier_fort",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_frontier_soldier",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：援自交趾还，拜伏波将军，封新息侯，铸铜柱以标汉界。",
+        "夏：武陵五溪蛮反，援年六十二，自请行，曰「马革裹尸」。",
+        "秋：军至壶头，暑疫大作，援病卒，军中皆哭。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r2_1",
+          "name": "从军伏波",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随援公南征，掌舟师、标界柱。武备与官声俱起，号为「伏波旧部」；而南土瘴疠，十不还一。"
+        },
+        {
+          "id": "bzma_r2_2",
+          "name": "役官长安",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以军功为郎，掌厩牧、驿传。官声渐起，谱牒因之而显；而外戚之嫌，明帝时犹被追论。"
+        },
+        {
+          "id": "bzma_r2_3",
+          "name": "置邸长安",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不赴军、不入署，置邸于西市，贩马、皮革于陇右。商资大进，而边关一闭，货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "伏波南征，本支既无军可从、无籍可通，又不肯置邸自赡；援公既没，家被追论，宗人散去，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷二十四《马援传》载：「马援字文渊，扶风茂陵人也。其先赵奢为赵将，号曰马服君，子孙因为氏。」援历陇西太守、伏波将军，平交趾，立铜柱；尝曰「男儿要当死于边野，以马革裹尸还葬耳」。建武二十五年（49）征武陵五溪蛮，军至壶头，暑疫大作，病卒。",
+        "quotes": [
+          {
+            "text": "马援字文渊，扶风茂陵人也。其先赵奢为赵将，号曰马服君，子孙因为氏。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十四《马援传》"
+          },
+          {
+            "text": "男儿要当死于边野，以马革裹尸还葬耳。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十四《马援传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷二十四《马援传》",
+            "source_type": "正史",
+            "summary": "记马援籍贯、出马服君之后、平交趾与卒于壶头。"
+          },
+          {
+            "title": "《东观汉记》",
+            "volume": "马援传",
+            "source_type": "正史",
+            "summary": "东汉当代史书，可与范书互证援之南征。"
+          }
+        ],
+        "boundary": "史实边界：马援籍贯扶风茂陵、出马服君之后、平交趾、卒于壶头，见《后汉书》卷二四（正史）。援卒后遭追论、家属上书讼冤，同见本传。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act3_base3",
+      "title": "幕三 · 东观注经",
+      "era": "汉桓帝延熹九年",
+      "year": 166,
+      "yearLabel": "延熹九年（166）",
+      "event": "马融遍注《周易》《尚书》《毛诗》《三礼》，绛帐授徒，郑玄出其门",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_academy",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_child_han",
+        "qinhan_officer",
+        "qinhan_lady_quju"
+      ],
+      "season_events": [
+        "春：融为南郡太守，忤梁冀，免官徙朔方，后赦还。",
+        "夏：居洛阳，设绛帐，前授生徒、后列女乐，弟子以次相传。",
+        "秋：遍注群经，郑玄、卢植皆出其门，经学遂有「马氏之学」。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r3_1",
+          "name": "注经洛阳",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为融公校书、写经，聚弟子数十。谱牒与声望俱盛，号为「绛帐之门」；而党锢一起，门生多坐。"
+        },
+        {
+          "id": "bzma_r3_2",
+          "name": "役官洛阳",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以明经入仕，掌太学、试诸生。官声渐起；而外戚宦官迭起，士人多陷刑网。"
+        },
+        {
+          "id": "bzma_r3_3",
+          "name": "守书洛阳",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不预讲席，护融公稿本、石经拓片。谱牒与家学俱存，而家计清苦，赖门人馈遗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "绛帐既开，本支既无经可校、无稿可护，又不肯入仕自效；党锢之祸起，宗人坐废，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十上《马融传》载：马融字季长，扶风茂陵人也，马援之从孙；从挚恂受业，博通经籍。历校书郎、南郡太守，忤梁冀免官。居洛阳，常坐高堂，施绛纱帐，前授生徒，后列女乐，弟子以次相传，鲜有入其室者。遍注《周易》《尚书》《毛诗》《三礼》《论语》《孝经》，郑玄、卢植皆其门人。",
+        "quotes": [
+          {
+            "text": "马融字季长，扶风茂陵人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十上《马融传》"
+          },
+          {
+            "text": "（融）常坐高堂，施绛纱帐，前授生徒，后列女乐。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十上（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十上《马融传》",
+            "source_type": "正史",
+            "summary": "记马融籍贯、绛帐授徒、遍注群经与门人郑玄。"
+          },
+          {
+            "title": "《后汉书》",
+            "volume": "卷三十五《郑玄传》",
+            "source_type": "正史",
+            "summary": "记郑玄事马融、三年不得见之状，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：马融籍贯、绛帐授徒、遍注群经，见《后汉书》卷六十上（正史）；郑玄事融见卷三五。融卒之年，本传作延熹九年（166）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act4_machao",
+      "title": "幕四 · 孟起归蜀",
+      "era": "蜀汉章武二年",
+      "year": 222,
+      "yearLabel": "章武二年（222）",
+      "event": "马超字孟起，扶风茂陵人，马腾子；据潼关抗曹后归刘备，官至骠骑将军、斄乡侯，是岁卒年四十七",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：马超字孟起，扶风茂陵人，马腾子；据潼关抗曹后归刘备，官至骠骑将军、斄乡侯，是岁卒年四十七",
+        "夏：马超字孟起，扶风茂陵人也。（《三国志》卷三十六《蜀书·马超传》所载）。",
+        "冬：本支或守茂陵旧田、或通西凉军市、或录潼关之目，章武元年迁骠骑将军、二年（222）卒年四十七谥威侯见《三国志》卷三十六（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r4_1",
+          "name": "守茂陵旧田",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守扶风祖田与斄乡侯籍，谱中别立田籍门。"
+        },
+        {
+          "id": "bzma_r4_2",
+          "name": "通西凉军市",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「与韩遂合从」通于陇右，武备与商资并起。"
+        },
+        {
+          "id": "bzma_r4_3",
+          "name": "录潼关之目",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录离间超遂、军以大败诸条，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "马超字孟起，扶风茂陵人，马腾子；据潼关抗曹后归刘备，官至骠骑将军、斄乡侯，是岁卒年四十七之际本支既不能守茂陵旧田、又不能通西凉军市，亦不能录潼关之目，宗支散于成都。"
+      },
+      "history": {
+        "narrative": "《三国志》卷三十六《蜀书·关张马黄赵传》：「马超字孟起，扶风茂陵人也。父腾，灵帝末与边章、韩遂等俱起事于西州」，「超既统众，遂与韩遂合从，及杨秋、李堪、成宜等相结，进军至潼关」，「曹公用贾诩谋，离间超、遂，更相猜疑，军以大败」，「先主遣人迎超，超将兵径到城下。城中震怖，璋即稽首，以超为平西将军，督临沮，因为前都亭侯」，「章武元年，迁骠骑将军，领凉州牧，进封斄乡侯……二年卒，时年四十七。追谥威侯」。",
+        "quotes": [
+          {
+            "text": "马超字孟起，扶风茂陵人也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《蜀书·马超传》"
+          },
+          {
+            "text": "二年卒，时年四十七。追谥威侯。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《蜀书·马超传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷三十六《蜀书·关张马黄赵传》",
+            "source_type": "正史",
+            "summary": "记马超起西州、潼关之役、归蜀与章武二年卒。"
+          },
+          {
+            "title": "《马氏宗谱》",
+            "volume": "卷首·扶风世系",
+            "source_type": "谱载·待考",
+            "summary": "以马氏上接赵奢马服君，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：章武元年迁骠骑将军、二年（222）卒年四十七谥威侯见《三国志》卷三十六（正史）；「马服君之后」出《新唐书·宰相世系表》与谱牒，本传不载，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act5_mazhou",
+      "title": "幕五 · 宾王奏对",
+      "era": "唐贞观二十二年",
+      "year": 648,
+      "yearLabel": "贞观二十二年（648）",
+      "event": "马周少孤贫，客中郎将常何家，代草奏事为太宗所知，累迁中书令、吏部尚书，是岁卒年四十八",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：马周少孤贫，客中郎将常何家，代草奏事为太宗所知，累迁中书令、吏部尚书，是岁卒年四十八",
+        "夏：马周，字宾王，清河茌平人也。（《旧唐书》卷七十四《马周传》所载）。",
+        "冬：本支或守茌平旧简、或通中书省署、或录举哀之赠，贞观五年（631）代常何具草、二十二年（648）卒年四十八见《旧唐书》卷七十四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r5_1",
+          "name": "守茌平旧简",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守便宜二十余事之草与祖田，谱中别立奏议门。"
+        },
+        {
+          "id": "bzma_r5_2",
+          "name": "通中书省署",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以「四度遣使催促」通于朝省，官声与考订并显。"
+        },
+        {
+          "id": "bzma_r5_3",
+          "name": "录举哀之赠",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录赠幽州都督、陪葬昭陵诸目，谱中别立祠祀门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "马周少孤贫，客中郎将常何家，代草奏事为太宗所知，累迁中书令、吏部尚书，是岁卒年四十八之际本支既不能守茌平旧简、又不能通中书省署，亦不能录举哀之赠，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷七十四《马周传》：「马周，字宾王，清河茌平人也。少孤贫好学，尤精《诗》《传》，落拓不为州里所敬」，「至京师，舍于中郎将常何之家……贞观五年，太宗令百僚上书言得失，何以武吏不涉经学，周乃为何陈便宜二十余事，令奏之，事皆合旨」，「太宗怪其能，问何，何对曰：此非臣所能，家客马周具草也……即日召之，未至间，凡四度遣使催促」，「二十二年卒，年四十八。太宗为之举哀，赠幽州都督，陪葬昭陵」。",
+        "quotes": [
+          {
+            "text": "马周，字宾王，清河茌平人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十四《马周传》"
+          },
+          {
+            "text": "此非臣所能，家客马周具草也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷七十四《马周传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷七十四《马周传》",
+            "source_type": "正史",
+            "summary": "记马周代草二十余事、四度遣使、累迁与卒。"
+          },
+          {
+            "title": "《马氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记茌平马氏奏议与祠祀，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：贞观五年（631）代常何具草、二十二年（648）卒年四十八见《旧唐书》卷七十四（正史）；「鸢肩火色」之相术语出《新唐书》本传与后世谈薮，本档不取；谱牒所补房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act6_base4",
+      "title": "幕六 · 汝州御淮",
+      "era": "唐德宗建中四年",
+      "year": 783,
+      "yearLabel": "建中四年（783）",
+      "event": "马燧为河东、魏博诸军都统，破田悦于洹水，解邢、洺之围",
+      "cd": 4,
+      "period": "suitang",
+      "place": "汝州",
+      "template_id": "suitang_army_camp",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_official_qing",
+        "suitang_farmer_tang"
+      ],
+      "season_events": [
+        "春：田悦、李纳连兵，河北诸镇皆叛，诏燧为诸军都统。",
+        "夏：燧破悦于洹水，斩首二万，邢、洺之围解。",
+        "秋：泾原兵变，德宗幸奉天，燧还军援关中。",
+        "冬：燧以河东之众屯太原，修城堑，为天下根本。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r6_1",
+          "name": "从军汝州",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支为燧公部曲，掌斥候、运粮。武备与官声俱起，号为「洹水之师」；而河朔诸镇反覆，军士疲于奔命。"
+        },
+        {
+          "id": "bzma_r6_2",
+          "name": "役官汝州",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支为州之司仓、司法，掌军粮、案牍。官声渐起，谱牒因之而显；而藩镇擅赋，州吏常为所胁。"
+        },
+        {
+          "id": "bzma_r6_3",
+          "name": "置邸汝州",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支不赴军、不入署，置邸于汝市，通漕运、贩盐于淮颍。商资渐丰，而兵兴则道梗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "河北既叛，本支既无军可从、无籍可通，又不肯置邸自赡；泾原兵变，关中震，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百三十四《马燧传》载：马燧字洵美，汝州郏城人也；少好学，有大志。大历、建中间历河阳三城使、河东节度使，封北平郡王。建中中田悦、李纳连兵，燧为诸军都统，破悦于洹水，斩首二万级，解邢、洺之围；泾原兵变，燧还军援关中，德宗幸奉天，赖其力。",
+        "quotes": [
+          {
+            "text": "马燧字洵美，汝州郏城人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百三十四《马燧传》"
+          },
+          {
+            "text": "（燧）破田悦于洹水，斩首二万级，邢、洺之围解。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百三十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百三十四《马燧传》",
+            "source_type": "正史",
+            "summary": "记马燧籍贯、破田悦于洹水、封北平郡王。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百五十五《马燧传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于奉天救援事。"
+          }
+        ],
+        "boundary": "史实边界：马燧籍贯汝州郏城、破田悦于洹水、封北平郡王，见《旧唐书》卷一三四（正史），《新唐书》卷一五五互见。本支与马燧一族的房支关系无文献可征（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act7_xingzuan",
+      "title": "幕七 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列马氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列马氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守扶风旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，马氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r7_1",
+          "name": "守扶风旧望",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以扶风冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzma_r7_2",
+          "name": "通长安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzma_r7_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列马氏郡望，今本为四库辑本之际本支既不能守扶风旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，马氏条存扶风诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "马氏：扶风诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》马氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记马氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，马氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，马氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，马氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzma_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzma_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，马氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，马氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，扶风之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，马氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，马氏与焉。"
+          },
+          {
+            "title": "《马氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，马氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，马氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "长安",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，马氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通扶风市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzma_r9_2",
+          "name": "通扶风市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以长安米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzma_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，马氏诸房按制立户之际本支既不能守黄册户帖、又不能通扶风市集，亦不能修洪武新谱，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，马氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《马氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初马氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act10_base5",
+      "title": "幕十 · 钧州守边",
+      "era": "明武宗正德五年",
+      "year": 1510,
+      "yearLabel": "正德五年（1510）",
+      "event": "马文升历事五朝，官至吏部尚书，以「端谨」为士论所归",
+      "cd": 3,
+      "period": "ming",
+      "place": "开封",
+      "template_id": "ming_yamen_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_clan_head",
+        "ming_scholar_ming",
+        "ming_farmer_ming"
+      ],
+      "season_events": [
+        "春：文升以御史巡按，劾罢贪吏，声名起于中州。",
+        "夏：历兵部、吏部尚书，整边备、核武选，边镇肃然。",
+        "秋：年八十余致仕，归钧州，士论称为「五朝元老」。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r10_1",
+          "name": "役官开封",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以门荫入藩司，掌驿传、案牍。官声与谱牒俱起，号为「马氏清门」；而中州役重，吏议亦烦。"
+        },
+        {
+          "id": "bzma_r10_2",
+          "name": "守边开封",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支入边镇为守备，掌墩台、烽燧。武备渐起；而边饷不继，士卒常哗。"
+        },
+        {
+          "id": "bzma_r10_3",
+          "name": "置邸开封",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支不仕不戍，置邸于汴，通漕运、贩布于江淮。商资渐丰，而河决无常，仓货屡没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "钧州之政既行，本支既无籍可通、无边可守，又不肯置邸自赡；刘瑾用事，钩党及门，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百八十二《马文升传》载：马文升，字负图，钧州人；景泰二年进士，历御史、按察使、兵部尚书、吏部尚书，历事景泰、天顺、成化、弘治、正德五朝，年八十余致仕。整边备、核武选、抑侥幸，士论以为「端谨有守」；正德初以忤刘瑾去官。",
+        "quotes": [
+          {
+            "text": "马文升，字负图，钧州人。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百八十二《马文升传》"
+          },
+          {
+            "text": "（文升）历事五朝，官至吏部尚书，士论称其端谨。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百八十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百八十二《马文升传》",
+            "source_type": "正史",
+            "summary": "记马文升籍贯钧州、历官五朝与整边备诸政。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷三百四《刘瑾传》",
+            "source_type": "正史",
+            "summary": "记正德初宦官用事、忤瑾者去官，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：马文升籍贯钧州、历事五朝、官至吏部尚书、忤刘瑾去官，见《明史》卷一八二（正史）。本支与钧州马氏的房支关系属本包假定（谱载·待考）。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzma_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《马氏宗谱》乾隆修本并录马氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "长安",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《马氏宗谱》乾隆修本并录马氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通扶风书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），马氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzma_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzma_r11_2",
+          "name": "通扶风书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzma_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《马氏宗谱》乾隆修本并录马氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通扶风书肆，亦不能立著录凡例，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。马氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《马氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《马氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《马氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记马氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），马氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "马氏得姓与早期脉络见本档首幕「马服受号」及《元和姓纂》《通志·氏族略》诸条；《史记》卷八十一《廉颇蔺相如列传》载：赵奢破秦于阏与，赐号马服君；其子括袭号，长平之役为秦所坑，赵人死者四十五万。马服君",
+    "ancestralSeat": "长安（本贯）；扶风为郡望",
+    "commandery": [
+      "扶风"
+    ],
+    "hall": "扶风堂",
+    "branches": [
+      "赧王四十五年（前270） 马服受号：赵奢破秦于阏与，赐号马服君，子孙以「马服」为氏，后去「服」为马",
+      "建武二十五年（49） 伏波定边：马援南征武陵五溪蛮，卒于军中，前有「马革裹尸」之语",
+      "延熹九年（166） 东观注经：马融遍注《周易》《尚书》《毛诗》《三礼》，绛帐授徒，郑玄出其门",
+      "建中四年（783） 汝州御淮：马燧为河东、魏博诸军都统，破田悦于洹水，解邢、洺之围",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列马氏郡望，今本为四库辑本"
+    ],
+    "disputed": [
+      "赵奢赐号马服君、赵括长平之败，见《史记》卷八一（正史）。马氏出马服君、去「服」为马，见姓氏书（谱载·待考），中间世系多阙",
+      "「马服君之后」出《新唐书·宰相世系表》与谱牒，本传不载，标谱载·待考",
+      "谱牒所补房支标谱载·待考",
+      "马燧籍贯汝州郏城、破田悦于洹水、封北平郡王，见《旧唐书》卷一三四（正史），《新唐书》卷一五五互见。本支与马燧一族的房支关系无文献可征（谱载·待考）"
+    ]
+  }
+}

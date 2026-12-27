@@ -1,0 +1,2152 @@
+{
+  "meta": {
+    "id": "zhang",
+    "version": "1.0.0",
+    "surname": "张",
+    "reading": "Zhāng",
+    "era": "战国—清",
+    "place": "清河",
+    "default_surname": "zhang",
+    "title": "清河十七幕",
+    "subtitle": "寻姓：九州迁徙录 · 张姓篇",
+    "anchorRange": [
+      -328,
+      1755
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "zg17_pei_taimiao",
+      "origin": "清河",
+      "places": [
+        "咸阳",
+        "下邳",
+        "长安",
+        "南阳",
+        "涿郡",
+        "寿张",
+        "曲江",
+        "崖山",
+        "江陵",
+        "桐城"
+      ],
+      "stay": [
+        "zg17_shou_qinghe",
+        "zg17_shou_qujiang"
+      ],
+      "showActs": [
+        0,
+        2,
+        3,
+        6,
+        9,
+        10,
+        12,
+        13,
+        15
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2083
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "清河遗绪 · 十七幕终",
+    "text": "自张仪相秦连横、张良运筹封留、张骞凿空西域、张衡造地动仪、张飞断桥、公艺百忍、九龄相唐、世杰崖山、居正改制至廷玉定军机规制，张姓脉络横贯二千零八十三年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "zg17_act1_zhangyi",
+      "title": "幕一 · 连横相秦",
+      "era": "秦惠王十年",
+      "year": -328,
+      "yearLabel": "秦惠王十年（前328）",
+      "event": "张仪围蒲阳降之，说魏入上郡少梁，惠王乃以张仪为相",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "咸阳",
+      "template_id": "shangzhou_qi_court",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_shi",
+        "shangzhou_lord",
+        "shangzhou_merchant"
+      ],
+      "season_events": [
+        "春：张仪者，魏人也，始尝与苏秦俱事鬼谷先生，学术，苏秦自以不及张仪。",
+        "夏：秦惠王十年，使公子华与张仪围蒲阳，降之；仪因言秦复与魏，而使公子繇质于魏。",
+        "冬：仪说魏王「秦王之遇魏甚厚，魏不可以无礼」，魏因入上郡、少梁谢秦；惠王乃以张仪为相，更名少梁曰夏阳。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_xiang_qin",
+          "name": "相秦连横",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支随张仪游说诸侯、主连横之策，官声大振；合纵诸国侧目，仪亦数免相。"
+        },
+        {
+          "id": "zg17_shou_qinghe",
+          "name": "守清河旧田",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支留清河、魏地守田庐，以耕读自给，不预纵横之祸。"
+        },
+        {
+          "id": "zg17_xue_celue",
+          "name": "习纵横术",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支从仪学长短之术、习文书辞令，以游说自效，商资与名望并起。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "秦魏交兵中本支既不能相秦、又不能守清河田，亦不能习纵横，宗支散于列国。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十《张仪列传》载：「张仪者，魏人也。始尝与苏秦俱事鬼谷先生，学术，苏秦自以不及张仪……秦惠王十年，使公子华与张仪围蒲阳，降之……惠王乃以张仪为相，更名少梁曰夏阳。」又载「仪相秦四岁，立惠王为王……相魏以为秦，欲令魏先事秦而诸侯效之」。",
+        "quotes": [
+          {
+            "text": "张仪者，魏人也。始尝与苏秦俱事鬼谷先生，学术，苏秦自以不及张仪。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十《张仪列传》"
+          },
+          {
+            "text": "秦惠王十年，使公子华与张仪围蒲阳，降之……惠王乃以张仪为相，更名少梁曰夏阳。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十《张仪列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十《张仪列传》",
+            "source_type": "正史",
+            "summary": "记张仪相秦、相魏与连横。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷十五《六国年表》",
+            "source_type": "正史",
+            "summary": "系秦惠王十年，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：前328年秦惠王任张仪为相并见《史记·张仪列传》（正史）；张仪卒年《史记》本传仅「相魏一岁，卒于魏」，据年表推约前309年。「张氏出姬姓挥」出《新唐书·宰相世系表》，非本传原文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act2_bolangsha",
+      "title": "幕二 · 博浪报韩",
+      "era": "秦始皇二十九年",
+      "year": -218,
+      "yearLabel": "秦始皇二十九年（前218）",
+      "event": "张良为韩报仇，与力士狙击始皇博浪沙，误中副车，亡匿下邳",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "下邳",
+      "template_id": "shangzhou_jin_county",
+      "figures": [
+        "qinhan_alchemist",
+        "qinhan_archer_qin",
+        "qinhan_child_han",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：留侯张良，其先韩人也，大父开地、父平相韩五君；秦灭韩，良悉以家财求客刺秦王为韩报仇。",
+        "夏：得力士为铁椎重百二十斤，秦皇帝东游，良与客狙击博浪沙中，误中副车。",
+        "冬：秦皇帝大怒，大索天下，求贼甚急；良乃更名姓，亡匿下邳，圯上遇老父授《太公兵法》。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_zui_bolang",
+          "name": "博浪击秦",
+          "min_text": "谱牒 ≥ 1 且 声望 ≥ 2",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 1
+              },
+              {
+                "field": "prest",
+                "gte": 2
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随张良结力士、铸铁椎，事败潜逃，武备与宗族俱罹秦索之祸。"
+        },
+        {
+          "id": "zg17_yin_xiapi",
+          "name": "匿下邳",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支随良更名姓隐于下邳，以商贾自给，静待天下变局。"
+        },
+        {
+          "id": "zg17_shou_xin",
+          "name": "守韩旧田",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支留故韩地守先人田庐，以耕读自保，不预刺秦之事。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "博浪之变中本支既不能助击、又不能匿下邳，亦不能守韩旧田，宗支坐秦大索而散。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十五《留侯世家》载：「留侯张良者，其先韩人也。大父开地，相韩昭侯、宣惠王、襄哀王。父平，相釐王、悼惠王。悼惠王二十三年，平卒。卒二十岁，秦灭韩……得力士，为铁椎重百二十斤。秦皇帝东游，良与客狙击秦皇帝博浪沙中，误中副车……良乃更名姓，亡匿下邳。」",
+        "quotes": [
+          {
+            "text": "良与客狙击秦皇帝博浪沙中，误中副车。秦皇帝大怒，大索天下，求贼甚急，为张良故也。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十五《留侯世家》"
+          },
+          {
+            "text": "良乃更名姓，亡匿下邳。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十五《留侯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十五《留侯世家》",
+            "source_type": "正史",
+            "summary": "记张良五世相韩、博浪沙与圯上受书。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷六《秦始皇本纪》",
+            "source_type": "正史",
+            "summary": "系始皇二十九年东游。"
+          }
+        ],
+        "boundary": "史实边界：博浪沙狙击秦始皇二十九年（前218）见《史记·留侯世家》与《秦始皇本纪》（正史）；《史记》未载张良与张仪世系关联。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act3_liuhou",
+      "title": "幕三 · 封留运筹",
+      "era": "汉高帝六年",
+      "year": -201,
+      "yearLabel": "汉高帝六年正月（前201）",
+      "event": "张良以「运筹策帷帐中，决胜千里外」封留侯，不受齐三万户",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "下邳",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：汉六年正月封功臣，良未尝有战斗功，高帝曰「运筹策帷帐中，决胜千里外，子房功也，自择齐三万户」。",
+        "夏：良曰「始臣起下邳，与上会留，此天以臣授陛下……臣愿封留足矣，不敢当三万户」，乃封张良为留侯。",
+        "冬：又建议急封雍齿以安群臣，后称「愿弃人间事，欲从赤松子游」，乃学辟穀道引轻身；高帝崩，吕后强食之，后八年卒，谥文成侯。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_feng_liu",
+          "name": "受封留侯",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随良定汉室谋策，受留邑食封，官声与谱牒并立；功成身退，不竞兵权。"
+        },
+        {
+          "id": "zg17_an_qunxin",
+          "name": "安辑功臣",
+          "min_text": "武备 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐良封雍齿、定功次，以识虑称于朝，忌惮由是大减。"
+        },
+        {
+          "id": "zg17_xue_bigu",
+          "name": "从赤松游",
+          "min_text": "商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支随良辟谷导引、退居下邳，以方术与经书传后，田产赖封邑维继。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "汉初封功之际本支既不能运筹、又不能安众，亦不能退隐自全，宗支散于楚汉旧战场。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十五《留侯世家》载：「汉六年正月，封功臣。良未尝有战斗功，高帝曰：『运筹策帷帐中，决胜千里外，子房功也。自择齐三万户。』良曰：『始臣起下邳，与上会留，此天以臣授陛下……臣愿封留足矣，不敢当三万户。』乃封张良为留侯，与萧何等俱封。」",
+        "quotes": [
+          {
+            "text": "运筹策帷帐中，决胜千里外，子房功也。自择齐三万户。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十五《留侯世家》"
+          },
+          {
+            "text": "臣愿封留足矣，不敢当三万户。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十五《留侯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十五《留侯世家》",
+            "source_type": "正史",
+            "summary": "记封留、封雍齿与辟谷。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷四十《张陈王周传》",
+            "source_type": "正史",
+            "summary": "与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：汉六年正月（前201）张良封留侯并见《史记·留侯世家》（正史）；子不疑孝文帝五年坐不敬国除亦见本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act4_zhangqian",
+      "title": "幕四 · 应募使月氏",
+      "era": "汉武帝建元三年",
+      "year": -138,
+      "yearLabel": "汉武帝建元三年（前138）",
+      "event": "张骞以郎应募使月氏，出陇西经匈奴，被留十余岁而持汉节不失",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_hexicorridor",
+      "figures": [
+        "qinhan_frontier_soldier",
+        "qinhan_officer",
+        "qinhan_silk_merchant",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：张骞，汉中人，建元中为郎；天子问匈奴降者，闻月氏怨匈奴无与共击之，乃募能使者。",
+        "夏：骞以郎应募，与堂邑氏胡奴甘父俱出陇西，经匈奴，匈奴得之，传诣单于。",
+        "秋：单于留骞十余岁，与妻有子，然骞持汉节不失。",
+        "冬：骞与胡妻及堂邑父俱亡归汉，拜太中大夫；初行时百余人，去十三岁，唯二人得还。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_chu_longxi",
+          "name": "应募西行",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随张骞出陇西，越匈奴境，备粮导译，十余人得脱者寥寥。"
+        },
+        {
+          "id": "zg17_chi_hanjie",
+          "name": "持节不屈",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随骞羁留匈奴十余岁，牧畜自给而守汉节，志不改易。"
+        },
+        {
+          "id": "zg17_shou_hanzhong",
+          "name": "守汉中旧田",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支留汉中守张氏田庐，以耕织自给，待骞归而复通音问。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "建元西使中本支既不能随行、又不能持节，亦不能守汉中田庐，宗支无闻于汉。"
+      },
+      "history": {
+        "narrative": "《史记》卷一百二十三《大宛列传》载：「大宛之迹，见自张骞。张骞，汉中人。建元中为郎……骞以郎应募，使月氏，与堂邑氏（故）胡奴甘父俱出陇西。经匈奴，匈奴得之，传诣单于……留骞十余岁，与妻，有子，然骞持汉节不失……骞与胡妻及堂邑父俱亡归汉。汉拜骞为太中大夫。」",
+        "quotes": [
+          {
+            "text": "骞以郎应募，使月氏，与堂邑氏胡奴甘父俱出陇西。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百二十三《大宛列传》"
+          },
+          {
+            "text": "留骞十余岁，与妻，有子，然骞持汉节不失。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百二十三《大宛列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷一百二十三《大宛列传》",
+            "source_type": "正史",
+            "summary": "记张骞两次出使西域。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷六十一《张骞李广利传》",
+            "source_type": "正史",
+            "summary": "与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：建元三年（前138）张骞应募使月氏、「去十三岁，唯二人得还」并见《史记·大宛列传》（正史）；《史记》「建元中为郎」未直书三年，三年系通行系年。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act5_bowang",
+      "title": "幕五 · 博望凿空",
+      "era": "汉武帝元朔六年",
+      "year": -123,
+      "yearLabel": "汉武帝元朔六年（前123）",
+      "event": "张骞以校尉从大将军击匈奴，知水草处军得以不乏，封博望侯",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_officer",
+        "qinhan_frontier_soldier",
+        "qinhan_silk_merchant"
+      ],
+      "season_events": [
+        "春：骞以校尉从大将军卫青击匈奴，知水草处，军得以不乏，乃封骞为博望侯，是岁元朔六年也。",
+        "夏：其明年骞为卫尉，与李广俱出右北平击匈奴，骞后期当斩，赎为庶人。",
+        "冬：后天子数问大夏之属，骞因言乌孙「断匈奴右臂」，拜为中郎将，将三百人、马各二匹、牛羊以万数再使乌孙，分遣副使抵大宛、康居、大月氏、大夏、安息、身毒、于窴。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_feng_bowang",
+          "name": "从征封侯",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随张骞从卫青出塞，导水草、识道里，以军功得博望侯食邑；旋以后期夺爵。"
+        },
+        {
+          "id": "zg17_zai_shi_wusun",
+          "name": "再使乌孙",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支随骞赍金币帛再使乌孙，分赴西域诸国，商路因之开通，商资大殖。"
+        },
+        {
+          "id": "zg17_shou_hanzhong_m5",
+          "name": "守汉中",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支留汉中护张氏旧田，以农桑与市易自给，待西域商货东来。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "元朔之后本支既不能从征导路、又不能再使绝域，亦不能守汉中田，宗支零落。"
+      },
+      "history": {
+        "narrative": "《史记》卷一百二十三《大宛列传》载：「骞以校尉从大将军击匈奴，知水草处，军得以不乏，乃封骞为博望侯。是岁元朔六年也……天子以为然，拜骞为中郎将，将三百人……骞因分遣副使使大宛、康居、大月氏、大夏、安息、身毒、于窴、扜罙及诸旁国……然张骞凿空，其后使往者皆称博望侯。」",
+        "quotes": [
+          {
+            "text": "骞以校尉从大将军击匈奴，知水草处，军得以不乏，乃封骞为博望侯。是岁元朔六年也。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百二十三《大宛列传》"
+          },
+          {
+            "text": "然张骞凿空，其后使往者皆称博望侯，以为质于外国，外国由此信之。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百二十三《大宛列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷一百二十三《大宛列传》",
+            "source_type": "正史",
+            "summary": "记封博望侯与再使乌孙。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷六十一《张骞传》",
+            "source_type": "正史",
+            "summary": "与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：元朔六年（前123）张骞封博望侯并见《史记·大宛列传》（正史）；「骞还到，拜为大行，列于九卿。岁余，卒」未系确年，约前114年。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act6_heng",
+      "title": "幕六 · 浑天地动",
+      "era": "东汉阳嘉元年",
+      "year": 132,
+      "yearLabel": "东汉阳嘉元年（132）",
+      "event": "张衡再为太史令，作浑天仪、著《灵宪》，复造候风地动仪",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "南阳",
+      "template_id": "qinhan_academy",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_alchemist",
+        "qinhan_magistrate",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：张衡字平子，南阳西鄂人，世为著姓；永元中举孝廉不行，连辟公府不就，作《二京赋》因以讽谏，精思傅会十年乃成。",
+        "夏：安帝雅闻衡善术学，公车特征拜郎中，再迁太史令，研核阴阳，妙尽璇机之正，作浑天仪，著《灵宪》《算罔论》。",
+        "冬：阳嘉元年复造候风地动仪，以精铜铸成，圆径八尺，外有八龙首衔铜丸，下有蟾蜍张口承之；尝一龙机发而地不觉动，后数日驿至，果地震陇西，于是皆服其妙。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_zao_hunyi",
+          "name": "制浑天仪",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支助张衡铸铜、校历算，以术学名于太史局，官声清峻；仪器工费颇巨。"
+        },
+        {
+          "id": "zg17_xue_jingzhuan",
+          "name": "治经术",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支承南阳张氏家学，习《五经》《六艺》，以文学应孝廉，谱牒与学脉并立。"
+        },
+        {
+          "id": "zg17_shou_xie",
+          "name": "守西鄂田",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支留南阳西鄂守祖田与宗祠，以耕读自给，不竞京洛仕途。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "安帝顺帝间本支既不能制器、又不能治经，亦不能守西鄂旧田，南阳张氏学脉中辍。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷五十九《张衡传》载：「张衡，字平子，南阳西鄂人也。世为著姓……安帝雅闻衡善术学，公车特征，拜郎中，再迁为太史令。遂乃研核阴阳，妙尽璇机之正，作浑天仪，著《灵宪》《算罔论》，言甚详明」，「阳嘉元年，复造候风地动仪，以精铜铸成，员径八尺……尝一龙机发，而地不觉动，京师学者咸怪其无征。后数日驿至，果地震陇西，于是皆服其妙」。",
+        "quotes": [
+          {
+            "text": "阳嘉元年，复造候风地动仪，以精铜铸成，员径八尺，合盖隆起，形似酒尊。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷五十九《张衡传》"
+          },
+          {
+            "text": "虽一龙发机，而七首不动，寻其方面，乃知震之所在。验之以事，合契若神。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷五十九《张衡传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷五十九《张衡传》",
+            "source_type": "正史",
+            "summary": "记浑天仪、候风地动仪与生平。"
+          },
+          {
+            "title": "张衡《灵宪》《二京赋》",
+            "volume": "见《后汉书》本传及《文选》",
+            "source_type": "一手文献",
+            "summary": "存张衡天文与文学之作。"
+          }
+        ],
+        "boundary": "史实边界：阳嘉元年（132）张衡造候风地动仪并见《后汉书》卷五九《张衡传》（正史）；永和四年（139）卒、年六十二亦本传所载。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act7_zhangfei",
+      "title": "幕七 · 当阳断桥",
+      "era": "东汉建安十三年",
+      "year": 208,
+      "yearLabel": "东汉建安十三年（208）",
+      "event": "曹操追先主于当阳长坂，张飞将二十骑拒后，据水断桥，敌无敢近者",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "南阳",
+      "template_id": "qinhan_army_camp",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_infantry",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：张飞字益德，涿郡人也，少与关羽俱事先主；羽年长数岁，飞兄事之。",
+        "夏：曹公入荆州，先主奔江南，曹公追之，一日一夜及于当阳之长阪。",
+        "冬：先主弃妻子走，使飞将二十骑拒后；飞据水断桥，瞋目横矛曰「身是张益德也，可来共决死」，敌皆无敢近者，故遂得免。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_duan_qiao",
+          "name": "据水断桥",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随张飞二十骑拒后，以武备护先主脱险；桥断水阻，身后追骑云集。"
+        },
+        {
+          "id": "zg17_shou_zhuo",
+          "name": "守涿郡旧庄",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留涿郡守张氏田庐，以耕读与乡勇自保，不预荆襄兵争。"
+        },
+        {
+          "id": "zg17_hu_jiaxiao",
+          "name": "护家属",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支护先主家眷走江南，以舟车转运、规避兵锋为要，丁口得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "长坂之追中本支既不能拒后、又不能守涿郡，亦不能护眷，宗支散于荆楚兵乱。"
+      },
+      "history": {
+        "narrative": "《三国志》卷三十六《蜀书·张飞传》载：「张飞，字益德，涿郡人也。少与关羽俱事先主……先主奔江南，曹公追之，一日一夜，及于当阳之长阪。先主闻曹公卒至，弃妻子走，使飞将二十骑拒后。飞据水断桥，瞋目横矛曰：『身是张益德也，可来共决死！』敌皆无敢近者，故遂得免。」",
+        "quotes": [
+          {
+            "text": "张飞，字益德，涿郡人也。少与关羽俱事先主。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《蜀书·张飞传》"
+          },
+          {
+            "text": "飞据水断桥，瞋目横矛曰：身是张益德也，可来共决死！敌皆无敢近者，故遂得免。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《蜀书·张飞传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷三十六《蜀书·张飞传》",
+            "source_type": "正史",
+            "summary": "记当阳断桥、巴西破郃与被害。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十二《蜀书·先主传》",
+            "source_type": "正史",
+            "summary": "系当阳长坂之败于建安十三年。"
+          }
+        ],
+        "boundary": "史实边界：建安十三年（208）当阳长坂张飞拒后并见《三国志·张飞传》与《先主传》（正史）；正史作「益德」，小说「翼德」非本传原文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act8_xixiang",
+      "title": "幕八 · 西乡桓侯",
+      "era": "蜀汉章武元年",
+      "year": 221,
+      "yearLabel": "蜀汉章武元年（221）",
+      "event": "张飞迁车骑将军、领司隶校尉、进封西乡侯，临发东征为帐下将所杀",
+      "cd": 3,
+      "period": "weijin",
+      "place": "成都",
+      "template_id": "weijin_jiangling_fort",
+      "figures": [
+        "weijin_general_liangdang",
+        "weijin_official_longguan",
+        "weijin_soldier_kuzhe",
+        "weijin_clan_head"
+      ],
+      "season_events": [
+        "春：飞率精卒万余人从他道邀张郃军，山道迮狭，前后不得相救，飞遂破郃，巴土获安；先主为汉中王，拜飞为右将军、假节。",
+        "夏：章武元年迁车骑将军、领司隶校尉，进封西乡侯；策曰「以君忠毅，侔踪召虎，名宣遐迩」。",
+        "冬：先主伐吴，飞当率兵万人自阆中会江州；临发，帐下将张达、范强杀飞，持其首顺流奔孙权，追谥曰桓侯。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_zhen_baxi",
+          "name": "镇巴西",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随张飞镇巴西、拒张郃，以武备安巴土，官声与田庄并立；飞刑杀过差，军中危惧。"
+        },
+        {
+          "id": "zg17_cong_dongzheng",
+          "name": "从东征",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随飞部东下会江州，备舟楫粮秣；主将遇害，军心大乱。"
+        },
+        {
+          "id": "zg17_shou_langzhong",
+          "name": "守阆中",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支留阆中护飞营田庄与族谱，闻变收葬、奉宗祀，宗支得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "章武东征之际本支既不能镇巴西、又不能从东征，亦不能守阆中，宗支坐将变而散。"
+      },
+      "history": {
+        "narrative": "《三国志》卷三十六《张飞传》载：「章武元年，迁车骑将军，领司隶校尉，进封西乡侯……先主伐吴，飞当率兵万人，自阆中会江州。临发，其帐下将张达、范强杀飞，持其首，顺流而奔孙权……追谥飞曰桓侯。」评曰「羽善待卒伍，而骄于士大夫；飞爱敬君子而不恤小人」，先主常戒其「刑杀既过差，又日鞭檛健儿，而令在左右，此取祸之道也」。",
+        "quotes": [
+          {
+            "text": "章武元年，迁车骑将军，领司隶校尉，进封西乡侯。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《张飞传》"
+          },
+          {
+            "text": "临发，其帐下将张达、范强杀飞，持其首，顺流而奔孙权……追谥飞曰桓侯。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十六《张飞传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷三十六《蜀书·张飞传》",
+            "source_type": "正史",
+            "summary": "记封西乡侯、被害与追谥。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十二《蜀书·先主传》",
+            "source_type": "正史",
+            "summary": "系章武元年称帝与伐吴。"
+          }
+        ],
+        "boundary": "史实边界：章武元年（221）张飞进封西乡侯、临发遇害并见《三国志·张飞传》（正史）；「桓侯」为追谥。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act9_bairen",
+      "title": "幕九 · 百忍同居",
+      "era": "唐麟德中",
+      "year": 665,
+      "yearLabel": "唐麟德中（约665）",
+      "event": "郓州寿张张公艺九代同居，高宗幸其宅，书百余「忍」字以对",
+      "cd": 3,
+      "period": "suitang",
+      "place": "寿张",
+      "template_id": "suitang_clan_harmony",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_farmer_tang",
+        "suitang_woman_manswear",
+        "suitang_child_tang"
+      ],
+      "season_events": [
+        "春：郓州寿张人张公艺，九代同居；北齐东安王高永乐诣宅慰抚旌表。",
+        "夏：隋开皇中大使邵阳公梁子恭亦亲慰抚，重表其门；贞观中特敕吏加旌表。",
+        "冬：麟德中高宗有事泰山，路过郓州，亲幸其宅，问其义由；其人请纸笔，但书百余「忍」字，高宗为之流涕，赐以缣帛。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_shou_shouzhang",
+          "name": "守寿张义庄",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随张公艺九代同居，定家法、均田产、睦宗亲，以孝义闻于州里。"
+        },
+        {
+          "id": "zg17_xie_bairen",
+          "name": "书忍传家",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支录百余「忍」字与家训，以治家之道传后，谱牒与家法并修。"
+        },
+        {
+          "id": "zg17_tian_shouzhang",
+          "name": "垦田供族",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支董族田、修仓廪，以耕读供九代同居之费，田产丰而赋役亦重。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "麟德封禅之际本支既不能守义庄、又不能传家训，亦不能垦田供族，九代同居之风瓦解。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百八十八《孝友传》附《张公艺》载：「郓州寿张人张公艺，九代同居。北齐时，东安王高永乐诣宅慰抚旌表焉。隋开皇中，大使、邵阳公梁子恭亦亲慰抚，重表其门。贞观中，特敕吏加旌表。麟德中，高宗有事泰山，路过郓州，亲幸其宅，问其义由。其人请纸笔，但书百余『忍』字。高宗为之流涕，赐以缣帛。」",
+        "quotes": [
+          {
+            "text": "郓州寿张人张公艺，九代同居。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百八十八《孝友传》"
+          },
+          {
+            "text": "其人请纸笔，但书百余「忍」字。高宗为之流涕，赐以缣帛。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百八十八《孝友传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百八十八《孝友传·刘君良附张公艺》",
+            "source_type": "正史",
+            "summary": "记九代同居与百忍对答。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷二百一《唐纪》",
+            "source_type": "编年",
+            "summary": "载「公艺书忍字百余以上，上善之」。"
+          }
+        ],
+        "boundary": "史实边界：张公艺九代同居、麟德中高宗幸宅书百余忍字并见《旧唐书·孝友传》（正史）与《资治通鉴》卷二〇一（编年）；《旧唐书》仅作「麟德中」，约取665年，生卒577—676及「百忍堂」号出宗谱。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "zg17_act10_jiuling",
+      "title": "幕十 · 曲江入相",
+      "era": "唐开元二十一年",
+      "year": 733,
+      "yearLabel": "唐开元二十一年十二月（733）",
+      "event": "张九龄起复拜中书侍郎同平章事，明年迁中书令，奏安禄山不宜免死",
+      "cd": 4,
+      "period": "suitang",
+      "place": "曲江",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_scholar_jinshi",
+        "suitang_clan_elder",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：张九龄字子寿，一名博物，曾祖君政为韶州别驾，因家始兴，今为曲江人；年十三以书干广州刺史王方庆，大嗟赏之。",
+        "夏：登进士第，应举登乙第，拜校书郎；玄宗在东宫亲策文藻，九龄对策高第，迁右拾遗；开元十一年拜中书舍人。",
+        "秋：二十一年十二月起复拜中书侍郎、同中书门下平章事，明年迁中书令兼修国史。",
+        "冬：范阳节度使张守珪以安禄山败衄执送京师，九龄奏「禄山狼子野心，面有逆相，臣请因罪戮之，冀绝后患」，上特舍之；至德初上皇在蜀，思九龄先觉，下诏褒赠。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_xiang_tang",
+          "name": "入相中书",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随九龄掌制诰、参机务，以直道与文藻显于开元；李林甫当国，终罢知政事。"
+        },
+        {
+          "id": "zg17_shou_qujiang",
+          "name": "守曲江旧庄",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留韶州曲江护张氏祖田与宗祠，以耕读传家，田产安而名不竞。"
+        },
+        {
+          "id": "zg17_xian_lushan",
+          "name": "请先诛禄山",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支佐九龄上奏极论安禄山逆相，以先见名于士林；帝不听，后卒验其言。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "开元末本支既不能入相、又不能守曲江旧庄，亦不能进言，宗支散于岭南海隅。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷九十九《张九龄传》载：「张九龄，字子寿，一名博物。曾祖君政，韶州别驾，因家于始兴，今为曲江人……二十一年十二月，起复拜中书侍郎、同中书门下平章事。明年，迁中书令，兼修国史。」又载其奏安禄山「禄山狼子野心，面有逆相，臣请因罪戮之，冀绝后患」，上曰「卿勿以王夷甫知石勒故事，误害忠良」，遂放归藩。",
+        "quotes": [
+          {
+            "text": "二十一年十二月，起复拜中书侍郎、同中书门下平章事。明年，迁中书令，兼修国史。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷九十九《张九龄传》"
+          },
+          {
+            "text": "禄山狼子野心，面有逆相，臣请因罪戮之，冀绝后患。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷九十九《张九龄传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷九十九《张九龄传》",
+            "source_type": "正史",
+            "summary": "记曲江世系、入相与料安禄山。"
+          },
+          {
+            "title": "张九龄《曲江集》",
+            "volume": "二十卷",
+            "source_type": "一手文献",
+            "summary": "存开元制诰与诗赋。"
+          }
+        ],
+        "boundary": "史实边界：开元二十一年十二月（733）张九龄拜相、明年迁中书令并见《旧唐书》卷九九（正史）；卒年（740）见《新唐书》与墓志，《旧唐书》本传未载。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act11_yashan",
+      "title": "幕十一 · 崖山死守",
+      "era": "南宋祥兴二年",
+      "year": 1279,
+      "yearLabel": "南宋祥兴二年（1279）",
+      "event": "张世杰结大舶千余死守崖山，兵败夺港而出，飓风覆舟溺死",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "崖山",
+      "template_id": "songyuan_yashan_loyalty",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_boatman_song",
+        "songyuan_archer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：张世杰范阳人，隶淮兵中，阮思聪奇之，言于吕文德，召为小校，累功至黄州武定诸军都统制；德祐元年提兵入卫，复饶州。",
+        "夏：焦山师败，奔圌山；从二王入福州，奉端宗入海，攻蒲寿庚不下，移蹕碙州，端宗崩，奉卫王昺立，徙新会崖山。",
+        "秋：祥兴二年正月张弘范等兵至崖山，或请据海口，世杰恐军心动摇，悉焚行朝草市，结大舶千余作水寨为死守计；弘范得世杰甥韩，三至招之，世杰曰「吾知降，生且富贵，但为主死不移耳」。",
+        "冬：二月癸未南北受敌，兵大败，陆秀夫负少帝赴海，世杰与苏刘义断维以十六舟夺港而去；五月四日舟抵平章港，飓风作，世杰曰「我未死者，冀敌兵退，别立赵氏以存祀耳」，舟遂覆，溺死。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_shou_yashan",
+          "name": "结舟死守",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支隶世杰水军，联舟为寨、日夜拒战，樵汲道绝，茹乾饮咸，终不能支。"
+        },
+        {
+          "id": "zg17_qiangang",
+          "name": "夺港收兵",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随世杰断维夺港，收拾残舟，欲求赵氏后复立，飓风骤起，多没于海。"
+        },
+        {
+          "id": "zg17_cangpu_nandu",
+          "name": "藏谱南归",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于崖山破前收张氏谱牒、挈老幼潜归粤东、闽南，以耕渔存宗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "崖山之败中本支既不能死守、又不能夺港，亦不能藏谱南归，宗人殉海或散亡。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百五十一《忠义·张世杰传》记世杰「范阳人。隶淮兵中……德祐元年，世杰提所部兵入卫」，「祥兴二年正月，张弘范等兵至厓山……悉焚行朝草市，结大舶千余，作水寨，为死守计」，「弘范得世杰甥韩，命以官，使三至招之。世杰不从，曰：『吾知降，生且富贵，但为主死不移耳。』」，「二月癸未……遂大败。陆秀夫负少帝赴海，世杰乃与苏刘义断维，以十六舟夺港而去」，后「飓风大作……舟遂覆，世杰溺死焉」。",
+        "quotes": [
+          {
+            "text": "吾知降，生且富贵，但为主死不移耳。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十一《张世杰传》"
+          },
+          {
+            "text": "我为赵氏，亦已至矣。一君亡，复立一君，今又亡。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百五十一《张世杰传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百五十一《忠义七·张世杰传》",
+            "source_type": "正史",
+            "summary": "记崖山死守与覆舟殉国。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百五十一《忠义·陆秀夫传》",
+            "source_type": "正史",
+            "summary": "记崖山兵败、负帝赴海，可与张世杰传互证。"
+          }
+        ],
+        "boundary": "史实边界：祥兴二年（1279）崖山之战、张世杰拒降与覆舟死并见《宋史》卷四五一（正史）；殉国地点有「平章港」「海陵山」等异文，本档照录本传。张世杰与清河、曲江张氏之世系无正史可考；三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act12_juzheng",
+      "title": "幕十二 · 万历首辅",
+      "era": "明隆庆六年",
+      "year": 1572,
+      "yearLabel": "明隆庆六年（1572）",
+      "event": "张居正与冯保合谋去高拱，遂为首辅，神宗初政起衰振隳",
+      "cd": 3,
+      "period": "ming",
+      "place": "江陵",
+      "template_id": "ming_yamen_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_general_ming",
+        "ming_clan_head"
+      ],
+      "season_events": [
+        "春：张居正字叔大，江陵人，少颖敏绝伦，十五为诸生，巡抚顾璘奇其文曰「国器也」；嘉靖二十六年成进士，改庶吉士。",
+        "夏：穆宗不豫，居正与司礼冯保预处分后事；及卒，神宗即位，居正遂为首辅，代高拱掌内阁。",
+        "冬：万历初行考成法、清丈田亩、改一条鞭法，核驿传、汰冗费，太仓粟充溢，然威柄之操几于震主。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_ding_xinfa",
+          "name": "综核名实",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随居正佐内阁，行考成、清丈、一条鞭，官声显而豪右怨诽并起。"
+        },
+        {
+          "id": "zg17_shou_jiangling",
+          "name": "守江陵旧田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留江陵护张氏祖田与宗祠，以耕读自保，不预京华权争。"
+        },
+        {
+          "id": "zg17_jiao_chuzhuang",
+          "name": "教习储君",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支以经史辅导神宗、兼领日讲，以帝师之重得恩眷；功高招忌，身后祸发。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "隆庆神宗之际本支既不能佐新政、又不能守江陵旧田，亦不能辅储，宗支散于党争。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百十三《张居正传》载：「张居正，字叔大，江陵人。少颖敏绝伦。十五为诸生。巡抚顾璘奇其文，曰：『国器也。』……嘉靖二十六年，居正成进士，改庶吉士」，「穆宗不豫，居正与保密处分后事……及卒，帝为辍朝」，赞曰「张居正通识时变，勇于任事。神宗初政，起衰振隳，不可谓非干济才。而威柄之操，几于震主，卒致祸发身后」。",
+        "quotes": [
+          {
+            "text": "张居正，字叔大，江陵人。少颖敏绝伦。十五为诸生。巡抚顾璘奇其文，曰：国器也。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百十三《张居正传》"
+          },
+          {
+            "text": "张居正通识时变，勇于任事。神宗初政，起衰振隳，不可谓非干济才。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百十三《张居正传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百十三《张居正传》",
+            "source_type": "正史",
+            "summary": "记居正入阁、为首辅与身后追夺。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷二十一《神宗本纪》",
+            "source_type": "正史",
+            "summary": "系万历改元与新政。"
+          }
+        ],
+        "boundary": "史实边界：隆庆六年（1572）神宗即位、张居正为首辅并见《明史》卷二一三与卷二一（正史）；《明史》本传未明书「隆庆六年」四字，系据「世宗崩」「穆宗不豫」上下文及实录。居正生年1525、卒月日据《明神宗实录》补。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act13_chaojia",
+      "title": "幕十三 · 身后追夺",
+      "era": "明万历十年",
+      "year": 1582,
+      "yearLabel": "明万历十年（1582）",
+      "event": "张居正卒，赠上柱国谥文忠；旋遭抄家夺谥，天启二年复故官",
+      "cd": 3,
+      "period": "ming",
+      "place": "江陵",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_clan_head",
+        "ming_jinyiwei",
+        "ming_matron_ming"
+      ],
+      "season_events": [
+        "春：居正以十二载满加太傅，以辽东大捷进太师，益岁禄二百石；子由指挥佥事进同知。",
+        "夏：万历十年六月卒于京师，帝为辍朝，谕祭九坛，视国公兼师傅者，赠上柱国，谥文忠，命四品京卿护丧归葬江陵。",
+        "冬：未几言者交劾，神宗追夺官爵、抄没家产，长子敬修自缢；天启二年始复故官，崇祯十七年张献忠掠荆州，曾孙允修题诗于壁不食而死。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_shou_jiangling_m13",
+          "name": "守江陵宗祠",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支于抄家后潜返江陵，收先人祭器、护宗祠与族谱，以耕读复起。"
+        },
+        {
+          "id": "zg17_bi_chaojia",
+          "name": "避祸远徙",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支闻抄家之命，挈幼丁渡江远徙湖南、江西，改籍隐居，以商贾自给。"
+        },
+        {
+          "id": "zg17_su_yuanbo",
+          "name": "讼冤复官",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支至天启初赴京诉冤，得复故官，重修张氏家乘，宗支始复聚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "万历抄家之祸中本支既不能守江陵宗祠、又不能远徙避祸，亦不能讼冤复官，谱牒散佚。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百十三《张居正传》载：「及卒，帝为辍朝，谕祭九坛，视国公兼师傅者……赠上柱国，谥文忠，命四品京卿、锦衣堂上官、司礼太监护丧归葬」，「赞曰……威柄之操，几于震主，卒致祸发身后」；又附「崇祯十七年正月，张献忠掠荆州，允修题诗于壁，不食而死」。",
+        "quotes": [
+          {
+            "text": "及卒，帝为辍朝，谕祭九坛，视国公兼师傅者……赠上柱国，谥文忠。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百十三《张居正传》"
+          },
+          {
+            "text": "威柄之操，几于震主，卒致祸发身后。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百十三《张居正传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百十三《张居正传》",
+            "source_type": "正史",
+            "summary": "记卒后赠谥、追夺与复官。"
+          },
+          {
+            "title": "《明神宗实录》",
+            "volume": "万历十年六月",
+            "source_type": "编年",
+            "summary": "系张居正卒于万历十年六月二十日。"
+          }
+        ],
+        "boundary": "史实边界：万历十年（1582）张居正卒、赠谥文忠并见《明史》卷二一三（正史）；卒月日见《明神宗实录》（编年），抄家与天启二年复官亦见本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act14_junji",
+      "title": "幕十四 · 军机定规",
+      "era": "清雍正八年",
+      "year": 1730,
+      "yearLabel": "清雍正八年（1730）",
+      "event": "设军机房隆宗门内，张廷玉与允祥、蒋廷锡领其事，定奏折拟旨规制",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_hongwu_capital",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_courier_ming",
+        "ming_clan_head"
+      ],
+      "season_events": [
+        "春：张廷玉字衡臣，安徽桐城人，大学士英次子；康熙三十九年进士，改庶吉士，五十九年授刑部侍郎。",
+        "夏：雍正元年复命直南书房，加太子太保；四年授文渊阁大学士，五年进文华殿，六年进保和殿大学士兼吏部尚书。",
+        "冬：八年上以西北用兵，命设军机房隆宗门内，以怡亲王允祥、廷玉及大学士蒋廷锡领其事，嗣改称办理军机处；廷玉定规制，常事用疏由通政司上、内阁拟旨，要事用摺由奏事处上、军机处拟旨，亲御硃笔批发，自是内阁权移于军机处。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_ding_guizhi",
+          "name": "定军机规制",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支佐廷玉草拟章程、理奏摺，以缜密勤慎受倚，官声极盛；权责既重，亦招同僚之忌。"
+        },
+        {
+          "id": "zg17_shou_tongcheng",
+          "name": "守桐城祖田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留桐城护张氏祖宅、祭田与家塾，以耕读传家，田产与文脉并立。"
+        },
+        {
+          "id": "zg17_xiu_mingshi",
+          "name": "与修明史",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支参预史馆校勘，佐廷玉进《明史》，以文献之功名于士林。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "雍正设军机之际本支既不能定规制、又不能守桐城田，亦不能与修国史，宗支无闻。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷二百八十八《张廷玉传》载：「八年，上以西北用兵，命设军机房隆宗门内，以怡亲王允祥、廷玉及大学士蒋廷锡领其事。嗣改称办理军机处。廷玉定规制：诸臣陈奏，常事用疏，自通政司上，下内阁拟旨；要事用摺，自奏事处上，下军机处拟旨，亲御硃笔批发。自是内阁权移于军机处，大学士必充军机大臣，始得预政事。」",
+        "quotes": [
+          {
+            "text": "八年，上以西北用兵，命设军机房隆宗门内，以怡亲王允祥、廷玉及大学士蒋廷锡领其事。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百八十八《张廷玉传》"
+          },
+          {
+            "text": "廷玉定规制：诸臣陈奏，常事用疏，自通政司上，下内阁拟旨；要事用摺，自奏事处上，下军机处拟旨。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百八十八《张廷玉传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百八十八《张廷玉传》",
+            "source_type": "正史",
+            "summary": "记军机处规制与配享太庙。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷一百一十九《职官志》",
+            "source_type": "正史",
+            "summary": "可考军机处建置，与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：雍正八年（1730）设军机房、张廷玉定规制并见《清史稿》卷二八八（正史）；「军机处」之名后改。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "zg17_act15_peixiang",
+      "title": "幕十五 · 配享太庙",
+      "era": "清乾隆二十年",
+      "year": 1755,
+      "yearLabel": "清乾隆二十年（1755）",
+      "event": "张廷玉卒，遵世宗遗诏配享太庙，终清世汉大臣配享者惟廷玉一人",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_courier_ming"
+      ],
+      "season_events": [
+        "春：乾隆元年《明史》成，廷玉表进；二年辞总理事务，加三等伯，赐号勤宣；四年加太保。",
+        "夏：十三年以老病乞休，上谕「卿受两朝厚恩，且奉皇考遗命配享太庙，岂有从祀元臣归田终老」，十四年始准原官致仕，旋因谢恩失礼获谴，命尽缴历年颁赐诸物。",
+        "冬：二十年三月卒，命仍遵世宗遗诏配享太庙，赐祭葬，谥文和；终清世，汉大臣配享太庙惟廷玉一人。"
+      ],
+      "routes": [
+        {
+          "id": "zg17_pei_taimiao",
+          "name": "奉遗诏配享",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随廷玉后裔奉祀太庙、守赐第与祭田，门第极盛；乾隆中屡受谴责，荣宠与危惧相并。"
+        },
+        {
+          "id": "zg17_shou_tongcheng_m15",
+          "name": "归桐城守墓",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支返桐城护张氏祖墓与文和公祠，以耕读与藏书传后，宗支绵延。"
+        },
+        {
+          "id": "zg17_chuan_jiaxue",
+          "name": "传家学",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑《澄怀园语》与奏议，以「是非度之于己，毁誉听之于人」训子弟，文脉不坠。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "乾隆中张氏屡遭谴责，本支既不能奉配享、又不能归桐城守墓，亦不能传家学，宗支散于京皖。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷二百八十八《张廷玉传》载：「十三年，世宗疾大渐……遗诏以廷玉器量纯全，抒诚供职，命他日配享太庙」，「乾隆元年，明史成，表进……二十年三月，卒，命仍遵世宗遗诏，配享太庙，赐祭葬，谥文和」，「终清世，汉大臣配享太庙，惟廷玉一人而已」。",
+        "quotes": [
+          {
+            "text": "遗诏以廷玉器量纯全，抒诚供职，命他日配享太庙。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百八十八《张廷玉传》"
+          },
+          {
+            "text": "二十年三月，卒，命仍遵世宗遗诏，配享太庙，赐祭葬，谥文和。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百八十八《张廷玉传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百八十八《张廷玉传》",
+            "source_type": "正史",
+            "summary": "记乾隆朝恩谴、卒与配享。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百八十八附《张若霭、若澄传》",
+            "source_type": "正史",
+            "summary": "可考桐城张氏后裔。"
+          }
+        ],
+        "boundary": "史实边界：乾隆二十年（1755）张廷玉卒、配享太庙、谥文和并见《清史稿》卷二八八（正史）；生卒年1672—1755为碑传补证，本传仅载卒年月。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "姬姓张氏。《新唐书·宰相世系表》：「张氏出自姬姓，黄帝子少昊青阳氏第五子挥为弓正，始制弓矢，子孙赐姓张氏」，属姓氏书追述；战国秦汉正史所载张仪、张良、张骞诸传均不上溯得姓世系。",
+    "ancestralSeat": "清河东武城、范阳、南阳西鄂、涿郡、曲江、江陵、桐城",
+    "commandery": [
+      "清河",
+      "范阳",
+      "吴郡",
+      "南阳",
+      "河间"
+    ],
+    "hall": "清河堂 · 百忍堂 · 曲江堂",
+    "branches": [
+      "战国秦汉：张仪（魏人）、张良（韩人）、张骞（汉中人）、张衡（南阳西鄂人），各支世系无正史连缀。",
+      "涿郡张氏：张飞，蜀汉车骑将军、西乡侯。",
+      "寿张张氏：张公艺九代同居，唐高宗书「忍」字旌表。",
+      "曲江张氏：张九龄，唐开元中书令。",
+      "江陵张氏：张居正，明万历首辅；桐城张氏：张廷玉，清雍正军机处规制者。"
+    ],
+    "disputed": [
+      "张挥为黄帝子、弓正赐姓出《新唐书·宰相世系表》与族谱，非战国秦汉一手史料。",
+      "张良「五世相韩」《史记·留侯世家》明载，与张仪、张骞之世系无正史关联。",
+      "张飞字「益德」，《三国志》本传如此，后世小说作「翼德」。",
+      "张公艺「百忍」《旧唐书》仅作「麟德中」，生卒577—676及「百忍堂」号出宗谱。",
+      "张九龄卒年（740）出《新唐书》与墓志，《旧唐书》本传未载；张居正生年、卒月日《明史》本传未书，据《明神宗实录》补。"
+    ]
+  }
+}

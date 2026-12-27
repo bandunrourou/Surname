@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "id": "dong",
+    "version": "1.0.0",
+    "surname": "董",
+    "reading": "Dǒng",
+    "era": "周—明",
+    "place": "陇西",
+    "default_surname": "dong",
+    "title": "陇西十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 董姓篇",
+    "anchorRange": [
+      -607,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzdong_r12_1",
+      "origin": "绛县",
+      "places": [
+        "绛县",
+        "长安",
+        "洛阳",
+        "江宁",
+        "华亭"
+      ],
+      "stay": [
+        "bzdong_r1_2",
+        "bzdong_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2343
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "陇西遗绪 · 十二幕终",
+    "text": "自董狐直笔至艺文著录，董氏文献脉络横贯2343年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzdong_act1_base1",
+      "title": "幕一 · 董狐直笔",
+      "era": "周匡王六年",
+      "year": -607,
+      "yearLabel": "周匡王六年（约前607）",
+      "event": "晋灵公不君，赵盾出走，董狐书「赵盾弑其君」",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "绛县",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：晋灵公不君，赵盾出走，董狐书「赵盾弑其君」，绛县之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r1_1",
+          "name": "守田绛县",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留绛县，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「董氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzdong_r1_2",
+          "name": "置邸绛县",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "绛县当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bzdong_r1_3",
+          "name": "役官绛县",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入绛县之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「晋灵公不君，赵盾出走，董狐书「赵盾弑其君」」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》宣公二年载：「董狐，古之良史也，书法不隐」晋灵公不君，赵盾出走，董狐书「赵盾弑其君」。绛县当周匡王六年为董氏一支所居，后世家望称「陇西」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「董狐，古之良史也，书法不隐」",
+            "source_type": "正史",
+            "citation": "《左传·宣公二年》"
+          },
+          {
+            "text": "「董氏，己姓，飂叔安之子董父好龙，舜赐姓董，望出陇西、济阴。」",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "宣公二年",
+            "source_type": "正史",
+            "summary": "记董狐书法不隐、赵盾弑君之狱。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "董氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：晋灵公不君，赵盾出走，董狐书「赵盾弑其君」，其源流背景见《左传》宣公二年（正史）；周匡王六年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act2_base2",
+      "title": "幕二 · 天人三策",
+      "era": "汉武帝元光元年",
+      "year": -134,
+      "yearLabel": "汉武帝元光元年（约前134）",
+      "event": "董仲舒对策，倡罢黜百家、独尊儒术，儒学遂为官学",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：长安旧籍既更，董氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r2_1",
+          "name": "藏书长安",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主长安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bzdong_r2_2",
+          "name": "守田长安",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守长安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzdong_r2_3",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于长安，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「董仲舒对策，倡罢黜百家、独尊儒术，儒学遂为官学」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》宣公二年载：「董狐，古之良史也，书法不隐」董仲舒对策，倡罢黜百家、独尊儒术，儒学遂为官学。长安当汉武帝元光元年为董氏一支所居，后世家望称「陇西」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「董狐，古之良史也，书法不隐」",
+            "source_type": "正史",
+            "citation": "《左传·宣公二年》"
+          },
+          {
+            "text": "「董氏，己姓，飂叔安之子董父好龙，舜赐姓董，望出陇西、济阴。」",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "宣公二年",
+            "source_type": "正史",
+            "summary": "记董狐书法不隐、赵盾弑君之狱。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "董氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：董仲舒对策，倡罢黜百家、独尊儒术，儒学遂为官学，其源流背景见《左传》宣公二年（正史）；汉武帝元光元年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act3_dongzhongshu",
+      "title": "幕三 · 下帷讲诵",
+      "era": "西汉元朔间",
+      "year": -104,
+      "yearLabel": "约元朔、元狩间（前104 卒，约年）",
+      "event": "董仲舒少治《春秋》，孝景时为博士，下帷讲诵三年不窥园；以贤良对策推明孔氏",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "广川",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：董仲舒少治《春秋》，孝景时为博士，下帷讲诵三年不窥园；以贤良对策推明孔氏",
+        "夏：下帷讲诵，弟子传以久次相授业，或莫见其面。（《汉书》卷五十六《董仲舒传》所载）。",
+        "冬：本支或守广川经田、或通贤良对策、或录不窥园之训，下帷讲诵、贤良对策见《汉书》卷五十六（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r3_1",
+          "name": "守广川经田",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守春秋章句与祖田，谱中别立经籍门。"
+        },
+        {
+          "id": "bzdong_r3_2",
+          "name": "通贤良对策",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以对策通于朝省，族望与经术并显。"
+        },
+        {
+          "id": "bzdong_r3_3",
+          "name": "录不窥园之训",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录「三年不窥园」诸条，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "董仲舒少治《春秋》，孝景时为博士，下帷讲诵三年不窥园；以贤良对策推明孔氏之际本支既不能守广川经田、又不能通贤良对策，亦不能录不窥园之训，宗支散于广川。"
+      },
+      "history": {
+        "narrative": "《汉书》卷五十六《董仲舒传》：「董仲舒，广川人也。少治《春秋》，孝景时为博士。下帷讲诵，弟子传以久次相授业，或莫见其面。盖三年不窥园，其精如此」，「武帝即位，举贤良文学之士前后百数，而仲舒以贤良对策焉」，赞引「及仲舒对册，推明孔氏，抑黜百家。立学校之官，州郡举茂材孝廉，皆自仲舒发之」，又记「年老，以寿终于家」。",
+        "quotes": [
+          {
+            "text": "下帷讲诵，弟子传以久次相授业，或莫见其面。",
+            "source_type": "正史",
+            "citation": "《汉书》卷五十六《董仲舒传》"
+          },
+          {
+            "text": "推明孔氏，抑黜百家。",
+            "source_type": "正史",
+            "citation": "《汉书》卷五十六《董仲舒传》赞"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷五十六《董仲舒传》",
+            "source_type": "正史",
+            "summary": "记董仲舒治春秋、贤良对策、相两国与寿终。"
+          },
+          {
+            "title": "《春秋繁露》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "旧题董仲舒撰，真伪有争议，本档只取篇目。"
+          }
+        ],
+        "boundary": "史实边界：下帷讲诵、贤良对策见《汉书》卷五十六（正史）；前104 卒年出今人考订为约年，本传只云「以寿终于家」；《春秋繁露》题署与作者历代有争议，谱载待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act4_base3",
+      "title": "幕四 · 董卓入京",
+      "era": "汉灵帝中平六年",
+      "year": 189,
+      "yearLabel": "汉灵帝中平六年（189）",
+      "event": "董卓率凉州兵入洛阳，废立天子，天下由是大乱",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_granary_build",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_infantry",
+        "qinhan_frontier_soldier",
+        "qinhan_old_woman"
+      ],
+      "season_events": [
+        "春：董卓率凉州兵入洛阳，废立天子，天下由是大乱，洛阳人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r4_1",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为洛阳之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bzdong_r4_2",
+          "name": "从军洛阳",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍洛阳，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bzdong_r4_3",
+          "name": "置邸洛阳",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以洛阳为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「董卓率凉州兵入洛阳，废立天子，天下由是大乱」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》宣公二年载：「董狐，古之良史也，书法不隐」董卓率凉州兵入洛阳，废立天子，天下由是大乱。洛阳当汉灵帝中平六年为董氏一支所居，后世家望称「陇西」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「董狐，古之良史也，书法不隐」",
+            "source_type": "正史",
+            "citation": "《左传·宣公二年》"
+          },
+          {
+            "text": "「董氏，己姓，飂叔安之子董父好龙，舜赐姓董，望出陇西、济阴。」",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "宣公二年",
+            "source_type": "正史",
+            "summary": "记董狐书法不隐、赵盾弑君之狱。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "董氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：董卓率凉州兵入洛阳，废立天子，天下由是大乱，其源流背景见《左传》宣公二年（正史）；汉灵帝中平六年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act5_dongzhuo",
+      "title": "幕五 · 郿侯入洛",
+      "era": "东汉初平三年",
+      "year": 192,
+      "yearLabel": "初平三年（192）",
+      "event": "董卓以并州牧入洛废立，迁相国、封郿侯；初平三年为王允、吕布所诛",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：董卓以并州牧入洛废立，迁相国、封郿侯；初平三年为王允、吕布所诛",
+        "夏：董卓字仲颖，陇西临洮人也。（《后汉书》卷七十二《董卓列传》所载）。",
+        "冬：本支或守临洮旧田、或通湟中义从、或录尚父之议，中平六年入洛、初平三年（192）诛见《后汉书》卷七十二（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r5_1",
+          "name": "守临洮旧田",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守陇西祖田，谱注「六郡良家子」而不攀附专政之事。"
+        },
+        {
+          "id": "bzdong_r5_2",
+          "name": "通湟中义从",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以羌胡之众通于边塞，武备与商资并起。"
+        },
+        {
+          "id": "bzdong_r5_3",
+          "name": "录尚父之议",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录「宜须关东平定」之对，谱中别立家诫门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "董卓以并州牧入洛废立，迁相国、封郿侯；初平三年为王允、吕布所诛之际本支既不能守临洮旧田、又不能通湟中义从，亦不能录尚父之议，宗支散于长安。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷七十二《董卓列传》：「董卓字仲颖，陇西临洮人也。性粗猛有谋……膂力过人，双带两鞬，左右驰射，为羌胡所畏」，「及帝崩，大将军何进、司隶校尉袁绍谋诛阉宦……乃私呼卓将兵入朝，以胁太后」，「遂胁太后，策废少帝……乃立陈留王，是为献帝」，「寻进卓为相国，入朝不趋，剑履上殿」，本传记初平三年四月诛卓、暴尸于市。",
+        "quotes": [
+          {
+            "text": "董卓字仲颖，陇西临洮人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷七十二《董卓列传》"
+          },
+          {
+            "text": "寻进卓为相国，入朝不趋，剑履上殿。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷七十二《董卓列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷七十二《董卓列传》",
+            "source_type": "正史",
+            "summary": "记董卓入洛、废立、迁都与初平三年诛。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷六十《汉纪五十二》",
+            "source_type": "编年",
+            "summary": "可参初平三年系年。"
+          }
+        ],
+        "boundary": "史实边界：中平六年入洛、初平三年（192）诛见《后汉书》卷七十二（正史）；本传「搜牢」「郿坞」诸事与《三国志》卷六互见，谱牒以董氏房支相附者标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列董氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "陇西",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列董氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守陇西旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，董氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r6_1",
+          "name": "守陇西旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以陇西冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzdong_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzdong_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列董氏郡望，今本为四库辑本之际本支既不能守陇西旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于陇西。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，董氏条存陇西诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "董氏：陇西诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》董氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记董氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，董氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act7_base4",
+      "title": "幕七 · 江南水墨",
+      "era": "南唐元宗保大八年",
+      "year": 950,
+      "yearLabel": "南唐元宗保大八年（950）",
+      "event": "董源为南唐后苑副使，画江南山水，为南宗之祖",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "江宁",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：董源为南唐后苑副使，画江南山水，为南宗之祖，江宁城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r7_1",
+          "name": "役官江宁",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入江宁之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bzdong_r7_2",
+          "name": "守田江宁",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留江宁，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「董氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzdong_r7_3",
+          "name": "藏书江宁",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于江宁筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「董源为南唐后苑副使，画江南山水，为南宗之祖」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》宣公二年载：「董狐，古之良史也，书法不隐」董源为南唐后苑副使，画江南山水，为南宗之祖。江宁当南唐元宗保大八年为董氏一支所居，后世家望称「陇西」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「董狐，古之良史也，书法不隐」",
+            "source_type": "正史",
+            "citation": "《左传·宣公二年》"
+          },
+          {
+            "text": "「董氏，己姓，飂叔安之子董父好龙，舜赐姓董，望出陇西、济阴。」",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "宣公二年",
+            "source_type": "正史",
+            "summary": "记董狐书法不隐、赵盾弑君之狱。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "董氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：董源为南唐后苑副使，画江南山水，为南宗之祖，其源流背景见《左传》宣公二年（正史）；南唐元宗保大八年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，董氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，董氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzdong_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzdong_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，董氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，董氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，陇西之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，董氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，董氏与焉。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，董氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，董氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "陇西",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，董氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通陇西市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzdong_r9_2",
+          "name": "通陇西市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以陇西米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzdong_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，董氏诸房按制立户之际本支既不能守黄册户帖、又不能通陇西市集，亦不能修洪武新谱，宗支散于陇西。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，董氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初董氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act10_base5",
+      "title": "幕十 · 华亭书画",
+      "era": "明神宗万历三十八年",
+      "year": 1610,
+      "yearLabel": "明神宗万历三十八年（1610）",
+      "event": "董其昌倡南北宗论，书画为一代之冠",
+      "cd": 3,
+      "period": "ming",
+      "place": "华亭",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：华亭市廛渐复，董氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r10_1",
+          "name": "置邸华亭",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于华亭，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bzdong_r10_2",
+          "name": "守田华亭",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守华亭之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzdong_r10_3",
+          "name": "藏书华亭",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主华亭之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「董其昌倡南北宗论，书画为一代之冠」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》宣公二年载：「董狐，古之良史也，书法不隐」董其昌倡南北宗论，书画为一代之冠。华亭当明神宗万历三十八年为董氏一支所居，后世家望称「陇西」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「董狐，古之良史也，书法不隐」",
+            "source_type": "正史",
+            "citation": "《左传·宣公二年》"
+          },
+          {
+            "text": "「董氏，己姓，飂叔安之子董父好龙，舜赐姓董，望出陇西、济阴。」",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "宣公二年",
+            "source_type": "正史",
+            "summary": "记董狐书法不隐、赵盾弑君之狱。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "董氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：董其昌倡南北宗论，书画为一代之冠，其源流背景见《左传》宣公二年（正史）；明神宗万历三十八年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act11_dongqichang",
+      "title": "幕十一 · 玄宰文敏",
+      "era": "明崇祯九年",
+      "year": 1636,
+      "yearLabel": "崇祯九年（1636）",
+      "event": "董其昌采辑《神宗实录》章疏三百本，拜南京礼部尚书；后致仕卒年八十三，福王时谥文敏",
+      "cd": 3,
+      "period": "ming",
+      "place": "华亭",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：董其昌采辑《神宗实录》章疏三百本，拜南京礼部尚书；后致仕卒年八十三，福王时谥文敏",
+        "夏：董其昌，字玄宰，松江华亭人。（《明史》卷二百八十八《文苑四》所载）。",
+        "冬：本支或守华亭书版、或通江南书肆、或录南北之目，天启二年采辑实录、崇祯九年（1636）卒年八十三见《明史》卷二八八《文苑四》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r11_1",
+          "name": "守华亭书版",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守实录采辑稿与书画题跋，谱中别立著录门。"
+        },
+        {
+          "id": "bzdong_r11_2",
+          "name": "通江南书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「尺素短札」通于收藏家，商资与校雠并兴。"
+        },
+        {
+          "id": "bzdong_r11_3",
+          "name": "录南北之目",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「南董北米」之评，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "董其昌采辑《神宗实录》章疏三百本，拜南京礼部尚书；后致仕卒年八十三，福王时谥文敏之际本支既不能守华亭书版、又不能通江南书肆，亦不能录南北之目，宗支散于华亭。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百八十八《文苑四》：「董其昌，字玄宰，松江华亭人。举万历十七年进士，改庶吉士」，「天启二年擢本寺卿，兼侍读学士。时修《神宗实录》，命往南方采辑先朝章疏及遗事……录成三百本……有诏褒美，宣付史馆」，「五年正月拜南京礼部尚书」，「崇祯四年起故官……又二年卒，年八十有三。赠太子太傅。福王时，谥文敏」，又记「其画集宋、元诸家之长……人拟之米芾、赵孟頫云」。",
+        "quotes": [
+          {
+            "text": "董其昌，字玄宰，松江华亭人。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十八《文苑四》"
+          },
+          {
+            "text": "又二年卒，年八十有三。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百八十八《文苑四》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百八十八《文苑四》",
+            "source_type": "正史",
+            "summary": "记董其昌采辑实录、拜南京礼部尚书与卒谥。"
+          },
+          {
+            "title": "《画禅室随笔》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "董其昌论书论画之语，本人著述。"
+          }
+        ],
+        "boundary": "史实边界：天启二年采辑实录、崇祯九年（1636）卒年八十三见《明史》卷二八八《文苑四》（正史）；谥文敏出福王时追谥，与本传卒事分叙；《画禅室随笔》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzdong_act12_yiwenzhi",
+      "title": "幕十二 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《董氏宗谱》乾隆修本并录董氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "陇西",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《董氏宗谱》乾隆修本并录董氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通陇西书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），董氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzdong_r12_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzdong_r12_2",
+          "name": "通陇西书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzdong_r12_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《董氏宗谱》乾隆修本并录董氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通陇西书肆，亦不能立著录凡例，宗支散于陇西。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。董氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《董氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《董氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《董氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记董氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），董氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "董氏得姓与早期脉络见本档首幕「董狐直笔」及《元和姓纂》《通志·氏族略》诸条；《左传》宣公二年载：「董狐，古之良史也，书法不隐」晋灵公不君，赵盾出走，董狐书「赵盾弑其君」。绛县当周匡王六年为董氏一支",
+    "ancestralSeat": "陇西（本贯）；陇西为郡望",
+    "commandery": [
+      "陇西"
+    ],
+    "hall": "陇西堂",
+    "branches": [
+      "周匡王六年（约前607） 董狐直笔：晋灵公不君，赵盾出走，董狐书「赵盾弑其君」",
+      "汉武帝元光元年（约前134） 天人三策：董仲舒对策，倡罢黜百家、独尊儒术，儒学遂为官学",
+      "汉灵帝中平六年（189） 董卓入京：董卓率凉州兵入洛阳，废立天子，天下由是大乱",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列董氏郡望，今本为四库辑本",
+      "南唐元宗保大八年（950） 江南水墨：董源为南唐后苑副使，画江南山水，为南宗之祖"
+    ],
+    "disputed": [
+      "周匡王六年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "汉武帝元光元年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "前104 卒年出今人考订为约年，本传只云「以寿终于家」",
+      "汉灵帝中平六年之世董氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

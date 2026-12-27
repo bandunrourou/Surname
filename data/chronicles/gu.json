@@ -1,0 +1,1624 @@
+{
+  "meta": {
+    "id": "gu",
+    "version": "1.0.0",
+    "surname": "顾",
+    "reading": "Gù",
+    "era": "周—清",
+    "place": "吴郡",
+    "default_surname": "gu",
+    "title": "吴郡十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 顾姓篇",
+    "anchorRange": [
+      -334,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzgu_r11_1",
+      "origin": "苏州",
+      "places": [
+        "苏州",
+        "建业",
+        "建康",
+        "吴县",
+        "昆山"
+      ],
+      "stay": [
+        "bzgu_r1_2",
+        "bzgu_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2070
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "吴郡遗绪 · 十一幕终",
+    "text": "自顾邑受氏至艺文著录，顾氏文献脉络横贯2070年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzgu_act1_base1",
+      "title": "幕一 · 顾邑受氏",
+      "era": "周显王三十五年",
+      "year": -334,
+      "yearLabel": "周显王三十五年（约前334）",
+      "event": "越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "苏州",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始，苏州之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r1_1",
+          "name": "守田苏州",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留苏州，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「顾氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzgu_r1_2",
+          "name": "置邸苏州",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "苏州当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bzgu_r1_3",
+          "name": "役官苏州",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入苏州之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始。苏州当周显王三十五年为顾氏一支所居，后世家望称「吴郡」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「顾雍字元叹，吴郡吴人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷五十二《顾雍传》"
+          },
+          {
+            "text": "「顾氏，姒姓，越王之后受封于顾邑，以邑为氏，望出吴郡、会稽。」",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《顾雍传》",
+            "source_type": "正史",
+            "summary": "记顾雍为吴丞相十九年、为人沉默持重。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "顾氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始，其源流背景见《三国志》卷五十二《顾雍传》（正史）；周显王三十五年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act2_base2",
+      "title": "幕二 · 吴相十九年",
+      "era": "吴大帝黄武四年",
+      "year": 225,
+      "yearLabel": "吴大帝黄武四年（225）",
+      "event": "顾雍为吴丞相十九年，沉默持重，为江东名相",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建业",
+      "template_id": "weijin_fortified_village",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_hermit",
+        "weijin_river_merchant",
+        "weijin_monk"
+      ],
+      "season_events": [
+        "春：建业旧籍既更，顾氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r2_1",
+          "name": "藏书建业",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主建业之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bzgu_r2_2",
+          "name": "守田建业",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守建业之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzgu_r2_3",
+          "name": "役官建业",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于建业，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「顾雍为吴丞相十九年，沉默持重，为江东名相」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」顾雍为吴丞相十九年，沉默持重，为江东名相。建业当吴大帝黄武四年为顾氏一支所居，后世家望称「吴郡」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「顾雍字元叹，吴郡吴人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷五十二《顾雍传》"
+          },
+          {
+            "text": "「顾氏，姒姓，越王之后受封于顾邑，以邑为氏，望出吴郡、会稽。」",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《顾雍传》",
+            "source_type": "正史",
+            "summary": "记顾雍为吴丞相十九年、为人沉默持重。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "顾氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：顾雍为吴丞相十九年，沉默持重，为江东名相，其源流背景见《三国志》卷五十二《顾雍传》（正史）；吴大帝黄武四年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act3_base3",
+      "title": "幕三 · 传神写照",
+      "era": "晋孝武帝太元五年",
+      "year": 380,
+      "yearLabel": "晋孝武帝太元五年（380）",
+      "event": "顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」，建康人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r3_1",
+          "name": "役官建康",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为建康之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bzgu_r3_2",
+          "name": "从军建康",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍建康，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bzgu_r3_3",
+          "name": "置邸建康",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以建康为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」。建康当晋孝武帝太元五年为顾氏一支所居，后世家望称「吴郡」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「顾雍字元叹，吴郡吴人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷五十二《顾雍传》"
+          },
+          {
+            "text": "「顾氏，姒姓，越王之后受封于顾邑，以邑为氏，望出吴郡、会稽。」",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《顾雍传》",
+            "source_type": "正史",
+            "summary": "记顾雍为吴丞相十九年、为人沉默持重。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "顾氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」，其源流背景见《三国志》卷五十二《顾雍传》（正史）；晋孝武帝太元五年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act4_gukaizhi",
+      "title": "幕四 · 长康三绝",
+      "era": "东晋义熙初",
+      "year": 406,
+      "yearLabel": "约406（义熙初卒官，约年）",
+      "event": "顾恺之博学有才气，尤善丹青，谢安深重之；俗传才绝、画绝、痴绝，年六十二卒于官",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：顾恺之博学有才气，尤善丹青，谢安深重之；俗传才绝、画绝、痴绝，年六十二卒于官",
+        "夏：尤善丹青，图写特妙，谢安深重之。（《晋书》卷九十二《文苑传》所载）。",
+        "冬：本支或守无锡画版、或通建康士林、或录三绝之目，顾恺之列《晋书》卷九十二《文苑传》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r4_1",
+          "name": "守无锡画版",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支守《启矇记》与画样，谱中别立著录门。"
+        },
+        {
+          "id": "bzgu_r4_2",
+          "name": "通建康士林",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「月下长咏」通于省中名士，族望与艺文并兴。"
+        },
+        {
+          "id": "bzgu_r4_3",
+          "name": "录三绝之目",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支录才绝、画绝、痴绝之目，谱中别立艺文门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "顾恺之博学有才气，尤善丹青，谢安深重之；俗传才绝、画绝、痴绝，年六十二卒于官之际本支既不能守无锡画版、又不能通建康士林，亦不能录三绝之目，宗支散于建康。"
+      },
+      "history": {
+        "narrative": "《晋书》卷九十二《文苑传》：「顾恺之字长康，晋陵无锡人也。父悦之，尚书左丞。恺之博学有才气，尝为筝赋成，谓人曰：吾赋之比嵇康琴，不赏者必以后出相遗，深识者亦当以高奇见贵」，「尤善丹青，图写特妙，谢安深重之，以为有苍生以来未之有也」，「义熙初，为散骑常侍……年六十二，卒于官，所著文集及《启矇记》行于世」，又记「故俗传恺之有三绝：才绝，画绝，痴绝」。",
+        "quotes": [
+          {
+            "text": "尤善丹青，图写特妙，谢安深重之。",
+            "source_type": "正史",
+            "citation": "《晋书》卷九十二《文苑传》"
+          },
+          {
+            "text": "故俗传恺之有三绝：才绝，画绝，痴绝。",
+            "source_type": "正史",
+            "citation": "《晋书》卷九十二《文苑传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷九十二《文苑传》",
+            "source_type": "正史",
+            "summary": "记顾恺之筝赋、丹青、桓温府与卒年六十二。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·艺文",
+            "source_type": "谱载·待考",
+            "summary": "记晋陵顾氏丹青与祠祀，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：顾恺之列《晋书》卷九十二《文苑传》（正史）；本传只云「义熙初……年六十二卒于官」，约 406 出今人考订为约年；「三绝」为本传所记俗传，非史臣定评。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act5_base4",
+      "title": "幕五 · 玉篇成书",
+      "era": "梁武帝大同九年",
+      "year": 543,
+      "yearLabel": "梁武帝大同九年（543）",
+      "event": "顾野王撰《玉篇》，为现存最早之楷书字典",
+      "cd": 4,
+      "period": "weijin",
+      "place": "吴县",
+      "template_id": "weijin_monastery_archive",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_general_liangdang",
+        "weijin_village_woman"
+      ],
+      "season_events": [
+        "春：顾野王撰《玉篇》，为现存最早之楷书字典，吴县城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r5_1",
+          "name": "役官吴县",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以文吏入吴县之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bzgu_r5_2",
+          "name": "守田吴县",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支留吴县，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「顾氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzgu_r5_3",
+          "name": "藏书吴县",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于吴县筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「顾野王撰《玉篇》，为现存最早之楷书字典」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」顾野王撰《玉篇》，为现存最早之楷书字典。吴县当梁武帝大同九年为顾氏一支所居，后世家望称「吴郡」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「顾雍字元叹，吴郡吴人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷五十二《顾雍传》"
+          },
+          {
+            "text": "「顾氏，姒姓，越王之后受封于顾邑，以邑为氏，望出吴郡、会稽。」",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《顾雍传》",
+            "source_type": "正史",
+            "summary": "记顾雍为吴丞相十九年、为人沉默持重。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "顾氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：顾野王撰《玉篇》，为现存最早之楷书字典，其源流背景见《三国志》卷五十二《顾雍传》（正史）；梁武帝大同九年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列顾氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "吴郡",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列顾氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守吴郡旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，顾氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r6_1",
+          "name": "守吴郡旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以吴郡冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzgu_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzgu_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列顾氏郡望，今本为四库辑本之际本支既不能守吴郡旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于吴郡。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，顾氏条存吴郡诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "顾氏：吴郡诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》顾氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记顾氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，顾氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act7_shizulue",
+      "title": "幕七 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，顾氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，顾氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r7_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzgu_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzgu_r7_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，顾氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，顾氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，吴郡之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，顾氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，顾氏与焉。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，顾氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act8_huangce",
+      "title": "幕八 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，顾氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "吴郡",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，顾氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通吴郡市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r8_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzgu_r8_2",
+          "name": "通吴郡市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以吴郡米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzgu_r8_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，顾氏诸房按制立户之际本支既不能守黄册户帖、又不能通吴郡市集，亦不能修洪武新谱，宗支散于吴郡。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，顾氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初顾氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act9_base5",
+      "title": "幕九 · 日知录",
+      "era": "清圣祖康熙元年",
+      "year": 1662,
+      "yearLabel": "清圣祖康熙元年（1662）",
+      "event": "顾炎武著《日知录》，倡经世致用、天下兴亡匹夫有责",
+      "cd": 3,
+      "period": "ming",
+      "place": "昆山",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：昆山市廛渐复，顾氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r9_1",
+          "name": "置邸昆山",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于昆山，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bzgu_r9_2",
+          "name": "守田昆山",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守昆山之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzgu_r9_3",
+          "name": "藏书昆山",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主昆山之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「顾炎武著《日知录》，倡经世致用、天下兴亡匹夫有责」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」顾炎武著《日知录》，倡经世致用、天下兴亡匹夫有责。昆山当清圣祖康熙元年为顾氏一支所居，后世家望称「吴郡」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「顾雍字元叹，吴郡吴人也」",
+            "source_type": "正史",
+            "citation": "《三国志》卷五十二《顾雍传》"
+          },
+          {
+            "text": "「顾氏，姒姓，越王之后受封于顾邑，以邑为氏，望出吴郡、会稽。」",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《顾雍传》",
+            "source_type": "正史",
+            "summary": "记顾雍为吴丞相十九年、为人沉默持重。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "顾氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：顾炎武著《日知录》，倡经世致用、天下兴亡匹夫有责，其源流背景见《三国志》卷五十二《顾雍传》（正史）；清圣祖康熙元年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act10_guyanwu",
+      "title": "幕十 · 宁人北游",
+      "era": "清康熙二十一年",
+      "year": 1682,
+      "yearLabel": "康熙二十一年（1682）",
+      "event": "顾炎武明南都亡奉嗣母避兵常熟，后北游考订经史，《清史稿·儒林二》列首",
+      "cd": 3,
+      "period": "ming",
+      "place": "昆山",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：顾炎武明南都亡奉嗣母避兵常熟，后北游考订经史，《清史稿·儒林二》列首",
+        "夏：顾炎武，字宁人，原名绛，昆山人。（《清史稿》卷四百八十一《儒林二》所载）。",
+        "冬：本支或守昆山书版、或通北地书肆、或录经世之训，明南都亡避兵、弗事二姓见《清史稿》卷四八一《儒林二》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r10_1",
+          "name": "守昆山书版",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《日知录》稿本与祖田，谱中别立著录门。"
+        },
+        {
+          "id": "bzgu_r10_2",
+          "name": "通北地书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「载书自随」通于关中，商资与校雠并兴。"
+        },
+        {
+          "id": "bzgu_r10_3",
+          "name": "录经世之训",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「弗事二姓」之诫，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "顾炎武明南都亡奉嗣母避兵常熟，后北游考订经史，《清史稿·儒林二》列首之际本支既不能守昆山书版、又不能通北地书肆，亦不能录经世之训，宗支散于昆山。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十一《儒林二》：「顾炎武，字宁人，原名绛，昆山人。明诸生。生而双瞳，中白边黑。读书目十行下。见明季多故，讲求经世之学」，「明南都亡，奉嗣母王氏避兵常熟。昆山令杨永言起义师，炎武及归庄从之……母遂不食卒，诫炎武弗事二姓」，「中尝谓国朝古学之兴，顾炎武开其端」为同卷汪中传所引之评。",
+        "quotes": [
+          {
+            "text": "顾炎武，字宁人，原名绛，昆山人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          },
+          {
+            "text": "见明季多故，讲求经世之学。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《儒林二》",
+            "source_type": "正史",
+            "summary": "记顾炎武经世之学、奉母避兵与北游著述。"
+          },
+          {
+            "title": "《日知录》",
+            "volume": "卷首·自序",
+            "source_type": "一手文献",
+            "summary": "顾炎武自撰，录经史考订之条目。"
+          }
+        ],
+        "boundary": "史实边界：明南都亡避兵、弗事二姓见《清史稿》卷四八一《儒林二》（正史）；康熙二十一年（1682）卒出本传与今人考订；《日知录》为本人著述，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzgu_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《顾氏宗谱》乾隆修本并录顾氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "吴郡",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《顾氏宗谱》乾隆修本并录顾氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通吴郡书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），顾氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzgu_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzgu_r11_2",
+          "name": "通吴郡书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzgu_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《顾氏宗谱》乾隆修本并录顾氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通吴郡书肆，亦不能立著录凡例，宗支散于吴郡。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。顾氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《顾氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《顾氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《顾氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记顾氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），顾氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "顾氏得姓与早期脉络见本档首幕「顾邑受氏」及《元和姓纂》《通志·氏族略》诸条；《三国志》卷五十二《顾雍传》载：「顾雍字元叹，吴郡吴人也」越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始。苏州当周显王三",
+    "ancestralSeat": "吴郡（本贯）；吴郡为郡望",
+    "commandery": [
+      "吴郡"
+    ],
+    "hall": "吴郡堂",
+    "branches": [
+      "周显王三十五年（约前334） 顾邑受氏：越王之后裔受封于顾邑，以邑为氏，为吴郡顾氏之始",
+      "吴大帝黄武四年（225） 吴相十九年：顾雍为吴丞相十九年，沉默持重，为江东名相",
+      "晋孝武帝太元五年（380） 传神写照：顾恺之为散骑常侍，论画重「传神写照，正在阿堵中」",
+      "梁武帝大同九年（543） 玉篇成书：顾野王撰《玉篇》，为现存最早之楷书字典",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列顾氏郡望，今本为四库辑本"
+    ],
+    "disputed": [
+      "周显王三十五年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "吴大帝黄武四年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "晋孝武帝太元五年之世顾氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "本传只云「义熙初……年六十二卒于官」，约 406 出今人考订为约年"
+    ]
+  }
+}

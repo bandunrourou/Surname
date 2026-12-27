@@ -1,0 +1,2558 @@
+{
+  "meta": {
+    "id": "li",
+    "version": "1.0.0",
+    "surname": "李",
+    "reading": "Lǐ",
+    "era": "春秋—清",
+    "place": "长安",
+    "default_surname": "li",
+    "title": "陇西十八幕",
+    "subtitle": "寻姓：九州迁徙录 · 李姓篇",
+    "anchorRange": [
+      -571,
+      1901
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "li18_yihe_quan",
+      "origin": "陇西",
+      "places": [
+        "苦县",
+        "长安",
+        "陇西",
+        "晋阳",
+        "江宁",
+        "汴梁",
+        "蕲州",
+        "合肥",
+        "北京"
+      ],
+      "stay": [
+        "li18_shou_longxi"
+      ],
+      "showActs": [
+        0,
+        5,
+        7,
+        8,
+        11,
+        13,
+        16
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2472
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "陇西遗绪 · 十八幕终",
+    "text": "自老子著《道德》、李斯佐秦、李广李陵世将、唐高祖太宗开国、李白诗歌、李纲守汴、时珍本草、自成入京至鸿章办洋务，李姓脉络横贯二千四百七十二年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "li18_act1_laozi",
+      "title": "幕一 · 苦县立言",
+      "era": "春秋末（约前571）",
+      "year": -571,
+      "yearLabel": "约前571（春秋末）",
+      "event": "老子李耳为周守藏室之史，孔子适周问礼，著《道德经》五千余言",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "苦县",
+      "template_id": "shangzhou_school",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_child_student",
+        "shangzhou_village_elder",
+        "shangzhou_diviner"
+      ],
+      "season_events": [
+        "春：老子者，楚苦县厉乡曲仁里人也，姓李氏，名耳，字聃，周守藏室之史。",
+        "夏：孔子适周将问礼，老子告以「良贾深藏若虚，君子盛德容貌若愚」，孔子叹曰「其犹龙邪」。",
+        "秋：老子修道德，其学以自隐无名为务；居周久之，见周之衰，乃遂去。",
+        "冬：至关，关令尹喜强为我著书，乃著上下篇五千余言而去，莫知其所终。"
+      ],
+      "routes": [
+        {
+          "id": "li18_shou_zhoushi",
+          "name": "守藏室",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支世掌周室典籍，以文献与礼学传家，声望著于王畿；周衰，典籍散佚。"
+        },
+        {
+          "id": "li18_guankou_zhushu",
+          "name": "关下著书",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支随老子出关、录《道德》五千言，以文脉立宗，田产则赖门人接济。"
+        },
+        {
+          "id": "li18_tian_kuxian",
+          "name": "耕读苦县",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支留楚苦县守田庐，以耕读自给，不竞仕途，宗支得全于乱世。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "周室既衰，本支既不能守藏室、又不能录书传道，亦不能守苦县田庐，李氏之绪散于陈楚。"
+      },
+      "history": {
+        "narrative": "《史记》卷六十三《老子韩非列传》载：「老子者，楚苦县厉乡曲仁里人也，姓李氏，名耳，字聃，周守藏室之史也……老子修道德，其学以自隐无名为务。居周久之，见周之衰，乃遂去。至关，关令尹喜曰：『子将隐矣，强为我著书。』于是老子乃著书上下篇，言道德之意五千余言而去，莫知其所终。」",
+        "quotes": [
+          {
+            "text": "老子者，楚苦县厉乡曲仁里人也，姓李氏，名耳，字聃，周守藏室之史也。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十三《老子韩非列传》"
+          },
+          {
+            "text": "于是老子乃著书上下篇，言道德之意五千余言而去，莫知其所终。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十三《老子韩非列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷六十三《老子韩非列传》",
+            "source_type": "正史",
+            "summary": "记老子里籍、姓李氏、问礼与著书。"
+          },
+          {
+            "title": "《老子》",
+            "volume": "上下篇",
+            "source_type": "一手文献",
+            "summary": "五千余言，传世道德经文本。"
+          }
+        ],
+        "boundary": "史实边界：老子姓李氏、为周守藏室之史、著五千余言并见《史记·老子韩非列传》（正史）；本传明言「或曰儋即老子，或曰非也，世莫知其然否」，生卒确年不可考，约取前571年。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act2_lisi",
+      "title": "幕二 · 上蔡入秦",
+      "era": "秦庄襄王卒年",
+      "year": -247,
+      "yearLabel": "秦庄襄王三年（前247）",
+      "event": "李斯辞荀卿西入秦，求为吕不韦舍人，说秦王并六国",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "长安",
+      "template_id": "shangzhou_qi_court",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_shi",
+        "shangzhou_lord",
+        "shangzhou_merchant"
+      ],
+      "season_events": [
+        "春：李斯者，楚上蔡人也，年少时为郡小吏，从荀卿学帝王之术。",
+        "夏：度楚王不足事，六国皆弱，乃西入秦；会庄襄王卒，求为文信侯吕不韦舍人，不韦贤之，任以为郎。",
+        "冬：斯说秦王「灭诸侯，成帝业，为天下一统，此万世之一时也」，拜长史、客卿，后至廷尉、丞相。"
+      ],
+      "routes": [
+        {
+          "id": "li18_ru_qin",
+          "name": "西入事秦",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随李斯入秦，以策谋与文书进身，官声骤起；客卿之议屡生波折。"
+        },
+        {
+          "id": "li18_shou_shangcai",
+          "name": "守上蔡田",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留楚上蔡守故里田庐，以耕读自给，田产安而名不显。"
+        },
+        {
+          "id": "li18_xue_xunqing",
+          "name": "受学兰陵",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支从荀卿习帝王之术，以经术传家，谱牒与学脉并立。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "战国末本支既不能入秦、又不能守上蔡田，亦不能受学传家，宗支散于楚秦兵间。"
+      },
+      "history": {
+        "narrative": "《史记》卷八十七《李斯列传》载：「李斯者，楚上蔡人也。年少时，为郡小吏……乃从荀卿学帝王之术。学已成，度楚王不足事，而六国皆弱，无可为建功者，欲西入秦……至秦，会庄襄王卒，李斯乃求为秦相文信侯吕不韦舍人；不韦贤之，任以为郎。」",
+        "quotes": [
+          {
+            "text": "李斯者，楚上蔡人也。年少时，为郡小吏……乃从荀卿学帝王之术。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          },
+          {
+            "text": "至秦，会庄襄王卒，李斯乃求为秦相文信侯吕不韦舍人；不韦贤之，任以为郎。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八十七《李斯列传》",
+            "source_type": "正史",
+            "summary": "记李斯受学、入秦与上《谏逐客书》。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷六《秦始皇本纪》",
+            "source_type": "正史",
+            "summary": "系庄襄王卒与并六国之事。"
+          }
+        ],
+        "boundary": "史实边界：前247年庄襄王卒、李斯入秦并见《史记·李斯列传》（正史）；「物禁大盛」等语亦出本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act3_zhuke",
+      "title": "幕三 · 谏逐客书",
+      "era": "秦王政十年",
+      "year": -237,
+      "yearLabel": "秦王政十年（前237）",
+      "event": "郑国间秦事觉，宗室请逐客，李斯上书力争，秦王除逐客令复其官",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "长安",
+      "template_id": "shangzhou_qi_court",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_lord",
+        "shangzhou_bronze_smith",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：韩人郑国来间秦，以作注溉渠，已而觉；秦宗室大臣请一切逐客，李斯议亦在逐中。",
+        "夏：斯乃上书「臣闻吏议逐客，窃以为过矣」，历举缪公用由余、孝公用商鞅、惠王用张仪、昭王得范雎皆以客之功。",
+        "冬：秦王乃除逐客之令，复李斯官，卒用其计谋；郑国渠成，关中为沃野，秦以富强。"
+      ],
+      "routes": [
+        {
+          "id": "li18_shang_zhuke",
+          "name": "上书留秦",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐李斯草疏、辨客卿之利，官声大振；宗室贵戚侧目，忌惮日深。"
+        },
+        {
+          "id": "li18_zhu_zhenguo",
+          "name": "董郑国渠",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支参预泾水引渠之役，以田利与工程得官，田产大殖；役夫劳苦。"
+        },
+        {
+          "id": "li18_shou_shangcai_m3",
+          "name": "归上蔡",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支见逐客令下，暂返上蔡耕读，以田产自保；令除后复入关中。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "逐客令下而本支既不能上书院留、又不能董渠立功，亦不能归上蔡自保，宗支散于关东。"
+      },
+      "history": {
+        "narrative": "《史记》卷八十七《李斯列传》载：「会韩人郑国来间秦，以作注溉渠，已而觉。秦宗室大臣皆言秦王曰：『诸侯人来事秦者，大抵为其主游间于秦耳，请一切逐客。』李斯议亦在逐中。斯乃上书曰：『臣闻吏议逐客，窃以为过矣……』秦王乃除逐客之令，复李斯官。」《史记》卷二十九《河渠书》记郑国渠「溉泽卤之地四万余顷，收皆亩一钟」。",
+        "quotes": [
+          {
+            "text": "臣闻吏议逐客，窃以为过矣。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          },
+          {
+            "text": "今逐客以资敌国，损民以益雠，内自虚而外树怨于诸侯，求国无危，不可得也。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八十七《李斯列传》",
+            "source_type": "正史",
+            "summary": "载《谏逐客书》全文。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷二十九《河渠书》",
+            "source_type": "正史",
+            "summary": "记郑国渠之利。"
+          }
+        ],
+        "boundary": "史实边界：秦王政十年（前237）逐客令与李斯上书并见《史记·李斯列传》（正史），郑国渠见《史记·河渠书》（正史）；《谏逐客书》为李斯原文（奏状类），本档据《史记》所载引录。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act4_wuxing",
+      "title": "幕四 · 五刑咸阳",
+      "era": "秦二世二年",
+      "year": -208,
+      "yearLabel": "秦二世二年七月（前208）",
+      "event": "李斯为赵高所构，具五刑腰斩咸阳市，夷三族",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "咸阳",
+      "template_id": "qinhan_censor_court",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_clan_elder",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：始皇三十七年十月出游会稽，丞相李斯、中车府令赵高从；始皇崩于沙丘，高与斯矫诏立胡亥。",
+        "夏：二世用赵高计，数欲请间谏，二世不许；高使其客诈为御史覆讯斯，斯终不敢更言，辞服。",
+        "冬：二世二年七月，具斯五刑，论腰斩咸阳市；斯顾谓中子「欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎」，遂父子相哭而夷三族。"
+      ],
+      "routes": [
+        {
+          "id": "li18_shou_weiyang",
+          "name": "守廷尉署",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随李斯居咸阳理狱讼，以文法自效；赵高专权，祸起萧墙。"
+        },
+        {
+          "id": "li18_ben_shangcai",
+          "name": "奔归上蔡",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支闻变挈谱牒东归上蔡，隐于田里，以耕读存宗；三族之诛，宗人多以连坐没。"
+        },
+        {
+          "id": "li18_cangshu_biqin",
+          "name": "藏书避秦",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支收李斯文书、家乘藏于壁穴，待汉兴复出，田庐尽没于官。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "沙丘之变后本支既不能守廷尉署、又不能奔归上蔡，亦不能藏书避祸，宗支坐夷三族而绝。"
+      },
+      "history": {
+        "narrative": "《史记》卷八十七《李斯列传》载：「二世二年七月，具斯五刑，论腰斩咸阳市。斯出狱，与其中子俱执，顾谓其中子曰：『吾欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎！』遂父子相哭，而夷三族。」太史公论其「知六艺之归，不务明政以补主上之缺，持爵禄之重，阿顺苟合」。",
+        "quotes": [
+          {
+            "text": "吾欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎！",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          },
+          {
+            "text": "二世二年七月，具斯五刑，论腰斩咸阳市……遂父子相哭，而夷三族。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十七《李斯列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八十七《李斯列传》",
+            "source_type": "正史",
+            "summary": "记沙丘矫诏、五刑腰斩与太史公论。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷六《秦始皇本纪》",
+            "source_type": "正史",
+            "summary": "系二世二年，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：秦二世二年（前208）李斯腰斩咸阳、夷三族并见《史记·李斯列传》（正史）；「牵黄犬」语出本传原文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act5_liguang",
+      "title": "幕五 · 飞将军起",
+      "era": "汉文帝十四年",
+      "year": -166,
+      "yearLabel": "汉文帝十四年（前166）",
+      "event": "匈奴大入萧关，李广以良家子从军击胡，善骑射为汉中郎",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "陇西",
+      "template_id": "qinhan_frontier_fort",
+      "figures": [
+        "qinhan_frontier_soldier",
+        "qinhan_officer",
+        "qinhan_infantry",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：李广，陇西成纪人也，其先曰李信，秦时为将，逐得燕太子丹；广家世世受射。",
+        "夏：孝文帝十四年，匈奴大入萧关，广以良家子从军击胡，用善骑射，杀首虏多，为汉中郎。",
+        "冬：文帝叹「惜乎，子不遇时！如令子当高帝时，万户侯岂足道哉」，广由此知名，历陇西、北地、雁门、代郡、云中太守。"
+      ],
+      "routes": [
+        {
+          "id": "li18_congjun_longxi",
+          "name": "从军陇西",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随李广以良家子备边，习骑射、缮烽燧，武备渐盛；匈奴岁犯，战守无宁。"
+        },
+        {
+          "id": "li18_shou_chengji",
+          "name": "守成纪田",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支留陇西成纪守祖田与宗祠，以耕牧自给，田产安而名不显。"
+        },
+        {
+          "id": "li18_xue_she",
+          "name": "世传射法",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支承李氏世传射术，教子弟骑射与兵法，武风与谱牒并立。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "文帝备边之际本支既不能从军、又不能守成纪田，亦不能传射法，陇西李氏无闻于汉。"
+      },
+      "history": {
+        "narrative": "《史记》卷一百九《李将军列传》载：「李将军广者，陇西成纪人也。其先曰李信，秦时为将，逐得燕太子丹者也。故槐里，徙成纪。广家世世受射。孝文帝十四年，匈奴大入萧关，而广以良家子从军击胡，用善骑射，杀首虏多，为汉中郎……文帝曰：『惜乎，子不遇时！如令子当高帝时，万户侯岂足道哉！』」",
+        "quotes": [
+          {
+            "text": "李将军广者，陇西成纪人也。其先曰李信，秦时为将，逐得燕太子丹者也。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百九《李将军列传》"
+          },
+          {
+            "text": "惜乎，子不遇时！如令子当高帝时，万户侯岂足道哉！",
+            "source_type": "正史",
+            "citation": "《史记》卷一百九《李将军列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷一百九《李将军列传》",
+            "source_type": "正史",
+            "summary": "记李广家世、从军与终年。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷五十四《李广苏建传》",
+            "source_type": "正史",
+            "summary": "与《史记》互证，兼载李陵事。"
+          }
+        ],
+        "boundary": "史实边界：文帝十四年（前166）李广以良家子从军击胡并见《史记·李将军列传》《汉书·李广传》（正史）；「李信逐得燕太子丹」见本传，正史止于此，不接李斯。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act6_mobei",
+      "title": "幕六 · 漠北失道",
+      "era": "汉武帝元狩四年",
+      "year": -119,
+      "yearLabel": "汉武帝元狩四年（前119）",
+      "event": "李广从卫青出东道失道后期，不愿复对刀笔之吏，引刀自刭",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "陇西",
+      "template_id": "qinhan_army_camp",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_frontier_soldier",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：元朔六年广复为后将军从大将军出定襄，诸将多中首虏率以功为侯，而广军无功。",
+        "夏：后二岁广以郎中令将四千骑出右北平，被匈奴左贤王四万骑围，力战几没，广军功自如无赏。",
+        "冬：元狩四年大将军、骠骑将军大出击匈奴，广数自请行，乃以为前将军；青徙令并右将军出东道，军亡导失道，广曰「终不能复对刀笔之吏」，遂引刀自刭，一军皆哭。"
+      ],
+      "routes": [
+        {
+          "id": "li18_chu_dongdao",
+          "name": "出东道",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李广部东行，导路失误、粮草不继，虽力战而终陷绝境。"
+        },
+        {
+          "id": "li18_shou_longxi",
+          "name": "守陇西旧业",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留成纪护李氏旧田与宗祠，闻广死，闭门耕读，不复求侯。"
+        },
+        {
+          "id": "li18_shu_bingfa",
+          "name": "录战法",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支辑录李广行军简易、远斥候之法，以武学传后，谱牒与兵书并藏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "漠北之役中本支既不能引军当单于、又不能守陇西旧业，亦不能录战法存家，李氏宗支零落。"
+      },
+      "history": {
+        "narrative": "《史记》卷一百九《李将军列传》载：「是岁，元狩四年也……大将军青亦阴受上诫，以为李广老，数奇，毋令当单于……广既从大将军青击匈奴……乃自请曰：『臣部为前将军……臣愿居前，先死单于。』……广军亡导，或失道，后大将军……广谓其麾下曰：『广结发与匈奴大小七十余战……且广年六十余矣，终不能复对刀笔之吏。』遂引刀自刭。」",
+        "quotes": [
+          {
+            "text": "且广年六十余矣，终不能复对刀笔之吏。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百九《李将军列传》"
+          },
+          {
+            "text": "广军士大夫一军皆哭。百姓闻之，知与不知，无老壮皆为垂涕。",
+            "source_type": "正史",
+            "citation": "《史记》卷一百九《李将军列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷一百九《李将军列传》",
+            "source_type": "正史",
+            "summary": "记漠北之战与李广自刭。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷五十四《李广苏建传》",
+            "source_type": "正史",
+            "summary": "载此事并赞「桃李不言，下自成蹊」。"
+          }
+        ],
+        "boundary": "史实边界：元狩四年（前119）李广出东道失道自刭并见《史记·李将军列传》《汉书·李广传》（正史）。《史记》与《汉书》于右北平之役「后二岁／后三岁」差一年，本档不折算该役确年。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act7_liling",
+      "title": "幕七 · 居延降匈奴",
+      "era": "汉武帝天汉二年",
+      "year": -99,
+      "yearLabel": "汉武帝天汉二年（前99）",
+      "event": "李陵将步卒五千出居延，力战矢尽，叹「无面目报陛下」而降",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "陇西",
+      "template_id": "qinhan_hexicorridor",
+      "figures": [
+        "qinhan_frontier_soldier",
+        "qinhan_archer_qin",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：陵字少卿，善骑射，爱人谦让，武帝以为有广之风，使将八百骑深入匈奴二千余里视地形。",
+        "夏：天汉二年贰师将军李广利将三万骑出酒泉，召陵欲使为辎重；陵叩头自请「愿以少击众，步兵五千人涉单于庭」。",
+        "秋：陵至浚稽山，与单于三万余骑相直，以大车为营，连战数日，斩首万余，后军候管敢亡降匈奴，尽泄汉军矢尽无救之状。",
+        "冬：一日五十万矢皆尽，韩延年战死，陵曰「无面目报陛下」，遂降；脱至塞者四百余人，司马迁为之辩，下蚕室。"
+      ],
+      "routes": [
+        {
+          "id": "li18_sui_ling",
+          "name": "从五千",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支隶李陵步卒出居延，转战浚稽山，矢尽援绝，或殉或降，宗支大挫。"
+        },
+        {
+          "id": "li18_shou_chengji_m4",
+          "name": "守成纪",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留陇西成纪，以耕读自守；陵降后家族被议，宗人隐姓避祸。"
+        },
+        {
+          "id": "li18_yin_longxi",
+          "name": "隐陇右",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支西徙陇右、湟中之间，以畜牧通商为业，别立支派，与汉廷音问绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "天汉之败中本支既不能从陵力战、又不能守成纪旧业，亦不能西徙自存，宗族坐陵降而祸。"
+      },
+      "history": {
+        "narrative": "《汉书》卷五十四《李广苏建传》载：「天汉二年，贰师将三万骑出酒泉……陵召见武台，叩头自请曰：『臣所将屯边者，皆荆楚勇士奇材剑客也……愿得自当一队……步兵五千人涉单于庭。』」又载「一日五十万矢皆尽……陵曰：『无面目报陛下！』遂降。军人分散，脱至塞者四百余人。」传末赞曰「然三代之将，道家所忌，自广至陵，遂亡其宗，哀哉」。",
+        "quotes": [
+          {
+            "text": "陵曰：无面目报陛下！遂降。军人分散，脱至塞者四百余人。",
+            "source_type": "正史",
+            "citation": "《汉书》卷五十四《李广苏建传》"
+          },
+          {
+            "text": "然三代之将，道家所忌，自广至陵，遂亡其宗，哀哉！",
+            "source_type": "正史",
+            "citation": "《汉书》卷五十四《李广苏建传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷五十四《李广苏建传》",
+            "source_type": "正史",
+            "summary": "详载李陵浚稽山之战与降匈奴。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷一百九《李将军列传》",
+            "source_type": "正史",
+            "summary": "附记李陵世系与李氏陵迟。"
+          }
+        ],
+        "boundary": "史实边界：天汉二年（前99）李陵出居延、降匈奴并见《汉书·李广苏建传》（正史）；「脱至塞者四百余人」亦本传原文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act8_jinyang",
+      "title": "幕八 · 晋阳起义",
+      "era": "隋大业十三年",
+      "year": 617,
+      "yearLabel": "隋大业十三年（617）",
+      "event": "李渊为太原留守，五月起兵，十一月攻拔京城，立代王侑，改元义宁",
+      "cd": 4,
+      "period": "suitang",
+      "place": "太原",
+      "template_id": "suitang_jinyang_uprising",
+      "figures": [
+        "suitang_fubing",
+        "suitang_general_mingguang",
+        "suitang_official_qing",
+        "suitang_clan_elder"
+      ],
+      "season_events": [
+        "春：高祖姓李氏，讳渊，其先陇西狄道人，凉武昭王暠七代孙也；周天和元年生于长安，七岁袭唐国公。",
+        "夏：大业十三年为太原留守；五月甲子斩王威、高君雅，遂起义兵，移檄郡县。",
+        "秋：李世民、李建成分兵徇西河、下霍邑，渡河入关，所至归附。",
+        "冬：十一月攻拔京城，立隋代王侑为帝，改元义宁；明年甲子即皇帝位于太极殿，改隋义宁二年为唐武德元年。"
+      ],
+      "routes": [
+        {
+          "id": "li18_qi_jinyang",
+          "name": "从晋阳起兵",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李渊起太原、入关中，以军功授田，武备与官声并盛；天下未定，战阵频仍。"
+        },
+        {
+          "id": "li18_shou_longxi_m8",
+          "name": "守陇西旧望",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留陇西狄道护李氏郡望与祭田，以耕读自守，不预关中争衡。"
+        },
+        {
+          "id": "li18_dong_hexi",
+          "name": "董河西粮运",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支督运河西粮马济晋阳之师，以转输得官，商资与田产并殖。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "大业末本支既不能从晋阳起义、又不能守陇西旧望，亦不能董粮自效，宗支散于关陇兵乱。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一《高祖本纪》载：「高祖神尧大圣大光孝皇帝，姓李氏，讳渊。其先陇西狄道人，凉武昭王暠七代孙也……高祖以周天和元年生于长安，七岁袭唐国公……（大业）十三年，为太原留守……五月甲子……即斩之以徇，遂起义兵……十一月，攻拔京城。」",
+        "quotes": [
+          {
+            "text": "高祖神尧大圣大光孝皇帝，姓李氏，讳渊。其先陇西狄道人，凉武昭王暠七代孙也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一《高祖本纪》"
+          },
+          {
+            "text": "十三年，为太原留守……五月甲子……遂起义兵。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一《高祖本纪》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一《高祖本纪》",
+            "source_type": "正史",
+            "summary": "记李渊世系、晋阳起兵与入长安。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一《高祖本纪》",
+            "source_type": "正史",
+            "summary": "可与旧书互考。"
+          }
+        ],
+        "boundary": "史实边界：大业十三年（617）李渊太原起兵并见《旧唐书·高祖本纪》（正史）；「凉武昭王暠七代孙」为唐室官方追述之郡望世系，非两汉可证之连续谱牒。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "li18_act9_xuanwu",
+      "title": "幕九 · 玄武门变",
+      "era": "唐武德九年",
+      "year": 626,
+      "yearLabel": "唐武德九年（626）",
+      "event": "李世民入玄武门杀建成、元吉，八月即皇帝位，次年改元贞观",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_changan_court",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_official_fei",
+        "suitang_fubing",
+        "suitang_noblewoman_tang"
+      ],
+      "season_events": [
+        "春：武德元年李世民为尚书令、右翊卫大将军，进封秦王；扫薛仁杲、破窦建德、降王世充，功高震主。",
+        "夏：九年六月，太宗以兵入玄武门，杀太子建成及齐王元吉；高祖大惊，乃以太宗为皇太子。",
+        "冬：八月甲子即皇帝位于东宫显德殿，大赦天下，放宫女三千余人；贞观元年正月乙酉改元，燕郡王李艺反于泾州，伏诛。"
+      ],
+      "routes": [
+        {
+          "id": "li18_zu_qinwang",
+          "name": "从秦王",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支隶秦王府，参预讨薛、窦诸役与玄武门之变，官声极盛；骨肉之祸，宗人亦怀忧惧。"
+        },
+        {
+          "id": "li18_shou_guanzhong",
+          "name": "守关中田",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留关中护唐国公旧田与宗祠，以耕读自保，不预储贰之争。"
+        },
+        {
+          "id": "li18_fu_zhengguan",
+          "name": "翊贞观",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于新朝以门荫、科举入仕，修明家法、清核田赋，谱牒大备。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "武德内难中本支既不能从秦王、又不能守关中旧田，亦不能翊赞新朝，宗支坐宫变而损。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷二《太宗本纪》载：「九年六月，太宗以兵入玄武门，杀太子建成及齐王元吉。高祖大惊，乃以太宗为皇太子。八月甲子，即皇帝位于东宫显德殿……贞观元年正月乙酉，改元。」《旧唐书·陈叔达传》亦记太宗谓叔达「武德内难，卿有谠言，故以此报」。",
+        "quotes": [
+          {
+            "text": "九年六月，太宗以兵入玄武门，杀太子建成及齐王元吉。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷二《太宗本纪》"
+          },
+          {
+            "text": "八月甲子，即皇帝位于东宫显德殿……贞观元年正月乙酉，改元。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷二《太宗本纪》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷二《太宗本纪》",
+            "source_type": "正史",
+            "summary": "记玄武门之变与即位改元。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷二《太宗本纪》",
+            "source_type": "正史",
+            "summary": "与旧书互考，太宗卒年有五十二／五十三异文。"
+          }
+        ],
+        "boundary": "史实边界：武德九年（626）玄武门之变、八月即位并见《旧唐书·太宗本纪》（正史）；贞观二十三年崩年「五十三」与别本「五十二」有异文，本档不取定。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act10_libai",
+      "title": "幕十 · 供奉翰林",
+      "era": "唐天宝初",
+      "year": 742,
+      "yearLabel": "唐天宝初（约742）",
+      "event": "李白因吴筠荐，玄宗遣使召之，与筠俱待诏翰林，已而斥去",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_changan_market",
+      "figures": [
+        "suitang_poet_libai",
+        "suitang_scholar_jinshi",
+        "suitang_daoist_tang",
+        "suitang_musician_tang"
+      ],
+      "season_events": [
+        "春：李白字太白，少有逸才，志气宏放；少与孔巢父等隐徂徕山，时号「竹溪六逸」。",
+        "夏：天宝初客游会稽，与道士吴筠隐剡中；筠荐之于朝，玄宗遣使召之，与筠俱待诏翰林。",
+        "冬：白既嗜酒，玄宗度曲欲造乐府新词，召入以水洒面，即令秉笔，顷之成十余章；尝沉醉殿上，引足令高力士脱靴，由是斥去，乃浪迹江湖。"
+      ],
+      "routes": [
+        {
+          "id": "li18_dai_zhaolin",
+          "name": "待诏翰林",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李白入长安供奉，以诗文笔札自效，名动京华；权贵侧目，终被放还。"
+        },
+        {
+          "id": "li18_yin_conglu",
+          "name": "隐徂徕山",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留山东徂徕守田舍，与孔巢父等讲学赋诗，以耕读自给，名不竞于朝。"
+        },
+        {
+          "id": "li18_chuan_shiji",
+          "name": "传诗稿",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑录李白歌行与乐府，藏于家塾，文脉远播；生计赖故人与门生接济。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "天宝之初本支既不能供奉翰林、又不能隐徂徕自保，亦不能传诗稿，宗支散于江湖。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十下《文苑下·李白传》载：「李白，字太白，山东人。少有逸才，志气宏放，飘然有超世之心……天宝初，客游会稽，与道士吴筠隐于剡中。既而玄宗诏筠赴京师，筠荐之于朝，遣使召之，与筠俱待诏翰林……尝沉醉殿上，引足令高力士脱靴，由是斥去。乃浪迹江湖，终日沉饮。」本传通篇无具体年份，「天宝初」约当742年。",
+        "quotes": [
+          {
+            "text": "天宝初，客游会稽，与道士吴筠隐于剡中……遣使召之，与筠俱待诏翰林。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十下《李白传》"
+          },
+          {
+            "text": "尝沉醉殿上，引足令高力士脱靴，由是斥去。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十下《李白传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十下《文苑下·李白传》",
+            "source_type": "正史",
+            "summary": "记李白供奉翰林与斥去。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷二百二《李白传》",
+            "source_type": "正史",
+            "summary": "称「兴圣皇帝九世孙」，与旧书「山东人」异说并存。"
+          }
+        ],
+        "boundary": "史实边界：李白天宝初待诏翰林并见《旧唐书·李白传》（正史）；本传无确切年份，约取742年。《旧唐书》作「山东人」，《新唐书》作「兴圣皇帝九世孙……隋末徙西域」，二说互异，本档两存。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act11_yelang",
+      "title": "幕十一 · 长流夜郎",
+      "era": "唐至德二载",
+      "year": 757,
+      "yearLabel": "唐至德二载（757）",
+      "event": "永王璘谋乱兵败，李白坐辟从事长流夜郎，后遇赦得还",
+      "cd": 3,
+      "period": "suitang",
+      "place": "江夏",
+      "template_id": "suitang_ward_gate",
+      "figures": [
+        "suitang_poet_libai",
+        "suitang_farmer_tang",
+        "suitang_boatman_tang",
+        "suitang_official_qing"
+      ],
+      "season_events": [
+        "春：禄山之乱，玄宗幸蜀，途以永王璘为江淮兵马都督、扬州节度大使。",
+        "夏：白在宣州谒见，遂辟从事；永王谋乱，兵败，白坐长流夜郎。",
+        "冬：沿江溯流西上，中途遇赦得还，后竟以饮酒过度醉死于宣城，有文集二十卷行于时。"
+      ],
+      "routes": [
+        {
+          "id": "li18_cong_xiwang",
+          "name": "从永王",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李白入永王幕，以文檄自效；璘兵败，坐累流放，宗支惊散。"
+        },
+        {
+          "id": "li18_hu_xuancheng",
+          "name": "还宣城",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支护李白东还宣城，守其遗稿与田舍，以诗文传后，生计萧然。"
+        },
+        {
+          "id": "li18_yin_jiangxia",
+          "name": "隐江夏",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支避乱江夏，以舟楫商贩为业，商资渐起；时局未定，风波时作。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "永王之乱中本支既不能从幕、又不能护归宣城，亦不能隐江夏自保，宗支流散江湖。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十下《李白传》载：「禄山之乱，玄宗幸蜀，在途以永王璘为江淮兵马都督、扬州节度大使。白在宣州谒见，遂辟从事。永王谋乱，兵败。白坐，长流夜郎。后遇赦，得还，竟以饮酒过度，醉死于宣城。有文集二十卷行于时。」",
+        "quotes": [
+          {
+            "text": "白在宣州谒见，遂辟从事。永王谋乱，兵败。白坐，长流夜郎。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十下《李白传》"
+          },
+          {
+            "text": "后遇赦，得还，竟以饮酒过度，醉死于宣城。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十下《李白传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十下《李白传》",
+            "source_type": "正史",
+            "summary": "记永王璘事与长流夜郎。"
+          },
+          {
+            "title": "李白《李太白全集》",
+            "volume": "诗文各卷",
+            "source_type": "一手文献",
+            "summary": "存流夜郎期间诗作，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：至德二载（757）永王璘兵败、李白坐流夜郎并见《旧唐书·李白传》（正史），具体年号本传未直书，据永王败亡之年系之。「醉死宣城」出本传，生卒年属后世考证。三路线属推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act12_ligang",
+      "title": "幕十二 · 靖康守汴",
+      "era": "北宋靖康元年",
+      "year": 1126,
+      "yearLabel": "北宋靖康元年（1126）",
+      "event": "金兵渡河，李纲力主坚守京师，任尚书右丞、东京留守，督战却敌",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_siege_defense",
+      "figures": [
+        "songyuan_official_song",
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：宣和元年京师大水，李纲上疏言阴气太盛、当以盗贼外患为忧，谪监沙县税务；靖康初召为主客郎中。",
+        "夏：金将斡离不兵渡河，徽宗东幸，宰执请避敌锋；纲曰「祖宗疆土，当以死守，不可以尺寸与人」，乃以纲为尚书右丞、东京留守。",
+        "秋：内侍奏中宫已行，钦宗色变欲南幸，纲泣拜以死邀之，帝感悟辍行，命纲为亲征行营使，治守战之具不数日而毕。",
+        "冬：金兵攻城，纲身督战，募壮士缒城而下，斩酋长十余人、杀其众数千；金人知有备乃退，寻以姚平仲夜袭失利，纲被罢，太学生陈东等伏阙上书。"
+      ],
+      "routes": [
+        {
+          "id": "li18_shou_bianjing",
+          "name": "婴城死守",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李纲治守战之具、缒城杀敌，以武备护京师；和议反复，纲旋罢黜。"
+        },
+        {
+          "id": "li18_hu_shaowu",
+          "name": "守邵武祖田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留邵武、无锡护李氏旧田，以耕读自守，不预汴京危局。"
+        },
+        {
+          "id": "li18_qian_jiangnan",
+          "name": "扈跸南渡",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随宗人南渡江浙，以商贾、文书自给，另立支派于江南。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "靖康之围中本支既不能守汴、又不能守邵武旧田，亦不能南渡自存，宗支散于兵燹。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百五十八《李纲传上》载：「纲奏：『祖宗疆土，当以死守，不可以尺寸与人。』钦宗嘉纳，除兵部侍郎。靖康元年，以吴敏为行营副使，纲为参谋官……乃以纲为尚书右丞……有旨以纲为东京留守……纲治守战之具，不数日而毕。敌兵攻城，纲身督战，募壮士缒城而下，斩酋长十余人，杀其众数千人。金人知有备，又闻上已内禅，乃退。」",
+        "quotes": [
+          {
+            "text": "祖宗疆土，当以死守，不可以尺寸与人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十八《李纲传上》"
+          },
+          {
+            "text": "敌兵攻城，纲身督战，募壮士缒城而下，斩酋长十余人，杀其众数千人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十八《李纲传上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十八、三百五十九《李纲传》",
+            "source_type": "正史",
+            "summary": "记靖康守城与绍兴上疏。"
+          },
+          {
+            "title": "李纲《靖康传信录》",
+            "volume": "三卷",
+            "source_type": "一手文献",
+            "summary": "记靖康守汴亲历，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：靖康元年（1126）李纲任东京留守、督战守汴并见《宋史》卷三五八《李纲传》（正史）与《靖康传信录》（一手文献）。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "li18_act13_ligang",
+      "title": "幕十三 · 力辞潭州",
+      "era": "南宋绍兴十年",
+      "year": 1140,
+      "yearLabel": "南宋绍兴十年（1140）",
+      "event": "李纲屡上恢复之策不用，力辞潭州帅任，次年薨，年五十八",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "长沙",
+      "template_id": "songyuan_county_office",
+      "figures": [
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song",
+        "songyuan_clan_head_song"
+      ],
+      "season_events": [
+        "春：绍兴五年李纲奏「勿以敌退为可喜，而以仇敌未报为可愤；勿以东南为可安，而以中原未复为可耻」。",
+        "夏：八年王伦使北还，金使以「诏谕江南」为名，纲上疏力辩「自我视彼，则仇雠也」，痛陈和议之失。",
+        "冬：九年除知潭州、荆湖南路安抚大使，纲具奏力辞，诏允其请；次年薨，年五十八，赠少师，官其亲族十人。"
+      ],
+      "routes": [
+        {
+          "id": "li18_zou_zhongxing",
+          "name": "奏恢复策",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李纲录奏议、申中兴之略，以忠直名于士林；执政主和，策多不见用。"
+        },
+        {
+          "id": "li18_shou_wuxi",
+          "name": "守无锡旧业",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留无锡护李氏祖田与宗祠，以耕读自给，不预和战之争。"
+        },
+        {
+          "id": "li18_chuan_ji",
+          "name": "传奏议",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑《梁溪集》与《靖康传信录》，以文献传家，谱牒与文集并藏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "绍兴和议既成，本支既不能奏恢复、又不能守无锡旧业，亦不能传奏议，宗支散于江湖。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百五十九《李纲传下》载绍兴五年奏「勿以敌退为可喜，而以仇敌未报为可愤；勿以东南为可安，而以中原未复、赤县神州陷于敌国为可耻」，八年论「诏谕江南」之非，「九年，除知潭州、荆湖南路安抚大使，纲具奏力辞……诏以纲累奏，不欲重违，遂允其请。次年薨，年五十八……赠少师，官其亲族十人」。",
+        "quotes": [
+          {
+            "text": "勿以东南为可安，而以中原未复、赤县神州陷于敌国为可耻。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十九《李纲传下》"
+          },
+          {
+            "text": "次年薨，年五十八。讣闻，上为轸悼……赠少师，官其亲族十人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百五十九《李纲传下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百五十九《李纲传下》",
+            "source_type": "正史",
+            "summary": "记绍兴奏议与卒年。"
+          },
+          {
+            "title": "《三朝北盟会编》",
+            "volume": "卷一百九十九",
+            "source_type": "编年",
+            "summary": "载绍兴十年正月十五日李纲薨、寿五十八。"
+          }
+        ],
+        "boundary": "史实边界：李纲绍兴九年（1139）力辞潭州、次年（1140）薨、年五十八并见《宋史·李纲传下》（正史），确切卒日见《三朝北盟会编》（编年）；《宋史》本传进士年有政和二年／三年异文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act14_shizhen",
+      "title": "幕十四 · 本草纲目",
+      "era": "明万历六年",
+      "year": 1578,
+      "yearLabel": "明万历六年（1578，约）",
+      "event": "李时珍历三十年、阅书八百余家，三易稿成《本草纲目》五十二卷",
+      "cd": 3,
+      "period": "ming",
+      "place": "蕲州",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_physician_ming",
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_peddler_ming"
+      ],
+      "season_events": [
+        "春：李时珍字东璧，蕲州人，好读医书；病《本草》品类既烦、名称多杂，乃穷搜博采，芟烦补阙。",
+        "夏：历三十年，阅书八百余家，稿三易而成书，曰《本草纲目》，增药三百七十四种，厘为一十六部，合成五十二卷。",
+        "冬：书成将上之朝，时珍遽卒；未几神宗诏修国史购四方书籍，其子建元以遗表及是书来献，天子嘉之，命刊行天下。"
+      ],
+      "routes": [
+        {
+          "id": "li18_zu_bencao",
+          "name": "纂修本草",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支助时珍采药、校雠、绘图，以医术与文献传家，文脉远播；采访山泽，劳费三十年。"
+        },
+        {
+          "id": "li18_shou_qizhou",
+          "name": "守蕲州旧田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留蕲州守祖田与宗祠，兼习岐黄以济乡里，田产安而名不竞。"
+        },
+        {
+          "id": "li18_xian_shu",
+          "name": "献书刊行",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随李建元赍遗表与《本草纲目》入京，得旨刊行，官声与声望并起。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "万历之际本支既不能助纂本草、又不能守蕲州旧田，亦不能献书刊行，李氏医脉中辍。"
+      },
+      "history": {
+        "narrative": "《明史》卷二百九十九《方伎·李时珍传》载：「李时珍，字东璧，蕲州人。好读医书……乃穷搜博采，芟烦补阙，历三十年，阅书八百余家，稿三易而成书，曰《本草纲目》。增药三百七十四种，厘为一十六部，合成五十二卷……书成，将上之朝，时珍遽卒。未几，神宗诏修国史，购四方书籍。其子建元以父遗表及是书来献，天子嘉之，命刊行天下。」本传通篇无年份，1578年据《本草纲目》序跋推定。",
+        "quotes": [
+          {
+            "text": "乃穷搜博采，芟烦补阙，历三十年，阅书八百余家，稿三易而成书，曰《本草纲目》。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百九十九《李时珍传》"
+          },
+          {
+            "text": "增药三百七十四种，厘为一十六部，合成五十二卷。",
+            "source_type": "正史",
+            "citation": "《明史》卷二百九十九《李时珍传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二百九十九《方伎·李时珍传》",
+            "source_type": "正史",
+            "summary": "记《本草纲目》纂修与进献。"
+          },
+          {
+            "title": "李时珍《本草纲目》",
+            "volume": "万历戊寅金陵胡承龙刻本",
+            "source_type": "一手文献",
+            "summary": "卷首序例及进表，可考成书与进呈。"
+          }
+        ],
+        "boundary": "史实边界：《本草纲目》五十二卷、增药三百七十四种、李建元进书并见《明史》卷二九九（正史）；本传无成书确年，万历六年（1578）据序跋「始于嘉靖壬子，终于万历戊寅」推定。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act15_zicheng",
+      "title": "幕十五 · 西安建号",
+      "era": "明崇祯十七年",
+      "year": 1644,
+      "yearLabel": "明崇祯十七年（1644）",
+      "event": "李自成称王于西安，国号大顺、改元永昌，三月陷京师，崇祯帝崩",
+      "cd": 4,
+      "period": "ming",
+      "place": "西安",
+      "template_id": "ming_frontier_town",
+      "figures": [
+        "ming_soldier_ming",
+        "ming_general_ming",
+        "ming_courier_ming",
+        "ming_clan_head"
+      ],
+      "season_events": [
+        "春：崇祯元年陕西大饥，延绥缺饷，固原兵劫州库，各处蜂起；高迎祥自称闯王，自成其舅也，后共推自成为闯王。",
+        "夏：李岩说「取天下以人心为本，请勿杀人，收天下心」，又造谣词「迎闯王，不纳粮」，从者日众。",
+        "秋：十七年正月庚寅朔，自成称王于西安，僭国号大顺，改元永昌，改名自晟。",
+        "冬：三月陷京师，帝崩于万岁山，明亡；四月山海关战败，焚宫殿及九门城楼，挟太子、二王西走。"
+      ],
+      "routes": [
+        {
+          "id": "li18_cong_dashun",
+          "name": "从大顺",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李自成起米脂、入西安、进北京，以武备从征；山海一败，势遂瓦解。"
+        },
+        {
+          "id": "li18_shou_mizhi",
+          "name": "守米脂故里",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留米脂守李继迁寨旧庐与宗祠，闻自成入京，闭门耕读，不预兵事。"
+        },
+        {
+          "id": "li18_qian_shanxi",
+          "name": "迁晋商",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支北渡河入山西，以商贾与转输自给，另立支派；战乱所至，田庐屡毁。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "崇祯之变中本支既不能从大顺、又不能守米脂故里，亦不能北迁自存，宗支散于陕晋兵燹。"
+      },
+      "history": {
+        "narrative": "《明史》卷三百九《李自成传》载：「崇祯元年，陕西大饥，延绥缺饷，固原兵劫州库……有安塞马贼高迎祥者，自成舅也……迎祥自称闯王」，「十七年正月庚寅朔，自成称王于西安，僭国号曰大顺，改元永昌，改名自晟……三月，李自成陷京师，帝崩于万岁山」，「四月……是夕焚宫殿及九门城楼。诘旦，挟太子、二王西走」。",
+        "quotes": [
+          {
+            "text": "十七年正月庚寅朔，自成称王于西安，僭国号曰大顺，改元永昌，改名自晟。",
+            "source_type": "正史",
+            "citation": "《明史》卷三百九《李自成传》"
+          },
+          {
+            "text": "三月，李自成陷京师，帝崩于万岁山。",
+            "source_type": "正史",
+            "citation": "《明史》卷三百九《李自成传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷三百九《流贼·李自成传》",
+            "source_type": "正史",
+            "summary": "记李自成起兵、建号与入京。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷二十四《庄烈帝纪二》",
+            "source_type": "正史",
+            "summary": "载崇祯十七年三月丁未帝崩万岁山。"
+          }
+        ],
+        "boundary": "史实边界：崇祯十七年（1644）李自成西安称王、建号大顺、三月陷京师并见《明史》卷三〇九与卷二四（正史）；李自成与陇西李氏无世系可考。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act16_jiugong",
+      "title": "幕十六 · 九宫山殒",
+      "era": "清顺治二年",
+      "year": 1645,
+      "yearLabel": "清顺治二年（1645）",
+      "event": "李自成弃西安走武昌，秋九月至通城九宫山，为村民所困缢死",
+      "cd": 3,
+      "period": "ming",
+      "place": "武昌",
+      "template_id": "ming_village",
+      "figures": [
+        "ming_soldier_ming",
+        "ming_farmer_ming",
+        "ming_general_ming",
+        "ming_clan_head"
+      ],
+      "season_events": [
+        "春：顺治二年二月，清兵攻潼关，伪伯马世耀以六十万众迎战败死，潼关破，自成弃西安走武冈、入襄阳、复走武昌。",
+        "夏：清兵两道追蹑，连蹙之邓州、承天、德安、武昌，大破其老营；自成屯五十余日，部众多降或逃散。",
+        "秋：自成走咸宁、蒲圻，至通城，窜于九宫山；九月自率二十骑略食山中，为村民所困不能脱，遂缢死，或曰脑中鉏死。"
+      ],
+      "routes": [
+        {
+          "id": "li18_sui_xinan",
+          "name": "随营南走",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随自成残部自西安南奔武昌、通城，军心溃散，死伤相属。"
+        },
+        {
+          "id": "li18_bieji_hunan",
+          "name": "别籍湖湘",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支于军溃前脱离大顺，隐于湖南、江西山乡，改姓耕读，以存宗脉。"
+        },
+        {
+          "id": "li18_fan_mizhi",
+          "name": "返归米脂",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支携谱牒北归米脂，复旧业、奉宗祠，终其身不谈兵事。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "顺治二年大顺军溃，本支既不能随营、又不能隐湖湘，亦不能返米脂，宗支散亡于山泽。"
+      },
+      "history": {
+        "narrative": "《明史》卷三百九《李自成传》载：「顺治二年二月，我兵攻潼关……潼关破，自成遂弃西安，由龙驹寨走武冈，入襄阳，复走武昌……自成走咸宁、蒲圻，至通城，窜于九宫山。秋九月，自成留李过守寨，自率二十骑略食山中，为村民所困、不能脱，遂缢死。或曰村民方筑堡，见贼少，争前击之，人马俱陷泥淖中，自成脑中鉏死。」通城、通山两说并传，正史作「通城九宫山」。",
+        "quotes": [
+          {
+            "text": "自成走咸宁、蒲圻，至通城，窜于九宫山。",
+            "source_type": "正史",
+            "citation": "《明史》卷三百九《李自成传》"
+          },
+          {
+            "text": "秋九月，自成留李过守寨，自率二十骑略食山中，为村民所困、不能脱，遂缢死。",
+            "source_type": "正史",
+            "citation": "《明史》卷三百九《李自成传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷三百九《李自成传》",
+            "source_type": "正史",
+            "summary": "记顺治二年败亡与九宫山死。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百三十《李自成传》",
+            "source_type": "正史",
+            "summary": "可互证，地名有通城、通山之异。"
+          }
+        ],
+        "boundary": "史实边界：顺治二年（1645）李自成弃西安、走九宫山死并见《明史》卷三〇九（正史）；卒地有通城说与通山说，本档照录《明史》「通城」并两存。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act17_huaijun",
+      "title": "幕十七 · 淮军赴沪",
+      "era": "清同治元年",
+      "year": 1862,
+      "yearLabel": "清同治元年（1862）",
+      "event": "李鸿章募淮勇七千人，乘西国汽舟穿贼道抵上海，特起一军是为淮军",
+      "cd": 4,
+      "period": "ming",
+      "place": "上海",
+      "template_id": "ming_seaport_hall",
+      "figures": [
+        "ming_general_ming",
+        "ming_navy_ming",
+        "ming_official_ming",
+        "ming_merchant_ming"
+      ],
+      "season_events": [
+        "春：李鸿章字少荃，安徽合肥人，父文安刑部郎中，其先本许姓；道光二十七年进士，从曾国藩游，讲求经世之学。",
+        "夏：咸丰三年庐州陷，鸿章建议先取含山、巢县图规复；十一年曾国藩既克安庆，奏荐鸿章可大用。",
+        "秋：同治元年命鸿章召募淮勇七千人，率刘铭传、周盛波、张树声、吴长庆等，赁西国汽舟八，穿贼道二千余里抵上海，特起一军，是为淮军。",
+        "冬：旋诏署江苏巡抚；外国军队见其衣装朴陋辄笑之，鸿章曰「军贵能战，非徒饰观美，迨吾一试，笑未晚也」。"
+      ],
+      "routes": [
+        {
+          "id": "li18_qi_huaijun",
+          "name": "募淮军",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随李鸿章赴沪，以乡勇编伍、购械练兵，武备与官声并起；，兵饷浩繁。"
+        },
+        {
+          "id": "li18_shou_hefei",
+          "name": "守合肥旧田",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留合肥护李氏祖田与宗祠，以耕读自守，田产安而名未显。"
+        },
+        {
+          "id": "li18_ban_yangwu",
+          "name": "办洋务",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支参预外国学馆、制造轮船与军械，以格致、商务实学自效，商资与声望俱增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "同治初元本支既不能募淮军、又不能守合肥旧田，亦不能研习洋务，宗支困于江淮兵燹。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百十一《李鸿章传》载：「李鸿章，字少荃，安徽合肥人。父文安，刑部郎中。其先本许姓。鸿章，道光二十七年进士……从曾国籓游，讲求经世之学」，「同治元年，遂命鸿章召募淮勇七千人……乃赁西国汽舟八，穿贼道二千余里，抵上海，特起一军，是为淮军……旋诏署江苏巡抚」。",
+        "quotes": [
+          {
+            "text": "同治元年，遂命鸿章召募淮勇七千人……抵上海，特起一军，是为淮军。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百十一《李鸿章传》"
+          },
+          {
+            "text": "军贵能战，非徒饰观美。迨吾一试，笑未晚也。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百十一《李鸿章传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百十一《李鸿章传》",
+            "source_type": "正史",
+            "summary": "记淮军成军、苏沪战事与洋务。"
+          },
+          {
+            "title": "李鸿章《李文忠公全集》",
+            "volume": "奏稿、朋僚函稿",
+            "source_type": "一手文献",
+            "summary": "存洋务与军务奏牍，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：同治元年（1862）李鸿章募淮勇抵上海、署江苏巡抚并见《清史稿》卷四一一（正史）；「其先本许姓」亦本传明文。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "li18_act18_wenzhong",
+      "title": "幕十八 · 文忠考终",
+      "era": "清光绪二十七年",
+      "year": 1901,
+      "yearLabel": "清光绪二十七年（1901）",
+      "event": "李鸿章充议和全权大臣定和约十二款，积劳呕血薨，年七十九，谥文忠",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_yamen_hall",
+      "figures": [
+        "ming_official_ming",
+        "ming_courier_ming",
+        "ming_clan_head",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：鸿章历任直隶总督、北洋大臣，奏设外国学馆、武备海陆军学堂，议造轮船，以「养兵设防、练习枪炮、制造兵轮之费万不可省」。",
+        "夏：光绪二十六年拳匪肇乱，八国联军入京，两宫西狩；诏鸿章入朝充议和全权大臣，有「此行为安危存亡所系，勉为其难」之语。",
+        "冬：二十七年七月讲成，和约十二款定，相率退军；鸿章积劳呕血薨，年七十九，赠太傅，晋封一等侯，谥文忠，入祀贤良祠。"
+      ],
+      "routes": [
+        {
+          "id": "li18_yihe_quan",
+          "name": "议和全权",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随鸿章入京办议和，以文书、翻译与交涉自效，官声显而谤议亦众。"
+        },
+        {
+          "id": "li18_shou_hefei_m18",
+          "name": "守合肥宗祠",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留合肥守李氏宗祠、祭田与家乘，以耕读终其身，不预朝局。"
+        },
+        {
+          "id": "li18_xing_xinxue",
+          "name": "兴新学",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支承洋务之绪，办新式学堂、译西书、营实业，以实学传后，商资渐殖。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "庚子之后本支既不能参议和、又不能守合肥宗祠，亦不能兴新学，宗支散于京津与江淮。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百十一《李鸿章传》载：「拳匪肇乱，八国联军入京，两宫西狩。诏鸿章入朝，充议和全权大臣，兼督直隶，有『此行为安危存亡所系，勉为其难』之语……卒定和约十二款。二十七年七月，讲成，相率退军……积劳呕血薨，年七十有九。事闻，两宫震悼，锡祭葬，赠太傅，晋封一等侯，谥文忠。」",
+        "quotes": [
+          {
+            "text": "诏鸿章入朝，充议和全权大臣，兼督直隶，有「此行为安危存亡所系，勉为其难」之语。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百十一《李鸿章传》"
+          },
+          {
+            "text": "积劳呕血薨，年七十有九……赠太傅，晋封一等侯，谥文忠。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百十一《李鸿章传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百十一《李鸿章传》",
+            "source_type": "正史",
+            "summary": "记庚子议和、薨年与赠谥。"
+          },
+          {
+            "title": "李鸿章《李文忠公全集》",
+            "volume": "奏稿卷",
+            "source_type": "一手文献",
+            "summary": "存议和与新政奏牍。"
+          }
+        ],
+        "boundary": "史实边界：光绪二十七年（1901）李鸿章定和约、薨年七十九、谥文忠并见《清史稿》卷四一一（正史）；生年本传未书，通常据年岁推为1823年。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "嬴姓李氏。《史记》卷六十三《老子韩非列传》：「老子者，楚苦县厉乡曲仁里人也，姓李氏，名耳，字聃，周守藏室之史也」，为正史中最早明言姓李氏者。",
+    "ancestralSeat": "陇西成纪、狄道；赵郡、江夏、盱眙、合肥等望并起",
+    "commandery": [
+      "陇西",
+      "赵郡",
+      "顿丘",
+      "江夏",
+      "范阳"
+    ],
+    "hall": "陇西堂 · 赵郡堂 · 道德堂",
+    "branches": [
+      "苦县李氏：老子李耳，其子孙见《史记》本传世次。",
+      "陇西李氏：秦将李信、汉李广、李陵一系，唐室自称出陇西狄道、凉武昭王暠之后。",
+      "江宁李氏：李白，《旧唐书》称山东人，《新唐书》称兴圣皇帝九世孙、隋末徙西域。",
+      "邵武李氏：李纲；蕲州李氏：李时珍；米脂李氏：李自成；合肥李氏：李鸿章。"
+    ],
+    "disputed": [
+      "老子生卒与「字聃／字伯阳谥聃」两说，《史记》本传亦载「或曰儋即老子，或曰非也，世莫知其然否」；前571年为后世推算。",
+      "唐室「凉武昭王暠七代孙」为《旧唐书·高祖本纪》官方追述，非先秦两汉可证之连续世系。",
+      "李白生卒年（701—762）本传无文，《旧唐书》作「山东人」，《新唐书》作「兴圣皇帝九世孙」，两说互异。",
+      "李时珍《本草纲目》成书年（1578）本传无载，据序跋推定；李自成卒地有通城、通山两说。",
+      "李鸿章「其先本许姓」见《清史稿》本传，属改姓之正史明例。"
+    ]
+  }
+}

@@ -1,0 +1,1758 @@
+{
+  "meta": {
+    "id": "yu2",
+    "version": "1.0.0",
+    "surname": "于",
+    "reading": "Yú",
+    "era": "周—清",
+    "place": "河南",
+    "default_surname": "yu2",
+    "title": "河南十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 于姓篇",
+    "anchorRange": [
+      -1046,
+      1773
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bxyu2_r12_1",
+      "origin": "沁阳",
+      "places": [
+        "沁阳",
+        "长安",
+        "北京"
+      ],
+      "stay": [
+        "bxyu2_r1_2",
+        "bxyu2_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2819
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "河南遗绪 · 十二幕终",
+    "text": "自邘叔受封至四库总纂，于氏文献脉络横贯2819年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bxyu2_act1_base1",
+      "title": "幕一 · 邘叔受封",
+      "era": "周武王时",
+      "year": -1046,
+      "yearLabel": "周武王时（约前1046）",
+      "event": "周武王封子于邘，后去邑为于，于氏始此",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "沁阳",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：周武王封子于邘，后去邑为于，于氏始此，沁阳之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r1_1",
+          "name": "守田沁阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留沁阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「于氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxyu2_r1_2",
+          "name": "置邸沁阳",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "沁阳当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bxyu2_r1_3",
+          "name": "役官沁阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入沁阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「周武王封子于邘，后去邑为于，于氏始此」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」周武王封子于邘，后去邑为于，于氏始此。沁阳当周武王时为于氏一支所居，后世家望称「河南」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「于谦字廷益，钱塘人也」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百七十《于谦传》"
+          },
+          {
+            "text": "「于氏，姬姓，周武王之子封于邘，后去邑为于，望出河南、东海。」",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百七十《于谦传》",
+            "source_type": "正史",
+            "summary": "记于谦守北京、土木之变后以社稷为重之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "于氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：周武王封子于邘，后去邑为于，于氏始此，其源流背景见《明史》卷一百七十《于谦传》（正史）；周武王时之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act2_yudingguo",
+      "title": "幕二 · 西平归第",
+      "era": "汉元帝永光后",
+      "year": -40,
+      "yearLabel": "约前40（永光元年罢后数岁，约年）",
+      "event": "于定国罢丞相归第，年七十余薨，谥安侯；《汉书》有传",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "东海",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：于定国罢丞相归第，年七十余薨，谥安侯；《汉书》有传",
+        "夏：张释之为廷尉，天下无冤民；于定国为廷尉，民自以不冤。（《汉书》卷七十一《于定国传》所载）。",
+        "冬：本支或守东海祠田、或通廷尉平法、或录安侯之谥，拜相在甘露中、乞骸骨在永光元年（前43）、「数岁薨」不书确年，约前40为约年。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r2_1",
+          "name": "守东海祠田",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支守郯县祖田与于公祠，谱录阴德之训。"
+        },
+        {
+          "id": "bxyu2_r2_2",
+          "name": "通廷尉平法",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以「罪疑从轻」通于郡国，官声与谱学并显。"
+        },
+        {
+          "id": "bxyu2_r2_3",
+          "name": "录安侯之谥",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支录西平侯、安侯与子永嗣侯之文，谱牒兼载朝典。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "于定国罢丞相归第，年七十余薨，谥安侯；《汉书》有传之际本支既不能守东海祠田、又不能通廷尉平法，亦不能录安侯之谥，宗支散于东海。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十一《隽疏于薛平彭传》：「于定国字曼倩，东海郯人也」，「其决疑平法，务在哀鳏寡，罪疑从轻」，朝廷称之曰「张释之为廷尉，天下无冤民；于定国为廷尉，民自以不冤」；甘露中代黄霸为丞相、封西平侯，永光元年乞骸骨，数岁薨，谥安侯。",
+        "quotes": [
+          {
+            "text": "张释之为廷尉，天下无冤民；于定国为廷尉，民自以不冤。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十一《于定国传》"
+          },
+          {
+            "text": "数岁，七十余薨。谥曰安侯。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十一《于定国传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十一《隽疏于薛平彭传》",
+            "source_type": "正史",
+            "summary": "记于定国治狱、拜相封侯与归第。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷九《元帝纪》",
+            "source_type": "正史",
+            "summary": "记永光元年丞相罢免，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：拜相在甘露中、乞骸骨在永光元年（前43）、「数岁薨」不书确年，约前40为约年；「驷马高盖车」出于公闾门之预告，属本传所叙。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act3_yujin",
+      "title": "幕三 · 七军之没",
+      "era": "魏黄初二年",
+      "year": 221,
+      "yearLabel": "黄初二年（221）",
+      "event": "于禁督七军援樊城，汉水暴溢全军覆没，后归魏而卒",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：于禁督七军援樊城，汉水暴溢全军覆没，后归魏而卒",
+        "夏：禁等七军皆没。禁降羽。（《三国志》卷十七《于禁传》撮义所载）。",
+        "冬：本支或守钜平旧籍、或通河北军法、或录七军之戒，七军之没在建安二十四年（219），归魏而卒在黄初二年（221），《三国志》本传分叙。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r3_1",
+          "name": "守钜平旧籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守泰山祖田与谱，败军之后不复称将门。"
+        },
+        {
+          "id": "bxyu2_r3_2",
+          "name": "通河北军法",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以持军严整通于幕府，武备与忌惮并起。"
+        },
+        {
+          "id": "bxyu2_r3_3",
+          "name": "录七军之戒",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录汉水暴溢、全军皆没之文，谱中立「兵败」一门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "于禁督七军援樊城，汉水暴溢全军覆没，后归魏而卒之际本支既不能守钜平旧籍、又不能通河北军法，亦不能录七军之戒，宗支散于洛阳。"
+      },
+      "history": {
+        "narrative": "《三国志》卷十七《张乐于张徐传》记建安二十四年「禁等七军皆没。禁降羽」，又记「文帝践阼，孙权遣禁还魏……禁须发皓白，形容憔悴，泣涕顿首」，帝使「诣邺谒高陵」，「禁见，惭恚发病薨」；本传称「禁持军严整，得贼财物，无所私入」。",
+        "quotes": [
+          {
+            "text": "禁等七军皆没。禁降羽。",
+            "source_type": "正史",
+            "citation": "《三国志》卷十七《于禁传》撮义"
+          },
+          {
+            "text": "禁持军严整，得贼财物，无所私入。",
+            "source_type": "正史",
+            "citation": "《三国志》卷十七《于禁传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷十七《张乐于张徐传》",
+            "source_type": "正史",
+            "summary": "记于禁治军、七军覆没与归魏而卒。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷六十八《汉纪六十》",
+            "source_type": "编年",
+            "summary": "记建安二十四年汉水溢、关羽围樊，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：七军之没在建安二十四年（219），归魏而卒在黄初二年（221），《三国志》本传分叙；本幕取221为锚，兼叙前事而不改年；「前将军于禁」出《晋书》孤证，本档不取。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act4_base2",
+      "title": "幕四 · 八柱国之列",
+      "era": "西魏恭帝元年",
+      "year": 550,
+      "yearLabel": "西魏恭帝元年（550）",
+      "event": "于谨为西魏八柱国之一，出将入相，子孙贵盛",
+      "cd": 3,
+      "period": "weijin",
+      "place": "长安",
+      "template_id": "weijin_fortified_village",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_hermit",
+        "weijin_river_merchant",
+        "weijin_monk"
+      ],
+      "season_events": [
+        "春：长安旧籍既更，于氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r4_1",
+          "name": "藏书长安",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支主长安之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bxyu2_r4_2",
+          "name": "守田长安",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守长安之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxyu2_r4_3",
+          "name": "役官长安",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支由科举、荐辟得官于长安，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「于谨为西魏八柱国之一，出将入相，子孙贵盛」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」于谨为西魏八柱国之一，出将入相，子孙贵盛。长安当西魏恭帝元年为于氏一支所居，后世家望称「河南」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「于谦字廷益，钱塘人也」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百七十《于谦传》"
+          },
+          {
+            "text": "「于氏，姬姓，周武王之子封于邘，后去邑为于，望出河南、东海。」",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百七十《于谦传》",
+            "source_type": "正史",
+            "summary": "记于谦守北京、土木之变后以社稷为重之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "于氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：于谨为西魏八柱国之一，出将入相，子孙贵盛，其源流背景见《明史》卷一百七十《于谦传》（正史）；西魏恭帝元年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act5_base3",
+      "title": "幕五 · 贞观宰相",
+      "era": "唐太宗贞观十九年",
+      "year": 645,
+      "yearLabel": "唐太宗贞观十九年（645）",
+      "event": "于志宁为宰相，敢谏，预修《隋书》",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：于志宁为宰相，敢谏，预修《隋书》，长安人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r5_1",
+          "name": "役官长安",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为长安之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bxyu2_r5_2",
+          "name": "从军长安",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支从大军征戍长安，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bxyu2_r5_3",
+          "name": "置邸长安",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支以长安为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「于志宁为宰相，敢谏，预修《隋书》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」于志宁为宰相，敢谏，预修《隋书》。长安当唐太宗贞观十九年为于氏一支所居，后世家望称「河南」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「于谦字廷益，钱塘人也」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百七十《于谦传》"
+          },
+          {
+            "text": "「于氏，姬姓，周武王之子封于邘，后去邑为于，望出河南、东海。」",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百七十《于谦传》",
+            "source_type": "正史",
+            "summary": "记于谦守北京、土木之变后以社稷为重之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "于氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：于志宁为宰相，敢谏，预修《隋书》，其源流背景见《明史》卷一百七十《于谦传》（正史）；唐太宗贞观十九年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列于氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "河南",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列于氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守河南旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，于氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r6_1",
+          "name": "守河南旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以河南冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bxyu2_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bxyu2_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列于氏郡望，今本为四库辑本之际本支既不能守河南旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于河南。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，于氏条存河南诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "于氏：河南诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》于氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记于氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，于氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act7_shizulue",
+      "title": "幕七 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，于氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，于氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r7_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bxyu2_r7_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bxyu2_r7_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，于氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，于氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，河南之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，于氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，于氏与焉。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，于氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act8_huangce",
+      "title": "幕八 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，于氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "河南",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，于氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通河南市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r8_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bxyu2_r8_2",
+          "name": "通河南市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以河南米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bxyu2_r8_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，于氏诸房按制立户之际本支既不能守黄册户帖、又不能通河南市集，亦不能修洪武新谱，宗支散于河南。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，于氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初于氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act9_base4",
+      "title": "幕九 · 土木之后",
+      "era": "明英宗天顺元年",
+      "year": 1457,
+      "yearLabel": "明英宗天顺元年（1457）",
+      "event": "于谦以兵部尚书守京城，英宗复辟，遂及于难",
+      "cd": 4,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_memory_archway",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming",
+        "ming_scholar_ming"
+      ],
+      "season_events": [
+        "春：于谦以兵部尚书守京城，英宗复辟，遂及于难，北京城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r9_1",
+          "name": "役官北京",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入北京之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bxyu2_r9_2",
+          "name": "守田北京",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留北京，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「于氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bxyu2_r9_3",
+          "name": "藏书北京",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于北京筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「于谦以兵部尚书守京城，英宗复辟，遂及于难」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」于谦以兵部尚书守京城，英宗复辟，遂及于难。北京当明英宗天顺元年为于氏一支所居，后世家望称「河南」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「于谦字廷益，钱塘人也」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百七十《于谦传》"
+          },
+          {
+            "text": "「于氏，姬姓，周武王之子封于邘，后去邑为于，望出河南、东海。」",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百七十《于谦传》",
+            "source_type": "正史",
+            "summary": "记于谦守北京、土木之变后以社稷为重之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "于氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：于谦以兵部尚书守京城，英宗复辟，遂及于难，其源流背景见《明史》卷一百七十《于谦传》（正史）；明英宗天顺元年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act10_yuchenglong",
+      "title": "幕十 · 清官第一",
+      "era": "清康熙二十三年",
+      "year": 1684,
+      "yearLabel": "康熙二十三年（1684）",
+      "event": "于成龙卒于两江总督任，谥清端；《清史稿》本传称「清官第一」",
+      "cd": 3,
+      "period": "ming",
+      "place": "江宁",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：于成龙卒于两江总督任，谥清端；《清史稿》本传称「清官第一」",
+        "夏：于成龙，字北溟，山西永宁人。（《清史稿》卷二百七十七《于成龙传》所载）。",
+        "冬：本支或守永宁祖田、或通两江案牍、或录清端之谥，《清史稿》卷二百七十七与卷二百七十九有两位于成龙，字北溟者卒康熙二十三年（1684）、字振甲者卒康熙三十九年，本档取前者并注明同名异人。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r10_1",
+          "name": "守永宁祖田",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守山西田庄与祠，督臣虽贵而乡贯不改。"
+        },
+        {
+          "id": "bxyu2_r10_2",
+          "name": "通两江案牍",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以「戒州县私加火耗」通于属吏，官声与案牍并起。"
+        },
+        {
+          "id": "bxyu2_r10_3",
+          "name": "录清端之谥",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录「清官第一」与谥清端之文，谱中别立廉吏门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "于成龙卒于两江总督任，谥清端；《清史稿》本传称「清官第一」之际本支既不能守永宁祖田、又不能通两江案牍，亦不能录清端之谥，宗支散于江宁。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷二百七十七《于成龙传》：「于成龙，字北溟，山西永宁人」，「顺治十八年，谒选，授广西罗城知县，年四十五矣」，康熙二十年入觐，上褒为「清官第一」，「二十三年，卒于官」，谥清端；同卷另有字振甲之汉军旗于成龙，两传并列。",
+        "quotes": [
+          {
+            "text": "于成龙，字北溟，山西永宁人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百七十七《于成龙传》"
+          },
+          {
+            "text": "上褒为「清官第一」。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷二百七十七《于成龙传》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百七十七《于成龙传》",
+            "source_type": "正史",
+            "summary": "记罗城、黄州、直隶巡抚与卒官赐谥。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷二百七十九",
+            "source_type": "正史",
+            "summary": "另列字振甲之汉军于成龙传，同名异人。"
+          }
+        ],
+        "boundary": "史实边界：《清史稿》卷二百七十七与卷二百七十九有两位于成龙，字北溟者卒康熙二十三年（1684）、字振甲者卒康熙三十九年，本档取前者并注明同名异人。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《于氏宗谱》乾隆修本并录于氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "河南",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《于氏宗谱》乾隆修本并录于氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通河南书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），于氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bxyu2_r11_2",
+          "name": "通河南书肆",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bxyu2_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《于氏宗谱》乾隆修本并录于氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通河南书肆，亦不能立著录凡例，宗支散于河南。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。于氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《于氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记于氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），于氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bxyu2_act12_base5",
+      "title": "幕十二 · 四库总纂",
+      "era": "清高宗乾隆三十八年",
+      "year": 1773,
+      "yearLabel": "清高宗乾隆三十八年（1773）",
+      "event": "于敏中为正总裁，主《四库全书》编纂之事",
+      "cd": 3,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：北京市廛渐复，于氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bxyu2_r12_1",
+          "name": "置邸北京",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于北京，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bxyu2_r12_2",
+          "name": "守田北京",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守北京之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bxyu2_r12_3",
+          "name": "藏书北京",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主北京之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「于敏中为正总裁，主《四库全书》编纂之事」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」于敏中为正总裁，主《四库全书》编纂之事。北京当清高宗乾隆三十八年为于氏一支所居，后世家望称「河南」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「于谦字廷益，钱塘人也」",
+            "source_type": "正史",
+            "citation": "《明史》卷一百七十《于谦传》"
+          },
+          {
+            "text": "「于氏，姬姓，周武王之子封于邘，后去邑为于，望出河南、东海。」",
+            "source_type": "谱载·待考",
+            "citation": "《于氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百七十《于谦传》",
+            "source_type": "正史",
+            "summary": "记于谦守北京、土木之变后以社稷为重之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《于氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "于氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：于敏中为正总裁，主《四库全书》编纂之事，其源流背景见《明史》卷一百七十《于谦传》（正史）；清高宗乾隆三十八年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "于氏得姓与早期脉络见本档首幕「邘叔受封」及《元和姓纂》《通志·氏族略》诸条；《明史》卷一百七十《于谦传》载：「于谦字廷益，钱塘人也」周武王封子于邘，后去邑为于，于氏始此。沁阳当周武王时为于氏一支所",
+    "ancestralSeat": "河南（本贯）；河南为郡望",
+    "commandery": [
+      "河南"
+    ],
+    "hall": "河南堂",
+    "branches": [
+      "周武王时（约前1046） 邘叔受封：周武王封子于邘，后去邑为于，于氏始此",
+      "西魏恭帝元年（550） 八柱国之列：于谨为西魏八柱国之一，出将入相，子孙贵盛",
+      "唐太宗贞观十九年（645） 贞观宰相：于志宁为宰相，敢谏，预修《隋书》",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列于氏郡望，今本为四库辑本",
+      "明英宗天顺元年（1457） 土木之后：于谦以兵部尚书守京城，英宗复辟，遂及于难"
+    ],
+    "disputed": [
+      "周武王时之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "拜相在甘露中、乞骸骨在永光元年（前43）、「数岁薨」不书确年，约前40为约年",
+      "西魏恭帝元年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "唐太宗贞观十九年之世于氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

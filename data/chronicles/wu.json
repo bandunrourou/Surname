@@ -1,0 +1,1970 @@
+{
+  "meta": {
+    "id": "wu",
+    "version": "1.0.0",
+    "surname": "吴",
+    "reading": "Wú",
+    "era": "商末—清",
+    "place": "苏州",
+    "default_surname": "wu",
+    "title": "延陵十四幕",
+    "subtitle": "寻姓：九州迁徙录 · 吴姓篇",
+    "anchorRange": [
+      -1100,
+      1681
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "wc14_qianxi_shang",
+      "origin": "周原",
+      "places": [
+        "无锡",
+        "姑苏",
+        "延陵",
+        "鄱阳",
+        "广平",
+        "蔡州",
+        "仙人关",
+        "应天府",
+        "北京"
+      ],
+      "stay": [
+        "wc14_shou_meili",
+        "wc14_shou_yanling"
+      ],
+      "showActs": [
+        0,
+        1,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2781
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "延陵遗泽 · 十四幕终",
+    "text": "自太伯奔荆蛮、周章受封、巫臣通吴、季札观乐、阖庐受国、夫差自刭，历吴芮长沙国、吴汉云台、淮西平定、吴玠保蜀、吴曦伏诛、明初封侯至三藩平定，吴氏脉络横贯二千七百八十余年。本档十四幕所设族力、倒计时与三条路线属本支虚构推演，只决定这一支在真实历史节点之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "wc14_act1_taibo",
+      "title": "幕一 · 太伯奔吴",
+      "era": "商末（约前11世纪）",
+      "year": -1100,
+      "yearLabel": "商末（约前1100）",
+      "event": "太伯、仲雍避季历奔荆蛮，文身断发，自号句吴，荆蛮归之千余家",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "无锡",
+      "template_id": "shangzhou_wu_capital",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_village_elder",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry"
+      ],
+      "season_events": [
+        "春：周太王欲立季历以及昌，太伯、仲雍知意，谋避位。",
+        "夏：兄弟二人奔荆蛮，文身断发，示不可用，以避季历。",
+        "秋：太伯自号句吴，荆蛮义之，从而归之千余家。",
+        "冬：立为吴太伯，率众开田畴、通沟渎，句吴初基以立。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_meili",
+          "name": "开荒梅里",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支于荆蛮之地垦田筑邑，从土著之俗而存周礼，田畴渐辟；远徙之初，粮秣恒虞不继。"
+        },
+        {
+          "id": "wc14_tongshang_jingman",
+          "name": "通商荆蛮",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以舟楫通贾江海之间，商资渐起，与土著互市；风俗言语隔阂，交易多艰。"
+        },
+        {
+          "id": "wc14_li_zongmiao",
+          "name": "立宗祀",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支奉太伯、仲雍之祀，定宗法与名号，官声隐然；去周既远，宗脉恐失中原之闻。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "太伯既奔，本支既不能垦田立足、又不能通商互市，亦不能立宗存祀；句吴之众散归他部，太伯之祀不存。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十一《吴太伯世家》载：「吴太伯，太伯弟仲雍，皆周太王之子，而王季历之兄也。季历贤，而有圣子昌，太王欲立季历以及昌，于是太伯、仲雍二人乃奔荆蛮，文身断发，示不可用，以避季历……太伯之奔荆蛮，自号句吴。荆蛮义之，从而归之千余家，立为吴太伯。」太伯奔吴确年正史无文，本档约取商末前1100年以为经营锚点。",
+        "quotes": [
+          {
+            "text": "太伯、仲雍二人乃奔荆蛮，文身断发，示不可用，以避季历。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          },
+          {
+            "text": "太伯之奔荆蛮，自号句吴。荆蛮义之，从而归之千余家，立为吴太伯。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记太伯仲雍奔荆蛮、自号句吴及太伯至寿梦世系。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷四《周本纪》",
+            "source_type": "正史",
+            "summary": "记古公亶父欲传季历及昌、太伯虞仲亡如荆蛮，与《吴世家》互证。"
+          }
+        ],
+        "boundary": "史实边界：太伯、仲雍奔荆蛮与自号句吴并见《史记》卷三一《吴太伯世家》、卷四《周本纪》（正史）。奔吴确年与地望正史均未明，约年前1100、今无锡梅里说系后人考订；学界另有宁镇说、西吴陇县吴山说与假托说，详见本档谱系异说。本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act2_zhouzhang",
+      "title": "幕二 · 周章受封",
+      "era": "周武王克殷后",
+      "year": -1046,
+      "yearLabel": "周武王克殷（约前1046）",
+      "event": "武王克殷求太伯仲雍之后，得周章，因而封之；另封周章弟虞仲于夏虚",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "无锡",
+      "template_id": "shangzhou_wu_court",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_bronze_smith",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：太伯卒无子，仲雍立，历季简、叔达至周章，已君吴。",
+        "夏：周武王克殷，求太伯、仲雍之后，得周章于吴。",
+        "秋：武王因周章已君吴而封之，列为诸侯；句吴始通周室。",
+        "冬：封周章弟虞仲于周之北故夏虚，是为虞仲，吴、虞兄弟之国并立。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_fengwu",
+          "name": "受封立国",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支奉周武王之命列为诸侯，定封疆、铸礼器，宗庙与国邑并立。"
+        },
+        {
+          "id": "wc14_tong_zhou",
+          "name": "通聘周室",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以贡赋、聘问通于宗周，商资与礼乐俱受中原影响；道远而贡赋烦。"
+        },
+        {
+          "id": "wc14_shou_meili_jiu",
+          "name": "守梅里旧邑",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支留梅里护太伯旧宅与冢庙，以田产奉先祀；与中原诸侯往来尚疏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "武王求后不及本支，既不能受封列诸侯、又不能通聘周室，亦不能守梅里旧邑；句吴不得周室名分，宗庙无主。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十一《吴太伯世家》记：「太伯卒，无子，弟仲雍立，是为吴仲雍。仲雍卒，子季简立。季简卒，子叔达立。叔达卒，子周章立。是时周武王克殷，求太伯、仲雍之后，得周章。周章已君吴，因而封之。乃封周章弟虞仲于周之北故夏虚，是为虞仲，列为诸侯。」武王克殷本档取夏商周断代工程推定之前1046年。",
+        "quotes": [
+          {
+            "text": "是时周武王克殷，求太伯、仲雍之后，得周章。周章已君吴，因而封之。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          },
+          {
+            "text": "自太伯作吴，五世而武王克殷，封其后为二：其一虞，在中国；其一吴，在夷蛮。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记周章受封、虞仲封夏虚及太伯至寿梦十九世。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "僖公五年",
+            "source_type": "编年",
+            "summary": "记晋灭中国之虞，可与《吴世家》「十二世而晋灭中国之虞」互证。"
+          }
+        ],
+        "boundary": "史实边界：周章受封、虞仲封夏虚并见《史记·吴太伯世家》（正史）；「五世而武王克殷」是《史记》给出的相对世次，前1046年为夏商周断代工程推定，非《史记》原文纪年。太伯至周章五世的具体年数正史不载，本幕季事为叙事编排，三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act3_wuchen",
+      "title": "幕三 · 巫臣通吴",
+      "era": "吴王寿梦二年",
+      "year": -584,
+      "yearLabel": "吴王寿梦二年（前584）",
+      "event": "楚亡大夫申公巫臣自晋使吴，教吴用兵乘车，吴始通于中国、始伐楚",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "姑苏",
+      "template_id": "shangzhou_wu_capital",
+      "figures": [
+        "shangzhou_charioteer",
+        "shangzhou_armor_infantry",
+        "shangzhou_lord",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：楚大夫巫臣怨子重、子反，奔晋，自晋请使于吴。",
+        "夏：巫臣至吴，说寿梦，教吴用兵乘车、教练战阵。",
+        "秋：巫臣留其子狐庸为吴行人，吴始通于晋及中原诸侯。",
+        "冬：吴始伐楚、伐巢、伐徐，入州来，楚一岁七奔命，吴势始大。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_xiupu_shoumeng",
+          "name": "辑谱定宗",
+          "min_text": "谱牒 ≥ 4 且 声望 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 4
+              },
+              {
+                "field": "prest",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支趁吴始通上国，辑录太伯以来世系、定宗庙名分，谱牒与声望俱立。"
+        },
+        {
+          "id": "wc14_xiuche_jiaozhan",
+          "name": "练车备兵",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支从巫臣教习车战与阵法，武备骤强；楚师压境，战绩亦多反复。"
+        },
+        {
+          "id": "wc14_farm_gusu",
+          "name": "屯田姑苏",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支广开太湖沿岸田畴以养新军，田产大增；水患与兵役交困。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "巫臣之使不纳，本支既不能辑谱定宗、又不能练车备兵，亦不能屯田供军；吴仍局促海滨，楚师岁至，宗支不振。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十一《吴太伯世家》载：「王寿梦二年，楚之亡大夫申公巫臣怨楚将子反而奔晋，自晋使吴，教吴用兵乘车，令其子为吴行人，吴于是始通于中国。吴伐楚。」《左传·成公七年》亦载「吴始伐楚，伐巢，伐徐……子重、子反于是乎一岁七奔命」。寿梦立而吴始益大、称王，吴国自此进入中原争霸舞台。",
+        "quotes": [
+          {
+            "text": "王寿梦二年，楚之亡大夫申公巫臣怨楚将子反而奔晋，自晋使吴，教吴用兵乘车，令其子为吴行人，吴于是始通于中国。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          },
+          {
+            "text": "吴始伐楚，伐巢，伐徐……子重、子反于是乎一岁七奔命。",
+            "source_type": "编年",
+            "citation": "《左传》卷二十五《成公七年》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记寿梦二年巫臣通吴、教吴用兵乘车及寿梦称王。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "卷二十五《成公七年》",
+            "source_type": "编年",
+            "summary": "记巫臣使吴、通吴于晋与「一岁七奔命」。"
+          }
+        ],
+        "boundary": "史实边界：寿梦二年（前584）巫臣通吴、教吴乘车并见《史记·吴太伯世家》（正史）与《左传·成公七年》（编年）。《史记索隐》指出「计二年当成七年」，系寿梦纪年与鲁成公纪年换算之异，前584年据《左传》鲁成公七年；本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act4_jizha",
+      "title": "幕四 · 延陵观乐",
+      "era": "吴王余祭四年",
+      "year": -544,
+      "yearLabel": "吴王余祭四年（前544）",
+      "event": "季札聘鲁请观周乐，以《诗》论列国风教；诸樊让位不受，封于延陵",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "延陵",
+      "template_id": "shangzhou_wu_court",
+      "figures": [
+        "shangzhou_musician",
+        "shangzhou_shi",
+        "shangzhou_lord",
+        "shangzhou_child_student"
+      ],
+      "season_events": [
+        "春：诸樊除丧让位季札，季札引子臧守节之义，弃室而耕，不受。",
+        "夏：诸樊卒，命授弟余祭，欲以次必致国于季札。",
+        "秋：季札聘于鲁，请观周乐，闻《周南》《召南》曰「美哉，始基之矣」。",
+        "冬：季札封于延陵，号延陵季子；吴国王位兄弟相承之约由此而定。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_yanling",
+          "name": "守延陵邑",
+          "min_text": "谱牒 ≥ 6 且 声望 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支奉季札居延陵，以礼乐自守、不竞王位，延陵遂成吴氏郡望。"
+        },
+        {
+          "id": "wc14_chuan_shilu",
+          "name": "传诗礼",
+          "min_text": "田产 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支辑录季札观乐评《诗》之辞，以文献传家，声望重于一时。"
+        },
+        {
+          "id": "wc14_tian_yanling",
+          "name": "营延陵田",
+          "min_text": "官声 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支于延陵开田殖产，供祭祀与聘问，田产渐厚；让国之争仍暗涌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "季札不受国而延陵无主，本支既不能守邑、又不能传诗礼，亦不能营田供祀；吴氏让德之绪散佚，宗支争位相仍。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十一《吴太伯世家》载诸樊元年「让位季札」，季札谢曰「君义嗣，谁敢干君！有国，非吾节也」，「吴人固立季札，季札弃其室而耕，乃舍之」；又载余祭四年「吴使季札聘于鲁，请观周乐」，逐一评《风》《雅》《颂》；「季札封于延陵，故号曰延陵季子」。后世吴氏以延陵为望，即本于此。",
+        "quotes": [
+          {
+            "text": "君义嗣，谁敢干君！有国，非吾节也。札虽不材，愿附于子臧之义。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          },
+          {
+            "text": "季札封于延陵，故号曰延陵季子。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记诸樊让位、季札观周乐与封于延陵。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "卷二十一《襄公二十九年》",
+            "source_type": "编年",
+            "summary": "记季札聘鲁观乐及「延州来季子」之称，与《世家》互证。"
+          }
+        ],
+        "boundary": "史实边界：季札让国、聘鲁观乐与封延陵并见《史记·吴太伯世家》（正史）及《左传·襄公二十九年》（编年）。《史记》系观乐于余祭四年（前544），《左传》系于鲁襄公二十九年，年份相合；延陵今地（常州、江阴一带）为后人考订，本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act5_helv",
+      "title": "幕五 · 阖庐受国",
+      "era": "吴王僚十二年",
+      "year": -514,
+      "yearLabel": "吴王僚十二年（前514）",
+      "event": "公子光使专诸刺王僚而自立，是为阖庐；吴国由兄弟相承转为父子相传",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "吴县",
+      "template_id": "shangzhou_wu_court",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：余眛卒，吴人立其子僚，公子光怨不得立，阴蓄谋臣。",
+        "夏：公子光得伍子胥之助，与鱄设诸谋，欲因宴进剑。",
+        "秋：四月丁巳，设诸置剑于鱼中以进，抽剑刺王僚，遂弑之。",
+        "冬：公子光立，是为阖庐；改元更制，吴国政局由让国转为争国。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_fu_helv",
+          "name": "附阖庐",
+          "min_text": "官声 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随公子光定大计、参预新朝，官声骤起；弑君之嫌亦终身随之。"
+        },
+        {
+          "id": "wc14_shou_yanling_zhongli",
+          "name": "守延陵中立",
+          "min_text": "武备 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预王位之争，退守延陵旧邑与宗祀，以田产自给；与吴廷日疏。"
+        },
+        {
+          "id": "wc14_cangpu_zongpu",
+          "name": "藏谱避祸",
+          "min_text": "商资 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支于宫变之际收族谱、护老幼出城，以存宗脉；旧籍多毁于兵。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "宫变既起，本支既不能附新主、又不能守延陵中立，亦不能藏谱全身；王僚之党与公子光相攻，本支死于乱兵，宗牒尽失。"
+      },
+      "history": {
+        "narrative": "《左传·昭公二十七年》载公子光告鱄设诸「不索何获？我，王嗣也，吾欲求之」，夏四月丁巳「置剑于鱼中以进，抽剑刺王，遂弑王僚」，公子光乃立，是为吴王阖庐。《史记·吴太伯世家》则记余眛卒欲授季札、季札让逃，吴人乃立余眛之子僚。自太伯、季札以来以让国相尚之风，至是而一变。",
+        "quotes": [
+          {
+            "text": "置剑于鱼中以进，抽剑刺王，遂弑王僚。",
+            "source_type": "编年",
+            "citation": "《左传》卷二十九《昭公二十七年》"
+          },
+          {
+            "text": "四年，王余眜卒，欲授弟季札。季札让，逃去。……乃立王余眜之子僚为王。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "卷二十九《昭公二十七年》",
+            "source_type": "编年",
+            "summary": "记公子光谋僚、鱄设诸进鱼剑弑王僚。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记余眛卒、季札让逃、吴人立僚及阖庐继立。"
+          }
+        ],
+        "boundary": "史实边界：专诸（鱄设诸）刺王僚、公子光立为阖庐并见《左传·昭公二十七年》（编年，前514）与《史记·吴太伯世家》（正史）。《公羊传》以王僚为寿梦庶子、《世本》以阖庐为余眛之子，与《史记》「诸樊之子光」异说并存；本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act6_zuili",
+      "title": "幕六 · 檇李伤君",
+      "era": "吴王阖庐十九年",
+      "year": -496,
+      "yearLabel": "鲁定公十四年（前496）",
+      "event": "吴伐越，越败吴于檇李，灵姑浮击阖庐伤将指，阖庐还卒于陉；夫差立誓报越",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "吴县",
+      "template_id": "shangzhou_battlefield",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_archer",
+        "shangzhou_lord",
+        "shangzhou_garrison"
+      ],
+      "season_events": [
+        "春：吴王阖庐率师伐越，越子句践御之，陈于檇李。",
+        "夏：越使罪人三行属剑自刭以乱吴目，因而伐之，大败吴师。",
+        "秋：灵姑浮以戈击阖庐，伤将指，取其一屦；阖庐还，卒于陉。",
+        "冬：夫差立，使人立于庭，出入必谓己「夫差，而忘越王之杀而父乎」，三年乃报越。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_gusu",
+          "name": "守姑苏根本",
+          "min_text": "官声 ≥ 12",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 12
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支助守吴都、收辑败卒，以保国本；越兵逼近，人心惶惧。"
+        },
+        {
+          "id": "wc14_zhen_wubei",
+          "name": "整军复仇",
+          "min_text": "武备 ≥ 12",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 12
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支应夫差之誓，缮甲兵、练水师，以武备报檇李之耻；赋敛亦重。"
+        },
+        {
+          "id": "wc14_nongshang_jisu",
+          "name": "积粟通商",
+          "min_text": "商资 ≥ 12",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 12
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支督运粮秣、通市东南，以商资与田产济军需； 转运艰阻。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "檇李既败，本支既不能守姑苏、又不能整军复仇，亦不能积粟济师；吴师溃散，本支宗人殉于陉道。"
+      },
+      "history": {
+        "narrative": "《左传·定公十四年》载：「吴伐越，越子句践御之，陈于檇李……使罪人三行，属剑于颈……遂自刭也。师属之目，越子因而伐之，大败之。灵姑浮以戈击阖闾，阖闾伤将指，取其一屦。还，卒于陉，去檇李七里。」夫差使人立于庭，每日提醒「夫差，而忘越王之杀而父乎」，三年乃报越，遂启夫椒之战与吴越长期争霸。",
+        "quotes": [
+          {
+            "text": "灵姑浮以戈击阖闾，阖闾伤将指，取其一屦。还，卒于陉，去檇李七里。",
+            "source_type": "编年",
+            "citation": "《左传》卷五十六《定公十四年》"
+          },
+          {
+            "text": "夫差，而忘越王之杀而父乎？",
+            "source_type": "编年",
+            "citation": "《左传》卷五十六《定公十四年》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "卷五十六《定公十四年》",
+            "source_type": "编年",
+            "summary": "记檇李之战、阖闾伤卒与夫差立誓报越。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记阖庐十九年伐越、伤指卒及夫差继立。"
+          }
+        ],
+        "boundary": "史实边界：檇李之败、阖庐伤将指卒于陉与夫差报越之誓并见《左传·定公十四年》（编年，前496）与《史记·吴太伯世家》（正史）。《左传》卷次依通行分卷，本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act7_wangwu",
+      "title": "幕七 · 越灭句吴",
+      "era": "吴王夫差二十三年",
+      "year": -473,
+      "yearLabel": "吴王夫差二十三年（前473）",
+      "event": "越王句践败吴，夫差自刭死，越灭吴；句吴王族散居民间，以国为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "姑苏",
+      "template_id": "shangzhou_wu_capital",
+      "figures": [
+        "shangzhou_garrison",
+        "shangzhou_lord",
+        "shangzhou_village_elder",
+        "shangzhou_lady"
+      ],
+      "season_events": [
+        "春：夫差十四年黄池会盟争长，越乘虚入吴，虏吴太子友。",
+        "夏：越益强，败吴师于笠泽，复围吴，吴粮尽援绝。",
+        "秋：二十三年十一月丁卯，越败吴，欲迁夫差于甬东，予百家居之。",
+        "冬：夫差叹「吾悔不用子胥之言」，遂自刭死；越王灭吴，诛太宰嚭，吴国遂亡。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_cangpu_guoshi",
+          "name": "藏谱存宗",
+          "min_text": "官声 ≥ 10 且 商资 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "trade",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支于国破前收宗谱、祭器，携幼丁渡江避越，以存太伯之后。"
+        },
+        {
+          "id": "wc14_shou_gusu_jiumiao",
+          "name": "守姑苏旧庙",
+          "min_text": "田产 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留姑苏护太伯、季札旧庙，冒禁奉祀；田庐尽没于越。"
+        },
+        {
+          "id": "wc14_qianxi_beishang",
+          "name": "北徙避祸",
+          "min_text": "谱牒 ≥ 8 且 官声 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "office",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支北渡淮泗，依中原旧友寄居，以商贾糊口；宗支自此星散。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "越师入姑苏，本支既不能藏谱、又不能守庙，亦不能北徙自存；阖庐、夫差之裔散为编户，宗祀中绝。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十一《吴太伯世家》载夫差二十三年「十一月丁卯，越败吴。越王句践欲迁吴王夫差于甬东，予百家居之。吴王曰：『孤老矣，不能事君王也。吾悔不用子胥之言，自令陷此。』遂自刭死。越王灭吴，诛太宰嚭，以为不忠，而归」。句吴既灭，王族子孙以国为氏，吴姓自此散居江南、中原。",
+        "quotes": [
+          {
+            "text": "孤老矣，不能事君王也。吾悔不用子胥之言，自令陷此。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          },
+          {
+            "text": "遂自刭死。越王灭吴，诛太宰嚭，以为不忠，而归。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十一《吴太伯世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十一《吴太伯世家》",
+            "source_type": "正史",
+            "summary": "记夫差自刭、越灭吴及太史公论延陵季子。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "卷六十《哀公十三年》",
+            "source_type": "编年",
+            "summary": "记黄池之会吴晋争长，与《史记》「乃长晋定公」异说并存。"
+          }
+        ],
+        "boundary": "史实边界：前473年越灭吴、夫差自刭并见《史记·吴太伯世家》（正史）与《左传·哀公十三年》后事（编年）。黄池争长《左传》作「乃先晋人」、《史记》作「乃长晋定公」，二说并存。「以国为氏」为后世姓氏书对吴姓来源的概括，正史不载得姓仪式；本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act8_wuru",
+      "title": "幕八 · 番君王长沙",
+      "era": "汉高帝五年",
+      "year": -202,
+      "yearLabel": "汉高帝五年（前202）",
+      "event": "吴芮以番阳令率百越佐诸侯从入关，封长沙王，都临湘，传五代至国除",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "鄱阳",
+      "template_id": "qinhan_kingdom_fief",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_general_qin",
+        "qinhan_clan_elder",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：秦时吴芮为番阳令，甚得江湖间民心，号曰番君。",
+        "夏：陈胜起兵，芮率百越佐诸侯，从入武关；项羽立为衡山王，都邾。",
+        "秋：项籍死，汉高帝以芮功，徙为长沙王，都临湘，二月乙未始封。",
+        "冬：芮一年薨，谥文王；子成王臣嗣，后历哀、共、靖王，孝文后七年无子国除。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_feng_changsha",
+          "name": "受封长沙",
+          "min_text": "官声 ≥ 11 且 商资 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "trade",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支佐汉定封、立长沙国，田赋与官属粗具；异姓王之忌日深。"
+        },
+        {
+          "id": "wc14_fu_baiyue",
+          "name": "抚辑百越",
+          "min_text": "田产 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以江湖舟楫通商百越、安抚蛮夷，商资大殖；边徼反覆不常。"
+        },
+        {
+          "id": "wc14_shou_panyang",
+          "name": "守番阳故邑",
+          "min_text": "谱牒 ≥ 9 且 官声 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "office",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支留番阳护旧田与宗庙，以耕读自守；王都既迁，宗支遂分。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "汉室不封本支，既不能立长沙国、又不能抚百越通商，亦不能守番阳旧邑；吴芮一系散为平民，宗谱无传。"
+      },
+      "history": {
+        "narrative": "《汉书》卷三十四《韩彭英卢吴传》载：「吴芮，秦时番阳令也，甚得江湖间民心，号曰番君……及项羽相王，以芮率百越佐诸侯，从入关，故立芮为衡山王，都邾……项籍死，上以鋗有功，从入武关，故德芮，徙为长沙王，都临湘，一年薨，谥曰文王。」《异姓诸侯王表》系其始封于汉五年二月乙未，传五代、历四十六年而国除，为汉初异姓王中仅存之国。",
+        "quotes": [
+          {
+            "text": "吴芮，秦时番阳令也，甚得江湖间民心，号曰番君。",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十四《韩彭英卢吴传》"
+          },
+          {
+            "text": "徙为长沙王，都临湘，一年薨，谥曰文王，子成王臣嗣。",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十四《韩彭英卢吴传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷三十四《韩彭英卢吴传》",
+            "source_type": "正史",
+            "summary": "记吴芮起番阳、封衡山、徙长沙及五代世次。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷十三《异姓诸侯王表》",
+            "source_type": "正史",
+            "summary": "系吴芮始封汉五年二月乙未及孝文后七年国除。"
+          }
+        ],
+        "boundary": "史实边界：吴芮汉五年（前202）封长沙王、传五代国除并见《汉书》卷三四本传与卷十三《异姓诸侯王表》（正史）。吴回、吴右、吴差诸王名《汉书》表、传写法有异（如吴若、吴产、吴著），本档不逐一折中；本支与吴芮具体房支关系无正史可考，三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wc14_act9_wuhan",
+      "title": "幕九 · 云台广平",
+      "era": "东汉建武二年",
+      "year": 26,
+      "yearLabel": "东汉建武二年（26）",
+      "event": "吴汉从光武定天下，定封广平侯，食四县；永平三年绘像云台，列第二",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "广平",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_officer",
+        "qinhan_magistrate",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：吴汉家贫，给事县为亭长，王莽末亡命渔阳，以贩马自业。",
+        "夏：更始立，承制拜安乐令；后归光武，拜大司马，更封舞阳侯。",
+        "秋：建武二年破檀乡贼，定封广平侯，食广平、斥漳、曲周、广年四县。",
+        "冬：建武二十年薨，赐谥忠侯，送葬如霍光故事；永平三年图绘云台列第二。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_guangping",
+          "name": "受封广平",
+          "min_text": "商资 ≥ 6、武备 ≥ 4、谱牒 ≥ 3、丁口 ≥ 1",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              },
+              {
+                "field": "arms",
+                "gte": 4
+              },
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "pop",
+                "gte": 1
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以军功得广平四县食邑，立侯府、定宗籍，官声冠于乡里。"
+        },
+        {
+          "id": "wc14_fanma_tongshang",
+          "name": "贩马通商",
+          "min_text": "田产 ≥ 5、官声 ≥ 5、忌惮 ≤ 10、丁口 ≥ 1",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 5
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              },
+              {
+                "field": "pop",
+                "gte": 1
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支循吴汉旧业，以渔阳马市与河北商道起家，商资渐厚；兵荒市易屡断。"
+        },
+        {
+          "id": "wc14_tuntian_hebei",
+          "name": "屯田河北",
+          "min_text": "田产 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于广平、斥漳间垦荒积粟，以田产供军赋；流民初附，赋役未均。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "建武之封不及本支，既不能受广平食邑、又不能贩马通商，亦不能屯田自给；吴氏北支散于渔阳、南阳，侯祀不立。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷十八《吴盖陈臧列传》载：「吴汉字子颜，南阳宛人也。家贫，给事县为亭长。王莽末，以宾客犯法，乃亡命至渔阳……以贩马自业。」光武即位拜大司马，建武二年「定封汉为广平侯，食广平、斥漳、曲周、广年，凡四县」；建武二十年薨，「赐谥曰忠侯，发北军五校、轻车、介士送葬，如大将军霍光故事」。明帝永平三年图绘云台二十八将，吴汉列第二。",
+        "quotes": [
+          {
+            "text": "吴汉字子颜，南阳宛人也。家贫，给事县为亭长。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷十八《吴盖陈臧列传》"
+          },
+          {
+            "text": "定封汉为广平侯，食广平、斥漳、曲周、广年，凡四县。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷十八《吴盖陈臧列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷十八《吴盖陈臧列传》",
+            "source_type": "正史",
+            "summary": "记吴汉生平、广平侯食邑、卒葬与云台功臣。"
+          },
+          {
+            "title": "《后汉书》",
+            "volume": "卷三《显宗孝明帝纪》",
+            "source_type": "正史",
+            "summary": "永平三年图绘云台二十八将，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：吴汉建武二年（26）定封广平侯、食四县及永平三年云台列第二并见《后汉书》卷十八本传与卷三《明帝纪》（正史）。西汉吴章与东汉吴汉的父子关系仅见后世谱牒，正史未明记，本档不采为信史；本幕三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wc14_act10_huaixi",
+      "title": "幕十 · 淮西平定",
+      "era": "唐元和十二年",
+      "year": 817,
+      "yearLabel": "唐元和十二年（817）",
+      "event": "吴少诚、吴少阳、吴元济世据淮西，李愬雪夜袭蔡州擒元济，斩于独柳，淮西平",
+      "cd": 4,
+      "period": "suitang",
+      "place": "蔡州",
+      "template_id": "suitang_jinyang_uprising",
+      "figures": [
+        "suitang_fubing",
+        "suitang_general_mingguang",
+        "suitang_official_qing",
+        "suitang_farmer_tang"
+      ],
+      "season_events": [
+        "春：吴少诚为淮西节度使，元和四年卒；堂弟吴少阳嗣，元和九年卒。",
+        "夏：吴元济匿丧自总兵柄，焚舞阳、叶县，宪宗制削其官爵，发兵讨之。",
+        "秋：元和十二年十月，李愬乘雪夜引兵入蔡州，执吴元济以献，淮西平。",
+        "冬：十一月丙戌朔，御兴安门受俘，以吴元济徇两市，斩于独柳树。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_caizhou",
+          "name": "守蔡州城",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随淮西将士婴城拒战，以武备护乡里；孤城困守四年，粮尽终破。"
+        },
+        {
+          "id": "wc14_quan_nong_sang",
+          "name": "劝农息役",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支劝课农桑、减省徭役以安淮西之民，田产稍复；兵兴之际，赋敛仍繁。"
+        },
+        {
+          "id": "wc14_cangpu_bieji",
+          "name": "藏谱别籍",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支见势已去，藏谱牒、改姓名散居申、光之间，以存吴氏一脉。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蔡州既破，本支既不能守城、又不能劝农安民，亦不能藏谱避祸；淮西吴氏宗支株连流散，谱牒遂佚。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷十五《宪宗纪下》载元和十二年冬十月「随、唐节度使李愬率师入蔡州，执吴元济以献，淮西平」；十一月丙戌朔「御兴安门受淮西之俘。以吴元济徇两市，斩于独柳树」。《资治通鉴》卷二百四十详记李愬雪夜袭蔡、鹅鸭池乱军声、元济尚寝而城已陷。淮西吴氏自吴少诚至元济割据五十余年，至是而平。",
+        "quotes": [
+          {
+            "text": "随、唐节度使李愬率师入蔡州，执吴元济以献，淮西平。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷十五《宪宗纪下》"
+          },
+          {
+            "text": "十一月丙戌朔，御兴安门受淮西之俘。以吴元济徇两市，斩于独柳树。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷十五《宪宗纪下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷十五《宪宗纪下》、卷一四五《吴少诚传》",
+            "source_type": "正史",
+            "summary": "记淮西吴氏世据与元和十二年平定。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷二百四十《唐纪五十六》",
+            "source_type": "编年",
+            "summary": "详载李愬雪夜袭蔡州、擒吴元济始末。"
+          }
+        ],
+        "boundary": "史实边界：元和十二年（817）李愬入蔡州擒吴元济、斩于独柳并见《旧唐书·宪宗纪下》（正史）与《资治通鉴》卷二四〇（编年）。吴少阳卒月本传作元和九年九月、他处有异说；本幕所设本支守城、劝农、藏谱三路无正史可考，属虚构推演。"
+      }
+    },
+    {
+      "id": "wc14_act11_shangheyuan",
+      "title": "幕十一 · 和尚原保蜀",
+      "era": "南宋绍兴元年",
+      "year": 1131,
+      "yearLabel": "南宋绍兴元年（1131）",
+      "event": "吴玠、吴璘以散卒数千保和尚原，选劲弓强弩号「驻队矢」，大破金兀术",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "仙人关",
+      "template_id": "songyuan_shu_fort",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：富平之败后，吴玠收散卒保和尚原，积粟缮兵，列栅为死守计。",
+        "夏：凤翔民感其遗惠，夜输刍粟助玠，玠偿以银帛，输者益多。",
+        "秋：金将没立、乌鲁折合分道约会和尚原，玠命诸将坚阵待之，更战迭休。",
+        "冬：十月，兀术会兵十余万攻原，玠命劲弩分番迭射号「驻队矢」，绝其粮道，设伏神坌，大败之，兀术中流矢仅免。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_shou_shanghe",
+          "name": "婴原死守",
+          "min_text": "官声 ≥ 11、声望 ≥ 11、谱牒 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随吴玠歃血盟誓，积粟列栅、更战迭休，以死守保蜀；粮道几绝，士卒冻馁。"
+        },
+        {
+          "id": "wc14_zhu_dui_shi",
+          "name": "造驻队矢",
+          "min_text": "武备 ≥ 11、丁口 ≥ 6、商资 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支督造劲弓强弩、分番轮射，以器用之利挫金兵重甲；箭材征发甚急。"
+        },
+        {
+          "id": "wc14_tuntian_hanzhong",
+          "name": "屯田汉中",
+          "min_text": "田产 ≥ 11、商资 ≥ 11、官声 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 11
+              },
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "office",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支随军屯田褒城、修山河堰，岁收十万斛以省运粮劳役，田产与民望并增。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "和尚原不守，本支既不能婴原死守、又不能造弓弩济战，亦不能屯田供粮；金兵越原入蜀，本支散亡于凤翔、河池之间。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百六十六《吴玠传》载绍兴元年「金将没立自凤翔，别将乌鲁折合自阶、成出散关，约日会和尚原」，玠命诸将「坚阵待之，更战迭休」；十月兀术会诸道兵十余万造浮梁跨渭攻原，玠「命诸将选劲弓强弩，分番迭射，号『驻队矢』，连发不绝，繁如雨注。敌稍却，则以奇兵旁击，绝其粮道」，又设伏神坌、纵兵夜击，「大败之。兀术中流矢，仅以身免」。吴玠、吴璘兄弟遂以保蜀名震西陲。",
+        "quotes": [
+          {
+            "text": "玠命诸将选劲弓强弩，分番迭射，号「驻队矢」，连发不绝，繁如雨注。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十六《吴玠传》"
+          },
+          {
+            "text": "敌稍却，则以奇兵旁击，绝其粮道。度其困且走，设伏于神坌以待。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十六《吴玠传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百六十六《吴玠、吴璘传》",
+            "source_type": "正史",
+            "summary": "记和尚原、仙人关之战与吴氏兄弟保蜀。"
+          },
+          {
+            "title": "《宋史纪事本末》",
+            "volume": "卷六十九《吴玠兄弟保蜀》",
+            "source_type": "编年",
+            "summary": "系绍兴元年冬十月癸酉兀术寇和尚原，可与本传互校。"
+          }
+        ],
+        "boundary": "史实边界：绍兴元年（1131）和尚原之战与「驻队矢」并见《宋史》卷三六六《吴玠传》（正史）与《宋史纪事本末》卷六九（编年体）。本幕地名取「仙人关」以表吴氏川陕防区，非谓和尚原即在仙人关；吴玠、吴璘原籍德顺军陇干，与浦城吴氏非同一支，后世宗谱联属属谱说。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wc14_act12_wuxi",
+      "title": "幕十二 · 吴曦伏诛",
+      "era": "南宋开禧三年",
+      "year": 1207,
+      "yearLabel": "南宋开禧三年（1207）",
+      "event": "吴曦献关外四州于金、僭王位于兴州，安丙、杨巨源、李好义讨诛之，吴璘子孙出蜀",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "成都",
+      "template_id": "songyuan_shu_fort",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_official_song",
+        "songyuan_archer_song",
+        "songyuan_storyteller_song"
+      ],
+      "season_events": [
+        "春：开禧二年，吴曦为四川宣抚副使，阴遣姚淮源献阶、成、和、凤四州于金，求封蜀王。",
+        "夏：金人封曦为蜀王；曦焚河池、退屯青野原，将士未知其叛。",
+        "秋：三年正月甲午，曦僭王位于兴州，即治所为行宫，遣董镇至成都治宫殿。",
+        "冬：二月甲戌夜，杨巨源、李好义率勇敢七十人斧门入，李贵斩曦首，函首献于朝；曦败时年四十六。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_jue_wuxi",
+          "name": "拒叛讨逆",
+          "min_text": "官声 ≥ 12、声望 ≥ 12、谱牒 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 12
+              },
+              {
+                "field": "prest",
+                "gte": 12
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支不从吴曦之叛，与安丙、杨巨源、李好义共图诛逆，以忠义全宗；事成而蜀中大乱甫定。"
+        },
+        {
+          "id": "wc14_shou_xingzhou",
+          "name": "守兴州旧营",
+          "min_text": "武备 ≥ 12、丁口 ≥ 7、商资 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 12
+              },
+              {
+                "field": "pop",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支随曦部驻兴州，不明逆顺而谨守营伍，幸免连坐；军心疑惧，进退两难。"
+        },
+        {
+          "id": "wc14_bieji_chushu",
+          "name": "别籍出蜀",
+          "min_text": "田产 ≥ 12、商资 ≥ 12、官声 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 12
+              },
+              {
+                "field": "trade",
+                "gte": 12
+              },
+              {
+                "field": "office",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支见吴璘子孙将迁出蜀，先期收拾谱牒、挈族东下，以存宗脉于他乡。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "开禧之变中，本支既不能拒叛讨逆、又不能谨守营伍，亦不能别籍出蜀；吴曦事败，宗支坐连坐而散，庙祀几废。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百七十五《吴曦传》载曦为「信王璘之孙，节度挺之中子」，开禧二年阴遣客姚淮源献关外阶、成、和、凤四州于金求封蜀王，三年正月「僭王位于兴州」；二月甲戌夜「巨源、好义首率勇敢七十人，斧门以入，李贵即曦室，斩其首，裂其尸……函曦首献于朝。曦败时年四十六」。《宋史·宁宗纪》载事后「迁吴璘子孙出蜀中，存其庙祀。玠子孙免连坐」。",
+        "quotes": [
+          {
+            "text": "二月甲戌夜，漏尽，巨源、好义首率勇敢七十人，斧门以入，李贵即曦室，斩其首，裂其尸。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百七十五《吴曦传》"
+          },
+          {
+            "text": "函曦首献于朝。曦败时年四十六。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百七十五《吴曦传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百七十五《吴曦传》",
+            "source_type": "正史",
+            "summary": "记吴曦献四州、僭位兴州与杨巨源、李好义诛曦。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三十九《宁宗纪三》",
+            "source_type": "正史",
+            "summary": "载开禧三年二月安丙等共诛吴曦及迁吴璘子孙出蜀。"
+          }
+        ],
+        "boundary": "史实边界：开禧三年（1207）吴曦伏诛并见《宋史》卷三七五《吴曦传》与卷三九《宁宗纪》（正史）。《宋史》记「迁吴璘子孙出蜀中，存其庙祀。玠子孙免连坐」，本档照录；吴氏浦城支与德顺军吴玠、吴璘支之联属出自后世谱牒，正史无明证。本幕三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wc14_act13_hongwu",
+      "title": "幕十三 · 江阴靖海",
+      "era": "明洪武三年",
+      "year": 1370,
+      "yearLabel": "明洪武三年（1370）",
+      "event": "吴良从太祖起濠梁封江阴侯，弟吴祯封靖海侯，吴氏为明初开国勋臣",
+      "cd": 4,
+      "period": "ming",
+      "place": "应天府",
+      "template_id": "ming_hongwu_capital",
+      "figures": [
+        "ming_general_ming",
+        "ming_navy_ming",
+        "ming_official_ming",
+        "ming_clan_head"
+      ],
+      "season_events": [
+        "春：吴良初名国兴，与弟国宝俱以勇略闻，从太祖起濠梁，为帐前先锋。",
+        "夏：洪武三年十一月，良封江阴侯，祯封靖海侯，列功臣世表第十九、二十。",
+        "秋：良守江阴、祯统舟师备倭，兄弟分镇江海，吴氏门第显于应天。",
+        "冬：良十四年卒，赠江国公谥襄烈；祯十二年卒，追封海国公谥襄毅。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_feng_jiangyin",
+          "name": "受封江阴",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随吴良定鼎受封，领江阴田赋与卫所，官声与谱牒并立；功臣猜忌暗伏。"
+        },
+        {
+          "id": "wc14_shui_shi",
+          "name": "统舟师",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支隶吴祯靖海舟师，巡弋江海、备御倭寇，武备与商路并兴；风波无常。"
+        },
+        {
+          "id": "wc14_tuntian_huai",
+          "name": "屯田淮甸",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于濠梁、江阴间开屯垦荒，田产大殖以充军饷；军屯侵民之讼渐起。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "洪武封赏不及本支，既不能受江阴之封、又不能隶舟师立功，亦不能屯田自给；吴氏定远旧族散归民间，宗谱无闻。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百三十《吴良传》载：「吴良，定远人。初名国兴，赐名良……与弟祯俱以勇略闻。从太祖起濠梁，并为帐前先锋。」洪武三年十一月封江阴侯，十四年卒，赠江国公，谥襄烈；《明史》卷一百三十一《吴祯传》载洪武三年冬封靖海侯，十二年卒，追封海国公，谥襄毅。洪武二十三年吴祯追论胡惟庸党，爵除。",
+        "quotes": [
+          {
+            "text": "吴良，定远人。初名国兴，赐名良……与弟祯俱以勇略闻。从太祖起濠梁，并为帐前先锋。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百三十《吴良传》"
+          },
+          {
+            "text": "吴祯，江国襄烈公良弟也。初名国宝，赐名祯。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百三十一《吴祯传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百三十《吴良传》",
+            "source_type": "正史",
+            "summary": "记吴良从太祖起兵、洪武三年封江阴侯及卒谥。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷一百三十一《吴祯传》、卷一百五《功臣世表一》",
+            "source_type": "正史",
+            "summary": "记吴祯封靖海侯、追论胡党爵除及二侯世表位次。"
+          }
+        ],
+        "boundary": "史实边界：洪武三年（1370）吴良封江阴侯、吴祯封靖海侯并见《明史》卷一三〇、卷一三一本传与卷一〇五《功臣世表一》（正史）。洪武二十三年吴祯追论胡惟庸党爵除亦见本传；本支与定远吴氏的具体房支关系无谱证，三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wc14_act14_sanfan",
+      "title": "幕十四 · 三藩平定",
+      "era": "清康熙二十年",
+      "year": 1681,
+      "yearLabel": "清康熙二十年（1681）",
+      "event": "吴三桂康熙十二年反、十七年称帝，十八年死；二十年十月吴世璠自杀，三藩之乱平",
+      "cd": 4,
+      "period": "ming",
+      "place": "北京",
+      "template_id": "ming_frontier_town",
+      "figures": [
+        "ming_general_ming",
+        "ming_soldier_ming",
+        "ming_official_ming",
+        "ming_merchant_ming"
+      ],
+      "season_events": [
+        "春：顺治元年吴三桂引清兵入关；康熙元年进亲王并兼辖贵州，执永历帝绞杀之。",
+        "夏：康熙十二年清廷撤藩，吴三桂反，据云贵、湖南，东南震动。",
+        "秋：康熙十七年三月朔称帝，改元昭武，以衡州为定天府；八月乙酉三桂死，孙吴世璠继，改号洪化。",
+        "冬：康熙二十年十月，清军破昆明，世璠与壮图皆自杀，余众以城降，三藩之乱平。"
+      ],
+      "routes": [
+        {
+          "id": "wc14_quan_bian",
+          "name": "全节自保",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预三藩之乱，于兵燹中护族谱、安老幼，以耕读终其身；田庐多遭军扰。"
+        },
+        {
+          "id": "wc14_cong_zheng",
+          "name": "从军平藩",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支隶清军赴滇黔，以武备随征，身历衡州、昆明诸役；九死一生，宗亲离散。"
+        },
+        {
+          "id": "wc14_qianxi_shang",
+          "name": "迁市东南",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支避乱挈资南迁苏、杭，以商贾重启家业，商资渐复；旧籍尽失，宗支分散。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "三藩既起，本支既不能全节自保、又不能从军立功，亦不能迁商避乱；滇黔、江南两处田庐尽毁，谱牒散佚而不复相收。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百七十四《吴三桂传》载吴三桂「江南高邮人，籍辽东」，顺治元年引清兵入关，康熙元年「诏进三桂亲王，并命兼辖贵州」，十二年撤藩反，十七年「遂以三月朔称帝，改元昭武，以衡州为定天府……八月……乙酉，三桂死」；孙吴世璠继，改号洪化。康熙二十年十月「世璠与壮图皆自杀……以城降」，三藩之乱平。吴氏自太伯奔吴至此二千七百八十一年。",
+        "quotes": [
+          {
+            "text": "遂以三月朔称帝，改元昭武，以衡州为定天府……八月……乙酉，三桂死。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百七十四《吴三桂传》"
+          },
+          {
+            "text": "世璠与壮图皆自杀……以城降。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百七十四《吴三桂传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百七十四《吴三桂传》",
+            "source_type": "正史",
+            "summary": "记吴三桂引清入关、撤藩反、称帝及三藩平定。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "卷六《圣祖本纪三》",
+            "source_type": "正史",
+            "summary": "记康熙二十年十月克昆明、吴世璠自杀，与吴三桂传互证。"
+          }
+        ],
+        "boundary": "史实边界：吴三桂康熙十二年（1673）反、十七年称帝死、二十年（1681）吴世璠自杀及三藩平定并见《清史稿》卷四七四《吴三桂传》与《圣祖本纪》（正史）。《明史》未为吴三桂立专传，其事迹在《清史稿》；吴三桂与延陵吴氏之世系关联无正史可证，本幕三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "姬姓吴氏。《史记》卷三十一《吴太伯世家》：「吴太伯，太伯弟仲雍，皆周太王之子，而王季历之兄也……太伯之奔荆蛮，自号句吴。荆蛮义之，从而归之千余家，立为吴太伯。」周武王克殷，求太伯、仲雍之后，得周章，因而封之；吴亡于越（前473）后，子孙以国为氏。",
+    "ancestralSeat": "句吴（传统说在今江苏无锡梅里，唐《史记正义》主之；另有宁镇说、西吴陇县吴山说与假托说，均未定论）",
+    "commandery": [
+      "延陵",
+      "渤海",
+      "濮阳",
+      "吴郡",
+      "陈留"
+    ],
+    "hall": "延陵堂 · 至德堂 · 让德堂 · 渤海堂",
+    "branches": [
+      "句吴王族：太伯—仲雍—季简—叔达—周章—……—寿梦—诸樊、余祭、余眛、季札—阖庐—夫差，前473年越灭吴。季札封延陵，后裔以延陵为郡望。",
+      "两汉吴氏：吴芮秦时番阳令，汉五年封长沙王，传五代至孝文后七年国除；东汉吴汉出南阳宛人，建武二年定封广平侯，永平三年云台二十八将列第二。",
+      "唐宋吴氏：蜀汉吴懿、吴班；唐吴兢著《贞观政要》，淮西吴少诚、吴少阳、吴元济割据蔡州；北宋吴育、吴充，南宋吴玠、吴璘兄弟保蜀，吴曦叛诛。",
+      "明清吴氏：明初吴良封江阴侯、吴祯封靖海侯，吴宽成化八年会试廷试皆第一；清吴伟业、吴大澂，及明末清初吴三桂（事迹见《清史稿》本传）。"
+    ],
+    "disputed": [
+      "太伯奔吴无正史确年，本档约取商末前1100年；「五世而武王克殷」为《史记》提供的相对坐标，武王克殷年代诸说不一，夏商周断代工程推定前1046年。",
+      "太伯所奔地望有苏南无锡梅里说、宁镇说、西吴陇县吴山说与附会假托说；无锡梅里遗址（商周时期）为东吴说提供实物线索，学界仍未定论。",
+      "太伯至寿梦十九世仅见《史记·吴太伯世家》，先秦文献不载其完整世系；余祭、王僚在位年数与《十二诸侯年表》《左传注》互有出入。",
+      "黄池之会争长，《左传·哀公十三年》记「乃先晋人」，《史记·吴太伯世家》作「乃长晋定公」，司马迁并存异说。",
+      "吴、虞关系：《史记》明言中国之虞与荆蛮句吴兄弟，但金文「夨」「虞」「吴」地望纷纭，宜以《史记》世家为叙事主干而不混同三国。",
+      "后世吴氏宗谱多以泰伯为一源直系，正史不载各支间的连续世系；吴承恩《明史》无传，其事迹见《淮安府志》，本档不采为《明史》书证。"
+    ]
+  }
+}

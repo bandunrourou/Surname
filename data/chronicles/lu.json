@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "id": "lu",
+    "version": "1.0.0",
+    "surname": "卢",
+    "reading": "Lú",
+    "era": "周—明",
+    "place": "范阳",
+    "default_surname": "lu",
+    "title": "范阳十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 卢姓篇",
+    "anchorRange": [
+      -700,
+      1795
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bylu_r12_1",
+      "origin": "长清",
+      "places": [
+        "长清",
+        "洛阳",
+        "长安",
+        "洛阳",
+        "巨鹿"
+      ],
+      "stay": [
+        "bylu_r1_2",
+        "bylu_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2495
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "范阳遗绪 · 十二幕终",
+    "text": "自卢邑受氏至群书拾补，卢氏文献脉络横贯2495年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bylu_act1_base1",
+      "title": "幕一 · 卢邑受氏",
+      "era": "周桓王时",
+      "year": -700,
+      "yearLabel": "周桓王时（约前700）",
+      "event": "齐文公之孙傒食采于卢，子孙以邑为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "长清",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：齐文公之孙傒食采于卢，子孙以邑为氏，长清之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r1_1",
+          "name": "守田长清",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留长清，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「卢氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bylu_r1_2",
+          "name": "置邸长清",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "长清当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bylu_r1_3",
+          "name": "役官长清",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入长清之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「齐文公之孙傒食采于卢，子孙以邑为氏」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」齐文公之孙傒食采于卢，子孙以邑为氏。长清当周桓王时为卢氏一支所居，后世家望称「范阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「卢植字子干，涿郡涿人也」",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          },
+          {
+            "text": "「卢氏，姜姓，齐文公之孙傒食采于卢，以邑为氏，望出范阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《卢植传》",
+            "source_type": "正史",
+            "summary": "记卢植通经、注书与东观议郎之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "卢氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：齐文公之孙傒食采于卢，子孙以邑为氏，其源流背景见《后汉书》卷六十四《卢植传》（正史）；周桓王时之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act2_base2",
+      "title": "幕二 · 卢植注经",
+      "era": "汉灵帝光和三年",
+      "year": 180,
+      "yearLabel": "汉灵帝光和三年（180）",
+      "event": "卢植为尚书，通古今学，注《尚书》《三礼》，为海内儒宗",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：洛阳旧籍既更，卢氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r2_1",
+          "name": "藏书洛阳",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主洛阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bylu_r2_2",
+          "name": "守田洛阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守洛阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bylu_r2_3",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于洛阳，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卢植为尚书，通古今学，注《尚书》《三礼》，为海内儒宗」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」卢植为尚书，通古今学，注《尚书》《三礼》，为海内儒宗。洛阳当汉灵帝光和三年为卢氏一支所居，后世家望称「范阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「卢植字子干，涿郡涿人也」",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          },
+          {
+            "text": "「卢氏，姜姓，齐文公之孙傒食采于卢，以邑为氏，望出范阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《卢植传》",
+            "source_type": "正史",
+            "summary": "记卢植通经、注书与东观议郎之事。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "卢氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卢植为尚书，通古今学，注《尚书》《三礼》，为海内儒宗，其源流背景见《后汉书》卷六十四《卢植传》（正史）；汉灵帝光和三年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act3_luzhi",
+      "title": "幕三 · 子干讲学",
+      "era": "东汉初平三年",
+      "year": 192,
+      "yearLabel": "初平三年（192）",
+      "event": "卢植涿郡涿人，少事马融，立太学石经时上书请刊正碑文；是岁卒",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "涿郡",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_clan_elder",
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：卢植涿郡涿人，少事马融，立太学石经时上书请刊正碑文；是岁卒",
+        "夏：卢植字子干，涿郡涿人也。（《后汉书》卷六十四所载）。",
+        "冬：本支或守涿郡书田、或通东观校经、或录师友之籍，卢植师马融、请东观校经见《后汉书》卷六十四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r3_1",
+          "name": "守涿郡书田",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守《尚书章句》《三礼解诂》之目与祖田，谱中别立经籍门。"
+        },
+        {
+          "id": "bylu_r3_2",
+          "name": "通东观校经",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以石经刊正之请通于东观，官声与考订并显。"
+        },
+        {
+          "id": "bylu_r3_3",
+          "name": "录师友之籍",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录马融、郑玄、刘备诸条，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "卢植涿郡涿人，少事马融，立太学石经时上书请刊正碑文；是岁卒之际本支既不能守涿郡书田、又不能通东观校经，亦不能录师友之籍，宗支散于涿郡。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《吴延史卢赵列传》：「卢植字子干，涿郡涿人也……少与郑玄俱事马融，能通古今学，好研精而不守章句」，「时始立太学石经，以正五经文字，植乃上书曰：臣少从通儒故南郡太守马融受古学……愿得将书生二人，共诣东观，就官财粮，专心研精，合尚书章句，考礼记失得」，又记「初平三年卒」；《三国志·先主传》称刘备与公孙瓒俱事故九江太守同郡卢植。",
+        "quotes": [
+          {
+            "text": "卢植字子干，涿郡涿人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四"
+          },
+          {
+            "text": "愿得将书生二人，共诣东观，就官财粮，专心研精。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《吴延史卢赵列传》",
+            "source_type": "正史",
+            "summary": "记卢植师马融、请刊正石经与卒。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十二《蜀书·先主传》",
+            "source_type": "正史",
+            "summary": "记刘备、公孙瓒俱事卢植，可互证。"
+          }
+        ],
+        "boundary": "史实边界：卢植师马融、请东观校经见《后汉书》卷六十四（正史）；初平三年（192）卒出本传与《通鉴》系年；《后汉书》论「风霜以别草木之性」为传末论赞，非纪事原文。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act4_base3",
+      "title": "幕四 · 初唐四杰",
+      "era": "唐高宗咸亨元年",
+      "year": 670,
+      "yearLabel": "唐高宗咸亨元年（670）",
+      "event": "卢照邻以诗文列初唐四杰，著《长安古意》",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_exam",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_boatman_tang",
+        "suitang_physician_tang"
+      ],
+      "season_events": [
+        "春：卢照邻以诗文列初唐四杰，著《长安古意》，长安人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r4_1",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为长安之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bylu_r4_2",
+          "name": "从军长安",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍长安，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bylu_r4_3",
+          "name": "置邸长安",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以长安为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卢照邻以诗文列初唐四杰，著《长安古意》」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」卢照邻以诗文列初唐四杰，著《长安古意》。长安当唐高宗咸亨元年为卢氏一支所居，后世家望称「范阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「卢植字子干，涿郡涿人也」",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          },
+          {
+            "text": "「卢氏，姜姓，齐文公之孙傒食采于卢，以邑为氏，望出范阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《卢植传》",
+            "source_type": "正史",
+            "summary": "记卢植通经、注书与东观议郎之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "卢氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卢照邻以诗文列初唐四杰，著《长安古意》，其源流背景见《后汉书》卷六十四《卢植传》（正史）；唐高宗咸亨元年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act5_luzhaolin",
+      "title": "幕五 · 四杰之目",
+      "era": "唐高宗间",
+      "year": 680,
+      "yearLabel": "约680（投颍水，约年）",
+      "event": "卢照邻与王勃、杨炯、骆宾王以文词齐名，称「王杨卢骆」四杰；染风疾投颍水死，时年四十",
+      "cd": 3,
+      "period": "suitang",
+      "place": "范阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：卢照邻与王勃、杨炯、骆宾王以文词齐名，称「王杨卢骆」四杰；染风疾投颍水死，时年四十",
+        "夏：卢照邻字升之，幽州范阳人也。（《旧唐书》卷一百九十上《文苑上》所载）。",
+        "冬：本支或守范阳文稿、或通两京文会、或录卧疾之篇，卢照邻附《旧唐书》卷一九〇上《文苑上》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r5_1",
+          "name": "守范阳文稿",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守《释疾文》《五悲》稿本与祖田，谱中别立艺文门。"
+        },
+        {
+          "id": "bylu_r5_2",
+          "name": "通两京文会",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以四杰之目通于馆阁，族望与校雠并兴。"
+        },
+        {
+          "id": "bylu_r5_3",
+          "name": "录卧疾之篇",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录《幽忧子集》篇目，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "卢照邻与王勃、杨炯、骆宾王以文词齐名，称「王杨卢骆」四杰；染风疾投颍水死，时年四十之际本支既不能守范阳文稿、又不能通两京文会，亦不能录卧疾之篇，宗支散于范阳。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百九十上《文苑上》：「卢照邻字升之，幽州范阳人也。年十余岁就曹宪、王义方授苍雅及经史，博学善属文……后拜新都尉，因染风疾去官，处太白山中」，「著释疾文、五悲等，诵颇有骚人之风，甚为文士所重……遂自投颍水而死，时年四十，文集二十卷」，又记「炯与王勃、卢照邻、骆宾王以文词齐名，海内称为王杨卢骆，亦号为四杰」。",
+        "quotes": [
+          {
+            "text": "卢照邻字升之，幽州范阳人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十上《文苑上》"
+          },
+          {
+            "text": "海内称为王杨卢骆，亦号为四杰。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百九十上《文苑上》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百九十上《文苑上》",
+            "source_type": "正史",
+            "summary": "记卢照邻力学、卧疾、著文与投颍水，年四十。"
+          },
+          {
+            "title": "《幽忧子集》",
+            "volume": "卷首·书目",
+            "source_type": "一手文献",
+            "summary": "卢照邻诗文集，录《释疾文》《五悲》诸篇。"
+          }
+        ],
+        "boundary": "史实边界：卢照邻附《旧唐书》卷一九〇上《文苑上》（正史）；卒年约 680 由「时年四十」与今人考订，本传不书确年；《幽忧子集》为后人辑本，属一手文献篇目之证。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act6_base4",
+      "title": "幕六 · 玉川茶歌",
+      "era": "唐宪宗元和五年",
+      "year": 810,
+      "yearLabel": "唐宪宗元和五年（810）",
+      "event": "卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛",
+      "cd": 4,
+      "period": "suitang",
+      "place": "洛阳",
+      "template_id": "suitang_ward_gate",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_fei",
+        "suitang_farmer_tang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛，洛阳城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r6_1",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入洛阳之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bylu_r6_2",
+          "name": "守田洛阳",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留洛阳，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「卢氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bylu_r6_3",
+          "name": "藏书洛阳",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于洛阳筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛」既起，本支既无田可守、无籍可通，又不肯置邸自赡；藩镇交兵，赋役百端，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛。洛阳当唐宪宗元和五年为卢氏一支所居，后世家望称「范阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「卢植字子干，涿郡涿人也」",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          },
+          {
+            "text": "「卢氏，姜姓，齐文公之孙傒食采于卢，以邑为氏，望出范阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《卢植传》",
+            "source_type": "正史",
+            "summary": "记卢植通经、注书与东观议郎之事。"
+          },
+          {
+            "title": "《旧唐书》",
+            "volume": "卷三十八《地理志》",
+            "source_type": "正史",
+            "summary": "记唐代州县等第、户口与漕运所经。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "卢氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛，其源流背景见《后汉书》卷六十四《卢植传》（正史）；唐宪宗元和五年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act7_xingzuan",
+      "title": "幕七 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列卢氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "范阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列卢氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守范阳旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，卢氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r7_1",
+          "name": "守范阳旧望",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以范阳冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bylu_r7_2",
+          "name": "通长安书肆",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bylu_r7_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列卢氏郡望，今本为四库辑本之际本支既不能守范阳旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于范阳。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，卢氏条存范阳诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "卢氏：范阳诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》卢氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记卢氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，卢氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，卢氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，卢氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bylu_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bylu_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，卢氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，卢氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，范阳之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，卢氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，卢氏与焉。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，卢氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，卢氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "范阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，卢氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通范阳市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bylu_r9_2",
+          "name": "通范阳市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以范阳米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bylu_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，卢氏诸房按制立户之际本支既不能守黄册户帖、又不能通范阳市集，亦不能修洪武新谱，宗支散于范阳。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，卢氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初卢氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act10_base5",
+      "title": "幕十 · 巨鹿殉国",
+      "era": "明思宗崇祯九年",
+      "year": 1636,
+      "yearLabel": "明思宗崇祯九年（1636）",
+      "event": "卢象升督天下援兵，战死于巨鹿，天下惜之",
+      "cd": 3,
+      "period": "ming",
+      "place": "巨鹿",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：巨鹿市廛渐复，卢氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r10_1",
+          "name": "置邸巨鹿",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于巨鹿，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bylu_r10_2",
+          "name": "守田巨鹿",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守巨鹿之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bylu_r10_3",
+          "name": "藏书巨鹿",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主巨鹿之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卢象升督天下援兵，战死于巨鹿，天下惜之」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」卢象升督天下援兵，战死于巨鹿，天下惜之。巨鹿当明思宗崇祯九年为卢氏一支所居，后世家望称「范阳」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「卢植字子干，涿郡涿人也」",
+            "source_type": "正史",
+            "citation": "《后汉书》卷六十四《卢植传》"
+          },
+          {
+            "text": "「卢氏，姜姓，齐文公之孙傒食采于卢，以邑为氏，望出范阳。」",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十四《卢植传》",
+            "source_type": "正史",
+            "summary": "记卢植通经、注书与东观议郎之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "卢氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卢象升督天下援兵，战死于巨鹿，天下惜之，其源流背景见《后汉书》卷六十四《卢植传》（正史）；明思宗崇祯九年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《卢氏宗谱》乾隆修本并录卢氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "范阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《卢氏宗谱》乾隆修本并录卢氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通范阳书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），卢氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bylu_r11_2",
+          "name": "通范阳书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bylu_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《卢氏宗谱》乾隆修本并录卢氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通范阳书肆，亦不能立著录凡例，宗支散于范阳。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。卢氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《卢氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《卢氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《卢氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记卢氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），卢氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bylu_act12_luwenchao",
+      "title": "幕十二 · 群书拾补",
+      "era": "清乾隆六十年",
+      "year": 1795,
+      "yearLabel": "乾隆六十年（1795）",
+      "event": "卢文弨合经史子集三十八种为《群书拾补》，乾隆六十年卒年七十九",
+      "cd": 3,
+      "period": "ming",
+      "place": "余姚",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：卢文弨合经史子集三十八种为《群书拾补》，乾隆六十年卒年七十九",
+        "夏：合经、史、子、集三十八种而名之曰群书拾补。（《清史稿》卷四百八十一《儒林二》所载）。",
+        "冬：本支或守余姚书版、或通江浙讲席、或录拾补之目，乾隆十七年一甲进士、六十年卒年七十九见《清史稿》卷四八一《儒林二》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bylu_r12_1",
+          "name": "守余姚书版",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守《抱经堂集》与所校善本版片，谱中别立校雠门。"
+        },
+        {
+          "id": "bylu_r12_2",
+          "name": "通江浙讲席",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书院讲席通于书肆，族望与考订并兴。"
+        },
+        {
+          "id": "bylu_r12_3",
+          "name": "录拾补之目",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录三十八种之目，谱中别「著录」「存目」二门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "卢文弨合经史子集三十八种为《群书拾补》，乾隆六十年卒年七十九之际本支既不能守余姚书版、又不能通江浙讲席，亦不能录拾补之目，宗支散于余姚。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十一《儒林二》：「卢文弨，字召弓，余姚人……乾隆十七年一甲进士，授翰林院编修」，「好校书，所校逸周书、孟子音义、荀子、吕氏春秋、贾谊新书、韩诗外传、春秋繁露、方言、白虎通、独断、经典释文诸善本，镂板惠学者。又苦镂板难多，则合经、史、子、集三十八种而名之曰群书拾补」，「六十年，卒，年七十九」。",
+        "quotes": [
+          {
+            "text": "合经、史、子、集三十八种而名之曰群书拾补。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          },
+          {
+            "text": "六十年，卒，年七十九。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《儒林二》",
+            "source_type": "正史",
+            "summary": "记卢文弨历官、校书、群书拾补与卒年。"
+          },
+          {
+            "title": "《群书拾补》",
+            "volume": "卷首·自序",
+            "source_type": "一手文献",
+            "summary": "自述「择善而从，不专主一说」之例，本人校著。"
+          }
+        ],
+        "boundary": "史实边界：乾隆十七年一甲进士、六十年卒年七十九见《清史稿》卷四八一《儒林二》（正史）；同卷与戴震、段玉裁并列，谱牒以师友相附者标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "卢氏得姓与早期脉络见本档首幕「卢邑受氏」及《元和姓纂》《通志·氏族略》诸条；《后汉书》卷六十四《卢植传》载：「卢植字子干，涿郡涿人也」齐文公之孙傒食采于卢，子孙以邑为氏。长清当周桓王时为卢氏一支所",
+    "ancestralSeat": "范阳（本贯）；范阳为郡望",
+    "commandery": [
+      "范阳"
+    ],
+    "hall": "范阳堂",
+    "branches": [
+      "周桓王时（约前700） 卢邑受氏：齐文公之孙傒食采于卢，子孙以邑为氏",
+      "汉灵帝光和三年（180） 卢植注经：卢植为尚书，通古今学，注《尚书》《三礼》，为海内儒宗",
+      "唐高宗咸亨元年（670） 初唐四杰：卢照邻以诗文列初唐四杰，著《长安古意》",
+      "唐宪宗元和五年（810） 玉川茶歌：卢仝隐居少室山，作《七碗茶歌》，茶道因之而盛",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列卢氏郡望，今本为四库辑本"
+    ],
+    "disputed": [
+      "周桓王时之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "汉灵帝光和三年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "唐高宗咸亨元年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "唐宪宗元和五年之世卢氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

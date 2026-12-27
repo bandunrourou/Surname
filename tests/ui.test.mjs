@@ -41,6 +41,16 @@ import {
   HOME_FEATURES,
   HOME_STEPS,
   SURNAMES,
+  SURNAMES_BY_PINYIN,
+  SURNAME_ROWS,
+  SURNAME_COLS,
+  SURNAME_PAGE_SIZE,
+  SURNAME_PAGE_COUNT,
+  surnamePinyin,
+  clampSurnamePage,
+  surnameStepPage,
+  surnamePageFor,
+  surnamePageItems,
   findSurname,
   routeChain,
   homeInnerHtml,
@@ -237,47 +247,47 @@ test("T-014m 宗族所历城市：空心朱砂圆圈按先后次序编号，不�
   assert.ok(!/data-place-node="seat"/.test(movedHtml), "本贯庄堡已移除，仅留编号站圈");
 });
 
-test("T-014n 择姓页五幕年表随所选姓氏更新：八姓俱开放，各列本姓真实五幕与迁徙脉络", () => {
-  // 陈姓（open）：真实五幕、系年、季数与迁徙脉络
+test("T-014n 择姓页幕次年表随所选姓氏更新：一百一十四姓俱开放，各列本姓档案真实幕次与迁徙脉络", () => {
+  // 陈姓（open）：按档案真实十九幕、系年、季数与迁徙脉络
   const chen = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePick: "chen" });
   assert.match(chen, /data-home-acts data-act-surname="chen" data-act-state="open"/);
-  assert.match(chen, /<h2>陈姓 · 义门五幕<\/h2>/);
-  assert.match(chen, /周—宋 前1046—1062 · 锚点固定，存亡由你/);
-  assert.equal((chen.match(/data-home-act="/g) || []).length, 5);
-  assert.equal((chen.match(/class="tl-item[ "]/g) || []).length, 5);
+  assert.match(chen, new RegExp(`<h2>陈姓 · ${pack.meta.title}</h2>`));
+  assert.match(chen, /西周—清 前1046—1842 · 锚点固定，存亡由你/);
+  assert.equal((chen.match(/data-home-act="/g) || []).length, pack.acts.length);
+  assert.equal((chen.match(/class="tl-item[ "]/g) || []).length, pack.acts.length);
   assert.equal((chen.match(/data-act-pending="1"/g) || []).length, 0);
   assert.match(chen, /data-act-note="open"/);
   assert.match(chen, /宛丘受封 → 义门同居 → 奉诏分庄/);
-  assert.match(chen, /data-surname-foot-title>择姓 · 陈姓义门五幕</);
+  assert.match(chen, new RegExp(`data-surname-foot-title>择姓 · 陈姓${pack.meta.title}<`));
   assert.match(chen, /data-surname-foot-note>已择此姓/);
 
-  // 王姓（open）：传入其真实参数包后列本姓五幕，不套用陈姓史事
+  // 王姓（open）：传入其真实参数包后列本姓幕次，不套用陈姓史事
   const wangPack = readPack("wang");
   const wang = homeInnerHtml(wangPack, { hasSave: false, logs: 0, page: 2, surnamePick: "wang" });
   assert.match(wang, /data-home-acts data-act-surname="wang" data-act-state="open"/);
-  assert.match(wang, /<h2>王姓 · 三槐五幕<\/h2>/);
-  assert.match(wang, /周—南宋 前550—1129 · 锚点固定，存亡由你/);
-  assert.equal((wang.match(/data-home-act="/g) || []).length, 5);
+  assert.match(wang, new RegExp(`<h2>王姓 · ${wangPack.meta.title}</h2>`));
+  assert.match(wang, /春秋—清 前550—1834 · 锚点固定，存亡由你/);
+  assert.equal((wang.match(/data-home-act="/g) || []).length, wangPack.acts.length);
   assert.equal((wang.match(/data-act-pending="1"/g) || []).length, 0);
   assert.match(wang, /data-act-note="open"/);
   assert.match(wang, /太子晋谏 → 衣冠南渡 → 三槐南迁/);
-  assert.match(wang, /太子晋谏|王与马，共天下|三槐应期/);
-  assert.match(wang, /data-surname-foot-title>择姓 · 王姓三槐五幕</);
+  assert.match(wang, /太子晋谏|王与马共天下|经义述闻/);
+  assert.match(wang, new RegExp(`data-surname-foot-title>择姓 · 王姓${wangPack.meta.title}<`));
   assert.match(wang, /data-surname-foot-note>已择此姓/);
-  assert.ok(!/约前1046年|嘉祐七年（1062）|<h2>陈姓/.test(wang), "不把陈姓五幕误植到王姓");
+  assert.ok(!/约前1046年|嘉祐七年（1062）|<h2>陈姓/.test(wang), "不把陈姓幕次误植到王姓");
 
   // 缺配保护：择王姓却误传陈姓 pack（或无 pack）时，宁可以「待启」占位，也不张冠李戴
   const mismatch = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePick: "wang" });
   assert.match(mismatch, /data-home-acts data-act-surname="wang" data-act-state="soon"/);
-  assert.match(mismatch, /<h2>王姓 · 三槐五幕<\/h2>/);
-  assert.match(mismatch, /太原 · 琅琊 · 周—南宋 · 谱牒编纂中，五幕待启/);
+  assert.match(mismatch, /<h2>王姓 · 三槐谱牒<\/h2>/);
+  assert.match(mismatch, /太原 · 琅琊 · 周—南宋 · 谱牒编纂中，幕次待启/);
   assert.match(mismatch, /class="home-timeline is-pending" data-act-pending="1"/);
-  assert.equal((mismatch.match(/class="tl-item is-pending"/g) || []).length, 5);
-  assert.equal((mismatch.match(/data-act-pending="1"/g) || []).length, 6, "容器 + 五张待启卡");
+  assert.equal((mismatch.match(/class="tl-item is-pending"/g) || []).length, 1, "幕数未定只占一格");
+  assert.equal((mismatch.match(/data-act-pending="1"/g) || []).length, 2, "容器 + 一格待启");
   assert.match(mismatch, /data-act-note="soon"/);
   assert.match(mismatch, /太子晋谏 → 衣冠南渡 → 三槐南迁/);
-  assert.match(mismatch, /王姓谱牒编纂中：五幕史事、系年、人物与出处待考订后开放/);
-  assert.ok(!/淳化元年（990）|嘉祐七年（1062）|<h2>陈姓/.test(mismatch), "不把陈姓五幕误植到王姓");
+  assert.match(mismatch, /王姓谱牒编纂中：幕次史事、系年、人物与出处待考订后开放/);
+  assert.ok(!/淳化元年（990）|嘉祐七年（1062）|<h2>陈姓/.test(mismatch), "不把陈姓幕次误植到王姓");
 
   // 选姓切换：每个姓氏配其自有参数包后，年表标识、标题、系年与脉络皆随选姓更新
   for (const s of SURNAMES) {
@@ -407,30 +417,34 @@ test("T-014h 卷首三页各自独立：卷首开篇、攻略（特点/四步）
   assert.ok(!/回卷首|回攻略|择姓 · 谁家谱牒|攻略 · 陈姓/.test(p1));
   assert.ok(!/约前1046年|嘉祐七年（1062）/.test(p1), "年表不再混入攻略页");
 
-  // 第三页择姓：八姓列谱 + 随所选姓氏更新的五幕年表（默认陈姓展示真实五幕），不含攻略内容
+  // 第三页择姓：按拼音排序、每页 2 行 × 4 列（8 姓）+ 随所选姓氏更新的五幕年表
   const p2 = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2 });
   assert.match(p2, /data-home-page="2" data-home-page-active="1"/);
   assert.equal((p2.match(/data-feature="/g) || []).length, 0);
   assert.equal((p2.match(/data-step-item="1"/g) || []).length, 0);
   assert.ok(!/怎么玩/.test(p2));
   assert.equal(SURNAMES.length, 114);
-  assert.equal(SURNAMES.filter((s) => s.status === "open").map((s) => s.id).join(","), "chen,wang,li,zhang,liu,huang,lin,zheng,zhu,wu2,wu31,wu32,wu1,wu4,sa,yan,shao,chai,cao,zhao,ma,hou,niu,mou,mu,ximen,zhuge,ouyang,feng,wei,wei2,han,yang,liu2,ai,xu,sun,hu,guo,he,luo,gao,liang,xie,song,tang,xu2,deng,peng,zeng,xiao,tian,dong,pan,yuan,cai,yu,jiang,ye,yu2,du,su,cheng,ding,lv,lu,ren,yao,shen,zhong,jiang2,cui,tan,fan,lu2,wang2,liao,shi,jin,wei3,jia,xia,fu,fang,bai,zou,xiong,meng,qin,qiu,jiang3,yin,xue,yan2,duan,lei,long,li2,shi2,tao,he2,mao,hao,gu,gong,wan,qin2,yan3,qian,dai,mo,kong,xiang,chang");
-  assert.equal((p2.match(/data-surname-pick="/g) || []).length, 114);
+  assert.equal(SURNAME_ROWS, 2);
+  assert.equal(SURNAME_COLS, 4);
+  assert.equal(SURNAME_PAGE_SIZE, 8);
+  assert.equal(SURNAME_PAGE_COUNT, 15);
+  assert.equal((p2.match(/data-surname-pick="/g) || []).length, SURNAME_PAGE_SIZE);
+  assert.match(p2, /data-surname-page="0" data-surname-page-count="15"/);
   assert.match(p2, /data-surname-pick="chen"[^>]*aria-pressed="true"/);
   assert.equal((p2.match(/aria-pressed="true"/g) || []).length, 1);
   assert.equal((p2.match(/class="home-pager-btn"/g) || []).length, 3);
   assert.equal((p2.match(/data-home-page-go="/g) || []).length, 3, "择姓页经右上页签往返，页内无第二套导航");
   assert.ok(!/回卷首|回攻略/.test(p2));
-  // 五幕年表归择姓页：陈姓（open）为真实五幕 + 迁徙脉络
+  // 幕次年表归择姓页：陈姓（open）为档案真实十九幕 + 迁徙脉络
   assert.match(p2, /<section class="home-block home-acts-block" data-home-acts data-act-surname="chen" data-act-state="open"/);
-  assert.equal((p2.match(/data-home-act="/g) || []).length, 5);
-  assert.match(p2, /<h2>陈姓 · 义门五幕<\/h2>/);
-  assert.match(p2, /周—宋 前1046—1062 · 锚点固定，存亡由你/);
-  assert.match(p2, /约前1046年/);
-  assert.match(p2, /嘉祐七年（1062）/);
+  assert.equal((p2.match(/data-home-act="/g) || []).length, pack.acts.length);
+  assert.match(p2, new RegExp(`<h2>陈姓 · ${pack.meta.title}</h2>`));
+  assert.match(p2, /西周—清 前1046—1842 · 锚点固定，存亡由你/);
+  assert.match(p2, /约前1046（武王克殷）/);
+  assert.match(p2, /清道光二十二年（1842）/);
   assert.match(p2, /data-act-note="open"/);
   assert.match(p2, /宛丘受封 → 义门同居 → 奉诏分庄/);
-  assert.match(p2, /data-surname-foot-title>择姓 · 陈姓义门五幕</);
+  assert.match(p2, new RegExp(`data-surname-foot-title>择姓 · 陈姓${pack.meta.title}<`));
   // 年表排在择姓列谱之后、页脚之前
   assert.ok(p2.indexOf("data-home-surnames") < p2.indexOf("data-home-acts") && p2.indexOf("data-home-acts") < p2.indexOf("class=\"home-foot\""));
   // 单机自足：不含外链，颜色仅由主题类名承载（HTML 内无色值）
@@ -468,14 +482,14 @@ test("T-014i 卷首首页：有旧册时提供续谱与二次确认的另起一�
   // 终局旧册：主钮改为回看，不误导为继续经营
   const ended = homeInnerHtml(pack, {
     hasSave: true,
-    actLine: "旧册已终 · 五幕通关 · 可回看终局",
+    actLine: "旧册已终 · 十九幕通关 · 可回看终局",
     continueLabel: "回看终局",
     armed: false,
     logs: 1,
     page: 0,
   });
   assert.match(ended, /data-home-action="continue"[^>]*>回看终局</);
-  assert.match(ended, /旧册已终 · 五幕通关/);
+  assert.match(ended, /旧册已终 · 十九幕通关/);
 });
 
 test("T-014j 择姓：一百一十四姓俱开放可展卷，未知姓氏回退陈姓", () => {
@@ -487,7 +501,13 @@ test("T-014j 择姓：一百一十四姓俱开放可展卷，未知姓氏回退�
 
   // 王姓开放态：择姓条可即展卷，主钮直接展卷入谱
   const wangPack = readPack("wang");
-  const wangHtml = homeInnerHtml(wangPack, { hasSave: false, logs: 0, page: 2, surnamePick: "wang" });
+  const wangHtml = homeInnerHtml(wangPack, {
+    hasSave: false,
+    logs: 0,
+    page: 2,
+    surnamePick: "wang",
+    surnamePage: surnamePageFor("wang"),
+  });
   assert.match(wangHtml, /data-surname-pick="wang"[^>]*aria-pressed="true"/);
   assert.match(wangHtml, /data-surname-current="wang"/);
   assert.match(wangHtml, /已择 <b>王姓<\/b> · 太原 · 琅琊三槐：幕次史实与典籍出处齐备，可即展卷/);
@@ -497,14 +517,22 @@ test("T-014j 择姓：一百一十四姓俱开放可展卷，未知姓氏回退�
   // 首屏主钮同步
   const wang0 = homeInnerHtml(wangPack, { hasSave: false, logs: 0, page: 0, surnamePick: "wang" });
   assert.match(wang0, /data-home-action="enter"[^>]*>展卷入谱</);
-  assert.match(wang0, /<p class="home-kicker">王姓 · 三槐五幕 · 古风策略经营<\/p>/);
+  assert.match(wang0, new RegExp(`<p class="home-kicker">王姓 · ${readPack("wang").meta.title} · 古风策略经营</p>`));
   assert.ok(!/王姓谱牒待启/.test(wang0));
   // 陈姓开放态
   const chen0 = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 0, surnamePick: "chen" });
   assert.match(chen0, /data-home-action="enter"[^>]*>展卷入谱</);
-  // 每张姓卡附带郡望堂号与迁徙脉络，数据均来自六色板主题（无内联色值）
-  const cards = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2 });
-  assert.equal((cards.match(/class="surname-state">现可展卷</g) || []).length, 114, "一百一十四张姓卡皆标「现可展卷」");
+  // 逐页检阅：一百一十四姓每张姓卡皆附郡望堂号与迁徙脉络，无内联色值
+  let cards = "";
+  let stateCount = 0;
+  for (let p = 0; p < SURNAME_PAGE_COUNT; p++) {
+    const html = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePage: p });
+    assert.equal((html.match(/data-surname-pick="/g) || []).length, surnamePageItems(p).length);
+    assert.match(html, new RegExp(`data-surname-page="${p}" data-surname-page-count="${SURNAME_PAGE_COUNT}"`));
+    cards += html;
+  }
+  stateCount = (cards.match(/class="surname-state">现可展卷</g) || []).length;
+  assert.equal(stateCount, 114, "一百一十四张姓卡皆标「现可展卷」");
   assert.ok(!/编纂中/.test(cards));
   for (const s of SURNAMES) {
     assert.ok(cards.includes(`${s.surname}姓`), `缺姓卡：${s.surname}`);
@@ -512,6 +540,60 @@ test("T-014j 择姓：一百一十四姓俱开放可展卷，未知姓氏回退�
     assert.ok(cards.includes(s.route), `缺脉络：${s.surname}`);
   }
   assert.ok(!/#[0-9a-fA-F]{6}/.test(cards));
+});
+
+test("T-014w 择姓列谱按拼音排序、每页 2 行 × 4 列、滚轮翻页边界", () => {
+  assert.equal(SURNAMES_BY_PINYIN.length, 114);
+  assert.equal(SURNAME_PAGE_COUNT, 15);
+  // 拼音主序严格非降，同音按汉字字典序
+  for (let i = 1; i < SURNAMES_BY_PINYIN.length; i++) {
+    const prev = surnamePinyin(SURNAMES_BY_PINYIN[i - 1].id);
+    const curr = surnamePinyin(SURNAMES_BY_PINYIN[i].id);
+    assert.ok(prev <= curr, `拼音乱序：${prev} → ${curr}`);
+    if (prev === curr) {
+      assert.ok(
+        new Intl.Collator("zh-CN").compare(SURNAMES_BY_PINYIN[i - 1].surname, SURNAMES_BY_PINYIN[i].surname) <= 0,
+        `同音乱序：${SURNAMES_BY_PINYIN[i - 1].surname} → ${SURNAMES_BY_PINYIN[i].surname}`
+      );
+    }
+  }
+  assert.equal(SURNAMES_BY_PINYIN.slice(0, 8).map((s) => s.surname).join(""), "艾白蔡曹柴常陈程");
+  assert.equal(SURNAMES_BY_PINYIN.slice(-2).map((s) => s.surname).join(""), "诸葛邹");
+  // 全部 114 姓按页切分无重无漏，末页余 2 姓
+  const seen = new Set();
+  for (let p = 0; p < SURNAME_PAGE_COUNT; p++) {
+    const items = surnamePageItems(p);
+    assert.ok(items.length <= SURNAME_PAGE_SIZE, `第 ${p + 1} 页超过八姓`);
+    if (p < SURNAME_PAGE_COUNT - 1) assert.equal(items.length, SURNAME_PAGE_SIZE);
+    for (const s of items) {
+      assert.ok(!seen.has(s.id), `重复姓氏：${s.id}`);
+      seen.add(s.id);
+      assert.equal(clampSurnamePage(surnamePageFor(s.id)), p);
+    }
+  }
+  assert.equal(seen.size, 114);
+  // 翻页步进与边界钳制（滚轮向下 +1、向上 -1）
+  assert.equal(surnameStepPage(0, -1), 0);
+  assert.equal(surnameStepPage(0, 1), 1);
+  assert.equal(surnameStepPage(14, 1), 14);
+  assert.equal(surnameStepPage(14, -1), 13);
+  assert.equal(clampSurnamePage(-5), 0);
+  assert.equal(clampSurnamePage(99), 14);
+  assert.equal(surnamePageFor("chen"), 0);
+  assert.equal(surnamePageFor("wang"), 9);
+  // 每页渲染的姓卡顺序与拼音序一致，分页条同步且首尾页禁点
+  const first = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePage: 0 });
+  const last = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePage: 14 });
+  const cardIds = (html) => [...html.matchAll(/data-surname-pick="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(cardIds(first), SURNAMES_BY_PINYIN.slice(0, 8).map((s) => s.id));
+  assert.deepEqual(cardIds(last), SURNAMES_BY_PINYIN.slice(-2).map((s) => s.id));
+  assert.match(first, /data-surname-page-go="prev"[^>]*disabled/);
+  assert.match(last, /data-surname-page-go="next"[^>]*disabled/);
+  assert.match(first, /第 1 \/ 15 页 · 鼠标滚轮切换/);
+  assert.match(last, /第 15 \/ 15 页 · 鼠标滚轮切换/);
+  // 分页翻页控件与页签导航互不混淆
+  assert.equal((first.match(/data-home-page-go="/g) || []).length, 3);
+  assert.equal((first.match(/data-surname-page-go="/g) || []).length, 2);
 });
 
 test("T-014k 舆图视口：满幅铺展可滚轮缩放拖动并限位，不设缩放按钮与附图外框", () => {

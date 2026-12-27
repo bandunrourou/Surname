@@ -1,0 +1,2421 @@
+{
+  "meta": {
+    "id": "wang",
+    "version": "1.0.0",
+    "surname": "王",
+    "reading": "Wáng",
+    "era": "春秋—清",
+    "place": "太原",
+    "default_surname": "wang",
+    "title": "太原十七幕",
+    "subtitle": "寻姓：九州迁徙录 · 王姓篇",
+    "anchorRange": [
+      -550,
+      1834
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "wg17_shou_shuyuan",
+      "origin": "琅琊",
+      "places": [
+        "洛阳",
+        "频阳",
+        "琅琊",
+        "建康",
+        "福州",
+        "临川",
+        "余姚",
+        "衡阳"
+      ],
+      "stay": [
+        "wg17_shou_langya"
+      ],
+      "showActs": [
+        0,
+        5,
+        6,
+        8,
+        11,
+        13,
+        14
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2384
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "太原遗绪 · 十七幕终",
+    "text": "自太子晋谏壅谷洛、王翦并六国、王莽代汉、王导中兴、羲之兰亭、王猛辅秦、审知开闽、安石变法、守仁平乱、船山隐遁至高邮王氏治经，王姓脉络横贯二千三百八十四年。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "wg17_act1_taizijin",
+      "title": "幕一 · 太子晋谏",
+      "era": "周灵王二十二年",
+      "year": -550,
+      "yearLabel": "周灵王二十二年（前550）",
+      "event": "谷洛斗将毁王宫，灵王欲壅之，太子晋引古训力谏",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "洛阳",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_child_student",
+        "shangzhou_minister",
+        "shangzhou_lord",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：谷水与洛水相斗，将毁周王宫，灵王欲壅塞谷水使北出。",
+        "夏：太子晋谏曰「古之长民者，不堕山，不崇薮，不防川，不窦泽」，陈共工、鲧壅川致祸之鉴。",
+        "冬：王卒壅之，太子晋蚤卒不立；其宗人后以「王家」为氏，是为姬姓王氏之远源。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_jingxue",
+          "name": "守经谏",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支承太子晋直言之风，以礼学传家，声望著于王畿；王室渐卑。"
+        },
+        {
+          "id": "wg17_tuntian_heluo",
+          "name": "屯田河洛",
+          "min_text": "商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支于谷洛之间垦田修沟洫，田产渐立；水患频仍，收成不恒。"
+        },
+        {
+          "id": "wg17_bieji_jin",
+          "name": "别籍晋地",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随周室旧族东迁，以商贾与仕晋自效，官声微起于诸侯。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "灵王壅川而本支既不能守经、又不能屯田，亦不能别籍自存，宗人散于王畿，谱牒不传。"
+      },
+      "history": {
+        "narrative": "《国语·周语下》载：「灵王二十二年，谷、洛斗，将毁王宫。王欲壅之，太子晋谏曰：『不可。晋闻古之长民者，不堕山，不崇薮，不防川，不窦泽……』」韦昭注「晋，灵王太子也，蚤卒，不立」。「废为庶人、宗敬为司徒、因以为氏」出自《新唐书·宰相世系表》，属唐宋谱学追述。",
+        "quotes": [
+          {
+            "text": "灵王二十二年，谷、洛斗，将毁王宫。王欲壅之，太子晋谏曰：不可。",
+            "source_type": "一手文献",
+            "citation": "《国语》卷三《周语下》"
+          },
+          {
+            "text": "晋闻古之长民者，不堕山，不崇薮，不防川，不窦泽。",
+            "source_type": "一手文献",
+            "citation": "《国语》卷三《周语下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《国语》",
+            "volume": "卷三《周语下》",
+            "source_type": "一手文献",
+            "summary": "记太子晋谏壅谷洛，韦昭注「蚤卒，不立」。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷七十二《宰相世系表二》",
+            "source_type": "正史",
+            "summary": "载太子晋至宗敬、王翦之谱系，属唐宋追述。"
+          }
+        ],
+        "boundary": "史实边界：前550年太子晋谏壅谷洛见《国语·周语下》（一手文献）；「直谏废为庶人」「宗敬为司徒」出《新唐书·宰相世系表》（正史谱表，属后世追述），非先秦原文。本幕三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wg17_act2_wangjian",
+      "title": "幕二 · 王翦破赵",
+      "era": "秦王政十一年",
+      "year": -236,
+      "yearLabel": "秦王政十一年（前236）",
+      "event": "王翦将兵攻赵阏与，破之，拔九城；频阳王氏以兵起",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "长安",
+      "template_id": "shangzhou_battlefield",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_charioteer",
+        "shangzhou_lord",
+        "shangzhou_archer"
+      ],
+      "season_events": [
+        "春：王翦者，频阳东乡人，少而好兵，事秦始皇。",
+        "夏：始皇十一年，翦将攻赵阏与，破之，拔九城。",
+        "冬：十八年再攻赵，岁余拔赵，赵王降，尽定赵地为郡；秦并天下，王氏、蒙氏功为多。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_cong_qin",
+          "name": "从秦立功",
+          "min_text": "谱牒 ≥ 1 且 声望 ≥ 2",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 1
+              },
+              {
+                "field": "prest",
+                "gte": 2
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随王翦隶秦军，以军功得爵田，武备与官声并起；三世为将，忌惮亦深。"
+        },
+        {
+          "id": "wg17_shou_pinyang",
+          "name": "守频阳田",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支留频阳东乡护王氏旧田，以耕畜自给，田产安而名不显。"
+        },
+        {
+          "id": "wg17_qing_tianzhai",
+          "name": "请田自坚",
+          "min_text": "官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支随王翦请美田宅园池为子孙业，以释秦王之疑，商资与田产俱盛。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "秦赵交兵中本支既不能从军立功、又不能守频阳旧田，亦不能请田自坚，宗支散于兵燹。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十三《白起王翦列传》载：「王翦者，频阳东乡人也。少而好兵，事秦始皇。始皇十一年，翦将攻赵阏与，破之，拔九城。十八年，翦将攻赵。岁余，遂拔赵，赵王降，尽定赵地为郡。」太史公曰「秦始皇二十六年，尽并天下，王氏、蒙氏功为多，名施于后世」。",
+        "quotes": [
+          {
+            "text": "王翦者，频阳东乡人也。少而好兵，事秦始皇。始皇十一年，翦将攻赵阏与，破之，拔九城。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十三《白起王翦列传》"
+          },
+          {
+            "text": "秦始皇二十六年，尽并天下，王氏、蒙氏功为多，名施于后世。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十三《白起王翦列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十三《白起王翦列传》",
+            "source_type": "正史",
+            "summary": "记王翦破赵、灭楚与王离被虏。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷六《秦始皇本纪》",
+            "source_type": "正史",
+            "summary": "系诸国灭年，与世家互证。"
+          }
+        ],
+        "boundary": "史实边界：秦王政十一年（前236）王翦攻赵阏与并见《史记·白起王翦列传》（正史）；《史记》不载王翦上溯太子晋之世系，此连接出自《新唐书·宰相世系表》。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act3_fugong",
+      "title": "幕三 · 六十万伐楚",
+      "era": "秦王政二十三年",
+      "year": -224,
+      "yearLabel": "秦王政二十三年（前224）",
+      "event": "李信败楚，始皇自驰频阳谢王翦，卒与六十万众破楚",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "长安",
+      "template_id": "shangzhou_battlefield",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_lord",
+        "shangzhou_merchant",
+        "shangzhou_garrison"
+      ],
+      "season_events": [
+        "春：李信言二十万人足破楚，王翦对「非六十万人不可」，始皇不用其计，翦谢病归频阳。",
+        "夏：李信、蒙恬为楚所大破，入两壁、杀七都尉，秦军走。",
+        "冬：始皇自驰如频阳谢翦，卒与六十万人，翦行请美田宅园池甚众以自坚，明年虏楚王负刍，楚亡。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_jiang_liushiw",
+          "name": "从六十万",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随王翦东下伐楚，以众胜寡，武备大盛；秦室倾国之兵，主将之疑未释。"
+        },
+        {
+          "id": "wg17_qing_tianzhai_m3",
+          "name": "经营田宅",
+          "min_text": "武备 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支代王翦经营频阳、关中田宅园池，以田产与商资自固，族产由此丰殖。"
+        },
+        {
+          "id": "wg17_shou_guanzhong",
+          "name": "守关中",
+          "min_text": "商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支留关中供军粮刍，以转输得官声，丁口渐繁；徭役亦重。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "伐楚之役中本支既不能从军、又不能营田，亦不能供粮，王氏频阳之产散于军兴。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十三《白起王翦列传》载始皇问用兵几何，王翦曰「非六十万人不可」；李信败后，「始皇闻之，大怒，自驰如频阳，见谢王翦……於是王翦将兵六十万人，始皇自送至灞上」。翦行「请美田宅园池甚众」，曰「我不多请田宅为子孙业以自坚，顾令秦王坐而疑我邪」。",
+        "quotes": [
+          {
+            "text": "王翦曰：大王必不得已用臣，非六十万人不可。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十三《白起王翦列传》"
+          },
+          {
+            "text": "我不多请田宅为子孙业以自坚，顾令秦王坐而疑我邪？",
+            "source_type": "正史",
+            "citation": "《史记》卷七十三《白起王翦列传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十三《白起王翦列传》",
+            "source_type": "正史",
+            "summary": "记伐楚用兵与请田自坚。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷六《秦始皇本纪》",
+            "source_type": "正史",
+            "summary": "系二十四年灭楚，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：前224年王翦将六十万伐楚、请田自坚并见《史记·白起王翦列传》（正史）；次年虏楚王负刍。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act4_wangmang",
+      "title": "幕四 · 始建国号",
+      "era": "新始建国元年",
+      "year": 9,
+      "yearLabel": "新始建国元年（9）",
+      "event": "王莽奉符命去汉号，即皇帝位，改国号新，元城王氏极盛",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：永始元年封莽为新都侯，绥和元年拜大司马，折节恭俭，名倾诸父。",
+        "夏：元始元年拜太傅、号安汉公，四年加号宰衡，位上公，加九锡。",
+        "秋：初始元年十一月称帝，始建国元年正月朔帅公侯卿士奉皇太后玺韨，去汉号，封孺子婴为定安公。",
+        "冬：诏称「姚、妫、陈、田、王氏凡五姓者，皆黄、虞苗裔，予之同族」，元城王氏勿令相嫁娶，以别族理亲。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_zuoxinshi",
+          "name": "佐新室",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支依附元城王氏，以符命、礼制自效，官声骤盛；新法骤更，民怨渐起。"
+        },
+        {
+          "id": "wg17_shou_yuancheng",
+          "name": "守元城旧籍",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支留魏郡元城守王氏祖茔与旧田，以耕读自保，不预朝局。"
+        },
+        {
+          "id": "wg17_xiepu_bieji",
+          "name": "避难别籍",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支见朝政日苛，收谱牒、改籍他郡，以商贾糊口，宗支分流。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "新室既立而本支既不能佐命、又不能守元城旧籍，亦不能避难别籍，王氏宗支坐党争而散。"
+      },
+      "history": {
+        "narrative": "《汉书》卷九十九中《王莽传中》载：「始建国元年正月朔，莽帅公侯卿士奉皇太后玺韨，上太皇太后，顺符命，去汉号焉」；又载莽诏「自黄帝至于济南伯王，而祖世氏姓有五矣……姚、妫、陈、田、王氏凡五姓者，皆黄、虞苗裔，予之同族也……其元城王氏，勿令相嫁娶，以别族理亲焉」。《汉书》明以元城王氏出虞舜—田齐系统，与《新唐书》接入太子晋不同。",
+        "quotes": [
+          {
+            "text": "始建国元年正月朔，莽帅公侯卿士奉皇太后玺韨，上太皇太后，顺符命，去汉号焉。",
+            "source_type": "正史",
+            "citation": "《汉书》卷九十九中《王莽传中》"
+          },
+          {
+            "text": "姚、妫、陈、田、王氏凡五姓者，皆黄、虞苗裔，予之同族也。",
+            "source_type": "正史",
+            "citation": "《汉书》卷九十九中《王莽传中》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷九十九上、中、下《王莽传》",
+            "source_type": "正史",
+            "summary": "记王莽篡汉、建新与元城王氏族源。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷九十八《元后传》",
+            "source_type": "正史",
+            "summary": "记王政君及王氏五侯，可与《王莽传》互证。"
+          }
+        ],
+        "boundary": "史实边界：公元9年王莽去汉号建新并见《汉书·王莽传》（正史）；《汉书》归元城王氏于妫姓田齐，非太子晋姬姓系。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act5_kunyang",
+      "title": "幕五 · 昆阳兵败",
+      "era": "新地皇四年",
+      "year": 23,
+      "yearLabel": "新地皇四年（23）",
+      "event": "刘秀破莽军于昆阳，绿林军入长安，王莽被杀，新室速亡",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "长安",
+      "template_id": "qinhan_battlefield",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_infantry",
+        "qinhan_officer",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：王莽遣王寻、王邑将百万众围昆阳，刘秀以数千人突围求援，内外合击，莽军大溃。",
+        "夏：关中响应，绿林军攻入长安，王莽避火宣室前殿。",
+        "秋：商人杜吴杀莽于渐台，校尉公宾就斩莽首，新亡；元城王氏宗族多被诛。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_changan",
+          "name": "守常安",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随新军守常安，以武备护府库；昆阳既败，孤城难全。"
+        },
+        {
+          "id": "wg17_cangpu_beitu",
+          "name": "北徙避祸",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支挈谱牒、携幼丁北渡河避乱，以耕读自给，元城旧田尽没。"
+        },
+        {
+          "id": "wg17_gui_han",
+          "name": "归汉自效",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支弃新归汉，以吏干、文书投效刘氏，官声渐复；旧族之嫌未消。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "新室倾覆中本支既不能守常安、又不能北徙避祸，亦不能归汉自效，宗人殁于长安之乱。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷一上《光武帝纪上》载昆阳之战「莽兵大溃，走者相腾践，奔殪百余里间……尽获其军实辎重，车甲珍宝，不可胜算」，又载地皇四年「莽闻之，惶惧不知所为……十月戊申朔……莽避火宣室前殿」；《汉书·王莽传下》记商人杜吴杀莽于渐台。新室十四年而亡。",
+        "quotes": [
+          {
+            "text": "莽兵大溃，走者相腾践，奔殪百余里间。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷一上《光武帝纪上》"
+          },
+          {
+            "text": "莽避火宣室前殿……十月戊申朔，汉兵入长安。",
+            "source_type": "正史",
+            "citation": "《汉书》卷九十九下《王莽传下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷一上《光武帝纪上》",
+            "source_type": "正史",
+            "summary": "载昆阳之战与莽军败亡。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷九十九下《王莽传下》",
+            "source_type": "正史",
+            "summary": "载王莽死于渐台、新室灭亡。"
+          }
+        ],
+        "boundary": "史实边界：地皇四年（23）昆阳之败与王莽被杀并见《后汉书·光武帝纪》《汉书·王莽传》（正史）；「杜吴杀莽」出《汉书》本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act6_wangdao",
+      "title": "幕六 · 王与马共天下",
+      "era": "东晋太兴元年",
+      "year": 318,
+      "yearLabel": "东晋太兴元年（318）",
+      "event": "王导倾心推奉司马睿，联顾荣、贺循安江左，元帝命升御床共坐",
+      "cd": 4,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_clan_head",
+        "weijin_south_scholar",
+        "weijin_scholar_wei"
+      ],
+      "season_events": [
+        "春：王导见天下已乱，劝琅琊王司马睿移镇建康，倾心推奉，潜有兴复之志。",
+        "夏：睿初至吴，士庶莫有至者；导说睿亲造顾荣、贺循，由是吴会风靡，君臣之礼始定。",
+        "秋：洛京倾覆，中州士女避乱江左者十六七，导劝睿收其贤人君子，与图兴复。",
+        "冬：太兴元年睿即帝位，命导升御床共坐，导固辞三四，曰「若太阳下同万物，苍生何由仰照」，时人为之语曰「王与马，共天下」。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_fu_jinling",
+          "name": "翊赞中兴",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随王导南渡建康，参预东晋开国，官声冠于江左；王敦之乱亦牵连宗族。"
+        },
+        {
+          "id": "wg17_shou_langya",
+          "name": "守琅琊旧庄",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支留琅琊临沂护旧田与祖庙，以耕读自保，南北音问屡绝。"
+        },
+        {
+          "id": "wg17_jie_wushi",
+          "name": "结好吴会",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支与顾、贺、纪、周诸江南望族联姻通好，商资与田产并殖，渐成土著。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "永嘉南渡中本支既不能翊赞中兴、又不能守琅琊旧庄，亦不能结好吴会，宗支散于江淮。"
+      },
+      "history": {
+        "narrative": "《晋书》卷六十五《王导传》载「帝初镇江东，威名未著，导与从兄敦等同心翼戴」，又载元帝登尊号「命导升御床共坐。导固辞，至于三四，曰：『若太阳下同万物，苍生何由仰照！』帝乃止」；「王与马，共天下」实出《晋书》卷九十八《王敦传》，非《王导传》本文。",
+        "quotes": [
+          {
+            "text": "若太阳下同万物，苍生何由仰照！",
+            "source_type": "正史",
+            "citation": "《晋书》卷六十五《王导传》"
+          },
+          {
+            "text": "帝初镇江东，威名未著，敦与从弟导等同心翼戴，以隆中兴，时人为之语曰：王与马，共天下。",
+            "source_type": "正史",
+            "citation": "《晋书》卷九十八《王敦传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷六十五《王导传》",
+            "source_type": "正史",
+            "summary": "记王导辅晋元帝、升御床共坐与卒年。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷九十八《王敦传》",
+            "source_type": "正史",
+            "summary": "载「王与马，共天下」之语。"
+          }
+        ],
+        "boundary": "史实边界：太兴元年（318）司马睿称帝、王导辅政并见《晋书·王导传》（正史）；「王与马，共天下」出《晋书·王敦传》。王导咸康五年（339）薨，年六十四。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act7_lanting",
+      "title": "幕七 · 兰亭修禊",
+      "era": "东晋永和九年",
+      "year": 353,
+      "yearLabel": "东晋永和九年（353）",
+      "event": "王羲之与谢安等会于会稽山阴兰亭，作《兰亭集序》",
+      "cd": 3,
+      "period": "weijin",
+      "place": "会稽",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_south_scholar",
+        "weijin_scholar_wei",
+        "weijin_clan_head",
+        "weijin_hermit"
+      ],
+      "season_events": [
+        "春：永和九年岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也，群贤毕至，少长咸集。",
+        "夏：王羲之既拜护军，苦求宣城不许，乃以为右军将军、会稽内史，东土饥荒辄开仓振贷。",
+        "冬：羲之书《兰亭集序》，叹「死生亦大矣」「一死生为虚诞，齐彭殇为妄作」，书艺为古今之冠。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_kuaiji",
+          "name": "守会稽",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随羲之居会稽，佐理郡政、开仓赈饥，官声与民望并盛；赋役繁重，屡上疏争之。"
+        },
+        {
+          "id": "wg17_chuan_shuyi",
+          "name": "传书艺",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支习右军笔法、藏法帖，以书画传家，文脉远播；子孙多擅书名。"
+        },
+        {
+          "id": "wg17_yin_jinting",
+          "name": "隐金庭",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随羲之辞官归隐剡县金庭，种桑植树、教养儿孙，田产安而禄位轻。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "永和之际本支既不能佐郡、又不能传书，亦不能归隐，会稽王氏一支散于东土。"
+      },
+      "history": {
+        "narrative": "《晋书》卷八十《王羲之传》载：「王羲之，字逸少，司徒导之从子也……尤善隶书，为古今之冠，论者称其笔势，以为飘若浮云，矫若惊龙」，「乃以为右军将军、会稽内史」，「时东土饥荒，羲之辄开仓振贷」，并全录《兰亭集序》「永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也」。",
+        "quotes": [
+          {
+            "text": "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。",
+            "source_type": "正史",
+            "citation": "《晋书》卷八十《王羲之传》"
+          },
+          {
+            "text": "尤善隶书，为古今之冠，论者称其笔势，以为飘若浮云，矫若惊龙。",
+            "source_type": "正史",
+            "citation": "《晋书》卷八十《王羲之传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷八十《王羲之传》",
+            "source_type": "正史",
+            "summary": "记兰亭修禊、右军之政与书法。"
+          },
+          {
+            "title": "王羲之《兰亭集序》",
+            "volume": "见《晋书》本传",
+            "source_type": "一手文献",
+            "summary": "永和九年兰亭雅集原文。"
+          }
+        ],
+        "boundary": "史实边界：永和九年（353）兰亭修禊并见《晋书·王羲之传》（正史）与《兰亭集序》（一手文献）；羲之卒年升平五年（361）系本传外考证，本传未明书。三路线属虚构推演。"
+      }
+    },
+    {
+      "id": "wg17_act8_wangmeng",
+      "title": "幕八 · 景略辅秦",
+      "era": "前秦建元十一年",
+      "year": 375,
+      "yearLabel": "前秦建元十一年（375）",
+      "event": "王猛佐苻坚统一北方，临终诫勿图晋、宜渐除鲜卑羌虏",
+      "cd": 3,
+      "period": "weijin",
+      "place": "长安",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_general_liangdang",
+        "weijin_northern_warrior",
+        "weijin_scholar_wei"
+      ],
+      "season_events": [
+        "春：王猛字景略，北海剧人，少贫贱以鬻畚为业，隐华阴山；桓温入关，被褐诣之，扪虱谈当世之事。",
+        "夏：苻坚闻猛名，一见若平生，比之玄德遇孔明；岁中五迁，权倾内外，明法峻刑，禁勒强豪。",
+        "冬：建元六年率诸军讨慕容暐，军禁严明，师无私犯，进封清河郡侯；十一年寝疾，坚亲临问后事，猛曰「晋虽僻陋吴越，乃正朔相承……鲜卑、羌虏，我之仇也」，言终而死，年五十一，谥武侯。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_zuo_qin",
+          "name": "佐秦为相",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随王猛辅苻坚，内厘百揆、外荡群凶，官声极盛；宗戚旧臣害其宠。"
+        },
+        {
+          "id": "wg17_shou_beihai",
+          "name": "守北海旧籍",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留北海剧县守田庐，以耕读自给，不见宠于前秦权贵。"
+        },
+        {
+          "id": "wg17_xue_zhifa",
+          "name": "习法明经",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支从猛劝课农桑、崇儒学，以经术与律令传家，谱牒渐明。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "建元之际本支既不能佐秦、又不能守北海田庐，亦不能习法学经，宗支散于关东兵乱。"
+      },
+      "history": {
+        "narrative": "《晋书》卷一百十四《王猛传》载王猛「北海剧人也。家于魏郡，少贫贱，以鬻畚为业」，桓温入关时「猛被褐而诣之，一面谈当世之事，扪虱而言，旁若无人」，后苻坚「一见便若平生，语及废兴大事，异符同契，若玄德之遇孔明也」，临终诫坚「晋虽僻陋吴、越，乃正朔相承……鲜卑、羌虏，我之仇也，终为人患，宜渐除之，以便社稷」，「言终而死，时年五十一」。",
+        "quotes": [
+          {
+            "text": "晋虽僻陋吴、越，乃正朔相承，亲仁善邻，国之宝也。",
+            "source_type": "正史",
+            "citation": "《晋书》卷一百十四《王猛传》"
+          },
+          {
+            "text": "臣没之后，愿不以晋为图。鲜卑、羌虏，我之仇也，终为人患，宜渐除之，以便社稷。",
+            "source_type": "正史",
+            "citation": "《晋书》卷一百十四《王猛传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷一百十四《苻坚载记下·王猛传》",
+            "source_type": "正史",
+            "summary": "记王猛扪虱谈兵、辅秦与遗言。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一百三、一百四",
+            "source_type": "编年",
+            "summary": "系王猛卒于建元十一年，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：王猛卒年五十一、遗言诫苻坚并见《晋书》卷一一四（正史）；建元十一年（375）为《资治通鉴》系年，本传未书年号。王猛与太原、琅琊王氏无正史世系关联；三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act9_wangchao",
+      "title": "幕九 · 光启入闽",
+      "era": "唐光启二年",
+      "year": 886,
+      "yearLabel": "唐光启二年（886）",
+      "event": "王潮擒王绪、受陈岩表为泉州刺史，兄弟引兵入闽",
+      "cd": 4,
+      "period": "suitang",
+      "place": "福州",
+      "template_id": "suitang_min_army",
+      "figures": [
+        "suitang_fubing",
+        "suitang_general_mingguang",
+        "suitang_clan_elder",
+        "suitang_boatman_tang"
+      ],
+      "season_events": [
+        "春：寿州人王绪攻陷固始，闻王潮兄弟材勇，召置军中，以潮为军校。",
+        "夏：绪性猜忌，将吏材能者多见杀；军次南安，潮说前锋将，选壮士伏篁竹间擒绪，众推潮为主。",
+        "秋：泉州刺史廖彦若贪暴，泉人苦之，遮道留潮；潮引兵围彦若，逾年克之。",
+        "冬：光启二年，福建观察使陈岩表潮为泉州刺史；潮以审知为副使，军行整肃，闽人始安。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_ru_min",
+          "name": "从军入闽",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随王潮兄弟自固始南迁，编户闽中，以军功授田，武备与丁口并起。"
+        },
+        {
+          "id": "wg17_shou_gushi",
+          "name": "守固始旧庄",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留光州固始护祖田与宗祠，以耕读自守；中原兵燹，田赋屡增。"
+        },
+        {
+          "id": "wg17_tongshang_quan",
+          "name": "通商泉福",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支随军营市肆、通海舶，商资渐殖；海寇与军需交扰。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "光启兵变中本支既不能从潮入闽、又不能守固始旧庄，亦不能通商自给，宗支散于江淮。"
+      },
+      "history": {
+        "narrative": "《新五代史》卷六十八《闽世家》载：「王审知字信通，光州固始人也。父恁，世为农。兄潮，为县史……军次南安，潮说其前锋将……乃选壮士数十人，伏篁竹间，伺绪至，跃出擒之」，「光启二年，福建观察使陈岩表潮泉州刺史」。欧阳修自注辨闽国始年，以景福元年（892）潮入福州为实，非谶书光启二年之说。",
+        "quotes": [
+          {
+            "text": "光启二年，福建观察使陈岩表潮泉州刺史。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          },
+          {
+            "text": "审知为人状皃雄伟，隆准方口，常乘白马，军中号「白马三郎」。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新五代史》",
+            "volume": "卷六十八《闽世家第八》",
+            "source_type": "正史",
+            "summary": "记王潮、王审知入闽与闽国始末。"
+          },
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百三十四《僭伪传·王审知》",
+            "source_type": "正史",
+            "summary": "可与《新五代史》互考。"
+          }
+        ],
+        "boundary": "史实边界：光启二年（886）陈岩表王潮为泉州刺史见《新五代史·闽世家》（正史）；欧阳修自注以景福元年为闽国实始。王审知与琅琊王氏之世系出自族谱，《闽世家》仅称「光州固始人」。三路线属推演。"
+      }
+    },
+    {
+      "id": "wg17_act10_shenzhi",
+      "title": "幕十 · 白马代立",
+      "era": "唐乾宁四年",
+      "year": 897,
+      "yearLabel": "唐乾宁四年（897）",
+      "event": "王潮卒，审知代立，唐以福州为威武军，拜节度使，封琅琊王",
+      "cd": 3,
+      "period": "suitang",
+      "place": "福州",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_official_fei",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi",
+        "suitang_sogdian_merchant"
+      ],
+      "season_events": [
+        "春：景福元年陈岩卒，范晖自称留后，潮遣审知攻之，亲督士卒破城，唐以潮为福建观察使。",
+        "夏：乾宁四年潮卒，审知代立，唐以福州为威武军，拜审知节度使，累迁同中书门下平章事，封琅琊王。",
+        "冬：审知俭约好礼下士，建学四门以教闽士之秀者，招来海中蛮夷商贾，甘棠港开。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_zhen_weiwu",
+          "name": "镇威武军",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支佐审知领威武军，修城隍、练舟师，以武备护闽疆；强藩环伺，岁贡不绝。"
+        },
+        {
+          "id": "wg17_xing_simenxue",
+          "name": "兴四门学",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支预四门学之教，以经术育闽士，文脉与官声并立；学田赖族产供给。"
+        },
+        {
+          "id": "wg17_zhao_haishang",
+          "name": "招徕海贾",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支董甘棠港市舶，招海中蛮夷商贾，商资大殖；风涛与盗掠时扰。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "乾宁之际本支既不能镇军、又不能兴学，亦不能通商，闽中王氏新基倾覆。"
+      },
+      "history": {
+        "narrative": "《新五代史》卷六十八《闽世家》载：「乾宁四年，潮卒，审知代立。唐以福州为威武军，拜审知节度使，累迁同中书门下平章事，封琅琊王」；又载其「为人俭约，好礼下士……又建学四门，以教闽士之秀者。招来海中蛮夷商贾」。",
+        "quotes": [
+          {
+            "text": "乾宁四年，潮卒，审知代立。唐以福州为威武军，拜审知节度使，累迁同中书门下平章事，封琅琊王。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          },
+          {
+            "text": "又建学四门，以教闽士之秀者。招来海中蛮夷商贾。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新五代史》",
+            "volume": "卷六十八《闽世家》",
+            "source_type": "正史",
+            "summary": "记王审知代立、建四门学与招徕海贾。"
+          },
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百三十四《王审知传》",
+            "source_type": "正史",
+            "summary": "与《新五代史》互考。"
+          }
+        ],
+        "boundary": "史实边界：乾宁四年（897）王审知代立、拜威武军节度使并见《新五代史·闽世家》（正史）；「甘棠港」亦见本传。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act11_zhongyi",
+      "title": "幕十一 · 忠懿考终",
+      "era": "后唐同光三年",
+      "year": 925,
+      "yearLabel": "后唐同光三年（925）",
+      "event": "闽王王审知卒，年六十四，谥忠懿；子延翰立，闽国渐乱",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "福州",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "songyuan_archer_song",
+        "songyuan_boatman_song",
+        "songyuan_child_song",
+        "songyuan_clan_head_song"
+      ],
+      "season_events": [
+        "春：梁太祖加拜审知中书令，封闽王，升福州为大都督府；审知岁遣使泛海朝贡，覆溺常十三四。",
+        "夏：同光三年审知卒，年六十四，谥忠懿，子延翰立。",
+        "冬：延翰骄奢，明年建国称王，旋为延禀、延钧所杀；闽中王氏诸子争位，宗支流散。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_fuzhou",
+          "name": "守福州旧府",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支留福州护审知旧府与四门学，以耕读自守；诸子争位，府库屡空。"
+        },
+        {
+          "id": "wg17_fen_puzhou",
+          "name": "分赴泉漳",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支随宗室分支出镇泉州、漳州，另立田庄，武备与商资并起。"
+        },
+        {
+          "id": "wg17_du_hai_beishang",
+          "name": "渡海北归",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支乘海舶北归光州、江淮，收族谱、复旧籍，与闽支音问渐疏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "同光之后闽国诸子相攻，本支既不能守福州、又不能分镇泉漳，亦不能渡海北归，谱牒散失。"
+      },
+      "history": {
+        "narrative": "《新五代史》卷六十八《闽世家》载：「唐亡，梁太祖加拜审知中书令，封闽王，升福州为大都督府。是时，杨行密据有江淮，审知岁遣使泛海，自登、莱朝贡于梁，使者入海，覆溺常十三四」，「审知同光三年卒，年六十四，谥曰忠懿。子延翰立」。",
+        "quotes": [
+          {
+            "text": "审知岁遣使泛海，自登、莱朝贡于梁，使者入海，覆溺常十三四。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          },
+          {
+            "text": "审知同光三年卒，年六十四，谥曰忠懿。子延翰立。",
+            "source_type": "正史",
+            "citation": "《新五代史》卷六十八《闽世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《新五代史》",
+            "volume": "卷六十八《闽世家》",
+            "source_type": "正史",
+            "summary": "记王审知封闽王、卒年与闽国始乱。"
+          },
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百三十四《王审知传》",
+            "source_type": "正史",
+            "summary": "可与新史互考。"
+          }
+        ],
+        "boundary": "史实边界：同光三年（925）王审知卒、年六十四并见《新五代史·闽世家》（正史）；闽国亡于晋开运三年（946），欧阳修自注辨「实五十五年」。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act12_anshi",
+      "title": "幕十二 · 熙宁新法",
+      "era": "北宋熙宁二年",
+      "year": 1069,
+      "yearLabel": "北宋熙宁二年（1069）",
+      "event": "王安石拜参知政事，行青苗、保甲、市易诸法，次年拜相",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_official_song",
+        "songyuan_neo_confucian",
+        "songyuan_scholar_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：嘉祐三年王安石入为度支判官，上万言书，言「今天下之财力日以困穷，风俗日以衰坏，患在不知法度」。",
+        "夏：熙宁元年四月始造朝，入对，帝问为治所先，对曰「择术为先」，曰「陛下当法尧、舜」。",
+        "秋：熙宁二年二月拜参知政事，设制置三司条例司，青苗、农田水利、保甲诸法次第施行。",
+        "冬：三年十二月拜同中书门下平章事，司马光等力争新法不便，朝议纷然，新法之行自此多阻力。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_xing_xinfa",
+          "name": "佐行新法",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支参预条例司与州县推行，以吏干受知，官声骤起；法峻民扰，怨谤随至。"
+        },
+        {
+          "id": "wg17_shou_linchuan",
+          "name": "守临川旧田",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留抚州临川护先世田庄，以耕读自给，不预京洛党争。"
+        },
+        {
+          "id": "wg17_jiangxue_lin",
+          "name": "讲学江左",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支承王氏经学，聚徒讲《周官》《礼》，以文脉传家，声望重于士林。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "熙宁更法中本支既不能佐法、又不能守临川田，亦不能讲学自全，宗支卷入党争而散。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十七《王安石传》载：「王安石，字介甫，抚州临川人……入为度支判官，时嘉祐三年也」，上万言书「因天下之力以生天下之财，取天下之财以供天下之费」；「熙宁元年四月，始造朝……二年二月，拜参知政事……三年十二月，拜同中书门下平章事」。",
+        "quotes": [
+          {
+            "text": "因天下之力以生天下之财，取天下之财以供天下之费，自古治世，未尝以财不足为公患也，患在治财无其道尔。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十七《王安石传》"
+          },
+          {
+            "text": "二年二月，拜参知政事……三年十二月，拜同中书门下平章事。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十七《王安石传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十七《王安石传》",
+            "source_type": "正史",
+            "summary": "记万言书、熙宁拜相与新法。"
+          },
+          {
+            "title": "王安石《临川先生文集》",
+            "volume": "《上仁宗皇帝言事书》",
+            "source_type": "一手文献",
+            "summary": "存万言书全文，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：熙宁二年（1069）王安石拜参知政事、三年拜相同见《宋史》卷三二七（正史）；本传「元祐元年卒，年六十六」有版本异文作「六十八」。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act13_shu_wang",
+      "title": "幕十三 · 元祐考终",
+      "era": "北宋元祐元年",
+      "year": 1086,
+      "yearLabel": "北宋元祐元年（1086）",
+      "event": "王安石罢相后归江宁，元祐元年卒，赠太傅，绍圣中谥文",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "建康",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_official_song",
+        "songyuan_clan_head_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：熙宁七年罢相、八年二月复相，子雱死，力请解机务，出判江宁府。",
+        "夏：元丰二年复拜左仆射、观文殿大学士，改封荆国公；哲宗立，加司空。",
+        "冬：元祐元年卒，年六十六，赠太傅；绍圣中谥曰文，配享神宗庙庭，崇宁三年追封舒王。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_jiangning",
+          "name": "守江宁田",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随安石归江宁，营钟山田舍、校《字说》遗稿，田产与文脉并立。"
+        },
+        {
+          "id": "wg17_bi_dangzheng",
+          "name": "避党争",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支辞京职、退居临川，以耕读避元祐绍圣之争，宗支得全。"
+        },
+        {
+          "id": "wg17_chuan_jingxue",
+          "name": "传经学",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支聚徒讲《三经新义》，以经术自守，谱牒与声望渐著于江南。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "元祐党争中本支既不能守江宁、又不能避祸临川，亦不能传经，王氏文脉中辍。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百二十七《王安石传》载：「安石之再相也，屡谢病求去，及子雱死，尤悲伤不堪，力请解几务。上益厌之，罢为镇南军节度使、同平章事、判江宁府……元祐元年，卒，年六十六，赠太傅。绍圣中，谥曰文，配享神宗庙庭。崇宁三年……追封舒王。」",
+        "quotes": [
+          {
+            "text": "元祐元年，卒，年六十六，赠太傅。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十七《王安石传》"
+          },
+          {
+            "text": "绍圣中，谥曰文，配享神宗庙庭。崇宁三年……追封舒王。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百二十七《王安石传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百二十七《王安石传》",
+            "source_type": "正史",
+            "summary": "记安石罢相、卒年与赠谥。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷十八《哲宗纪》",
+            "source_type": "正史",
+            "summary": "系元祐元年，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：元祐元年（1086）王安石卒并见《宋史》卷三二七（正史）；「年六十六」有版本异文作「六十八」，本档照录点校本并两存。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act14_shouren",
+      "title": "幕十四 · 龙场与平濠",
+      "era": "明正德十四年",
+      "year": 1519,
+      "yearLabel": "明正德十四年（1519）",
+      "event": "王守仁巡抚南赣，平宁王宸濠之乱，凡三十五日而贼平",
+      "cd": 4,
+      "period": "ming",
+      "place": "南昌",
+      "template_id": "ming_jianchang_campaign",
+      "figures": [
+        "ming_general_ming",
+        "ming_official_ming",
+        "ming_scholar_ming",
+        "ming_soldier_ming"
+      ],
+      "season_events": [
+        "春：正德元年冬守仁抗章救戴铣等，忤刘瑾，廷杖四十，谪贵州龙场驿丞，于龙场悟「心即理」。",
+        "夏：正德十一年八月擢右佥都御史，巡抚南、赣，平定地方盗乱，行十家牌法。",
+        "秋：十四年六月行至丰城，宁王宸濠反；守仁传檄四方，会集各府兵，七月攻南昌，战于鄱阳湖。",
+        "冬：执宸濠，「凡三十五日而贼平」；后以功封新建伯，嘉靖七年卒于南安，年五十七，谥文成，万历十二年从祀文庙。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_ping_hao",
+          "name": "从平宁藩",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随守仁讨宸濠，以武备与谋略立功，官声大振；武宗南巡，功赏淹滞。"
+        },
+        {
+          "id": "wg17_shou_yuyao",
+          "name": "守余姚旧庄",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留余姚护祖田与宗祠，以耕读传家，田产安而名不显。"
+        },
+        {
+          "id": "wg17_chuan_xinxue",
+          "name": "传阳明学",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支从守仁讲「致良知」，聚徒浙东、江右，文脉远播，谱牒与学案并修。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "正德宁藩之变中本支既不能从征、又不能守余姚旧庄，亦不能传学，宗支散于江右兵燹。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百九十五《王守仁传》载：「王守仁，字伯安，余姚人……正德元年冬，刘瑾逮南京给事中御史戴铣等二十余人。守仁抗章救，瑾怒，廷杖四十，谪贵州龙场驿丞」，「十一年八月擢右佥都御史，巡抚南、赣」，「十四年六月，命勘福建叛军。行至丰城而宁王宸濠反……凡三十五日而贼平」，「行至南安卒，年五十七……隆庆初，诏赠新建侯，谥文成」。",
+        "quotes": [
+          {
+            "text": "守仁抗章救，瑾怒，廷杖四十，谪贵州龙场驿丞。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十五《王守仁传》"
+          },
+          {
+            "text": "行至丰城而宁王宸濠反……凡三十五日而贼平。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十五《王守仁传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百九十五《王守仁传》",
+            "source_type": "正史",
+            "summary": "记龙场谪、巡抚南赣与平宸濠。"
+          },
+          {
+            "title": "王守仁《王文成公全书》",
+            "volume": "《传习录》",
+            "source_type": "一手文献",
+            "summary": "存阳明心学要旨，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：正德十四年（1519）王守仁平宁王宸濠并见《明史》卷一九五（正史）；嘉靖七年（1528）卒于南安、年五十七，隆庆初赠新建侯谥文成。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act15_chuanshan",
+      "title": "幕十五 · 船山避世",
+      "era": "清康熙十七年",
+      "year": 1678,
+      "yearLabel": "清康熙十七年（1678）",
+      "event": "吴三桂僭号衡州，王夫之拒作劝进表，逃入深山，作《祓禊赋》",
+      "cd": 3,
+      "period": "ming",
+      "place": "衡阳",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_daopao_scholar",
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_daopao_scholar"
+      ],
+      "season_events": [
+        "春：王夫之字而农，衡阳人，与兄介之同举明崇祯壬午乡试；明亡后归衡阳石船山，学者称船山先生。",
+        "夏：康熙十七年吴三桂僭号衡州，有以劝进表相属者，夫之曰「亡国遗臣，所欠一死耳」，遂逃入深山。",
+        "冬：作《祓禊赋》以示意，三桂平，大吏闻而嘉之，嘱郡守馈粟帛请见，夫之以疾辞；卒后自题墓碣「明遗臣王某之墓」。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_yin_chuanshan",
+          "name": "隐石船山",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随夫之隐衡阳石船山，筑土室著书，以《读通鉴论》《黄书》传后，田产赖门人接济。"
+        },
+        {
+          "id": "wg17_shou_hengzhou",
+          "name": "守衡阳旧祠",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留衡阳守王氏宗祠与祭田，以耕读自保，不仕异代。"
+        },
+        {
+          "id": "wg17_chuan_shuji",
+          "name": "校刻遗书",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支辑录船山遗稿，藏于家塾；至同治二年曾国荃刻于江南，海内始得见全书。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "三桂之变中本支既不能守节隐山、又不能守衡阳旧祠，亦不能校刻遗书，船山一脉散佚。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十《儒林一·王夫之传》载：「王夫之，字而农，衡阳人……明亡，益自韬晦。归衡阳之石船山，学者称船山先生……康熙十八年，吴三桂僭号于衡州，有以劝进表相属者，夫之曰：『亡国遗臣，所欠一死耳，今安用此不祥之人哉！』遂逃入深山，作祓禊赋以示意……自题墓碣曰『明遗臣王某之墓』」。",
+        "quotes": [
+          {
+            "text": "亡国遗臣，所欠一死耳，今安用此不祥之人哉！",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十《儒林一·王夫之传》"
+          },
+          {
+            "text": "自题墓碣曰「明遗臣王某之墓」。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十《儒林一·王夫之传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十《儒林一·王夫之传》",
+            "source_type": "正史",
+            "summary": "记船山隐居、拒吴三桂与遗书流传。"
+          },
+          {
+            "title": "王夫之《船山遗书》",
+            "volume": "《读通鉴论》《黄书》",
+            "source_type": "一手文献",
+            "summary": "存船山史论与经世之文。"
+          }
+        ],
+        "boundary": "史实边界：吴三桂衡州僭号在康熙十七年（1678），《清史稿》本传系「康熙十八年」或涉传闻，本幕取康熙十七年（1678）三桂衡州僭号，与《清史稿》本传「康熙十八年」差一年，并存待考。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act16_gaoyou",
+      "title": "幕十六 · 高邮劾珅",
+      "era": "清嘉庆四年",
+      "year": 1799,
+      "yearLabel": "清嘉庆四年（1799）",
+      "event": "王念孙首劾大学士和珅，高邮王氏以经学、直声显于乾嘉",
+      "cd": 3,
+      "period": "ming",
+      "place": "扬州",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_official_ming",
+        "ming_clan_head",
+        "ming_matron_ming"
+      ],
+      "season_events": [
+        "春：王念孙字怀祖，高邮州人，父安国官吏部尚书，谥文肃；念孙八岁读十三经毕，乾隆四十年进士。",
+        "夏：嘉庆四年，念孙首劾大学士和珅，疏上，和珅伏法，直声震朝野。",
+        "冬：子王引之嘉庆四年一甲进士，历官至工部尚书，撰《经义述闻》《经传释词》，高邮王氏学名满天下。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_he_jian",
+          "name": "劾奸立朝",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支随念孙、引之居京任职，以直节与经术并重，官声清峻；权臣当道时祸福难测。"
+        },
+        {
+          "id": "wg17_gaoyou_jiuxue",
+          "name": "守高邮家学",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留高邮护祖宅、藏书与家塾，校勘《广雅疏证》《读书杂志》，文脉绵延。"
+        },
+        {
+          "id": "wg17_tian_zhuang",
+          "name": "营田置产",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支以禄俸置祭田、修谱牒，田产与声望并增；子孙多登科第。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "嘉庆之初本支既不能劾奸、又不能守家学，亦不能营田修谱，高邮王氏学术中绝。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十一《儒林二·王念孙传》附《王引之传》载：「王念孙，字怀祖，高邮州人。父安国，官吏部尚书，谥文肃……八岁读十三经毕……乾隆四十年进士……嘉庆四年，首劾大学士和珅」；「子引之，字伯申，嘉庆四年一甲进士，授编修……历官至工部尚书……道光十四年，卒，谥文简。撰《经义述闻》《经传释词》」。",
+        "quotes": [
+          {
+            "text": "嘉庆四年，首劾大学士和珅。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林二·王念孙传》"
+          },
+          {
+            "text": "撰《经义述闻》《经传释词》。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《王引之传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《儒林二·王念孙、王引之传》",
+            "source_type": "正史",
+            "summary": "记高邮王氏经学与劾和珅。"
+          },
+          {
+            "title": "王念孙《广雅疏证》、王引之《经义述闻》",
+            "volume": "清嘉庆刻本",
+            "source_type": "一手文献",
+            "summary": "存高邮王氏考据学代表作。"
+          }
+        ],
+        "boundary": "史实边界：嘉庆四年（1799）王念孙首劾和珅、王引之成进士并见《清史稿》卷四八一（正史）；王引之道光十四年（1834）卒。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "wg17_act17_yinzhi",
+      "title": "幕十七 · 经义述闻",
+      "era": "清道光十四年",
+      "year": 1834,
+      "yearLabel": "清道光十四年（1834）",
+      "event": "王引之卒，谥文简；高邮王氏《经义述闻》《经传释词》定本行世",
+      "cd": 3,
+      "period": "ming",
+      "place": "扬州",
+      "template_id": "ming_genealogy_hall",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_courier_ming"
+      ],
+      "season_events": [
+        "春：引之承父念孙之学，以「引申假借」明经传虚字，成《经传释词》十卷。",
+        "夏：历官礼部、工部尚书，充会试总裁，主持学政，高邮王氏之学由是播于海内。",
+        "冬：道光十四年卒，谥文简；念孙道光五年重宴鹿鸣、卒年八十九，父子并称「高邮二王」。"
+      ],
+      "routes": [
+        {
+          "id": "wg17_shou_shuyuan",
+          "name": "守书塾",
+          "min_text": "官声 ≥ 11、谱牒 ≥ 9、忌惮 ≤ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 11
+              },
+              {
+                "field": "arch",
+                "gte": 9
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守高邮王氏家塾与藏书楼，校雠经传、授徒传业，文脉与谱牒并修。"
+        },
+        {
+          "id": "wg17_kan_shuji",
+          "name": "刊刻遗书",
+          "min_text": "商资 ≥ 11、武备 ≥ 8、丁口 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 11
+              },
+              {
+                "field": "arms",
+                "gte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支募资刊《高邮王氏遗书》，以板刻流传南北，商资与声望俱增。"
+        },
+        {
+          "id": "wg17_shou_jiutian",
+          "name": "守旧田",
+          "min_text": "田产 ≥ 10 且 声望 ≥ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 10
+              },
+              {
+                "field": "prest",
+                "gte": 11
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支留高邮守祭田与宗祠，以耕读终其身，田产安而名不竞。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "道咸之际本支既不能守塾、又不能刊书，亦不能守田，高邮王氏藏书散、谱牒失。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百八十一《王引之传》载：「子引之，字伯申，嘉庆四年一甲进士，授编修……历官至工部尚书……道光十四年，卒，谥文简。撰《经义述闻》《经传释词》」，又附念孙「道光五年，重宴鹿鸣，卒，年八十有九」。高邮王氏以训诂名物之学冠绝乾嘉。",
+        "quotes": [
+          {
+            "text": "道光十四年，卒，谥文简。撰《经义述闻》《经传释词》。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《王引之传》"
+          },
+          {
+            "text": "道光五年，重宴鹿鸣，卒，年八十有九。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《王念孙传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《王念孙、王引之传》",
+            "source_type": "正史",
+            "summary": "记高邮二王宦履、卒年与著述。"
+          },
+          {
+            "title": "王引之《经传释词》",
+            "volume": "清刻本",
+            "source_type": "一手文献",
+            "summary": "存高邮王氏虚字考释之作。"
+          }
+        ],
+        "boundary": "史实边界：王引之道光十四年（1834）卒、谥文简并见《清史稿》卷四八一（正史）；王念孙卒年本传只书「年八十有九」，通常系为道光十二年（1832），属本传外推算。三路线属虚构推演。；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "姬姓王氏与妫姓王氏并流。《国语·周语下》载周灵王太子晋谏壅谷洛；《新唐书·宰相世系表》以「太子晋以直谏废为庶人，其子宗敬为司徒，时人号曰王家，因以为氏」为姬姓王氏之源，属唐宋谱学追述。《汉书·王莽传》则明言元城王氏「虞帝之后……在济南曰王」，属妫姓田齐之裔。",
+    "ancestralSeat": "琅琊临沂、太原晋阳、京兆咸阳、光州固始、抚州临川",
+    "commandery": [
+      "太原",
+      "琅琊",
+      "京兆",
+      "天水",
+      "东平"
+    ],
+    "hall": "三槐堂 · 太原堂 · 琅琊堂",
+    "branches": [
+      "琅琊王氏：王导、王羲之，东晋「王与马，共天下」。",
+      "太原王氏：王翦、王离，汉唐显族。",
+      "妫姓元城王氏：王莽一系，出田齐。",
+      "开闽王氏：王潮、王审知，光州固始入闽。",
+      "临川王氏：王安石；余姚王氏：王守仁；衡阳王氏：王夫之；高邮王氏：王念孙、王引之。"
+    ],
+    "disputed": [
+      "太子晋「直谏废为庶人」「宗敬为司徒」出自《新唐书·宰相世系表》，《国语》韦昭注仅言「蚤卒，不立」。",
+      "《史记·白起王翦列传》不载王翦为太子晋后裔， Connecting 两系出自《新唐书》与族谱。",
+      "「王与马，共天下」出《晋书·王敦传》，不在《王导传》本文。",
+      "王羲之卒年升平五年（361）、王猛卒年建元十一年（375）皆据他书推定，本传未书年号。",
+      "王审知入闽世系接琅琊王氏出自族谱，《新五代史·闽世家》只称「光州固始人」。"
+    ]
+  }
+}

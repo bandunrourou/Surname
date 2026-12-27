@@ -415,7 +415,7 @@ def main():
     meta = pack.get("meta", {})
     acts = pack.get("acts", [])
     char_ids = load_character_ids()
-    if meta.get("id") == "chen":
+    if meta.get("id") == "chen" and not meta.get("chronicle"):
         if len(acts) != len(AUTHORITY):
             fail(f"幕数应为 {len(AUTHORITY)}，实际 {len(acts)}")
         for i, spec in enumerate(AUTHORITY):
@@ -423,11 +423,11 @@ def main():
                 check_act(acts[i], spec, i, char_ids)
             else:
                 fail(f"缺少幕次 {spec['id']}")
-        summary = f"5 幕书证与出处表齐全，出处分级一致，{len(checks)} 项全部通过"
+        summary = f"{len(acts)} 幕书证与出处表齐全，出处分级一致，{len(checks)} 项全部通过"
     else:
         print(f"[check_sources] 非陈姓参数包（id={meta.get('id')}），按七姓通用规则检查")
         check_pack_generic(pack, char_ids)
-        summary = f"5 幕书证与出处表齐全，出处分级一致，{len(checks)} 项全部通过"
+        summary = f"{len(acts)} 幕书证与出处表齐全，出处分级一致，{len(checks)} 项全部通过"
 
     # 谱载·待考不得与正史同级：检查整个参数包中同一部文献被标两种分级的冲突（仅提示同一 citation 前缀）
     for msg in checks:

@@ -1,0 +1,1760 @@
+{
+  "meta": {
+    "id": "shi",
+    "version": "1.0.0",
+    "surname": "石",
+    "reading": "Shí",
+    "era": "周—清",
+    "place": "武威",
+    "default_surname": "shi",
+    "title": "武威十二幕",
+    "subtitle": "寻姓：九州迁徙录 · 石姓篇",
+    "anchorRange": [
+      -719,
+      1863
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "byshi_r12_1",
+      "origin": "淇县",
+      "places": [
+        "淇县",
+        "洛阳",
+        "邢台",
+        "开封",
+        "扬州"
+      ],
+      "stay": [
+        "byshi_r1_2",
+        "byshi_r12_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 2582
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "武威遗绪 · 十二幕终",
+    "text": "自石碏谏卫至翼王就磔，石氏文献脉络横贯2582年，凡十二幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "byshi_act1_base1",
+      "title": "幕一 · 石碏谏卫",
+      "era": "周桓王元年",
+      "year": -719,
+      "yearLabel": "周桓王元年（约前719）",
+      "event": "卫石碏谏卫庄公，以大义灭亲，为纯臣之表",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "淇县",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：卫石碏谏卫庄公，以大义灭亲，为纯臣之表，淇县之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r1_1",
+          "name": "守田淇县",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留淇县，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「石氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byshi_r1_2",
+          "name": "置邸淇县",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "淇县当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "byshi_r1_3",
+          "name": "役官淇县",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入淇县之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「卫石碏谏卫庄公，以大义灭亲，为纯臣之表」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」卫石碏谏卫庄公，以大义灭亲，为纯臣之表。淇县当周桓王元年为石氏一支所居，后世家望称「武威」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」",
+            "source_type": "正史",
+            "citation": "《左传·隐公四年》"
+          },
+          {
+            "text": "「石氏，姬姓，卫大夫石碏之后，以王父字为氏，望出武威、渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "隐公四年",
+            "source_type": "正史",
+            "summary": "记石碏谏卫、大义灭亲之事。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "石氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：卫石碏谏卫庄公，以大义灭亲，为纯臣之表，其源流背景见《左传》隐公四年（正史）；周桓王元年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act2_base2",
+      "title": "幕二 · 金谷园",
+      "era": "晋惠帝元康年间",
+      "year": 290,
+      "yearLabel": "晋惠帝元康年间（290）",
+      "event": "石崇为荆州刺史，富甲天下，金谷园宴客，为一时之盛",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_fortified_village",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_hermit",
+        "weijin_river_merchant",
+        "weijin_monk"
+      ],
+      "season_events": [
+        "春：洛阳旧籍既更，石氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r2_1",
+          "name": "藏书洛阳",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主洛阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "byshi_r2_2",
+          "name": "守田洛阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守洛阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "byshi_r2_3",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于洛阳，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「石崇为荆州刺史，富甲天下，金谷园宴客，为一时之盛」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」石崇为荆州刺史，富甲天下，金谷园宴客，为一时之盛。洛阳当晋惠帝元康年间为石氏一支所居，后世家望称「武威」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」",
+            "source_type": "正史",
+            "citation": "《左传·隐公四年》"
+          },
+          {
+            "text": "「石氏，姬姓，卫大夫石碏之后，以王父字为氏，望出武威、渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "隐公四年",
+            "source_type": "正史",
+            "summary": "记石碏谏卫、大义灭亲之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "石氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：石崇为荆州刺史，富甲天下，金谷园宴客，为一时之盛，其源流背景见《左传》隐公四年（正史）；晋惠帝元康年间之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act3_shichong",
+      "title": "幕三 · 金谷之散",
+      "era": "西晋永康元年",
+      "year": 300,
+      "yearLabel": "永康元年（300）",
+      "event": "石崇为孙秀矫诏所收，与母兄妻子十五人皆死，时年五十二",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：石崇为孙秀矫诏所收，与母兄妻子十五人皆死，时年五十二",
+        "夏：崇颖悟有才气，而任侠无行检。（《晋书》卷三十三《石苞传》附所载）。",
+        "冬：本支或守南皮旧田、或通金谷园市、或录争豪之戒，石崇附《晋书》卷三十三《石苞传》，非独立专传（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r3_1",
+          "name": "守南皮旧田",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守渤海祖田与祠，谱注石苞之附传而不攀附豪侈之事。"
+        },
+        {
+          "id": "byshi_r3_2",
+          "name": "通金谷园市",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以财产丰积通于洛中商贾，商资与忌惮并起。"
+        },
+        {
+          "id": "byshi_r3_3",
+          "name": "录争豪之戒",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录珊瑚诸事，谱中别立家诫门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "石崇为孙秀矫诏所收，与母兄妻子十五人皆死，时年五十二之际本支既不能守南皮旧田、又不能通金谷园市，亦不能录争豪之戒，宗支散于洛阳。"
+      },
+      "history": {
+        "narrative": "《晋书》卷三十三《石苞传》附：「崇颖悟有才气，而任侠无行检……财产丰积，室宇宏丽。后房百数，皆曳纨绣，珥金翠」，又记与王恺争豪、珊瑚树诸事，及「崇、岳阴劝淮南王允、齐王冏以图伦、秀」，「秀矫诏收崇及潘岳、欧阳建等……崇母、兄、妻、子无少长皆被害，死者十五人，崇时年五十二」，临刑叹曰「奴辈利吾家财」。",
+        "quotes": [
+          {
+            "text": "崇颖悟有才气，而任侠无行检。",
+            "source_type": "正史",
+            "citation": "《晋书》卷三十三《石苞传》附"
+          },
+          {
+            "text": "奴辈利吾家财。",
+            "source_type": "正史",
+            "citation": "《晋书》卷三十三《石苞传》附"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷三十三《石苞传》附",
+            "source_type": "正史",
+            "summary": "记石崇争豪、金谷园、永康元年被收与卒年五十二。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·宦迹",
+            "source_type": "谱载·待考",
+            "summary": "记渤海南皮石氏房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：石崇附《晋书》卷三十三《石苞传》，非独立专传（正史）；永康元年（300）被收、死者十五人出本传与《通鉴》系年，「绿珠坠楼」事本传与别传互歧，标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act4_base3",
+      "title": "幕四 · 后赵立国",
+      "era": "晋元帝太兴二年",
+      "year": 319,
+      "yearLabel": "晋元帝太兴二年（319）",
+      "event": "石勒据襄国称赵王，史称后赵，为十六国之雄",
+      "cd": 3,
+      "period": "weijin",
+      "place": "邢台",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：石勒据襄国称赵王，史称后赵，为十六国之雄，邢台人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r4_1",
+          "name": "役官邢台",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为邢台之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "byshi_r4_2",
+          "name": "从军邢台",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍邢台，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "byshi_r4_3",
+          "name": "置邸邢台",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以邢台为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「石勒据襄国称赵王，史称后赵，为十六国之雄」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」石勒据襄国称赵王，史称后赵，为十六国之雄。邢台当晋元帝太兴二年为石氏一支所居，后世家望称「武威」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」",
+            "source_type": "正史",
+            "citation": "《左传·隐公四年》"
+          },
+          {
+            "text": "「石氏，姬姓，卫大夫石碏之后，以王父字为氏，望出武威、渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "隐公四年",
+            "source_type": "正史",
+            "summary": "记石碏谏卫、大义灭亲之事。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "石氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：石勒据襄国称赵王，史称后赵，为十六国之雄，其源流背景见《左传》隐公四年（正史）；晋元帝太兴二年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act5_xingzuan",
+      "title": "幕五 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列石氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "武威",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列石氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守武威旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，石氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r5_1",
+          "name": "守武威旧望",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支以武威冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "byshi_r5_2",
+          "name": "通长安书肆",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "byshi_r5_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列石氏郡望，今本为四库辑本之际本支既不能守武威旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于武威。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，石氏条存武威诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "石氏：武威诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》石氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记石氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，石氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act6_shishouxin",
+      "title": "幕六 · 翊戴释兵",
+      "era": "宋建隆元年",
+      "year": 960,
+      "yearLabel": "建隆元年（960）",
+      "event": "石守信以显德旧臣预陈桥翊戴，明年太祖喻以黄袍之事，遂自解兵柄",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：石守信以显德旧臣预陈桥翊戴，明年太祖喻以黄袍之事，遂自解兵柄",
+        "夏：石守信，浚仪人。（《宋史》卷二百五十《石守信传》所载）。",
+        "冬：本支或守浚仪旧籍、或通天平军市、或录释兵之喻，陈桥翊戴在建隆元年（960）、释兵柄在建隆二年（961），《宋史》卷二五〇与《长编》分系。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r6_1",
+          "name": "守浚仪旧籍",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守翊戴功臣之籍与祖田，谱中别立事迹门。"
+        },
+        {
+          "id": "byshi_r6_2",
+          "name": "通天平军市",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支出为节度使后通于镇市，商资与武备并兴。"
+        },
+        {
+          "id": "byshi_r6_3",
+          "name": "录释兵之喻",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支录「以保其富贵」诸语，谱中别立家训门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "石守信以显德旧臣预陈桥翊戴，明年太祖喻以黄袍之事，遂自解兵柄之际本支既不能守浚仪旧籍、又不能通天平军市，亦不能录释兵之喻，宗支散于汴梁。"
+      },
+      "history": {
+        "narrative": "《宋史》卷二百五十《石守信传》：「石守信，浚仪人……守信而下，皆显德旧臣，太祖开怀信任，获其忠力」，论曰「一日以黄袍之喻，使自解其兵柄，以保其富贵」；本纪载建隆二年（961）七月罢石守信等典禁军，出为节度使。",
+        "quotes": [
+          {
+            "text": "石守信，浚仪人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十《石守信传》"
+          },
+          {
+            "text": "一日以黄袍之喻，使自解其兵柄，以保其富贵。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十论曰"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷二百五十《石守信传》",
+            "source_type": "正史",
+            "summary": "记陈桥翊戴、建隆二年纳还兵权与太平兴国九年卒。"
+          },
+          {
+            "title": "《续资治通鉴长编》",
+            "volume": "卷二建隆二年",
+            "source_type": "编年",
+            "summary": "记太祖与石守信等宴、谕以释兵，可参年代。"
+          }
+        ],
+        "boundary": "史实边界：陈桥翊戴在建隆元年（960）、释兵柄在建隆二年（961），《宋史》卷二五〇与《长编》分系；「黄袍之喻」出本卷论曰而非纪事原文，谱牒所述房支标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act7_base4",
+      "title": "幕七 · 杯酒释兵权",
+      "era": "宋太祖建隆二年",
+      "year": 961,
+      "yearLabel": "宋太祖建隆二年（961）",
+      "event": "石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终，开封城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r7_1",
+          "name": "役官开封",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入开封之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "byshi_r7_2",
+          "name": "守田开封",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留开封，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「石氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "byshi_r7_3",
+          "name": "藏书开封",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于开封筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终。开封当宋太祖建隆二年为石氏一支所居，后世家望称「武威」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」",
+            "source_type": "正史",
+            "citation": "《左传·隐公四年》"
+          },
+          {
+            "text": "「石氏，姬姓，卫大夫石碏之后，以王父字为氏，望出武威、渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "隐公四年",
+            "source_type": "正史",
+            "summary": "记石碏谏卫、大义灭亲之事。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "石氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终，其源流背景见《左传》隐公四年（正史）；宋太祖建隆二年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，石氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，石氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "byshi_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "byshi_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，石氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，石氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，武威之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，石氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，石氏与焉。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，石氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，石氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "武威",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，石氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通武威市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "byshi_r9_2",
+          "name": "通武威市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以武威米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "byshi_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，石氏诸房按制立户之际本支既不能守黄册户帖、又不能通武威市集，亦不能修洪武新谱，宗支散于武威。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，石氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初石氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act10_base5",
+      "title": "幕十 · 苦瓜和尚",
+      "era": "清圣祖康熙三十九年",
+      "year": 1700,
+      "yearLabel": "清圣祖康熙三十九年（1700）",
+      "event": "石涛晚居扬州，倡「笔墨当随时代」，为清初四僧之一",
+      "cd": 3,
+      "period": "ming",
+      "place": "扬州",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：扬州市廛渐复，石氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r10_1",
+          "name": "置邸扬州",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于扬州，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "byshi_r10_2",
+          "name": "守田扬州",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守扬州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "byshi_r10_3",
+          "name": "藏书扬州",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主扬州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「石涛晚居扬州，倡「笔墨当随时代」，为清初四僧之一」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」石涛晚居扬州，倡「笔墨当随时代」，为清初四僧之一。扬州当清圣祖康熙三十九年为石氏一支所居，后世家望称「武威」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」",
+            "source_type": "正史",
+            "citation": "《左传·隐公四年》"
+          },
+          {
+            "text": "「石氏，姬姓，卫大夫石碏之后，以王父字为氏，望出武威、渤海。」",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "隐公四年",
+            "source_type": "正史",
+            "summary": "记石碏谏卫、大义灭亲之事。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "石氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：石涛晚居扬州，倡「笔墨当随时代」，为清初四僧之一，其源流背景见《左传》隐公四年（正史）；清圣祖康熙三十九年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《石氏宗谱》乾隆修本并录石氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "武威",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《石氏宗谱》乾隆修本并录石氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通武威书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），石氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "byshi_r11_2",
+          "name": "通武威书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "byshi_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《石氏宗谱》乾隆修本并录石氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通武威书肆，亦不能立著录凡例，宗支散于武威。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。石氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《石氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《石氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记石氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），石氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "byshi_act12_shidakai",
+      "title": "幕十二 · 翼王就磔",
+      "era": "清同治二年",
+      "year": 1863,
+      "yearLabel": "同治二年（1863）",
+      "event": "骆秉璋破太平军于天全，生擒伪翼王石达开，磔于市；其事迹附见《清史稿·洪秀全传》",
+      "cd": 3,
+      "period": "ming",
+      "place": "成都",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：骆秉璋破太平军于天全，生擒伪翼王石达开，磔于市；其事迹附见《清史稿·洪秀全传》",
+        "夏：四月，川督骆秉璋破贼天全，生擒伪翼王石达开，磔于市。（《清史稿》卷四百七十五《洪秀全传》所载）。",
+        "冬：本支或守贵县旧籍、或通川江市易、或录天全之役，石达开《清史稿》无专传，仅附见卷四七五《洪秀全传》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "byshi_r12_1",
+          "name": "守贵县旧籍",
+          "min_text": "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 10
+              },
+              {
+                "field": "arch",
+                "gte": 8
+              },
+              {
+                "field": "susp",
+                "lte": 9
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守广西祖田与谱籍，谱中别「著录」「待考」二门。"
+        },
+        {
+          "id": "byshi_r12_2",
+          "name": "通川江市易",
+          "min_text": "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 10
+              },
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以盐布通于成都诸市，商资与忌惮并起。"
+        },
+        {
+          "id": "byshi_r12_3",
+          "name": "录天全之役",
+          "min_text": "田产 ≥ 9 且 声望 ≥ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 9
+              },
+              {
+                "field": "prest",
+                "gte": 10
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支录《洪秀全传》附记之文，谱中别立事迹门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "骆秉璋破太平军于天全，生擒伪翼王石达开，磔于市；其事迹附见《清史稿·洪秀全传》之际本支既不能守贵县旧籍、又不能通川江市易，亦不能录天全之役，宗支散于成都。"
+      },
+      "history": {
+        "narrative": "《清史稿》卷四百七十五《洪秀全传》附记：「四月，川督骆秉璋破贼天全，生擒伪翼王石达开，磔于市」；石达开《清史稿》无专传，咸丰元年永安封翼王、咸丰七年出走天京诸事，详见罗尔纲《太平天国史稿》卷十九列传第四等后出史籍。",
+        "quotes": [
+          {
+            "text": "四月，川督骆秉璋破贼天全，生擒伪翼王石达开，磔于市。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百七十五《洪秀全传》"
+          },
+          {
+            "text": "咸丰元年永安封翼王，七年出走天京。",
+            "source_type": "谱载·待考",
+            "citation": "《石氏宗谱》卷首·近事撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百七十五《洪秀全传》",
+            "source_type": "正史",
+            "summary": "附记石达开被擒与就磔，无专传。"
+          },
+          {
+            "title": "《太平天国史稿》",
+            "volume": "卷十九列传第四",
+            "source_type": "谱载·待考",
+            "summary": "后出史籍，记石达开始末，非正史。"
+          }
+        ],
+        "boundary": "史实边界：石达开《清史稿》无专传，仅附见卷四七五《洪秀全传》（正史）；生卒 1831—1863、永安封翼王与出走天京出后出史籍与谱牒，标谱载·待考，月日各说不一。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "石氏得姓与早期脉络见本档首幕「石碏谏卫」及《元和姓纂》《通志·氏族略》诸条；《左传》隐公四年载：「石碏，纯臣也。恶州吁而厚与焉。大义灭亲，其是之谓乎」卫石碏谏卫庄公，以大义灭亲，为纯臣之表。淇县当",
+    "ancestralSeat": "武威（本贯）；武威为郡望",
+    "commandery": [
+      "武威"
+    ],
+    "hall": "武威堂",
+    "branches": [
+      "周桓王元年（约前719） 石碏谏卫：卫石碏谏卫庄公，以大义灭亲，为纯臣之表",
+      "晋惠帝元康年间（290） 金谷园：石崇为荆州刺史，富甲天下，金谷园宴客，为一时之盛",
+      "晋元帝太兴二年（319） 后赵立国：石勒据襄国称赵王，史称后赵，为十六国之雄",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列石氏郡望，今本为四库辑本",
+      "宋太祖建隆二年（961） 杯酒释兵权：石守信为殿前都指挥使，杯酒释兵权后出镇，以富贵终"
+    ],
+    "disputed": [
+      "周桓王元年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "晋惠帝元康年间之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "永康元年（300）被收、死者十五人出本传与《通鉴》系年，「绿珠坠楼」事本传与别传互歧，标谱载·待考",
+      "晋元帝太兴二年之世石氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}

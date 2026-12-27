@@ -1,0 +1,1630 @@
+{
+  "meta": {
+    "id": "he",
+    "version": "1.0.0",
+    "surname": "何",
+    "reading": "Hé",
+    "era": "秦—明",
+    "place": "庐江",
+    "default_surname": "he",
+    "title": "庐江十一幕",
+    "subtitle": "寻姓：九州迁徙录 · 何姓篇",
+    "anchorRange": [
+      -230,
+      1736
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "bzhe_r11_1",
+      "origin": "新郑",
+      "places": [
+        "新郑",
+        "洛阳",
+        "建康",
+        "开封",
+        "泉州"
+      ],
+      "stay": [
+        "bzhe_r1_2",
+        "bzhe_r11_3"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        10
+      ]
+    },
+    "chronicle": true,
+    "spanYears": 1966
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "庐江遗绪 · 十一幕终",
+    "text": "自韩亡何氏至艺文著录，何氏文献脉络横贯1966年，凡十一幕。所设族力、季次与三路线属本支虚构推演，不等于任何真实房支定论。"
+  },
+  "acts": [
+    {
+      "id": "bzhe_act1_base1",
+      "title": "幕一 · 韩亡何氏",
+      "era": "秦王政十七年",
+      "year": -230,
+      "yearLabel": "秦王政十七年（约前230）",
+      "event": "韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "新郑",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry",
+        "shangzhou_minister"
+      ],
+      "season_events": [
+        "春：韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」，新郑之族老聚于祠堂，议去留。",
+        "夏：丁壮分授田耒，修沟洫，备旱涝。",
+        "秋：官帖下县，括户核田，里胥日至。",
+        "冬：岁终计簿，仓廪出入、丁口增减皆登于籍。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r1_1",
+          "name": "守田新郑",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留新郑，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「何氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzhe_r1_2",
+          "name": "置邸新郑",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "新郑当水陆之冲，本支置邸贩运，通盐茶、布帛。商资大进；而市易一兴，官榷随之。"
+        },
+        {
+          "id": "bzhe_r1_3",
+          "name": "役官新郑",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入新郑之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」」既起，本支既无田可守、无籍可通，又不肯置邸自赡；诸侯争地，兵燹及于乡里，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」。新郑当秦王政十七年为何氏一支所居，后世家望称「庐江」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「何充字次道，庐江灊人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《何充传》"
+          },
+          {
+            "text": "「何氏，姬姓，韩之支庶，韩灭而音讹为「何」，望出庐江。」",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《何充传》",
+            "source_type": "正史",
+            "summary": "记何充世系庐江、官至尚书令，为辅政之臣。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一—卷六《周纪》",
+            "source_type": "编年",
+            "summary": "记春秋战国之世，诸侯兼并、都邑屡迁。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "何氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」，其源流背景见《晋书》卷七十七《何充传》（正史）；秦王政十七年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act2_base2",
+      "title": "幕二 · 大将军何进",
+      "era": "汉灵帝中平元年",
+      "year": 184,
+      "yearLabel": "汉灵帝中平元年（184）",
+      "event": "何进以外戚为大将军，召董卓入京，天下由是乱",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_commandery_merit",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_silk_merchant",
+        "qinhan_weaver_han",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：洛阳旧籍既更，何氏房支各谋所向。",
+        "夏：婚丧赋役并至，族中蓄积渐耗。",
+        "秋：郡县移文，令核实族产与丁口。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r2_1",
+          "name": "藏书洛阳",
+          "min_text": "谱牒 ≥ 2 且 声望 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "prest",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支主洛阳之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        },
+        {
+          "id": "bzhe_r2_2",
+          "name": "守田洛阳",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守洛阳之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzhe_r2_3",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支由科举、荐辟得官于洛阳，修明家法、表异乡里。官声与声望并进；而党论一起，去留不测。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「何进以外戚为大将军，召董卓入京，天下由是乱」既起，本支既无田可守、无籍可通，又不肯置邸自赡；征发不已，丁壮尽于道路，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」何进以外戚为大将军，召董卓入京，天下由是乱。洛阳当汉灵帝中平元年为何氏一支所居，后世家望称「庐江」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「何充字次道，庐江灊人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《何充传》"
+          },
+          {
+            "text": "「何氏，姬姓，韩之支庶，韩灭而音讹为「何」，望出庐江。」",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《何充传》",
+            "source_type": "正史",
+            "summary": "记何充世系庐江、官至尚书令，为辅政之臣。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷二十八《地理志》",
+            "source_type": "正史",
+            "summary": "记郡国户口、风俗与秦汉移民实边之制。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "何氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：何进以外戚为大将军，召董卓入京，天下由是乱，其源流背景见《晋书》卷七十七《何充传》（正史）；汉灵帝中平元年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act3_heyan",
+      "title": "幕三 · 平叔附传",
+      "era": "魏嘉平元年",
+      "year": 249,
+      "yearLabel": "嘉平元年（249）",
+      "event": "何晏何进孙，少以才秀知名、好老庄言，附曹爽用事，高平陵之变后受诛；《三国志》无专传",
+      "cd": 3,
+      "period": "weijin",
+      "place": "洛阳",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：何晏何进孙，少以才秀知名、好老庄言，附曹爽用事，高平陵之变后受诛；《三国志》无专传",
+        "夏：晏，何进孙也，少以才秀知名，好老庄言。（《三国志》卷九裴注引《魏略》撮义所载）。",
+        "冬：本支或守南阳旧籍、或通正始清谈、或录集解之目，何晏《三国志》无专传，附卷九曹爽传、裴注引《魏略》（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r3_1",
+          "name": "守南阳旧籍",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支守何进之籍与祖田，谱注附传而不增伪世系。"
+        },
+        {
+          "id": "bzhe_r3_2",
+          "name": "通正始清谈",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以老庄之论通于洛下士林，族望与物议并生。"
+        },
+        {
+          "id": "bzhe_r3_3",
+          "name": "录集解之目",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支录《论语集解》所采诸家，谱中别立著录门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "何晏何进孙，少以才秀知名、好老庄言，附曹爽用事，高平陵之变后受诛；《三国志》无专传之际本支既不能守南阳旧籍、又不能通正始清谈，亦不能录集解之目，宗支散于洛阳。"
+      },
+      "history": {
+        "narrative": "《三国志》卷九《魏书·诸夏侯曹传》附曹爽传，裴松之注引《魏略》：「晏，何进孙也……少以才秀知名，好老庄言，作《道德论》及诸文赋著述凡数十篇」；《晋书》无专传。何晏以「正始之音」名世，《论语集解》旧题何晏等集，为经学一手文献。",
+        "quotes": [
+          {
+            "text": "晏，何进孙也，少以才秀知名，好老庄言。",
+            "source_type": "谱载·待考",
+            "citation": "《三国志》卷九裴注引《魏略》撮义"
+          },
+          {
+            "text": "《论语集解》，何晏等集，采诸家善说，记其姓名。",
+            "source_type": "一手文献",
+            "citation": "《论语集解》卷首·序"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《魏略》",
+            "volume": "《三国志》卷九裴注引",
+            "source_type": "谱载·待考",
+            "summary": "鱼豢所撰，非正史，记何晏家世与才名。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·世系",
+            "source_type": "谱载·待考",
+            "summary": "记何进、何晏之系，晚出谱牒。"
+          },
+          {
+            "title": "《论语集解》",
+            "volume": "卷首·何晏等序",
+            "source_type": "一手文献",
+            "summary": "集汉魏诸家论语注，何晏等所集。"
+          }
+        ],
+        "boundary": "史实边界：何晏《三国志》无专传，附卷九曹爽传、裴注引《魏略》（谱载·待考）；嘉平元年（249）受诛出《三国志·曹爽传》系年；《论语集解》为集注文献，属一手文献。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act4_base3",
+      "title": "幕四 · 庐江相业",
+      "era": "晋穆帝永和元年",
+      "year": 345,
+      "yearLabel": "晋穆帝永和元年（345）",
+      "event": "何充为东晋尚书令，辅佐成帝，庐江何氏显于江左",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_qingshan_estate",
+      "figures": [
+        "weijin_northern_warrior",
+        "weijin_soldier_kuzhe",
+        "weijin_lady_ruqun",
+        "weijin_young_noble"
+      ],
+      "season_events": [
+        "春：何充为东晋尚书令，辅佐成帝，庐江何氏显于江左，建康人情汹汹。",
+        "夏：兵甲、徭役交征，田多荒而复垦。",
+        "秋：岁歉，米价腾贵，族议开仓平粜。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r4_1",
+          "name": "役官建康",
+          "min_text": "官声 ≥ 4 且 商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为建康之乡官，主办漕、平粜诸务。官声日隆，宗人赖以自安；而上司责效，催科不免。"
+        },
+        {
+          "id": "bzhe_r4_2",
+          "name": "从军建康",
+          "min_text": "田产 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从大军征戍建康，以功得散官。武备大进，门户亦张；而功簿屡核，赏不时给。"
+        },
+        {
+          "id": "bzhe_r4_3",
+          "name": "置邸建康",
+          "min_text": "谱牒 ≥ 2 且 官声 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "office",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支以建康为货薮，立质库、贷子钱。商资暴起，族用饶足；而息重怨生，讼牒不乏。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「何充为东晋尚书令，辅佐成帝，庐江何氏显于江左」既起，本支既无田可守、无籍可通，又不肯置邸自赡；胡骑南下，郡县丘墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」何充为东晋尚书令，辅佐成帝，庐江何氏显于江左。建康当晋穆帝永和元年为何氏一支所居，后世家望称「庐江」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「何充字次道，庐江灊人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《何充传》"
+          },
+          {
+            "text": "「何氏，姬姓，韩之支庶，韩灭而音讹为「何」，望出庐江。」",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《何充传》",
+            "source_type": "正史",
+            "summary": "记何充世系庐江、官至尚书令，为辅政之臣。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷十四《地理志》",
+            "source_type": "正史",
+            "summary": "记永嘉以后侨置郡县与衣冠南渡之迹。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "何氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：何充为东晋尚书令，辅佐成帝，庐江何氏显于江左，其源流背景见《晋书》卷七十七《何充传》（正史）；晋穆帝永和元年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act5_hechengtian",
+      "title": "幕五 · 东海改历",
+      "era": "宋元嘉二十四年",
+      "year": 447,
+      "yearLabel": "元嘉二十四年（447）",
+      "event": "何承天撰《元嘉历》，改定漏刻、立法，迁廷尉未拜卒于家，年七十八",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_scholar_wei",
+        "weijin_official_longguan",
+        "weijin_general_liangdang"
+      ],
+      "season_events": [
+        "春：何承天撰《元嘉历》，改定漏刻、立法，迁廷尉未拜卒于家，年七十八",
+        "夏：何承天，东海郯人也。（《宋书》卷六十四《何承天传》所载）。",
+        "冬：本支或守郯县历稿、或通建康史局、或录安边之论，元嘉间造历、元嘉二十四年（447）卒年七十八见《宋书》卷六十四（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r5_1",
+          "name": "守郯县历稿",
+          "min_text": "商资 ≥ 5、武备 ≥ 3、谱牒 ≥ 2、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 5
+              },
+              {
+                "field": "arms",
+                "gte": 3
+              },
+              {
+                "field": "arch",
+                "gte": 2
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支守元嘉历草与祖田，谱中别立历算门。"
+        },
+        {
+          "id": "bzhe_r5_2",
+          "name": "通建康史局",
+          "min_text": "田产 ≥ 4、官声 ≥ 4、忌惮 ≤ 11、丁口 ≥ 0",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              },
+              {
+                "field": "office",
+                "gte": 4
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              },
+              {
+                "field": "pop",
+                "gte": 0
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以著作佐郎撰国史通于馆阁，官声与考订并显。"
+        },
+        {
+          "id": "bzhe_r5_3",
+          "name": "录安边之论",
+          "min_text": "田产 ≥ 3 且 商资 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 3
+              },
+              {
+                "field": "trade",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支录《安边论》四目，谱中别立奏议门。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "何承天撰《元嘉历》，改定漏刻、立法，迁廷尉未拜卒于家，年七十八之际本支既不能守郯县历稿、又不能通建康史局，亦不能录安边之论，宗支散于建康。"
+      },
+      "history": {
+        "narrative": "《宋书》卷六十四《何承天传》：「何承天，东海郯人也……承天幼渐训义，叔父肹为益阳令，随肹之官」，「元嘉十六年，除著作佐郎，撰国史……承天博见古今，为一时所重」，又记「先是，《元嘉历》……上表言之，诏付外详议」，「二十四年，承天迁廷尉，未拜……卒于家，年七十八」，本传并载其《安边论》四条与「历数之术」诸议。",
+        "quotes": [
+          {
+            "text": "何承天，东海郯人也。",
+            "source_type": "正史",
+            "citation": "《宋书》卷六十四《何承天传》"
+          },
+          {
+            "text": "二十四年，承天迁廷尉，未拜……卒于家，年七十八。",
+            "source_type": "正史",
+            "citation": "《宋书》卷六十四《何承天传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷六十四《何承天传》",
+            "source_type": "正史",
+            "summary": "记何承天撰国史、元嘉历、安边论与卒年。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·东海世系",
+            "source_type": "谱载·待考",
+            "summary": "记东海郯何氏房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：元嘉间造历、元嘉二十四年（447）卒年七十八见《宋书》卷六十四（正史）；《元嘉历》行用之年与本传造历之年分叙，谱牒所补世次标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act6_xingzuan",
+      "title": "幕六 · 姓纂列望",
+      "era": "唐元和间",
+      "year": 812,
+      "yearLabel": "约812（《元和姓纂》成书，约年）",
+      "event": "唐林宝《元和姓纂》列何氏郡望，今本为四库辑本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "庐江",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_clan_elder",
+        "suitang_official_qing",
+        "suitang_general_mingguang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：唐林宝《元和姓纂》列何氏郡望，今本为四库辑本",
+        "夏：《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。（《四库全书总目提要·元和姓纂》条撮义所载）。",
+        "冬：本支或守庐江旧望、或通长安书肆、或立望族凡例，《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，何氏条文字经辑校。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r6_1",
+          "name": "守庐江旧望",
+          "min_text": "官声 ≥ 7、声望 ≥ 7、谱牒 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 7
+              },
+              {
+                "field": "arch",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以庐江冠谱首，注其所出，不增伪世系。"
+        },
+        {
+          "id": "bzhe_r6_2",
+          "name": "通长安书肆",
+          "min_text": "武备 ≥ 7、丁口 ≥ 2、商资 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 7
+              },
+              {
+                "field": "pop",
+                "gte": 2
+              },
+              {
+                "field": "trade",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "pop": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴，考订之费亦重。"
+        },
+        {
+          "id": "bzhe_r6_3",
+          "name": "立望族凡例",
+          "min_text": "田产 ≥ 7、商资 ≥ 7、官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "trade": 1,
+            "susp": -1
+          },
+          "outcome": "本支于谱首别「望」与「房」，族议始有据。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "唐林宝《元和姓纂》列何氏郡望，今本为四库辑本之际本支既不能守庐江旧望、又不能通长安书肆，亦不能立望族凡例，宗支散于庐江。"
+      },
+      "history": {
+        "narrative": "唐林宝《元和姓纂》奉敕分韵列姓氏郡望与人物，何氏条存庐江诸望；其书为唐人官修姓氏学一手文献，宋以后散佚，今本自《永乐大典》辑出，只可为郡望之证，不可为逐世之系。四库馆臣于提要中详记辑佚本末。",
+        "quotes": [
+          {
+            "text": "《元和姓纂》，唐林宝撰，分四声韵以列姓氏郡望。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目提要·元和姓纂》条撮义"
+          },
+          {
+            "text": "何氏：庐江诸望。",
+            "source_type": "一手文献",
+            "citation": "《元和姓纂》何氏条撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元和姓纂》",
+            "volume": "唐林宝撰",
+            "source_type": "一手文献",
+            "summary": "四库辑本，记何氏郡望与人物。"
+          },
+          {
+            "title": "《四库全书总目提要》",
+            "volume": "子部·类书类",
+            "source_type": "一手文献",
+            "summary": "记《元和姓纂》辑佚本末与体例。"
+          }
+        ],
+        "boundary": "史实边界：《元和姓纂》为唐人姓氏学一手文献，今本辑佚残阙，何氏条文字经辑校；812为成书约年，郡望非世系证明。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act7_base4",
+      "title": "幕七 · 政和宰辅",
+      "era": "宋徽宗宣和元年",
+      "year": 1119,
+      "yearLabel": "宋徽宗宣和元年（1119）",
+      "event": "何执中为尚书左仆射，久居相位，门生故吏遍朝列",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_imperial_division",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：何执中为尚书左仆射，久居相位，门生故吏遍朝列，开封城内外戒严。",
+        "夏：军需旁午，族中壮者多被征发。",
+        "秋：官牒屡下，索谱牒、验田契。",
+        "冬：四业并计，一年之入出皆有成数。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r7_1",
+          "name": "役官开封",
+          "min_text": "官声 ≥ 8、谱牒 ≥ 6、忌惮 ≤ 11",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 8
+              },
+              {
+                "field": "arch",
+                "gte": 6
+              },
+              {
+                "field": "susp",
+                "lte": 11
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以文吏入开封之署，掌簿书、案户版。官声渐起，谱牒因之而显；而文法繁密，坐累者众。"
+        },
+        {
+          "id": "bzhe_r7_2",
+          "name": "守田开封",
+          "min_text": "商资 ≥ 8、武备 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支留开封，垦田修堰，岁入渐丰。田产与丁口俱立，乡里号为「何氏旧门」；而水旱不时，租赋先及。"
+        },
+        {
+          "id": "bzhe_r7_3",
+          "name": "藏书开封",
+          "min_text": "田产 ≥ 7 且 声望 ≥ 8",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "prest",
+                "gte": 8
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于开封筑楼聚书，收先世谱牒、乡邦文献。谱牒与声望俱盛；而书楼岁费不赀，田租常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「何执中为尚书左仆射，久居相位，门生故吏遍朝列」既起，本支既无田可守、无籍可通，又不肯置邸自赡；金元迭兴，括户无遗，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」何执中为尚书左仆射，久居相位，门生故吏遍朝列。开封当宋徽宗宣和元年为何氏一支所居，后世家望称「庐江」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「何充字次道，庐江灊人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《何充传》"
+          },
+          {
+            "text": "「何氏，姬姓，韩之支庶，韩灭而音讹为「何」，望出庐江。」",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《何充传》",
+            "source_type": "正史",
+            "summary": "记何充世系庐江、官至尚书令，为辅政之臣。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷八十八《地理志》",
+            "source_type": "正史",
+            "summary": "记宋代州县、户口与南渡后版籍。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "何氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：何执中为尚书左仆射，久居相位，门生故吏遍朝列，其源流背景见《晋书》卷七十七《何充传》（正史）；宋徽宗宣和元年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act8_shizulue",
+      "title": "幕八 · 氏族定例",
+      "era": "南宋绍兴间",
+      "year": 1161,
+      "yearLabel": "约1161（《通志》成书，约年）",
+      "event": "郑樵《通志·氏族略》立得姓分类之例，何氏源流与郡望始有定目",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_genealogy_hall",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_general_song"
+      ],
+      "season_events": [
+        "春：郑樵《通志·氏族略》立得姓分类之例，何氏源流与郡望始有定目",
+        "夏：凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。（郑樵《通志·氏族略序》撮义所载）。",
+        "冬：本支或守得姓旧解、或通临安书肆、或立国邑凡例，得姓分类之例出宋人姓氏书（一手文献），属文献推源。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r8_1",
+          "name": "守得姓旧解",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支以《氏族略》之例冠谱首，注明出宋人姓氏书。"
+        },
+        {
+          "id": "bzhe_r8_2",
+          "name": "通临安书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支刊姓氏书与家乘，商资与校雠并兴。"
+        },
+        {
+          "id": "bzhe_r8_3",
+          "name": "立国邑凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「国氏」「邑氏」「字氏」，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郑樵《通志·氏族略》立得姓分类之例，何氏源流与郡望始有定目之际本支既不能守得姓旧解、又不能通临安书肆，亦不能立国邑凡例，宗支散于临安。"
+      },
+      "history": {
+        "narrative": "郑樵《通志·氏族略》分姓氏得名为「以国」「以邑」「以字」「以名为氏」诸例，何氏各有其目；其序称必本于《世本》《风俗通》与诸家谱牒。宋人姓氏书与正史列传各明一端，庐江之望与房支世系不可混为一事。",
+        "quotes": [
+          {
+            "text": "凡言姓氏者，必本于《世本》《风俗通》与诸家谱牒。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略序》撮义"
+          },
+          {
+            "text": "《氏族略》分「以国」「以邑」「以字」「以名为氏」诸例，何氏各有其目。",
+            "source_type": "一手文献",
+            "citation": "郑樵《通志·氏族略》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《通志》",
+            "volume": "《氏族略》",
+            "source_type": "一手文献",
+            "summary": "宋郑樵撰，立得姓分类之例，何氏与焉。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "后世谱牒多引《氏族略》为据，非正史。"
+          }
+        ],
+        "boundary": "史实边界：得姓分类之例出宋人姓氏书（一手文献），属文献推源；1161为约年，何氏逐代世系正史无连属，谱牒所补标谱载·待考。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act9_huangce",
+      "title": "幕九 · 洪武编籍",
+      "era": "明洪武十四年",
+      "year": 1381,
+      "yearLabel": "洪武十四年（1381）",
+      "event": "《明史·食货志》记诏天下编赋役黄册，何氏诸房按制立户",
+      "cd": 3,
+      "period": "ming",
+      "place": "庐江",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：《明史·食货志》记诏天下编赋役黄册，何氏诸房按制立户",
+        "夏：诏天下编赋役黄册，以一百十户为一里。（《明史》卷七十七《食货志一》所载）。",
+        "冬：本支或守黄册户帖、或通庐江市集、或修洪武新谱，洪武编籍之制见《明史·食货志》（正史）。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r9_1",
+          "name": "守黄册户帖",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支按制立户、输赋应役，田籍与谱籍相校。"
+        },
+        {
+          "id": "bzhe_r9_2",
+          "name": "通庐江市集",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以庐江米布通于邻郡，商资渐起，官课亦随。"
+        },
+        {
+          "id": "bzhe_r9_3",
+          "name": "修洪武新谱",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支重修谱牒，以黄册为断，世次始有可凭。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "《明史·食货志》记诏天下编赋役黄册，何氏诸房按制立户之际本支既不能守黄册户帖、又不能通庐江市集，亦不能修洪武新谱，宗支散于庐江。"
+      },
+      "history": {
+        "narrative": "《明史》卷七十七《食货志一》：「诏天下编赋役黄册，以一百十户为一里」，又载「太祖籍天下户口，置户帖、户籍」；洪武十四年（1381）黄册之制为各族立户之通制，何氏诸房谱牒多于是后重修，然某房入籍细目正史不载。",
+        "quotes": [
+          {
+            "text": "诏天下编赋役黄册，以一百十户为一里。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          },
+          {
+            "text": "太祖籍天下户口，置户帖、户籍。",
+            "source_type": "正史",
+            "citation": "《明史》卷七十七《食货志一》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷七十七《食货志一》",
+            "source_type": "正史",
+            "summary": "记洪武十四年编审黄册与户帖之制。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·编户",
+            "source_type": "谱载·待考",
+            "summary": "记明初何氏各房入籍，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：洪武编籍之制见《明史·食货志》（正史）；本支入籍细目出谱牒，属谱载·待考，二者不可混为一事。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act10_base5",
+      "title": "幕十 · 闽书纂成",
+      "era": "明神宗万历二十九年",
+      "year": 1601,
+      "yearLabel": "明神宗万历二十九年（1601）",
+      "event": "何乔远撰《闽书》一百五十卷，为闽中巨帙",
+      "cd": 3,
+      "period": "ming",
+      "place": "泉州",
+      "template_id": "ming_overseas_crossing",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_lady_ming",
+        "ming_weaver_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：泉州市廛渐复，何氏子弟多出而营生。",
+        "夏：舟车往来，货殖之利倍于田亩。",
+        "秋：岁终，族老议立义庄、修谱牒。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r10_1",
+          "name": "置邸泉州",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支行贾于泉州，转粟帛于邻郡。商资渐厚，交游日广；而道途多警，货常折阅。"
+        },
+        {
+          "id": "bzhe_r10_2",
+          "name": "守田泉州",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支守泉州之田，不预外事，耕读自赡。田产渐厚，声望平平；而豪右兼并，界址之争岁有。"
+        },
+        {
+          "id": "bzhe_r10_3",
+          "name": "藏书泉州",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支主泉州之祠事，修谱、立规、赈族之贫者。声望大起，宗人归心；而义庄之费，每患不足。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "「何乔远撰《闽书》一百五十卷，为闽中巨帙」既起，本支既无田可守、无籍可通，又不肯置邸自赡；倭警、流寇交至，村落为墟，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」何乔远撰《闽书》一百五十卷，为闽中巨帙。泉州当明神宗万历二十九年为何氏一支所居，后世家望称「庐江」。谱说与史传于此互有出入，本幕以史传为断。",
+        "quotes": [
+          {
+            "text": "「何充字次道，庐江灊人也」",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《何充传》"
+          },
+          {
+            "text": "「何氏，姬姓，韩之支庶，韩灭而音讹为「何」，望出庐江。」",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》卷首·受姓源流"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《何充传》",
+            "source_type": "正史",
+            "summary": "记何充世系庐江、官至尚书令，为辅政之臣。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷四十《地理志》",
+            "source_type": "正史",
+            "summary": "记明代府州县、卫所与洪武迁民之令。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "卷首·受姓源流",
+            "source_type": "谱载·待考",
+            "summary": "何氏受姓、迁徙与房支之谱说，与史传互有出入。"
+          }
+        ],
+        "boundary": "史实边界：何乔远撰《闽书》一百五十卷，为闽中巨帙，其源流背景见《晋书》卷七十七《何充传》（正史）；明神宗万历二十九年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    },
+    {
+      "id": "bzhe_act11_yiwenzhi",
+      "title": "幕十一 · 艺文著录",
+      "era": "清乾隆初",
+      "year": 1736,
+      "yearLabel": "约1736（乾隆初，约年）",
+      "event": "清人书目与《何氏宗谱》乾隆修本并录何氏艺文、祠祀与房支",
+      "cd": 3,
+      "period": "ming",
+      "place": "庐江",
+      "template_id": "ming_ancestral_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_general_ming"
+      ],
+      "season_events": [
+        "春：清人书目与《何氏宗谱》乾隆修本并录何氏艺文、祠祀与房支",
+        "夏：《四库全书总目》分经、史、子、集四部，各冠以总序、小序。（《四库全书总目·凡例》撮义所载）。",
+        "冬：本支或守谱局版片、或通庐江书肆、或立著录凡例，四部分类出《四库全书总目》（一手文献），何氏乾隆修谱出谱牒（谱载·待考）。"
+      ],
+      "routes": [
+        {
+          "id": "bzhe_r11_1",
+          "name": "守谱局版片",
+          "min_text": "官声 ≥ 9、谱牒 ≥ 7、忌惮 ≤ 10",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 9
+              },
+              {
+                "field": "arch",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 10
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1
+          },
+          "outcome": "本支守乾隆修谱版片与祠田，合诸房而不妄删异文。"
+        },
+        {
+          "id": "bzhe_r11_2",
+          "name": "通庐江书肆",
+          "min_text": "商资 ≥ 9、武备 ≥ 6、丁口 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 9
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "pop",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "susp": 1
+          },
+          "outcome": "本支以书目、刻本通于江南书贾，商资与校雠并兴。"
+        },
+        {
+          "id": "bzhe_r11_3",
+          "name": "立著录凡例",
+          "min_text": "田产 ≥ 8 且 声望 ≥ 9",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 8
+              },
+              {
+                "field": "prest",
+                "gte": 9
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "arch": 1
+          },
+          "outcome": "本支于谱首别「著录」「存目」「待考」三门，族议始严。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "清人书目与《何氏宗谱》乾隆修本并录何氏艺文、祠祀与房支之际本支既不能守谱局版片、又不能通庐江书肆，亦不能立著录凡例，宗支散于庐江。"
+      },
+      "history": {
+        "narrative": "《四库全书总目》分经史子集四部、各为总序小序，以著录与存目别书之去取；《清史稿·艺文志》承其例而录清人著述。何氏乾隆间重修宗谱，多列艺文、祠祀、迁徙诸门，然所述房支世次与得姓之辨属谱牒家言，非正史定论，本档以书目体例与谱载之目并存。",
+        "quotes": [
+          {
+            "text": "《四库全书总目》分经、史、子、集四部，各冠以总序、小序。",
+            "source_type": "一手文献",
+            "citation": "《四库全书总目·凡例》撮义"
+          },
+          {
+            "text": "《何氏宗谱》乾隆修本，列艺文、祠祀、迁徙诸门。",
+            "source_type": "谱载·待考",
+            "citation": "《何氏宗谱》乾隆修本《凡例》撮义"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《四库全书总目》",
+            "volume": "卷首《凡例》",
+            "source_type": "一手文献",
+            "summary": "记四部分类、著录与存目之例，清人目录学文献。"
+          },
+          {
+            "title": "《何氏宗谱》",
+            "volume": "乾隆修本·源流、艺文卷",
+            "source_type": "谱载·待考",
+            "summary": "记何氏祠祀、著述与房支，晚出谱牒。"
+          }
+        ],
+        "boundary": "史实边界：四部分类出《四库全书总目》（一手文献），何氏乾隆修谱出谱牒（谱载·待考）；1736为乾隆初约年，谱牒所述世次不作正史定论。三路线属本支虚构推演；所引皆传世文献，不取谱牒增补。"
+      }
+    }
+  ],
+  "lineage": {
+    "origin": "何氏得姓与早期脉络见本档首幕「韩亡何氏」及《元和姓纂》《通志·氏族略》诸条；《晋书》卷七十七《何充传》载：「何充字次道，庐江灊人也」韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」。新郑当秦王政十七",
+    "ancestralSeat": "庐江（本贯）；庐江为郡望",
+    "commandery": [
+      "庐江"
+    ],
+    "hall": "庐江堂",
+    "branches": [
+      "秦王政十七年（约前230） 韩亡何氏：韩为秦所灭，子孙散亡，江淮间音讹「韩」为「何」",
+      "汉灵帝中平元年（184） 大将军何进：何进以外戚为大将军，召董卓入京，天下由是乱",
+      "晋穆帝永和元年（345） 庐江相业：何充为东晋尚书令，辅佐成帝，庐江何氏显于江左",
+      "约812（《元和姓纂》成书，约年） 姓纂列望：唐林宝《元和姓纂》列何氏郡望，今本为四库辑本",
+      "宋徽宗宣和元年（1119） 政和宰辅：何执中为尚书左仆射，久居相位，门生故吏遍朝列"
+    ],
+    "disputed": [
+      "秦王政十七年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "汉灵帝中平元年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说",
+      "何晏《三国志》无专传，附卷九曹爽传、裴注引《魏略》（谱载·待考）",
+      "晋穆帝永和元年之世何氏房支分合、受姓细节多出谱载（谱载·待考），与文献口径互有出入，本包不专主一说"
+    ]
+  }
+}
