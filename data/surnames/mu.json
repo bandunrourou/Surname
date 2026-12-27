@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "mu",
+    "version": "1.0.0",
+    "surname": "穆",
+    "reading": "Mù",
+    "era": "春秋—明",
+    "place": "商丘",
+    "default_surname": "mu",
+    "title": "河南五幕",
+    "subtitle": "寻姓：九州迁徙录 · 穆姓篇",
+    "anchorRange": [
+      -720,
+      1500
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "mu_xiupu_kaifeng",
+      "origin": "商丘",
+      "places": [
+        "商丘",
+        "徐州",
+        "河内",
+        "郓州",
+        "开封"
+      ],
+      "stay": [
+        "mu_shouli_shangqiu",
+        "mu_zhidi_hebei"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "河南遗绪 · 开封修谱",
+    "text": "五幕已终。自宋公让国、楚元守节、河内持法、郓州倡文，至开封修谱，穆氏一支的每一次去留都系于礼法与文统。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "mu_act1_shangqiu",
+      "title": "幕一 · 宋公让国",
+      "era": "周平王五十一年",
+      "year": -720,
+      "yearLabel": "平王五十一年（前720）",
+      "event": "宋宣公让位于弟和，是为穆公；穆公临终复召大司马孔父，欲还位于宣公之子与夷",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "商丘",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_shi",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：宋宣公病，让其弟和，曰「父死子继，兄死弟及，天下之通义也」。",
+        "夏：和立，是为穆公，以「穆」为谥，宋人德之。",
+        "秋：穆公病，召大司马孔父，属其子与夷，曰「先君舍与夷而立寡人，寡人弗敢忘」。",
+        "冬：穆公卒，与夷立，是为殇公；穆公之后以谥为氏。"
+      ],
+      "routes": [
+        {
+          "id": "mu_shouli_shangqiu",
+          "name": "守礼商丘",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留宋，守穆公之庙与礼法，教授乡里。谱牒与声望俱立，乡人称为「穆氏礼门」；而宋室内争，庙祀屡绝。"
+        },
+        {
+          "id": "mu_yiguan_shangqiu",
+          "name": "役官商丘",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以公族为宋之大夫，掌宗庙、辞令。官声由是而起；而殇公之世，华督之乱起，公族多死。"
+        },
+        {
+          "id": "mu_gengtian_shangqiu",
+          "name": "耕田商丘",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不守庙、不预政，耕睢水之田，艺黍稷。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "穆公之世既终，本支既无庙可守、无官可效，又不肯耕田自赡；华督之乱作，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十八《宋微子世家》载：宣公有太子与夷。十九年，宣公病，让其弟和，曰「父死子继，兄死弟及，天下之通义也」；和辞让再三，乃受之，是为穆公。穆公九年，病，召大司马孔父，谓曰「先君宣公舍太子与夷而立我，我不敢忘」，遂使其子冯出居于郑，而属与夷。穆公卒，与夷立，是为殇公。穆公之后以谥为氏，见《通志·氏族略》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "宣公病，让其弟和，曰：「父死子继，兄死弟及，天下之通义也。」",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八《宋微子世家》"
+          },
+          {
+            "text": "（穆公）使其子冯出居于郑，而属与夷。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十八（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十八《宋微子世家》",
+            "source_type": "正史",
+            "summary": "记宋宣公让国、穆公受立与属殇公事。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "隐公三年、桓公二年",
+            "source_type": "一手文献",
+            "summary": "记宋穆公属殇公与华督之乱，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：宋宣公让国、穆公受立、属殇公，见《史记》卷三八（正史），《左传》隐三年互见。穆氏以谥为氏，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mu_act2_xuzhou",
+      "title": "幕二 · 楚元守节",
+      "era": "汉景帝中元二年",
+      "year": -148,
+      "yearLabel": "中元二年（前148）",
+      "event": "穆生为楚元王中大夫，王戊忘设醴酒，穆生曰「可以逝矣」，遂谢病去",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "徐州",
+      "template_id": "qinhan_academy",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_clan_elder",
+        "qinhan_officer",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：楚元王交好《诗》，以穆生、白生、申公为中大夫，礼之甚厚。",
+        "夏：元王每置酒，尝为穆生设醴，以其不能饮也。",
+        "秋：王戊即位，忘设醴；穆生曰「醴酒不设，王之意怠」，谢病去。"
+      ],
+      "routes": [
+        {
+          "id": "mu_shoujie_xuzhou",
+          "name": "守节徐州",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随穆生谢病去楚，教授乡里、不事王侯。声望大起，号为「守节之门」；而家计清苦，赖门人馈遗。"
+        },
+        {
+          "id": "mu_yiguan_xuzhou",
+          "name": "役官徐州",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支不随穆生去，留楚为吏，掌文学、侍王。官声渐起；而王戊后与吴王濞同反，国除，吏多坐。"
+        },
+        {
+          "id": "mu_zhidi_xuzhou",
+          "name": "置产徐州",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不仕不学，置田于泗水之侧，佃耕取租。田产渐厚，而七国之乱起，田多荒。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "醴酒既废，本支既无节可守、无籍可通，又不肯置产自赡；王戊谋反，楚国之吏尽坐，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷三十六《楚元王传》载：楚元王交字游，高祖同父少弟也；好书，多材艺，少时尝与鲁穆生、白生、申公俱受《诗》于浮丘伯。元王既至楚，以穆生、白生、申公为中大夫；元王每置酒，尝为穆生设醴。及王戊即位，忘设醴，穆生退曰「可以逝矣！醴酒不设，王之意怠，不去，楚人将钳我于市」，遂谢病去。",
+        "quotes": [
+          {
+            "text": "穆生退曰：「可以逝矣！醴酒不设，王之意怠，不去，楚人将钳我于市。」",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十六《楚元王传》"
+          },
+          {
+            "text": "元王每置酒，尝为穆生设醴。",
+            "source_type": "正史",
+            "citation": "《汉书》卷三十六（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷三十六《楚元王传》",
+            "source_type": "正史",
+            "summary": "记穆生为楚中大夫、设醴之礼与谢病去楚。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷五十《楚元王世家》",
+            "source_type": "正史",
+            "summary": "记楚元王世家与王戊反诛，可与《汉书》互证。"
+          }
+        ],
+        "boundary": "史实边界：穆生为楚元王中大夫、设醴之礼、谢病去，见《汉书》卷三六（正史）。本幕取景帝中元二年（前148）王戊谋反之前为节。穆生之名与穆公之世系关系，仅见族谱（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mu_act3_hebei",
+      "title": "幕三 · 河内持法",
+      "era": "唐德宗大历十年",
+      "year": 775,
+      "yearLabel": "大历十年（775）",
+      "event": "穆宁为河南转运使，持法不阿，虽忤权贵而不改；教子以「不苟合」",
+      "cd": 3,
+      "period": "suitang",
+      "place": "河内",
+      "template_id": "suitang_local_yamen",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_official_fei",
+        "suitang_farmer_tang",
+        "suitang_scholar_jinshi"
+      ],
+      "season_events": [
+        "春：宁以殿中侍御史出为河南转运使，檄州县、核漕额。",
+        "夏：忤权幸，坐贬，复起为和州刺史，持法如故。",
+        "秋：教四子赞、质、员、赏，皆以「不苟合」为训，俱有名于时。"
+      ],
+      "routes": [
+        {
+          "id": "mu_chifa_hebei",
+          "name": "持法河内",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随宁公核漕、案牍，不避权贵。官声与谱牒俱起，号为「穆氏清门」；而屡忤权幸，贬谪随之。"
+        },
+        {
+          "id": "mu_shoushu_hebei",
+          "name": "守书河内",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预官署，护宁公手稿、家训。谱牒与家学俱存，而家计清苦。"
+        },
+        {
+          "id": "mu_zhidi_hebei",
+          "name": "置邸河内",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不学，置邸于河内之市，通漕运、贩盐于河北。商资渐丰，而藩镇擅赋，货道多梗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "转运之政既行，本支既无籍可通、无书可护，又不肯置邸自赡；藩镇之乱起，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百五十五《穆宁传》载：穆宁，怀州河内人也；少以气节自任，历殿中侍御史、河南转运使，持法不阿，虽忤权幸而不改。教四子赞、质、员、赏，皆以「不苟合」为训，四子俱有名于时，世称「穆氏四子」。",
+        "quotes": [
+          {
+            "text": "穆宁，怀州河内人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百五十五《穆宁传》"
+          },
+          {
+            "text": "（宁）持法不阿，虽忤权幸而不改。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百五十五（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百五十五《穆宁传》",
+            "source_type": "正史",
+            "summary": "记穆宁籍贯、历官转运使、持法不阿与四子之名。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百六十三《穆宁传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于家训与四子。"
+          }
+        ],
+        "boundary": "史实边界：穆宁籍贯怀州河内、为河南转运使、持法不阿、四子有名，见《旧唐书》卷一五五（正史）。本幕取大历十年（775）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "mu_act4_yunzhou",
+      "title": "幕四 · 郓州倡文",
+      "era": "宋仁宗明道元年",
+      "year": 1032,
+      "yearLabel": "明道元年（1032）",
+      "event": "穆修得《韩柳集》善本，募工镂版，亲校亲鬻，古文之学由是复振",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "郓州",
+      "template_id": "songyuan_printing_shop",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_peddler_song",
+        "songyuan_child_song",
+        "songyuan_monk_song"
+      ],
+      "season_events": [
+        "春：修得韩愈、柳宗元集善本于民间，叹其「理正而文工」。",
+        "夏：募工镂版，亲为校雠，印成数百帙，自鬻于市。",
+        "秋：尹洙、苏舜钦从之游，古文之学复兴，欧、苏之先声。",
+        "冬：卒于蔡州，家无余财，门人共葬之。"
+      ],
+      "routes": [
+        {
+          "id": "mu_changwen_yunzhou",
+          "name": "倡文郓州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为修公校字、印书、鬻于市。谱牒与声望俱盛，号为「穆氏书坊」；而士论以「鬻书」少之，谓非儒者之事。"
+        },
+        {
+          "id": "mu_yinshu_yunzhou",
+          "name": "印书郓州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支专营雕版、印经史，供州县学。商资渐丰；而印本一出，讹字之责归工。"
+        },
+        {
+          "id": "mu_biju_yunzhou",
+          "name": "卜居郓州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预文事，卜居郓之野，耕田、课子。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "韩柳之集既版，本支既无字可校、无版可印，又不肯卜居自赡；修公没而家贫，他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百四十二《穆修传》载：穆修字伯长，郓州人也；真宗时赐进士出身，调泰州司理参军，以事贬池州。修性刚介，好论斥时病；得韩愈、柳宗元集善本，募工镂版，亲校亲鬻，由是古文之学复振。尹洙、苏舜钦兄弟从之游，欧阳修、苏轼皆其后进。",
+        "quotes": [
+          {
+            "text": "穆修字伯长，郓州人也。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百四十二《穆修传》"
+          },
+          {
+            "text": "（修）得韩、柳集善本，募工镂版，亲校亲鬻，由是古文之学复振。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百四十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百四十二《穆修传》",
+            "source_type": "正史",
+            "summary": "记穆修籍贯郓州、刚介之性与校印韩柳集。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百四十二《苏舜钦传》",
+            "source_type": "正史",
+            "summary": "记苏舜钦从穆修游、倡古文，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：穆修籍贯郓州、校印韩柳集、倡古文，见《宋史》卷四四二（正史）。本幕取明道元年（1032）为节。本支与郓州穆氏的房支关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mu_act5_kaifeng",
+      "title": "幕五 · 开封修谱",
+      "era": "明孝宗弘治十三年",
+      "year": 1500,
+      "yearLabel": "弘治十三年（1500）",
+      "event": "河南穆氏合宋、楚、河内、郓州诸支修谱，立「河南」堂号",
+      "cd": 3,
+      "period": "ming",
+      "place": "开封",
+      "template_id": "ming_genealogy_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_scholar_ming",
+        "ming_farmer_ming",
+        "ming_merchant_ming"
+      ],
+      "season_events": [
+        "春：河南诸支世远谱逸，始议合修，取宋公、穆生、穆宁、穆修四祖为纲。",
+        "夏：参以《史记·宋世家》《汉书·楚元王传》《宋史·穆修传》，核其世次。",
+        "秋：谱成，立「河南」堂号，置谱箱于宗祠，岁一祭谱。"
+      ],
+      "routes": [
+        {
+          "id": "mu_xiupu_kaifeng",
+          "name": "修谱开封",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支主谱事，考世系、定字辈、置义学。谱牒与声望俱盛，中州穆氏遂有统绪；而谱费浩繁，各支分摊不均。"
+        },
+        {
+          "id": "mu_citang_kaifeng",
+          "name": "立祠开封",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预谱事，先立宗祠、置祭田，收族人散者。声望大起，而祠产之争，亦启族人讼端。"
+        },
+        {
+          "id": "mu_shanglv_kaifeng",
+          "name": "商旅开封",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支营汴河舟运，通淮、泗之粟，贩布于江淮。商资渐丰，而河决无常，仓货屡没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "合谱之议既起，本支既无旧牒可献、无祠可立，又不肯通商自赡；谱成而他支主之，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "明中叶，中州诸族竞修宗谱。河南穆氏合宋国公族、楚元王中大夫穆生、唐河内穆宁、宋郓州穆修诸支，修《穆氏宗谱》，立「河南」堂号。此事见《河南穆氏宗谱》与《开封府志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "穆氏合宋、楚、河内、郓州诸支修谱，立「河南」堂号。",
+            "source_type": "谱载·待考",
+            "citation": "《河南穆氏宗谱》"
+          },
+          {
+            "text": "谱以宋穆公、楚中大夫穆生、唐穆宁、宋穆修为四祖。",
+            "source_type": "谱载·待考",
+            "citation": "《河南穆氏宗谱·源流》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《河南穆氏宗谱》",
+            "volume": "弘治间修本，源流与世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记诸支合谱、堂号与四祖之序，属族谱口径。"
+          },
+          {
+            "title": "《开封府志》",
+            "volume": "选举、祠祀卷",
+            "source_type": "谱载·待考",
+            "summary": "记开封穆氏世居与宗祠，可与族谱互证。"
+          }
+        ],
+        "boundary": "史实边界：明中叶中州修谱之风，见各家族谱（谱载·待考）；穆氏合谱、堂号与四祖之序，仅存族谱与方志，无官修文献可证。谱中先秦世系多出追叙。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

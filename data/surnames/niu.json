@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "niu",
+    "version": "1.0.0",
+    "surname": "牛",
+    "reading": "Niú",
+    "era": "春秋—明",
+    "place": "洛阳",
+    "default_surname": "niu",
+    "title": "陇西五幕",
+    "subtitle": "寻姓：九州迁徙录 · 牛姓篇",
+    "anchorRange": [
+      -600,
+      1400
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "niu_qianmin_kaifeng",
+      "origin": "陇西",
+      "places": [
+        "商丘",
+        "长安",
+        "洛阳",
+        "汝州",
+        "开封"
+      ],
+      "stay": [
+        "niu_shoutian_shangqiu",
+        "niu_zhidi_luoyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "陇西遗绪 · 洪洞迁民",
+    "text": "五幕已终。自长丘御狄、开皇定乐、东都秉政、汝州抗金，至洪洞迁民，牛氏一支的每一次去留都系于国运与边事。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "niu_act1_shangqiu",
+      "title": "幕一 · 长丘御狄",
+      "era": "周顷王时",
+      "year": -600,
+      "yearLabel": "顷王时（约前600）",
+      "event": "宋武公之世，鄋瞒伐宋，司徒皇父御之于长丘，二子死焉，其一为牛父",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "商丘",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_charioteer",
+        "shangzhou_armor_infantry",
+        "shangzhou_shi",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：鄋瞒伐宋，宋武公使司徒皇父帅师御之。",
+        "夏：皇父御戎，耏班为右，败狄于长丘，获长狄缘斯。",
+        "秋：皇父之二子死焉，宋人以门赏耏班，其族世守之。",
+        "冬：牛父之后以王父字为氏，牛氏始见于宋。"
+      ],
+      "routes": [
+        {
+          "id": "niu_shoutian_shangqiu",
+          "name": "受田商丘",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留宋，受田于睢水之阳，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「牛氏旧门」；而未大而介晋楚，岁被兵。"
+        },
+        {
+          "id": "niu_congjun_shangqiu",
+          "name": "从军商丘",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支入宋之甲士，从征长丘。武备渐起，号为「长丘之族」；而战阵无常，父子多没。"
+        },
+        {
+          "id": "niu_yiguan_shangqiu",
+          "name": "役官商丘",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以勇力为宋之司寇属吏，掌刑狱、诘盗。官声渐起；而宋政不纲，狱吏多陷。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "长丘之役既起，本支既无田可守、无军可从，又不肯为吏自效；狄人再至，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》文公十一年载：「初，宋武公之世，鄋瞒伐宋。司徒皇父帅师御之，耏班御皇父充石，公子谷甥为右、司寇牛父驷乘，以败狄于长丘，获长狄缘斯，皇父之二子死焉。」牛父以王父字为氏之说，见《通志·氏族略》与牛氏族谱（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "司寇牛父驷乘，以败狄于长丘，获长狄缘斯，皇父之二子死焉。",
+            "source_type": "一手文献",
+            "citation": "《左传》文公十一年"
+          },
+          {
+            "text": "牛氏，宋微子之后，司寇牛父之后，以王父字为氏。",
+            "source_type": "谱载·待考",
+            "citation": "《通志·氏族略》及牛氏族谱"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "文公十一年",
+            "source_type": "一手文献",
+            "summary": "记宋御鄋瞒于长丘、司寇牛父与皇父二子死事。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "以字为氏",
+            "source_type": "谱载·待考",
+            "summary": "记牛氏出宋司寇牛父之后，属姓氏书追叙。"
+          }
+        ],
+        "boundary": "史实边界：宋御鄋瞒于长丘、司寇牛父预战、皇父二子死，见《左传》文十一年（一手文献）。牛氏出牛父、以王父字为氏，见姓氏书与族谱（谱载·待考），中间世系多阙。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "niu_act2_changan",
+      "title": "幕二 · 开皇定乐",
+      "era": "隋文帝开皇十年",
+      "year": 590,
+      "yearLabel": "开皇十年（590）",
+      "event": "牛弘为秘书监，请开献书之路，又定雅乐、修五礼，为隋制所本",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_library",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_qing",
+        "suitang_musician_tang",
+        "suitang_maid_tang"
+      ],
+      "season_events": [
+        "春：弘为秘书监，上表请开献书之路，购求天下遗书。",
+        "夏：校写补缺，书府渐充，遂为一代之藏。",
+        "秋：与诸儒定雅乐、修五礼，隋之制度多出其手。"
+      ],
+      "routes": [
+        {
+          "id": "niu_shoushu_changan",
+          "name": "守书长安",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支为弘公校写、装帙，聚书数万卷。谱牒与声望俱盛，号为「秘书之门」；而校书之役，一字之误即干吏议。"
+        },
+        {
+          "id": "niu_yiguan_changan",
+          "name": "役官长安",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以明经入秘书省，掌典籍、修国史。官声渐起；而隋法严峻，坐累者众。"
+        },
+        {
+          "id": "niu_zhidi_changan",
+          "name": "置邸长安",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预书事，置邸东市，贩纸墨、书籍于诸道。商资渐丰，而士论以「书贾」少之。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "献书之诏既下，本支既无书可校、无籍可通，又不肯置邸自赡；弘公既没，他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《隋书》卷四十九《牛弘传》载：牛弘字里仁，安定鹑觚人也；本姓尞，父允为后魏侍中，赐姓牛氏。开皇初为秘书监，上表请开献书之路，购求天下遗书，校写补缺，书府渐充；又与诸儒定雅乐、修五礼，隋之制度多出其手。官至吏部尚书，封奇章郡公。",
+        "quotes": [
+          {
+            "text": "牛弘字里仁，安定鹑觚人也。",
+            "source_type": "正史",
+            "citation": "《隋书》卷四十九《牛弘传》"
+          },
+          {
+            "text": "（弘）上表请开献书之路，购求天下遗书，校写补缺，书府渐充。",
+            "source_type": "正史",
+            "citation": "《隋书》卷四十九（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《隋书》",
+            "volume": "卷四十九《牛弘传》",
+            "source_type": "正史",
+            "summary": "记牛弘籍贯、赐姓之由、请开献书之路与定乐修礼。"
+          },
+          {
+            "title": "《北史》",
+            "volume": "卷七十二《牛弘传》",
+            "source_type": "正史",
+            "summary": "所记与《隋书》互见，可参校。"
+          }
+        ],
+        "boundary": "史实边界：牛弘籍贯安定鹑觚、本姓尞、赐姓牛、请开献书之路、定乐修礼，见《隋书》卷四九（正史）。牛氏望出陇西、安定，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "niu_act3_luoyang",
+      "title": "幕三 · 东都秉政",
+      "era": "唐文宗大和四年",
+      "year": 830,
+      "yearLabel": "大和四年（830）",
+      "event": "牛僧孺以宰相出镇淮南，与李德裕党争二十年，史称「牛李党争」",
+      "cd": 3,
+      "period": "suitang",
+      "place": "洛阳",
+      "template_id": "suitang_capital_office",
+      "figures": [
+        "suitang_official_qing",
+        "suitang_official_fei",
+        "suitang_scholar_jinshi",
+        "suitang_farmer_tang"
+      ],
+      "season_events": [
+        "春：僧孺以贤良方正对策第一，忤宰相李吉甫，久不得调。",
+        "夏：穆宗时拜相，与李德裕各树朋党，更相进退者二十年。",
+        "秋：出为淮南节度使，居洛阳，修第宅、聚图书以自娱。"
+      ],
+      "routes": [
+        {
+          "id": "niu_yiguan_luoyang",
+          "name": "役官洛阳",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以进士入东都留守幕，掌章奏、案牍。官声与谱牒俱起，号为「奇章之门」；而党争一起，进退系于门户。"
+        },
+        {
+          "id": "niu_shoushu_luoyang",
+          "name": "守书洛阳",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预党事，护僧孺所聚图书、碑版。谱牒与家学俱存，而家计清苦，赖友人馈遗。"
+        },
+        {
+          "id": "niu_zhidi_luoyang",
+          "name": "置邸洛阳",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不学，置邸南市，通漕运、贩茶于江淮。商资渐丰，而榷茶之法一行，利归官。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "党争既起，本支既无籍可通、无书可护，又不肯置邸自赡；甘露之变，钩党及门，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百七十二《牛僧孺传》载：牛僧孺字思黯，安定鹑觚人也；贞元中进士，元和三年以贤良方正对策第一，直斥时政，忤宰相李吉甫，久不得调。穆宗、敬宗朝两度为相，与李德裕各树朋党，更相进退者二十年，史称「牛李党争」。后出为淮南节度使、东都留守，聚图书以自娱。",
+        "quotes": [
+          {
+            "text": "牛僧孺字思黯，安定鹑觚人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百七十二《牛僧孺传》"
+          },
+          {
+            "text": "（僧孺）与李德裕交怨，各分朋党，更相进退者二十年。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百七十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百七十二《牛僧孺传》",
+            "source_type": "正史",
+            "summary": "记僧孺籍贯、对策第一、两度为相与牛李党争。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百七十四《牛僧孺传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于党争始末。"
+          }
+        ],
+        "boundary": "史实边界：牛僧孺籍贯安定鹑觚、对策第一、两度为相、与李德裕党争，见《旧唐书》卷一七二（正史）。本幕取大和四年（830）出镇之时为节。本支与僧孺一族的房支关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "niu_act4_ruzhou",
+      "title": "幕四 · 汝州抗金",
+      "era": "宋高宗绍兴十年",
+      "year": 1140,
+      "yearLabel": "绍兴十年（1140）",
+      "event": "牛皋隶岳飞麾下，屡破金军，官至荆湖南路马步军副都总管",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "汝州",
+      "template_id": "songyuan_army_camp",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_archer_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：皋聚众于汝州鲁山，抗金保乡里，号「牛将军」。",
+        "夏：隶岳飞麾下，从复襄阳、破金于蔡州，累功至安抚使。",
+        "秋：岳飞死，皋不自安，后为田师中所鸩，暴卒。",
+        "冬：汝、蔡之间，民立祠祀之，号「牛公祠」。"
+      ],
+      "routes": [
+        {
+          "id": "niu_congjun_ruzhou",
+          "name": "从军汝州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随皋公抗金，为部曲、掌斥候。武备与官声俱起，号为「鲁山之师」；而岳飞既死，军中人人自危。"
+        },
+        {
+          "id": "niu_baojia_ruzhou",
+          "name": "保甲汝州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不赴行阵，结乡兵、筑堡寨，保汝、蔡之民。声望大起，而堡寨之费，取于族人。"
+        },
+        {
+          "id": "niu_gengtian_ruzhou",
+          "name": "耕田汝州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预兵事，耕鲁山之田，输粟给军。田产与丁口渐进，而金人南下，田多荒。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "金人南下，本支既无军可从、无堡可守，又不肯耕田自赡；汝、蔡既陷，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百六十八《牛皋传》载：牛皋字伯远，汝州鲁山人；初为射士，金人入侵，皋聚众与战，屡胜，西道总管翟兴表补保义郎。后隶岳飞麾下，从复襄阳、破金于蔡州，累功至荆湖南路马步军副都总管。岳飞死，皋不自安，绍兴十七年（1147）为都统制田师中宴饮所鸩，暴卒。",
+        "quotes": [
+          {
+            "text": "牛皋字伯远，汝州鲁山人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十八《牛皋传》"
+          },
+          {
+            "text": "（皋）隶岳飞麾下，从复襄阳，破金人于蔡州。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十八（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百六十八《牛皋传》",
+            "source_type": "正史",
+            "summary": "记牛皋籍贯鲁山、聚众抗金、隶岳飞与暴卒。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三百六十五《岳飞传》",
+            "source_type": "正史",
+            "summary": "记岳飞麾下诸将与绍兴和议后之狱，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：牛皋籍贯汝州鲁山、聚众抗金、隶岳飞、为田师中所鸩，见《宋史》卷三六八（正史）。本幕取绍兴十年（1140）岳飞北伐之时为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "niu_act5_kaifeng",
+      "title": "幕五 · 洪洞迁民",
+      "era": "明成祖永乐初",
+      "year": 1400,
+      "yearLabel": "建文—永乐间（约1400）",
+      "event": "明初自山西洪洞大槐树徙民于河南、山东，牛氏一支落籍开封",
+      "cd": 3,
+      "period": "ming",
+      "place": "开封",
+      "template_id": "ming_village",
+      "figures": [
+        "ming_farmer_ming",
+        "ming_clan_head",
+        "ming_village_woman_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：中原兵燹之后，田多荒芜，诏徙山西民实之。",
+        "夏：牛氏一支自平阳府洪洞县，携谱牒、农具，东出太行。",
+        "秋：落籍开封之西，垦荒、立庄，以「陇西」为堂号。"
+      ],
+      "routes": [
+        {
+          "id": "niu_qianmin_kaifeng",
+          "name": "迁民开封",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支落籍开封，垦荒、修渠、立庄。田产与丁口渐进，谱牒随行；而荒田初辟，赋役即至。"
+        },
+        {
+          "id": "niu_lizhuang_kaifeng",
+          "name": "立庄开封",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不专垦殖，先立庄、置义仓，收族人散者。声望大起，号为「陇西牛氏」；而义仓之粟，常为吏所借。"
+        },
+        {
+          "id": "niu_shanglv_kaifeng",
+          "name": "商旅开封",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不落农籍，营汴河之舟运，通淮、泗之粟。商资渐丰，而河决无常，舟货屡没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "迁民之令既下，本支既无荒可垦、无庄可立，又不肯通商自赡；里甲编户，本支无籍，遂除名。"
+      },
+      "history": {
+        "narrative": "明初以中原田荒民稀，屡徙山西诸府之民于河南、山东、北平等处，洪武、永乐间凡十余次。山西移民多集于平阳府洪洞县大槐树，故北方各族谱多称「祖籍洪洞大槐树」。牛氏一支落籍开封，见《明太祖实录》《明太宗实录》徙民之诏与《牛氏家谱》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "（洪武二十二年）徙山西民无田者于河南、彰德、临清、归德，凡给钞、给田、给农具，复三年。",
+            "source_type": "编年",
+            "citation": "《明太祖实录》卷一百九十七（节引）"
+          },
+          {
+            "text": "牛氏自平阳府洪洞县徙开封之西，垦荒立庄，以「陇西」为堂号。",
+            "source_type": "谱载·待考",
+            "citation": "《牛氏家谱·迁徙》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明太祖实录》",
+            "volume": "卷一百九十七",
+            "source_type": "编年",
+            "summary": "记洪武间徙山西民于河南诸处、给田给具、复三年之诏。"
+          },
+          {
+            "title": "《牛氏家谱》",
+            "volume": "迁徙、堂号卷",
+            "source_type": "谱载·待考",
+            "summary": "记牛氏自洪洞迁开封、立庄与堂号，属族谱口径。"
+          }
+        ],
+        "boundary": "史实边界：明初徙山西民实中原，见《明太祖实录》（编年）；「洪洞大槐树」为北方移民集体记忆，各族谱所记祖籍多同，具体村落不可尽考（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

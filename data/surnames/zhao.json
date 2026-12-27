@@ -1,0 +1,747 @@
+{
+  "meta": {
+    "id": "zhao",
+    "version": "1.0.0",
+    "surname": "赵",
+    "reading": "Zhào",
+    "era": "周—元",
+    "place": "开封",
+    "default_surname": "zhao",
+    "title": "天水五幕",
+    "subtitle": "寻姓：九州迁徙录 · 赵姓篇",
+    "anchorRange": [
+      -950,
+      1322
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "zhao_shuhua_linan",
+      "origin": "河东",
+      "places": [
+        "太原",
+        "邯郸",
+        "开封",
+        "临安"
+      ],
+      "stay": [
+        "zhao_shoutian_zhaocheng",
+        "zhao_zhidi_kaifeng"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "天水遗绪 · 松雪书画",
+    "text": "五幕已终。自赵城受封、晋阳分晋、阏与破秦、陈桥受禅，至临安书画，赵氏一支的每一次去留都系于军政与文事。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "zhao_act1_zhaocheng",
+      "title": "幕一 · 赵城受封",
+      "era": "周穆王时",
+      "year": -950,
+      "yearLabel": "穆王时（约前950）",
+      "event": "造父为周穆王御，以功封于赵城，赵氏始有氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "太原",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_charioteer",
+        "shangzhou_lord",
+        "shangzhou_field_farmer",
+        "shangzhou_armor_infantry"
+      ],
+      "season_events": [
+        "春：造父以善御幸于周穆王，取骥之乘匹献之。",
+        "夏：穆王西巡狩，造父为御，长驱至昆仑之丘。",
+        "秋：徐偃王反，造父御王，一日千里以救乱。",
+        "冬：王赐造父以赵城，赵氏由此受氏，世为晋卿。"
+      ],
+      "routes": [
+        {
+          "id": "zhao_shoutian_zhaocheng",
+          "name": "受田赵城",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留赵城，受田于汾浍之间，修沟洫、养马。田产与谱牒俱立，乡里号为「赵氏旧门」；而晋室内争，封邑屡易。"
+        },
+        {
+          "id": "zhao_yangma_zhaocheng",
+          "name": "牧马赵城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支世掌牧圉，为晋之司马、校人，岁贡良驹。声望因马政而起；而马疫一起，责在牧人。"
+        },
+        {
+          "id": "zhao_congjun_zhaocheng",
+          "name": "从军赵城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支入晋之车右、甲士，从征伐。武备渐起，而战阵无常，父子多没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "赵城既封，本支既无田可守、无马可牧，又不肯从军自效；晋卿夺其邑，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十三《赵世家》载：「赵氏之先，与秦共祖。……造父幸于周缪王。造父取骥之乘匹，与桃林盗骊、骅骝、绿耳，献之缪王。缪王使造父御，西巡狩，见西王母，乐之忘归。而徐偃王反，缪王日驰千里马，攻徐偃王，大破之。乃赐造父以赵城，由此为赵氏。」赵城在今山西洪洞，赵氏望出天水、涿郡。",
+        "quotes": [
+          {
+            "text": "乃赐造父以赵城，由此为赵氏。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十三《赵世家》"
+          },
+          {
+            "text": "赵氏之先，与秦共祖。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十三《赵世家》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十三《赵世家》",
+            "source_type": "正史",
+            "summary": "记造父御穆王、封赵城、赵氏受氏之始。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷五《秦本纪》",
+            "source_type": "正史",
+            "summary": "记赵、秦共祖之世系，可与赵世家互证。"
+          }
+        ],
+        "boundary": "史实边界：造父受封赵城、赵氏受氏，见《史记》卷四三（正史）。受封之年，诸书不系确年，本包约取前950年。赵氏望出天水、涿郡，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "zhao_act2_jinyang",
+      "title": "幕二 · 晋阳分晋",
+      "era": "周贞定王十六年",
+      "year": -453,
+      "yearLabel": "贞定王十六年（前453）",
+      "event": "赵襄子与韩、魏共灭智伯，三分其地，晋阳为赵之根本",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "太原",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_minister",
+        "shangzhou_archer",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：智伯率韩、魏围晋阳，引汾水灌城，城不没者三版。",
+        "夏：襄子夜使张孟谈说韩、魏，反攻智伯，灭其族。",
+        "秋：三家分智伯之地，赵得晋阳、代北，遂为诸侯之实。"
+      ],
+      "routes": [
+        {
+          "id": "zhao_shoucheng_jinyang",
+          "name": "守城晋阳",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支守晋阳之堞，昼夜不解甲。武备与声望俱起，号为「晋阳死士」；而围城三月，宗人死者过半。"
+        },
+        {
+          "id": "zhao_yishui_jinyang",
+          "name": "治水晋阳",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支掌汾水之渠堰，决水灌敌、复堰溉田。田产与官声俱进；而水工一失，罪在不赦。"
+        },
+        {
+          "id": "zhao_biju_jinyang",
+          "name": "卜居晋阳",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预军事，卜居晋阳之野，耕田自赡。丁口得全，声望平平，而乱后括户，田多为人所并。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "晋阳被围，本支既无城可守、无水可治，又不肯卜居自赡；智伯决水，城破，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十三《赵世家》载：赵简子使尹铎治晋阳，铎「损其户数」，宽民力以待难；简子卒，襄子立，智伯率韩、魏围晋阳，引汾水灌城，「城不没者三版」，民无叛意。襄子夜使张孟谈见韩、魏之君，约反攻智伯，灭其族而三分其地。此事为「三家分晋」之实，司马光《资治通鉴》即托始于此。",
+        "quotes": [
+          {
+            "text": "智伯率韩、魏攻赵，赵襄子奔保晋阳。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十三《赵世家》（节引）"
+          },
+          {
+            "text": "（张孟谈）夜见韩、魏之君，约反攻智伯，灭其族而三分其地。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十三《赵世家》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十三《赵世家》",
+            "source_type": "正史",
+            "summary": "记晋阳之围、张孟谈反间与三家分智伯之地。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一《周纪一》",
+            "source_type": "编年",
+            "summary": "以三家分晋托始，记晋阳之战与诸侯之变。"
+          }
+        ],
+        "boundary": "史实边界：晋阳之围、张孟谈反间、三家灭智伯，见《史记》卷四三（正史），《通鉴》卷一（编年）互见。围城细节（水不没者三版）见《战国策·赵策一》（一手文献）。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "zhao_act3_handan",
+      "title": "幕三 · 阏与破秦",
+      "era": "周赧王四十五年",
+      "year": -270,
+      "yearLabel": "赧王四十五年（前270）",
+      "event": "赵奢救韩，大破秦军于阏与，赐号马服君",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "邯郸",
+      "template_id": "shangzhou_siege_camp",
+      "figures": [
+        "shangzhou_armor_infantry",
+        "shangzhou_charioteer",
+        "shangzhou_archer",
+        "shangzhou_shaman_zhou"
+      ],
+      "season_events": [
+        "春：秦伐韩，军于阏与，赵王问计，廉颇、乐乘皆曰「难救」。",
+        "夏：赵奢曰「其道远险狭，譬之犹两鼠斗于穴中，将勇者胜」。",
+        "秋：奢卷甲而趋，二日一夜至阏与，大破秦军，解其围。"
+      ],
+      "routes": [
+        {
+          "id": "zhao_congjun_handan",
+          "name": "从军邯郸",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从奢公卷甲趋阏与，为前锋。武备与官声俱起，号为「阏与之师」；而秦人怒，邯郸岁被兵。"
+        },
+        {
+          "id": "zhao_yiguan_handan",
+          "name": "役官邯郸",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支为邯郸之吏，掌军粮、案户版。官声渐起，谱牒因之而显；而长平之役，括户无不尽。"
+        },
+        {
+          "id": "zhao_zhidi_handan",
+          "name": "置邸邯郸",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不赴军、不入署，置邸于邯市，通冶铁、贩马于燕齐。商资大进，而兵兴则货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "阏与之役既发，本支既无军可从、无籍可通，又不肯置邸自赡；长平既败，赵之丁壮尽于长平，本支无遗，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《史记》卷八十一《廉颇蔺相如列传》载：「赵奢者，赵之田部吏也。」收租税而平原君家不肯出，奢以法治之，杀平原君用事者九人，平原君以为贤，言之于王。秦伐韩，军于阏与，王召廉颇、乐乘问计，皆曰「道远险狭，难救」；奢独曰「其道远险狭，譬之犹两鼠斗于穴中，将勇者胜」。遂卷甲而趋，大破秦军，赐号马服君。",
+        "quotes": [
+          {
+            "text": "赵奢者，赵之田部吏也。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十一《廉颇蔺相如列传》"
+          },
+          {
+            "text": "其道远险狭，譬之犹两鼠斗于穴中，将勇者胜。",
+            "source_type": "正史",
+            "citation": "《史记》卷八十一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷八十一《廉颇蔺相如列传》",
+            "source_type": "正史",
+            "summary": "记赵奢为田部吏、阏与之战与赐号马服君。"
+          },
+          {
+            "title": "《战国策》",
+            "volume": "赵策三、赵策四",
+            "source_type": "一手文献",
+            "summary": "记阏与之役前后赵廷议论，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：赵奢为田部吏、阏与大破秦军、赐号马服君，见《史记》卷八一（正史）。马服君之子赵括长平之败，同见本传。本支与马服君一族的房支关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "zhao_act4_chenqiao",
+      "title": "幕四 · 陈桥受禅",
+      "era": "宋太祖建隆元年",
+      "year": 960,
+      "yearLabel": "建隆元年（960）",
+      "event": "殿前都点检赵匡胤受军士拥立于陈桥驿，黄袍加身，代周建宋",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_official_song",
+        "songyuan_archer_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：北汉结契丹入寇，命殿前都点检赵匡胤出师御之。",
+        "夏：次陈桥驿，军士夜聚谋，以黄袍加其身，呼万岁。",
+        "秋：匡胤约诸将「毋得剽掠」，还汴，受周禅，改元建隆。",
+        "冬：杯酒释兵权，罢诸将典禁军，以文臣知州事。"
+      ],
+      "routes": [
+        {
+          "id": "zhao_congjun_kaifeng",
+          "name": "从军陈桥",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为禁军之卒长，与拥立之列。武备与官声俱起，号为「陈桥旧部」；而杯酒释兵之后，武臣多闲废。"
+        },
+        {
+          "id": "zhao_yiguan_kaifeng",
+          "name": "役官开封",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以文吏入三司、掌漕运。官声渐起，谱牒因之而显；而宋法繁密，坐累者众。"
+        },
+        {
+          "id": "zhao_zhidi_kaifeng",
+          "name": "置邸开封",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预拥立，置邸于汴河之侧，通漕运、贩茶盐。商资大进，而市易法一行，利归官榷。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "陈桥之变既起，本支既无军可从、无籍可通，又不肯置邸自赡；宋兴括户，他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷一《太祖本纪》载：太祖赵匡胤，涿州人，赵弘殷之子；后周显德七年（960）北汉结契丹入寇，命出师御之，次陈桥驿，军士夜聚谋，翌晨「诸校露刃列于庭曰：『诸军无主，愿策太尉为天子。』」即以黄袍加其身，呼万岁，拥还汴京，受周恭帝禅，改元建隆，国号宋。",
+        "quotes": [
+          {
+            "text": "诸校露刃列于庭曰：「诸军无主，愿策太尉为天子。」",
+            "source_type": "正史",
+            "citation": "《宋史》卷一《太祖本纪》"
+          },
+          {
+            "text": "（太祖）次陈桥驿，军士推戴，遂受周禅，改元建隆。",
+            "source_type": "正史",
+            "citation": "《宋史》卷一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷一《太祖本纪》",
+            "source_type": "正史",
+            "summary": "记陈桥兵变、黄袍加身、受周禅与建隆改元。"
+          },
+          {
+            "title": "《续资治通鉴长编》",
+            "volume": "卷一《建隆元年》",
+            "source_type": "编年",
+            "summary": "所记陈桥事最详，可与《宋史》互证。"
+          }
+        ],
+        "boundary": "史实边界：陈桥兵变、黄袍加身、受周禅，见《宋史》卷一（正史），《长编》卷一（编年）互见。赵氏望出天水、涿郡，宋室自称为涿郡赵氏之后（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "zhao_act5_linan",
+      "title": "幕五 · 松雪书画",
+      "era": "元英宗至治二年",
+      "year": 1322,
+      "yearLabel": "至治二年（1322）",
+      "event": "赵孟頫卒于吴兴，书画冠绝元代，世称「赵松雪」",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_lady_song",
+        "songyuan_merchant_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：孟頫以宋宗室仕元，官至翰林学士承旨，书画名天下。",
+        "夏：归吴兴，写《鹊华秋色》《水村图》，倡「作画贵有古意」。",
+        "秋：卒，赠江浙行省平章政事，谥文敏，门人私称「松雪道人」。"
+      ],
+      "routes": [
+        {
+          "id": "zhao_shuhua_linan",
+          "name": "书画临安",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为松雪之门生，习篆隶、摹山水，售书画于市。声望与谱牒俱盛，号为「赵氏艺门」；而「宗室仕元」之讥，士论不免。"
+        },
+        {
+          "id": "zhao_cangshu_linan",
+          "name": "藏书临安",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预艺事，筑楼聚书、收宋室旧籍。谱牒与家学俱存；而书楼岁费不赀，田租常绌。"
+        },
+        {
+          "id": "zhao_biju_linan",
+          "name": "卜居临安",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不仕不艺，卜居西湖之侧，耕田、课子。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "松雪之门既开，本支既无艺可传、无书可藏，又不肯卜居自赡；元季兵起，宗人散去，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《元史》卷一百七十二《赵孟頫传》载：赵孟頫字子昂，宋太祖子秦王德芳之后；宋亡，家居，益自力于学。至元中程钜夫奉诏搜访遗逸于江南，得孟頫以献，世祖称其为「神仙中人」。历官翰林学士承旨、荣禄大夫，封魏国公，谥文敏。书画冠绝当代，篆、隶、真、行、草无不精，山水、木石、花竹、人马尤精致，世称「赵松雪」。",
+        "quotes": [
+          {
+            "text": "赵孟頫字子昂，宋太祖子秦王德芳之后也。",
+            "source_type": "正史",
+            "citation": "《元史》卷一百七十二《赵孟頫传》"
+          },
+          {
+            "text": "（孟頫）篆、籀、分、隶、真、行、草书，无不冠绝古今。",
+            "source_type": "正史",
+            "citation": "《元史》卷一百七十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《元史》",
+            "volume": "卷一百七十二《赵孟頫传》",
+            "source_type": "正史",
+            "summary": "记孟頫世系出宋太祖、仕元历官与书画之绝。"
+          },
+          {
+            "title": "《松雪斋集》",
+            "volume": "文集、题跋卷",
+            "source_type": "一手文献",
+            "summary": "孟頫自撰，见其「作画贵有古意」之论。"
+          }
+        ],
+        "boundary": "史实边界：赵孟頫出宋太祖子德芳之后、仕元、书画冠绝，见《元史》卷一七二（正史）。孟頫卒年，本传作至治二年（1322）。本支与孟頫的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

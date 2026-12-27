@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "chai",
+    "version": "1.0.0",
+    "surname": "柴",
+    "reading": "Chái",
+    "era": "春秋—明",
+    "place": "开封",
+    "default_surname": "chai",
+    "title": "平阳五幕",
+    "subtitle": "寻姓：九州迁徙录 · 柴姓篇",
+    "anchorRange": [
+      -500,
+      1520
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "chai_xiupu_kuaiji",
+      "origin": "河东",
+      "places": [
+        "邹城",
+        "长安",
+        "开封",
+        "洛阳",
+        "会稽"
+      ],
+      "stay": [
+        "chai_shouli_zoucheng",
+        "chai_shoushi_luoyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "平阳遗绪 · 会稽修谱",
+    "text": "五幕已终。自阙里受学、晋阳从义、汴京开国、洛阳奉祀，至会稽修谱，柴氏一支的每一次去留都系于师门与国运。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "chai_act1_zoucheng",
+      "title": "幕一 · 阙里受学",
+      "era": "周敬王二十年",
+      "year": -500,
+      "yearLabel": "敬王二十年（前500）",
+      "event": "高柴字子羔，事孔子，性愚而孝，孔子称其「不践迹亦不入于室」",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "邹城",
+      "template_id": "shangzhou_school",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_child_student",
+        "shangzhou_field_farmer",
+        "shangzhou_village_elder"
+      ],
+      "season_events": [
+        "春：齐人高柴年未冠，入孔子之门，执弟子礼甚谨。",
+        "夏：柴性愚直，孔子曰「柴也愚」，而许其孝。",
+        "秋：孔子没，柴庐于冢上，服丧三年然后归。",
+        "冬：归鲁，为成邑宰，以礼治民，不以刑威。"
+      ],
+      "routes": [
+        {
+          "id": "chai_shouli_zoucheng",
+          "name": "守礼邹城",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支居鲁，守子羔之庐与礼法，教授乡里。谱牒与声望俱立，乡人称为「柴氏礼门」；而鲁弱役重，田租常绌。"
+        },
+        {
+          "id": "chai_shiguan_zoucheng",
+          "name": "仕官邹城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以礼学入仕，为邑宰、掌刑狱。官声由是而起；而直道事人，屡忤三桓。"
+        },
+        {
+          "id": "chai_gengtian_zoucheng",
+          "name": "耕田邹城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不赴讲席，耕尼山之田，莳桑麻、养鸡豚。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "夫子之门既闭，本支既无庐可守、无官可效，又不肯耕田自赡；乡里削其籍，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷六十七《仲尼弟子列传》载：「高柴字子羔。」《论语·先进》记孔子曰「柴也愚，参也鲁，师也辟，由也喭」，又记其「不践迹，亦不入于室」。高柴为齐人，一说卫人，事亲至孝，孔子没后庐墓三年。柴氏以高柴为祖之说，见《通志·氏族略》与柴氏族谱（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "高柴字子羔。",
+            "source_type": "正史",
+            "citation": "《史记》卷六十七《仲尼弟子列传》"
+          },
+          {
+            "text": "柴也愚，参也鲁，师也辟，由也喭。",
+            "source_type": "一手文献",
+            "citation": "《论语·先进》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷六十七《仲尼弟子列传》",
+            "source_type": "正史",
+            "summary": "记高柴字子羔，孔门弟子之一。"
+          },
+          {
+            "title": "《论语》",
+            "volume": "先进篇",
+            "source_type": "一手文献",
+            "summary": "记孔子评高柴「愚」及其「不践迹亦不入于室」。"
+          }
+        ],
+        "boundary": "史实边界：高柴字子羔、为孔子弟子，见《史记》卷六七（正史）；「柴也愚」见《论语》（一手文献）。高柴之籍贯有齐、卫两说，本包不专主一说。柴氏奉高柴为祖，见姓氏书与族谱（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "chai_act2_changan",
+      "title": "幕二 · 晋阳从义",
+      "era": "隋恭帝义宁元年",
+      "year": 617,
+      "yearLabel": "义宁元年（617）",
+      "event": "柴绍自长安间道赴晋阳，从李渊起兵，尚平阳公主",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_jinyang_uprising",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_noblewoman_tang",
+        "suitang_fubing",
+        "suitang_official_qing"
+      ],
+      "season_events": [
+        "春：李渊起兵晋阳，密召柴绍；绍时在长安，为隋吏所伺。",
+        "夏：绍间道走太原，从渊起兵，署为右领军大都督府长史。",
+        "秋：平阳公主起兵司竹园，与绍会于渭北，号「娘子军」。"
+      ],
+      "routes": [
+        {
+          "id": "chai_congjun_changan",
+          "name": "从军长安",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随绍公间道赴晋阳，主骑从、传烽燧。武备与官声俱起；而军兴之际，忌惮亦随功簿而增。"
+        },
+        {
+          "id": "chai_zhidi_changan",
+          "name": "置邸长安",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支不赴行阵，留长安护家赀、通漕运，输粟于军。商资渐丰，声望因「输家助军」而起。"
+        },
+        {
+          "id": "chai_biju_changan",
+          "name": "卜居长安",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预兵事，卜居城南，课子弟举业。田产与谱牒俱存，官声不显，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "义旗既起，本支既无骑可从、无粟可输，又不肯卜居自赡；长安既定，本支无籍可著，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷五十八《柴绍传》载：柴绍字嗣昌，晋州临汾人也；幼以任侠闻，补隋元德太子千牛备身。高祖微时妻之以女，即平阳公主。义兵起，绍自长安间道赴太原，从平京师，以功封霍国公；平阳公主别起兵于司竹园，号「娘子军」，与绍会于渭北。",
+        "quotes": [
+          {
+            "text": "柴绍字嗣昌，晋州临汾人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷五十八《柴绍传》"
+          },
+          {
+            "text": "（绍）自长安间道赴太原，从平京师，以功封霍国公。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷五十八《柴绍传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷五十八《柴绍传》",
+            "source_type": "正史",
+            "summary": "记柴绍籍贯、尚平阳公主、间道赴晋阳与封霍国公。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷九十《柴绍传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于娘子军事。"
+          }
+        ],
+        "boundary": "史实边界：柴绍籍贯、尚平阳公主、间道赴晋阳、封霍国公，见《旧唐书》卷五八（正史），《新唐书》卷九十互见。本支与柴绍的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "chai_act3_kaifeng",
+      "title": "幕三 · 汴京开国",
+      "era": "后周太祖显德元年",
+      "year": 954,
+      "yearLabel": "显德元年（954）",
+      "event": "柴荣继郭威即位，是为周世宗，整军经武、均田减赋",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "开封",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_merchant_song"
+      ],
+      "season_events": [
+        "春：太祖郭威崩，养子柴荣即位，改元显德。",
+        "夏：世宗亲征北汉，高平之战，斩樊爱能、何徽以肃军。",
+        "秋：均田租、毁佛寺、铸钱币，又命臣僚撰《均田图》。"
+      ],
+      "routes": [
+        {
+          "id": "chai_zhengjun_kaifeng",
+          "name": "整军汴京",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支从世宗整军，为殿前诸班之卒长。武备与官声俱起；而高平之役，退者立斩，军中人人自危。"
+        },
+        {
+          "id": "chai_junfu_kaifeng",
+          "name": "均赋汴京",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支为均田之吏，案田亩、定租税，罢无额之征。田产与声望俱进，而豪右怨之，谤书盈箧。"
+        },
+        {
+          "id": "chai_zhuye_kaifeng",
+          "name": "铸冶汴京",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不预军政，掌铸钱、陶埏之工，供京师之用。商资渐丰，而匠户世役，子弟不得仕。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "世宗新政，本支既无军可整、无田可案，又不肯执工自赡；汴京既定而他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧五代史》卷一百一十四《周书·世宗纪》载：世宗睿武孝文皇帝讳荣，太祖之养子也，本姓柴氏；即位后亲征北汉，高平之战大破之，斩溃将樊爱能、何徽等，军威始振；又均田租、毁佛寺以铸钱，命撰《均田图》，为宋初制度所本。",
+        "quotes": [
+          {
+            "text": "世宗睿武孝文皇帝，讳荣，太祖之养子也。",
+            "source_type": "正史",
+            "citation": "《旧五代史》卷一百一十四《周书·世宗纪》"
+          },
+          {
+            "text": "（世宗）亲征北汉，战于高平，大破之，斩樊爱能、何徽以徇。",
+            "source_type": "正史",
+            "citation": "《旧五代史》卷一百一十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧五代史》",
+            "volume": "卷一百一十四《周书·世宗纪》",
+            "source_type": "正史",
+            "summary": "记世宗本姓柴、为郭威养子、高平之战与均田诸政。"
+          },
+          {
+            "title": "《新五代史》",
+            "volume": "卷十二《周本纪·世宗》",
+            "source_type": "正史",
+            "summary": "所记与薛史互见，详于高平战阵。"
+          }
+        ],
+        "boundary": "史实边界：世宗本姓柴、为郭威养子、高平之战、均田铸钱，见《旧五代史》卷一一四（正史），《新五代史》卷十二互见。本支为柴氏旁支的设定属本包假定。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "chai_act4_luoyang",
+      "title": "幕四 · 洛阳奉祀",
+      "era": "宋徽宗宣和二年",
+      "year": 1120,
+      "yearLabel": "宣和二年（1120）",
+      "event": "宋封周世宗后为崇义公，奉后周之祀，世居洛阳",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "洛阳",
+      "template_id": "songyuan_ancestral_temple",
+      "figures": [
+        "songyuan_official_song",
+        "songyuan_clan_head_song",
+        "songyuan_scholar_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：宋以周室之后宜有奉祀，诏求柴氏子孙。",
+        "夏：封世宗后为崇义公，给田于洛阳，奉后周诸陵。",
+        "秋：崇义公岁入庙致祭，朔望谒陵，著为令。",
+        "冬：靖康之际，奉祀之族随驾南渡者半，留洛者半。"
+      ],
+      "routes": [
+        {
+          "id": "chai_fengsi_luoyang",
+          "name": "奉祀洛阳",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支世守庙祀，掌祭器、图籍与陵户。谱牒与声望俱盛，号为「周室之后」；而靖康兵火，庙貌几毁。"
+        },
+        {
+          "id": "chai_shoushi_luoyang",
+          "name": "守史洛阳",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预庙事，考后周旧闻、录世宗政要，成一家之书。谱牒因之而显，而家计清苦。"
+        },
+        {
+          "id": "chai_biju_luoyang",
+          "name": "卜居洛阳",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不居庙侧，卜居洛南，耕田自赡。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "奉祀之诏既下，本支既无祭器可掌、无史可录，又不肯卜居自赡；靖康兵至，宗人散去，谱牒亡于兵，本支除名。"
+      },
+      "history": {
+        "narrative": "宋太祖受周禅，封周恭帝为郑王，其后世授崇义公，奉后周之祀；《宋史》本纪与礼志屡见「封周世宗后为崇义公」之文（节引）。崇义公世居洛阳，奉后周诸陵；靖康之乱，族人或南渡、或留洛。柴氏奉祀一支，见《宋史》与《洛阳县志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "（建隆元年）封周恭帝为郑王，其后世授崇义公，以奉周祀。",
+            "source_type": "正史",
+            "citation": "《宋史》卷一《太祖本纪》（节引）"
+          },
+          {
+            "text": "柴氏奉崇义公之祀，世居洛阳，守后周诸陵。",
+            "source_type": "谱载·待考",
+            "citation": "《洛阳县志》及柴氏族谱"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷一《太祖本纪》",
+            "source_type": "正史",
+            "summary": "记宋受周禅、封恭帝为郑王，后世授崇义公奉周祀。"
+          },
+          {
+            "title": "《洛阳县志》",
+            "volume": "祠祀、陵墓卷",
+            "source_type": "谱载·待考",
+            "summary": "记崇义公世居洛阳、守后周陵，属方志口径。"
+          }
+        ],
+        "boundary": "史实边界：宋封周恭帝为郑王、后世授崇义公奉周祀，见《宋史》卷一（正史）。崇义公之世系与洛阳守陵之细节，见方志与族谱（谱载·待考）。宣和二年系年取北宋末封祀之时，非确有定年。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "chai_act5_kuaiji",
+      "title": "幕五 · 会稽修谱",
+      "era": "明武宗正德十五年",
+      "year": 1520,
+      "yearLabel": "正德十五年（1520）",
+      "event": "南渡柴氏合洛阳、临安、会稽诸支修谱，立「平阳」堂号",
+      "cd": 3,
+      "period": "ming",
+      "place": "会稽",
+      "template_id": "ming_genealogy_hall",
+      "figures": [
+        "ming_clan_head",
+        "ming_scholar_ming",
+        "ming_farmer_ming",
+        "ming_merchant_ming"
+      ],
+      "season_events": [
+        "春：南渡诸支散居两浙，世远谱逸，始议合修。",
+        "夏：取洛阳旧牒、临安宗祠神主，参以《宋史》崇义公之文。",
+        "秋：谱成，立「平阳」堂号，置谱箱于宗祠，岁一祭谱。"
+      ],
+      "routes": [
+        {
+          "id": "chai_xiupu_kuaiji",
+          "name": "修谱会稽",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支主谱事，考世系、定字辈、置祭田。谱牒与声望俱盛，浙东柴氏遂有统绪；而谱费浩繁，各支分摊不均。"
+        },
+        {
+          "id": "chai_citang_kuaiji",
+          "name": "立祠会稽",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预谱事，先立宗祠、置神主，收族人散者。声望大起，而祠产之争，亦启族人讼端。"
+        },
+        {
+          "id": "chai_shanglv_kuaiji",
+          "name": "商旅会稽",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支营浙东盐、木、海舶之利，通于宁波。商资大进，而海禁乍严，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "合谱之议既起，本支既无旧牒可献、无祠可立，又不肯通商自赡；谱成而他支主之，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "明中叶，两浙诸族竞修宗谱。南渡柴氏合洛阳崇义公之后与临安、会稽各支，修《柴氏宗谱》，立「平阳」堂号，以高柴为远祖、以世宗为显祖。此事见《会稽柴氏宗谱》与《绍兴府志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "柴氏合洛阳、临安、会稽诸支修谱，立「平阳」堂号。",
+            "source_type": "谱载·待考",
+            "citation": "《会稽柴氏宗谱》"
+          },
+          {
+            "text": "以高柴为远祖，以周世宗为显祖，世系具于谱。",
+            "source_type": "谱载·待考",
+            "citation": "《会稽柴氏宗谱·源流》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《会稽柴氏宗谱》",
+            "volume": "正德间修本，源流与世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记诸支合谱、堂号与远祖显祖之序，属族谱口径。"
+          },
+          {
+            "title": "《绍兴府志》",
+            "volume": "选举、祠祀卷",
+            "source_type": "谱载·待考",
+            "summary": "记会稽柴氏世居与宗祠，可与族谱互证。"
+          }
+        ],
+        "boundary": "史实边界：明中叶两浙修谱之风，见各家族谱（谱载·待考）；柴氏合谱、堂号与世系，仅存族谱与方志，无官修文献可证。谱中先秦世系多出追叙。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

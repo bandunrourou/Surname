@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "cao",
+    "version": "1.0.0",
+    "surname": "曹",
+    "reading": "Cáo",
+    "era": "周—明",
+    "place": "许昌",
+    "default_surname": "cao",
+    "title": "沛国五幕",
+    "subtitle": "寻姓：九州迁徙录 · 曹姓篇",
+    "anchorRange": [
+      -1000,
+      1434
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "cao_jiangxue_luoyang",
+      "origin": "沛",
+      "places": [
+        "定陶",
+        "沛县",
+        "许昌",
+        "汴梁",
+        "洛阳"
+      ],
+      "stay": [
+        "cao_shoutian_dingtao",
+        "cao_zhidi_xuchang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "沛国遗绪 · 渑池讲学",
+    "text": "五幕已终。自陶丘受封、沛上起兵、许都定鼎、汴梁平蜀，至渑池讲学，曹氏一支的每一次去留都系于军功与治道。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "cao_act1_dingtao",
+      "title": "幕一 · 陶丘受封",
+      "era": "周成王时",
+      "year": -1000,
+      "yearLabel": "成王时（约前1000）",
+      "event": "曹叔振铎封于曹，都陶丘，传二十三世，为宋所灭",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "定陶",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_potter_zhou"
+      ],
+      "season_events": [
+        "春：武王弟振铎受封于曹，居陶丘，以镇河济之间。",
+        "夏：陶丘为天下之中，诸侯贡赋、商旅辐辏。",
+        "秋：曹之君屡会诸侯，附晋则楚伐之，附楚则晋伐之。",
+        "冬：曹伯阳好田弋、不听谏，宋人伐之，曹亡。"
+      ],
+      "routes": [
+        {
+          "id": "cao_shoutian_dingtao",
+          "name": "受田陶丘",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留曹，受田于陶丘之野，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「曹氏旧门」；而曹小而介晋楚，岁被兵。"
+        },
+        {
+          "id": "cao_tongshang_dingtao",
+          "name": "通商陶丘",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支营陶丘之市，通菏济之漕，贩盐、粟、漆器于齐宋。商资渐丰，而兵燹一至，货与仓俱焚。"
+        },
+        {
+          "id": "cao_taoshe_dingtao",
+          "name": "治陶陶丘",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支掌陶埏之工，为鬲、釜、瓮以易粟。器用与声望俱起，而匠户世役，子孙不得仕。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "曹既受封，本支既无田可守、无市可通，又不肯执工自赡；宋人灭曹，宗人星散，谱牒亡于兵，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十五《管蔡世家》载：「曹叔振铎者，周武王弟也。武王已克殷纣，封叔振铎于曹。」曹都陶丘，在今山东定陶，处河济之间，为天下之中；自振铎至伯阳凡二十三世，鲁哀公八年（前487）宋灭曹。曹氏以国为氏，见《通志·氏族略》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "曹叔振铎者，周武王弟也。武王已克殷纣，封叔振铎于曹。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十五《管蔡世家》"
+          },
+          {
+            "text": "（曹）二十三世而亡，宋灭之。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十五《管蔡世家》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十五《管蔡世家》",
+            "source_type": "正史",
+            "summary": "记曹叔振铎受封、曹之世系与宋灭曹。"
+          },
+          {
+            "title": "《诗经》",
+            "volume": "曹风·候人、下泉",
+            "source_type": "一手文献",
+            "summary": "曹国之诗，见其国小而困于大国之状。"
+          }
+        ],
+        "boundary": "史实边界：曹叔振铎受封、曹之世系与宋灭曹，见《史记》卷三五（正史）；曹风诸诗见《诗经》（一手文献）。受封之年，诸书不系确年，本包约取前1000年。曹氏以国为氏见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cao_act2_pei",
+      "title": "幕二 · 沛上从龙",
+      "era": "汉高祖五年",
+      "year": -202,
+      "yearLabel": "高祖五年（前202）",
+      "event": "曹参以中涓从刘邦起沛，身被七十创，攻城略地，功居第一",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "沛县",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_officer",
+        "qinhan_farmer_daitian",
+        "qinhan_clan_elder"
+      ],
+      "season_events": [
+        "春：刘邦起沛，曹参以中涓从，攻胡陵、方与。",
+        "夏：从入关、破秦，还定三秦，身被七十创。",
+        "秋：汉定天下，参功第二，封平阳侯，为齐相九年。"
+      ],
+      "routes": [
+        {
+          "id": "cao_congjun_pei",
+          "name": "从军沛上",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随参公转战，主斥候、掌军簿。武备与官声俱起；而战阵无常，父子兄弟多没于行。"
+        },
+        {
+          "id": "cao_yiguan_pei",
+          "name": "役官沛上",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以军功为县吏，掌户版、狱讼。官声渐起，谱牒因之而显；而汉法严苛，坐法者众。"
+        },
+        {
+          "id": "cao_gengtian_pei",
+          "name": "耕田沛上",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不赴行阵，守沛之田庐，输粟给军。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "义旗既举，本支既无军可从、无籍可通，又不肯耕田自赡；楚汉相持，沛为战场，宗人骈死，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷五十四《曹相国世家》载：「平阳侯曹参者，沛人也。秦时为沛狱掾，而萧何为主吏，居县为豪吏矣。」参以中涓从高祖起沛，攻城略地，身被七十创；汉定天下，参功第二，封平阳侯，为齐相九年，用盖公之言，治道贵清静而民自定；后继萧何为丞相，守而勿失，民歌「萧何为法，讲若画一；曹参代之，守而勿失」。",
+        "quotes": [
+          {
+            "text": "平阳侯曹参者，沛人也。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十四《曹相国世家》"
+          },
+          {
+            "text": "参功：凡下二国，县一百二十二；得王二人，相三人，将军六人。",
+            "source_type": "正史",
+            "citation": "《史记》卷五十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷五十四《曹相国世家》",
+            "source_type": "正史",
+            "summary": "记曹参籍贯沛、从起沛、身被七十创与为齐相、汉相。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十九《曹参传》",
+            "source_type": "正史",
+            "summary": "所记与《史记》互见，可参校军功之数。"
+          }
+        ],
+        "boundary": "史实边界：曹参籍贯沛、从高祖起沛、功居第二、为齐相与汉相，见《史记》卷五四（正史），《汉书》卷三九互见。本支与曹参的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cao_act3_xuchang",
+      "title": "幕三 · 许都定鼎",
+      "era": "汉献帝建安五年",
+      "year": 200,
+      "yearLabel": "建安五年（200）",
+      "event": "曹操迎献帝都许，屯田许下，官渡破袁绍",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "许昌",
+      "template_id": "qinhan_capital_office",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_general_qin",
+        "qinhan_farmer_daitian",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：操迎献帝都许，屯田许下，得谷百万斛。",
+        "夏：官渡相持，操烧乌巢之粮，绍军大溃。",
+        "秋：操收冀州，户调租税皆出于许、颍之间。"
+      ],
+      "routes": [
+        {
+          "id": "cao_tuntian_xuchang",
+          "name": "屯田许下",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为典农之吏，案田亩、督耕稼，岁输军粮。田产与官声俱进；而屯田客世役于官，不得自由。"
+        },
+        {
+          "id": "cao_congjun_xuchang",
+          "name": "从军许都",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支入操之军，为部曲、掌斥候。武备与官声俱起；而军法严峻，退者立斩。"
+        },
+        {
+          "id": "cao_zhidi_xuchang",
+          "name": "置邸许都",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不预屯、不赴军，置邸于许市，通盐铁、贩马于河北。商资大进，而兵兴则货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "许都既定，本支既无田可屯、无军可从，又不肯置邸自赡；官渡之后，括户及门，本支无籍可著，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷一《魏书·武帝纪》载：「太祖武皇帝，沛国谯人也，姓曹，讳操，字孟德，汉相国参之后。」建安元年迎献帝都许，募民屯田许下，得谷百万斛；五年官渡之战，烧袁绍乌巢之粮，绍军大溃，河北遂平。曹氏以谯、沛为望，见《三国志》与曹氏族谱（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "太祖武皇帝，沛国谯人也，姓曹，讳操，字孟德，汉相国参之后。",
+            "source_type": "正史",
+            "citation": "《三国志》卷一《魏书·武帝纪》"
+          },
+          {
+            "text": "（建安元年）用枣祗、韩浩等议，始兴屯田，得谷百万斛。",
+            "source_type": "正史",
+            "citation": "《三国志》卷一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷一《魏书·武帝纪》",
+            "source_type": "正史",
+            "summary": "记曹操籍贯、世系、迎帝都许与屯田、官渡之战。"
+          },
+          {
+            "title": "《后汉书》",
+            "volume": "卷九《孝献帝纪》",
+            "source_type": "正史",
+            "summary": "记献帝都许与建安初政，可与此互证。"
+          }
+        ],
+        "boundary": "史实边界：曹操籍贯沛国谯、汉相国参之后、迎帝都许、屯田许下、官渡破袁绍，见《三国志》卷一（正史）。「汉相国参之后」为陈寿所记，曹氏世系中间有阙，不可尽考。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "cao_act4_bianliang",
+      "title": "幕四 · 汴梁平蜀",
+      "era": "宋太祖乾德二年",
+      "year": 964,
+      "yearLabel": "乾德二年（964）",
+      "event": "曹彬为都监伐蜀，秋毫无犯，蜀人德之",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "汴梁",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_official_song",
+        "songyuan_farmer_song",
+        "songyuan_scholar_song"
+      ],
+      "season_events": [
+        "春：诏伐后蜀，彬为都监，与王全斌分道入剑门。",
+        "夏：成都降，全斌纵兵掠，彬屡请班师，禁戢部伍。",
+        "秋：蜀人诣阙讼全斌，彬独以廉谨受赏，迁宣徽南院使。",
+        "冬：开宝七年伐南唐，彬为统帅，围金陵，戒诸将勿妄杀。"
+      ],
+      "routes": [
+        {
+          "id": "cao_congjun_bianliang",
+          "name": "从军汴梁",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为彬公部曲，掌粮运、斥候。武备与官声俱起，号为「曹氏军门」；而南征北伐，父子多不返。"
+        },
+        {
+          "id": "cao_yiguan_bianliang",
+          "name": "役官汴梁",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以门荫入三司，掌钱谷、勾稽州县。官声渐起，谱牒因之而显；而三司事繁，坐累者众。"
+        },
+        {
+          "id": "cao_zhidi_bianliang",
+          "name": "置邸汴梁",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不赴军、不入署，置邸于汴河之侧，通漕运、贩茶盐。商资大进，而漕役繁重，舟人常逃。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "伐蜀之役既发，本支既无军可从、无籍可通，又不肯置邸自赡；大军既还，他族署名受赏，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷二百五十八《曹彬传》载：曹彬字国华，真定灵寿人；乾德二年伐蜀，彬为都监，成都既下，王全斌纵兵掠，彬屡请班师、禁戢部伍；蜀人讼全斌而降，彬独以廉谨受赏。开宝七年伐南唐，彬为统帅，围金陵，戒诸将「城下之日，勿妄杀一人」，南唐平，秋毫无犯。",
+        "quotes": [
+          {
+            "text": "曹彬字国华，真定灵寿人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八《曹彬传》"
+          },
+          {
+            "text": "（彬）戒诸将曰：「城下之日，勿妄杀一人。」",
+            "source_type": "正史",
+            "citation": "《宋史》卷二百五十八《曹彬传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷二百五十八《曹彬传》",
+            "source_type": "正史",
+            "summary": "记曹彬籍贯、平蜀平唐与「勿妄杀」之戒。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百七十九《西蜀孟氏世家》",
+            "source_type": "正史",
+            "summary": "记后蜀之降与宋军掠蜀事，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：曹彬籍贯真定灵寿、平蜀平唐、戒勿妄杀，见《宋史》卷二五八（正史）。本支与真定曹氏的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "cao_act5_luoyang",
+      "title": "幕五 · 渑池讲学",
+      "era": "明宣宗宣德九年",
+      "year": 1434,
+      "yearLabel": "宣德九年（1434）",
+      "event": "曹端卒于渑池，以「理一分殊」训诸生，人称「月川先生」",
+      "cd": 3,
+      "period": "ming",
+      "place": "洛阳",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：端为霍州、蒲州学正，讲授不辍，诸生服其教。",
+        "夏：著《四书详说》《太极图说述解》，以「理一分殊」为宗。",
+        "秋：卒于渑池，门人私谥「月川先生」，洛中士人祠之。"
+      ],
+      "routes": [
+        {
+          "id": "cao_jiangxue_luoyang",
+          "name": "讲学洛阳",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为月川书院供膳舍、抄经义，助端公授徒。谱牒与声望俱盛，洛中称「曹氏学门」；而书院田租常绌，赖族人输粟。"
+        },
+        {
+          "id": "cao_yizhuang_luoyang",
+          "name": "义庄洛阳",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支置义田、立乡约，赡族中孤寡、助婚丧。声望大起，而规约既严，族人有怨其偏者。"
+        },
+        {
+          "id": "cao_shanglv_luoyang",
+          "name": "商旅洛阳",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不预讲席，营洛、陕之间盐布之运。商资渐丰，而关津税重，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "月川讲席既开，本支既无义田可置、无书可抄，又不肯通商自赡；端公既没，他族主祠，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《明史》卷二八二《儒林传》载：曹端，字正夫，渑池人；永乐六年举人，为霍州、蒲州学正，讲学以「理一分殊」为宗，著《四书详说》《太极图说述辨》；卒后门人私谥「月川先生」。其学开明代河东学派之先，洛中士人奉为宗。",
+        "quotes": [
+          {
+            "text": "曹端，字正夫，渑池人。",
+            "source_type": "正史",
+            "citation": "《明史》卷二八二《儒林传》"
+          },
+          {
+            "text": "（端）学以理一分殊为宗，门人私谥月川先生。",
+            "source_type": "正史",
+            "citation": "《明史》卷二八二《儒林传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二八二《儒林传·曹端》",
+            "source_type": "正史",
+            "summary": "记曹端籍贯、学正之职、著述与私谥。"
+          },
+          {
+            "title": "《太极图说述解》",
+            "volume": "序及正文",
+            "source_type": "一手文献",
+            "summary": "曹端自撰，见其「理一分殊」之旨。"
+          }
+        ],
+        "boundary": "史实边界：曹端籍贯渑池、为学正、著书与私谥，见《明史》卷二八二（正史）；《太极图说述解》为本人所撰（一手文献）。卒年本传作宣德九年（1434）。本支与渑池曹氏的关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

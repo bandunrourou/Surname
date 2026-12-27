@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "hou",
+    "version": "1.0.0",
+    "surname": "侯",
+    "reading": "Hóu",
+    "era": "战国—清",
+    "place": "开封",
+    "default_surname": "hou",
+    "title": "上谷五幕",
+    "subtitle": "寻姓：九州迁徙录 · 侯姓篇",
+    "anchorRange": [
+      -257,
+      1650
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "hou_xiupu_shangqiu",
+      "origin": "开封",
+      "places": [
+        "开封",
+        "密县",
+        "长安",
+        "汀州",
+        "商丘"
+      ],
+      "stay": [
+        "hou_yimen_daliang",
+        "hou_zhidi_daliang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "上谷遗绪 · 壮悔堂",
+    "text": "五幕已终。自夷门守门、密县循吏、长安开边、汀州南迁，至商丘壮悔，侯氏一支的每一次去留都系于气节与文事。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "hou_act1_daliang",
+      "title": "幕一 · 夷门抱关",
+      "era": "周赧王二十年",
+      "year": -257,
+      "yearLabel": "赧王二十年（前257）",
+      "event": "侯嬴年七十，为大梁夷门监者，信陵君虚左迎之，窃符救赵",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "开封",
+      "template_id": "shangzhou_city_gate",
+      "figures": [
+        "shangzhou_village_elder",
+        "shangzhou_shi",
+        "shangzhou_minister",
+        "shangzhou_armor_infantry"
+      ],
+      "season_events": [
+        "春：嬴年七十，家贫，为大梁夷门监者，诸侯宾客莫知。",
+        "夏：信陵君置酒大会，自迎嬴，虚左，亲执辔。",
+        "秋：秦围邯郸，嬴为画窃符之计，荐朱亥椎杀晋鄙。",
+        "冬：救赵成功，嬴曰「吾将北乡自刭以送公子」，遂自刎。"
+      ],
+      "routes": [
+        {
+          "id": "hou_yimen_daliang",
+          "name": "守门大梁",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支世守夷门，掌启闭、察出入，兼录城中户籍。谱牒与声望俱立，乡里称为「侯氏门籍」；而魏弱秦强，门吏无所避。"
+        },
+        {
+          "id": "hou_shi_daliang",
+          "name": "为士大梁",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支不守门，养士于闾里，通宾客、赞谋议。声望大起，而养士之费不赀，家计常竭。"
+        },
+        {
+          "id": "hou_gengtian_daliang",
+          "name": "耕田大梁",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预门、不养士，耕大梁之野，艺黍稷、莳桑麻。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "邯郸之围既急，本支既无门可守、无士可养，又不肯耕田自赡；信陵君既去，魏人罪其党，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷七十七《魏公子列传》载：「魏有隐士曰侯嬴，年七十，家贫，为大梁夷门监者。」信陵君置酒大会宾客，自迎侯生，虚左，侯生直上载公子上坐，欲以观公子之度。秦围邯郸，侯生为画窃符之计，荐屠者朱亥椎杀晋鄙，夺晋鄙军以救赵。事成，侯生曰「吾将北乡自刭，以送公子」，遂自刎。",
+        "quotes": [
+          {
+            "text": "魏有隐士曰侯嬴，年七十，家贫，为大梁夷门监者。",
+            "source_type": "正史",
+            "citation": "《史记》卷七十七《魏公子列传》"
+          },
+          {
+            "text": "（侯生）曰：「臣宜从，老不能。请数公子行日，以至晋鄙军之日，北乡自刭，以送公子。」",
+            "source_type": "正史",
+            "citation": "《史记》卷七十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷七十七《魏公子列传》",
+            "source_type": "正史",
+            "summary": "记侯嬴夷门监者之身份、窃符之计与自刭。"
+          },
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷五《周纪五》",
+            "source_type": "编年",
+            "summary": "记窃符救赵始末，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：侯嬴为大梁夷门监者、为信陵君画窃符之计、自刭以送，见《史记》卷七七（正史）。侯氏出大梁之说，见姓氏书与族谱（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "hou_act2_mixian",
+      "title": "幕二 · 密县循吏",
+      "era": "汉光武帝建武十三年",
+      "year": 37,
+      "yearLabel": "建武十三年（37）",
+      "event": "侯霸为大司徒，明习故事，收录遗文，条奏前世善政法度",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "密县",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_farmer_daitian",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：霸为淮平大尹，政理有能名，民为立祠。",
+        "夏：光武征拜尚书令，明习故事，收录遗文，条奏善政。",
+        "秋：代伏湛为大司徒，封关内侯，卒于官。"
+      ],
+      "routes": [
+        {
+          "id": "hou_yiguan_mixian",
+          "name": "役官密县",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随霸公掌文书、录故事，条奏政令。官声与谱牒俱起，号为「侯氏清门」；而吏事繁剧，坐累者众。"
+        },
+        {
+          "id": "hou_shoushu_mixian",
+          "name": "守书密县",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支不预官署，护霸公所录遗文、律令旧牍。谱牒与家学俱存，而家计清苦，赖友人馈遗。"
+        },
+        {
+          "id": "hou_zhidi_mixian",
+          "name": "置产密县",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不仕不学，置田于密之野，佃耕取租。田产渐厚，而岁有不登，租入常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "大司徒之政既行，本支既无籍可通、无书可护，又不肯置产自赡；霸公既没，他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷二十六《侯霸传》载：侯霸字君房，河南密人也；成帝时为太子舍人，治《谷梁春秋》。王莽时为淮平大尹，政理有能名。光武即位，征拜尚书令，明习故事，收录遗文，条奏前世善政法度有益于时者，皆施行之；后代伏湛为大司徒，封关内侯，卒于官。",
+        "quotes": [
+          {
+            "text": "侯霸字君房，河南密人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十六《侯霸传》"
+          },
+          {
+            "text": "（霸）明习故事，收录遗文，条奏前世善政法度有益于时者，皆施行之。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十六（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷二十六《侯霸传》",
+            "source_type": "正史",
+            "summary": "记侯霸籍贯、淮平之政与大司徒任内收录遗文。"
+          },
+          {
+            "title": "《东观汉记》",
+            "volume": "侯霸传",
+            "source_type": "正史",
+            "summary": "东汉当代史书，可与范书互证。"
+          }
+        ],
+        "boundary": "史实边界：侯霸籍贯河南密、为淮平大尹、拜大司徒，见《后汉书》卷二六（正史）。本支与密县侯氏的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "hou_act3_changan",
+      "title": "幕三 · 长安开边",
+      "era": "唐太宗贞观十四年",
+      "year": 640,
+      "yearLabel": "贞观十四年（640）",
+      "event": "侯君集为交河道行军大总管，平高昌，以其地为西州",
+      "cd": 3,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_army_camp",
+      "figures": [
+        "suitang_general_mingguang",
+        "suitang_fubing",
+        "suitang_official_qing",
+        "suitang_official_fei"
+      ],
+      "season_events": [
+        "春：高昌王麴文泰壅绝西域贡道，诏君集为交河道行军大总管讨之。",
+        "夏：军行碛石，文泰惊惧而卒，其子智盛立。",
+        "秋：君集攻拔田地城，智盛出降，以其地为西州，置安西都护府。"
+      ],
+      "routes": [
+        {
+          "id": "hou_congjun_changan",
+          "name": "从军长安",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随君集西征，掌斥候、烽燧。武备与官声俱起，号为「交河之师」；而碛路万里，士卒多死。"
+        },
+        {
+          "id": "hou_yiguan_changan",
+          "name": "役官长安",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以军功为郎，掌驿传、译语，通西域诸国。官声渐起，谱牒因之而显；而君集后坐谋反，门人多累。"
+        },
+        {
+          "id": "hou_zhidi_changan",
+          "name": "置邸长安",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不赴军、不入署，置邸西市，贩马、玉石于碛西。商资大进，而关禁一严，货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "高昌之役既发，本支既无军可从、无籍可通，又不肯置邸自赡；君集坐罪，钩党及门，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷六十九《侯君集传》载：侯君集，豳州三水人也；从太宗征讨，累功至左卫将军。贞观十四年（640）为交河道行军大总管，讨高昌，军行碛石，麴文泰惊惧而死，其子智盛出降；以其地为西州，置安西都护府。后坐与太子承乾谋反，伏诛。",
+        "quotes": [
+          {
+            "text": "侯君集，豳州三水人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十九《侯君集传》"
+          },
+          {
+            "text": "（君集）为交河道行军大总管，讨高昌，平之，以其地为西州。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷六十九（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷六十九《侯君集传》",
+            "source_type": "正史",
+            "summary": "记侯君集籍贯、平高昌置西州与后坐谋反。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷九十四《侯君集传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见，详于碛路行军。"
+          }
+        ],
+        "boundary": "史实边界：侯君集籍贯豳州三水、平高昌置西州、后坐谋反伏诛，见《旧唐书》卷六九（正史）。本支与豳州侯氏的房支关系属本包假定（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "hou_act4_tingzhou",
+      "title": "幕四 · 汀州南迁",
+      "era": "宋徽宗宣和二年",
+      "year": 1120,
+      "yearLabel": "宣和二年（1120）",
+      "event": "中原侯氏避乱南迁，入闽西汀州，垦山种畲，立祠于州治之南",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "汀州",
+      "template_id": "songyuan_village_shrine",
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_farmer_song",
+        "songyuan_village_woman_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：靖康前，中原屡警，侯氏一支自光、蔡南徙。",
+        "夏：度大庾岭，入闽西，居汀州之南，垦山为田。",
+        "秋：立祠于州南，以「上谷」为堂号，岁祭不辍。",
+        "冬：与畲、客杂处，通婚姻、共水利，渐成土著。"
+      ],
+      "routes": [
+        {
+          "id": "hou_kaishan_tingzhou",
+          "name": "垦山汀州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支入山垦畲田，种粟、艺麻，立陂塘以灌。田产与丁口渐进，谱牒随行；而山田瘠薄，岁入常不足。"
+        },
+        {
+          "id": "hou_lisi_tingzhou",
+          "name": "立祠汀州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不专垦殖，先立宗祠、置祭田，收族人散者。声望大起，号为「上谷侯氏」；而祠产之争，亦启族人讼端。"
+        },
+        {
+          "id": "hou_shanglv_tingzhou",
+          "name": "商旅汀州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支营汀江之舟运，通潮、梅、漳三州，贩盐、木、纸。商资渐丰，而滩险水急，舟多覆没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "南迁之路既开，本支既无山可垦、无祠可立，又不肯通商自赡；土客相攻，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "两宋之际，中原士民避乱南徙，多入闽、赣、粤之交。侯氏一支自光州、蔡州南度大庾岭，居汀州，垦山种畲，立祠以「上谷」为堂号。此事见《汀州府志》与闽西侯氏族谱（谱载·待考）；南宋汀州户口之增，见《宋史·地理志》与《临汀志》。",
+        "quotes": [
+          {
+            "text": "侯氏自光、蔡南徙，居汀州之南，垦山为田，立祠以「上谷」为堂号。",
+            "source_type": "谱载·待考",
+            "citation": "《闽西侯氏族谱·迁徙》"
+          },
+          {
+            "text": "汀州在宋南渡后，客户日增，山田尽辟。",
+            "source_type": "谱载·待考",
+            "citation": "《临汀志·户口》（方志）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《闽西侯氏族谱》",
+            "volume": "迁徙、祠祀卷",
+            "source_type": "谱载·待考",
+            "summary": "记侯氏南迁汀州、垦山立祠，属族谱口径。"
+          },
+          {
+            "title": "《临汀志》",
+            "volume": "户口、山川卷",
+            "source_type": "谱载·待考",
+            "summary": "宋修汀州方志，记南渡后客户增、山田辟，可与族谱互证。"
+          }
+        ],
+        "boundary": "史实边界：两宋之际中原士民南徙入闽，见《宋史·地理志》与宋修《临汀志》（宋人方志）；侯氏一支迁汀州之细节，仅见族谱（谱载·待考），无官修文献可证。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "hou_act5_shangqiu",
+      "title": "幕五 · 壮悔堂",
+      "era": "清世祖顺治七年",
+      "year": 1650,
+      "yearLabel": "顺治七年（1650）",
+      "event": "侯方域归商丘，筑壮悔堂，著《壮悔堂文集》，以文名天下",
+      "cd": 3,
+      "period": "ming",
+      "place": "商丘",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_lady_ming",
+        "ming_merchant_ming"
+      ],
+      "season_events": [
+        "春：方域自江南归商丘，筑壮悔堂，杜门读书。",
+        "夏：追述少年意气，悔其放浪，自题堂曰「壮悔」。",
+        "秋：著《李姬传》《马伶传》诸篇，为世所传诵。"
+      ],
+      "routes": [
+        {
+          "id": "hou_zhushu_shangqiu",
+          "name": "著书商丘",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支为方域公抄书、刻集，聚士人于堂。谱牒与声望俱盛，号为「壮悔之门」；而文字之祸，清初尤烈。"
+        },
+        {
+          "id": "hou_yizhuang_shangqiu",
+          "name": "义庄商丘",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预文事，置义田、立乡约，赡族中孤寡。声望大起，而规约既严，族人有怨其偏者。"
+        },
+        {
+          "id": "hou_biju_shangqiu",
+          "name": "卜居商丘",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不仕不文，卜居城东，耕田、课子。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "壮悔之堂既开，本支既无书可抄、无义可置，又不肯卜居自赡；清初括田，宗人散去，谱牒削名。"
+      },
+      "history": {
+        "narrative": "侯方域（1618—1655），字朝宗，河南商丘人；明末与方以智、陈贞慧、冒襄称「四公子」，以文名动江左。入清不仕，归商丘筑壮悔堂，著《壮悔堂文集》《四忆堂诗集》，有《李姬传》《马伶传》诸篇。事迹见《清史稿·文苑传》与邵长蘅所撰传（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "余少年时，意气甚盛，好为大言，不自检束；今追忆之，可悔者多矣。",
+            "source_type": "一手文献",
+            "citation": "《壮悔堂文集·自序》（节引）"
+          },
+          {
+            "text": "方域归商丘，筑壮悔堂，杜门读书，以文名天下。",
+            "source_type": "谱载·待考",
+            "citation": "《清史稿·文苑传》及商丘侯氏家传"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《壮悔堂文集》",
+            "volume": "自序、传记诸篇",
+            "source_type": "一手文献",
+            "summary": "方域自撰，见其悔壮、著书之旨。"
+          },
+          {
+            "title": "《清史稿》",
+            "volume": "《文苑传》",
+            "source_type": "谱载·待考",
+            "summary": "记侯方域籍贯、四公子之目与壮悔堂著书，属官修史传之晚出者。"
+          }
+        ],
+        "boundary": "史实边界：侯方域籍贯商丘、明末「四公子」之目、入清不仕、著《壮悔堂集》，见《清史稿·文苑传》（谱载·待考，晚出史传）；文集自序为本人所撰（一手文献）。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

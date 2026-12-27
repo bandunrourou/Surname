@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "han",
+    "version": "1.0.0",
+    "surname": "韩",
+    "reading": "Hán",
+    "era": "春秋—宋",
+    "place": "洛阳",
+    "default_surname": "han",
+    "title": "颍川五幕",
+    "subtitle": "寻姓：九州迁徙录 · 韩姓篇",
+    "anchorRange": [
+      -700,
+      1151
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "han_guilao_linan",
+      "origin": "河东",
+      "places": [
+        "河东",
+        "安阳",
+        "淮阴",
+        "洛阳",
+        "临安"
+      ],
+      "stay": [
+        "han_shouyi_he",
+        "han_zhidi_luoyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "颍川遗绪 · 清凉居士",
+    "text": "五幕已终。自韩原受封、三分晋地、淮阴用兵、昌黎倡文，至临安骑驴，韩氏一支的每一次去留都系于兵事与文统。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "han_act1_he",
+      "title": "幕一 · 韩原受封",
+      "era": "周桓王二十年",
+      "year": -700,
+      "yearLabel": "桓王二十年（前700）",
+      "event": "韩之先事晋，得封于韩原，曰韩武子；后三世有韩厥，以「韩」为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "河东",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_lord",
+        "shangzhou_armor_infantry",
+        "shangzhou_field_farmer"
+      ],
+      "season_events": [
+        "春：韩之先与周同姓，其后苗裔事晋，得封于韩原。",
+        "夏：韩武子事晋穆侯，以邑为氏，韩氏始著。",
+        "秋：韩厥事晋灵公、成公，为司马，佐赵氏复祀。",
+        "冬：韩氏与赵、魏并强，为晋六卿之一。"
+      ],
+      "routes": [
+        {
+          "id": "han_shouyi_he",
+          "name": "受邑韩原",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留韩原，受田于汾浍之间，修沟洫、艺黍稷。田产与谱牒俱立，乡里号为「韩氏旧邑」；而六卿相并，封邑屡易。"
+        },
+        {
+          "id": "han_congjun_he",
+          "name": "从军韩原",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支入晋之甲士，从征伐。武备渐起，号为「韩氏武门」；而战阵无常，父子多没。"
+        },
+        {
+          "id": "han_yiguan_he",
+          "name": "役官韩原",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以公族为晋之大夫，掌邑政、辞令。官声由是而起；而族大势危，祸在眉睫。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "韩原既封，本支既无田可守、无军可从，又不肯为吏自效；六卿之并起，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷四十五《韩世家》载：「韩之先与周同姓，姓姬氏。其后苗裔事晋，得封于韩原，曰韩武子。」武子后三世有韩厥，事晋灵公、成公，为司马；晋景公时，屠岸贾灭赵氏，厥称疾不出，后佐赵武复赵氏之祀。韩氏与赵、魏并为晋六卿。",
+        "quotes": [
+          {
+            "text": "韩之先与周同姓，姓姬氏。其后苗裔事晋，得封于韩原，曰韩武子。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十五《韩世家》"
+          },
+          {
+            "text": "（韩厥）为晋司马，佐赵武复赵氏之祀。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十五（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷四十五《韩世家》",
+            "source_type": "正史",
+            "summary": "记韩氏受封韩原、韩厥为司马与韩氏为六卿之一。"
+          },
+          {
+            "title": "《左传》",
+            "volume": "成公八年",
+            "source_type": "一手文献",
+            "summary": "记韩厥言赵氏之冤、佐赵武复祀，可与《史记》互证。"
+          }
+        ],
+        "boundary": "史实边界：韩氏受封韩原、韩厥为司马、佐赵武复祀，见《史记》卷四五（正史），《左传》成八年互见。受封之年，本包约取前700年。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "han_act2_anyang",
+      "title": "幕二 · 三分晋地",
+      "era": "周威烈王二十三年",
+      "year": -403,
+      "yearLabel": "威烈王二十三年（前403）",
+      "event": "周天子命晋大夫魏斯、赵籍、韩虔为诸侯，韩列为诸侯，都平阳，后徙宜阳、阳翟",
+      "cd": 3,
+      "period": "shangzhou",
+      "place": "安阳",
+      "template_id": "shangzhou_manor",
+      "figures": [
+        "shangzhou_minister",
+        "shangzhou_lord",
+        "shangzhou_shi",
+        "shangzhou_archer"
+      ],
+      "season_events": [
+        "春：韩、赵、魏共灭智伯，分其地，晋君仅存绛、曲沃。",
+        "夏：周威烈王命三家为诸侯，韩虔是为韩景侯。",
+        "秋：韩都平阳，后徙宜阳、阳翟，介秦、魏之间，为四战之国。"
+      ],
+      "routes": [
+        {
+          "id": "han_liezhu_anyang",
+          "name": "列诸侯",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支以公族为韩之大夫，掌朝聘、辞令。官声与谱牒俱起，号为「韩氏公族」；而韩介秦魏之间，岁被兵。"
+        },
+        {
+          "id": "han_shouyi_anyang",
+          "name": "守邑安阳",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支守韩之边邑，修城堑、习守御。武备与声望俱起；而秦兵东出，城屡破。"
+        },
+        {
+          "id": "han_zhidi_anyang",
+          "name": "置邸安阳",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不仕不守，置邸于韩之市，通冶铁、贩马于赵魏。商资渐丰，而兵兴则货道断绝。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "命侯之诏既下，本支既无籍可通、无城可守，又不肯置邸自赡；秦拔宜阳，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《资治通鉴》卷一载：「周威烈王二十三年，初命晋大夫魏斯、赵籍、韩虔为诸侯。」司马光以「臣光曰」论名分之坏自此始。韩既列诸侯，都平阳，后徙宜阳、阳翟，介秦、魏之间，为四战之国；至韩王安九年（前230）为秦所灭。",
+        "quotes": [
+          {
+            "text": "周威烈王二十三年，初命晋大夫魏斯、赵籍、韩虔为诸侯。",
+            "source_type": "编年",
+            "citation": "《资治通鉴》卷一《周纪一》"
+          },
+          {
+            "text": "（韩）都平阳，后徙宜阳、阳翟。",
+            "source_type": "正史",
+            "citation": "《史记》卷四十五《韩世家》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《资治通鉴》",
+            "volume": "卷一《周纪一》",
+            "source_type": "编年",
+            "summary": "记三家命侯、名分坏乱之始。"
+          },
+          {
+            "title": "《史记》",
+            "volume": "卷四十五《韩世家》",
+            "source_type": "正史",
+            "summary": "记韩之世系、都邑迁徙与秦灭韩。"
+          }
+        ],
+        "boundary": "史实边界：三家命侯见《通鉴》卷一（编年）；韩之都邑迁徙与灭国见《史记》卷四五（正史）。本幕取前403年命侯之时。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "han_act3_huaiyin",
+      "title": "幕三 · 淮阴用兵",
+      "era": "汉高祖十一年",
+      "year": -196,
+      "yearLabel": "高祖十一年（前196）",
+      "event": "韩信破赵、下齐、垓下灭项，功高震主，徙为淮阴侯，终为吕后所杀",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "淮阴",
+      "template_id": "qinhan_army_camp",
+      "figures": [
+        "qinhan_general_qin",
+        "qinhan_infantry",
+        "qinhan_officer",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：信起于淮阴，贫无行，受胯下之辱，寄食漂母。",
+        "夏：从刘邦，拜大将军，破赵于井陉、下齐七十余城，封齐王。",
+        "秋：垓下合围，项羽自刎，徙为楚王，后贬淮阴侯，为吕后所杀。"
+      ],
+      "routes": [
+        {
+          "id": "han_congjun_huaiyin",
+          "name": "从军淮阴",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随信公转战，掌军簿、斥候。武备与官声俱起，号为「淮阴旧部」；而信死，部曲多坐。"
+        },
+        {
+          "id": "han_yiguan_huaiyin",
+          "name": "役官淮阴",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支以军功为县吏，掌户版、狱讼。官声渐起；而汉法严苛，坐法者众。"
+        },
+        {
+          "id": "han_biju_huaiyin",
+          "name": "卜居淮阴",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不赴行阵，卜居淮阴之野，耕田、渔于淮。田产与丁口渐进，声望平平，而门户得全。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "楚汉之役既起，本支既无军可从、无籍可通，又不肯卜居自赡；信死而钩党及门，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷九十二《淮阴侯列传》载：「淮阴侯韩信者，淮阴人也。始为布衣时，贫无行，不得推择为吏。」信初事项梁，后从刘邦，萧何荐之，拜大将军；破魏、代、赵、齐，封齐王，徙楚王，后贬淮阴侯。高祖十一年（前196），吕后与萧何谋，诱信入长乐宫，斩之。",
+        "quotes": [
+          {
+            "text": "淮阴侯韩信者，淮阴人也。",
+            "source_type": "正史",
+            "citation": "《史记》卷九十二《淮阴侯列传》"
+          },
+          {
+            "text": "（信）破赵于井陉，下齐七十余城，封齐王。",
+            "source_type": "正史",
+            "citation": "《史记》卷九十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷九十二《淮阴侯列传》",
+            "source_type": "正史",
+            "summary": "记韩信籍贯淮阴、破赵下齐、封王与为吕后所杀。"
+          },
+          {
+            "title": "《汉书》",
+            "volume": "卷三十四《韩信传》",
+            "source_type": "正史",
+            "summary": "所记与《史记》互见。"
+          }
+        ],
+        "boundary": "史实边界：韩信籍贯淮阴、破赵下齐、封齐王、贬淮阴侯、为吕后所杀，见《史记》卷九二（正史）。本支与韩信一族的房支关系无文献可征（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "han_act4_luoyang",
+      "title": "幕四 · 昌黎倡文",
+      "era": "唐宪宗元和十四年",
+      "year": 819,
+      "yearLabel": "元和十四年（819）",
+      "event": "韩愈上《论佛骨表》贬潮州，后归朝，倡「古文」以复先秦两汉之体",
+      "cd": 4,
+      "period": "suitang",
+      "place": "洛阳",
+      "template_id": "suitang_academy",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_qing",
+        "suitang_child_tang",
+        "suitang_monk_xuanzang"
+      ],
+      "season_events": [
+        "春：愈上《论佛骨表》，宪宗怒，贬潮州刺史。",
+        "夏：至潮，驱鳄、兴学，潮人立祠祀之。",
+        "秋：量移袁州，后召还为国子祭酒、吏部侍郎。",
+        "冬：倡古文，与柳宗元并称「韩柳」，天下从之。"
+      ],
+      "routes": [
+        {
+          "id": "han_changwen_luoyang",
+          "name": "倡文洛阳",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为退之门人，习古文、编《昌黎先生集》。谱牒与声望俱盛，号为「韩门弟子」；而甘露之变起，朝士多死。"
+        },
+        {
+          "id": "han_yiguan_luoyang",
+          "name": "役官洛阳",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以进士为东都僚属，掌学校、章奏。官声渐起；而党争一起，进退系于门户。"
+        },
+        {
+          "id": "han_shoushu_luoyang",
+          "name": "守书洛阳",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预讲席，护退之文稿、碑版。谱牒与家学俱存，而家计清苦。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "古文之倡既起，本支既无集可编、无稿可护，又不肯为吏自效；甘露之变，钩党及门，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十《韩愈传》载：「韩愈字退之，昌黎人。」贞元八年进士，历监察御史、国子博士、刑部侍郎。元和十四年（819）上《论佛骨表》，宪宗怒，贬潮州刺史；后召还，官至吏部侍郎。倡古文，排斥骈俪，与柳宗元并称「韩柳」，为唐宋八大家之首。",
+        "quotes": [
+          {
+            "text": "韩愈字退之，昌黎人。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《韩愈传》"
+          },
+          {
+            "text": "（愈）上《论佛骨表》，宪宗怒，贬潮州刺史。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十《韩愈传》",
+            "source_type": "正史",
+            "summary": "记韩愈籍贯、历官、谏佛骨贬潮州与倡古文。"
+          },
+          {
+            "title": "《昌黎先生集》",
+            "volume": "论佛骨表、原道诸篇",
+            "source_type": "一手文献",
+            "summary": "韩愈自撰，见其排佛与古文之旨。"
+          }
+        ],
+        "boundary": "史实边界：韩愈历官、谏佛骨贬潮州、倡古文，见《旧唐书》卷一六〇（正史）；《论佛骨表》《原道》为本人所撰（一手文献）。韩愈籍贯，旧籍称昌黎，实居河阳，本包取洛阳为站。本幕取元和十四年（819）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "han_act5_linan",
+      "title": "幕五 · 临安骑驴",
+      "era": "宋高宗绍兴二十一年",
+      "year": 1151,
+      "yearLabel": "绍兴二十一年（1151）",
+      "event": "韩世忠罢兵柄，骑驴携酒，纵游西湖，自号「清凉居士」，不预朝政",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "临安",
+      "template_id": "songyuan_capital_court",
+      "figures": [
+        "songyuan_general_song",
+        "songyuan_lady_song",
+        "songyuan_scholar_song",
+        "songyuan_monk_song"
+      ],
+      "season_events": [
+        "春：世忠以黄天荡、大仪镇诸捷，官至枢密使，岳飞下狱，世忠诣桧诘问。",
+        "夏：岳飞死，世忠解兵柄，乞骸骨，杜门谢客。",
+        "秋：骑驴携酒，纵游西湖，自号「清凉居士」，绝口不言兵。"
+      ],
+      "routes": [
+        {
+          "id": "han_guilao_linan",
+          "name": "归老临安",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随世忠解兵，居西湖之侧，不复言兵。谱牒与声望俱存，号为「清凉居士之门」；而和议既定，武臣多用废。"
+        },
+        {
+          "id": "han_yiguan_linan",
+          "name": "役官临安",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以门荫为台省吏，掌章奏、案牍。官声渐起；而秦桧当国，异己者多陷。"
+        },
+        {
+          "id": "han_shanglv_linan",
+          "name": "商旅临安",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不仕不隐，营临安之市，贩海舶香药、绢帛。商资渐丰，而海禁乍严，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "兵柄既解，本支既无籍可通、无市可营，又不肯归老自赡；桧党钩索，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷三百六十四《韩世忠传》载：「韩世忠字良臣，延安人也。」年十八从军，御西夏、平方腊；建炎中黄天荡之战，以八千人拒兀术十万之众，相持四十八日；大仪镇之捷，论者以为中兴第一功。官至枢密使。岳飞下狱，世忠诣秦桧诘「莫须有」三字何以服天下。岳飞死，遂解兵柄，骑驴携酒，纵游西湖，自号「清凉居士」。",
+        "quotes": [
+          {
+            "text": "韩世忠字良臣，延安人也。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十四《韩世忠传》"
+          },
+          {
+            "text": "（世忠）解兵柄，骑驴携酒，纵游西湖，自号清凉居士。",
+            "source_type": "正史",
+            "citation": "《宋史》卷三百六十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷三百六十四《韩世忠传》",
+            "source_type": "正史",
+            "summary": "记韩世忠籍贯延安、黄天荡与大仪镇之功、解兵柄后纵游西湖。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷三百六十五《岳飞传》",
+            "source_type": "正史",
+            "summary": "记岳飞之狱与世忠诘桧，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：韩世忠籍贯延安、黄天荡与大仪镇之功、解兵柄自号清凉居士，见《宋史》卷三六四（正史）。本幕取绍兴二十一年（1151）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    }
+  ]
+}

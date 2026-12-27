@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "mou",
+    "version": "1.0.0",
+    "surname": "牟",
+    "reading": "Móu",
+    "era": "春秋—明",
+    "place": "安丘",
+    "default_surname": "mou",
+    "title": "荥阳五幕",
+    "subtitle": "寻姓：九州迁徙录 · 牟姓篇",
+    "anchorRange": [
+      -500,
+      1500
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "mou_qianju_qixia",
+      "origin": "莱芜",
+      "places": [
+        "临淄",
+        "安丘",
+        "井研",
+        "湖州",
+        "栖霞"
+      ],
+      "stay": [
+        "mou_shouguo_linzi",
+        "mou_zhidi_anqiu"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "荥阳遗绪 · 栖霞耕读",
+    "text": "五幕已终。自牟娄守国、安丘传经、井研入蜀、吴兴寓公，至栖霞耕读，牟氏一支的每一次去留都系于学统与迁播。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "mou_act1_linzi",
+      "title": "幕一 · 牟娄守国",
+      "era": "周敬王二十年",
+      "year": -500,
+      "yearLabel": "敬王二十年（前500）",
+      "event": "牟子之国在齐、鲁之间，屡朝于鲁，后为齐所并，子孙以国为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "临淄",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_shaman_zhou"
+      ],
+      "season_events": [
+        "春：牟子之国居莱芜之野，介齐、鲁之间，奉鲁之贡。",
+        "夏：牟人与邾人、葛人俱来朝于鲁，鲁史书之。",
+        "秋：齐人东略，牟娄之地入于齐，牟子失国。",
+        "冬：牟之子孙以国为氏，散居齐、鲁之郊。"
+      ],
+      "routes": [
+        {
+          "id": "mou_shouguo_linzi",
+          "name": "守国临淄",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留牟之故地，守社稷、奉先祀，附于齐。谱牒与声望俱立，乡里号为「牟氏旧国」；而齐政苛细，赋役日增。"
+        },
+        {
+          "id": "mou_gengtian_linzi",
+          "name": "耕田临淄",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支不守社稷，耕牟娄之田，艺黍稷、莳桑麻。田产与丁口渐进，声望平平，而为宗族所倚。"
+        },
+        {
+          "id": "mou_tongshang_linzi",
+          "name": "通商临淄",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不守田，营齐地鱼盐、贩于鲁、宋。商资渐丰，而道远多盗，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "牟娄既入于齐，本支既无国可守、无田可耕，又不肯通商自赡；齐人括户，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《春秋》桓公十五年载：「邾人、牟人、葛人来朝。」牟为子爵小国，地在今山东莱芜、安丘之间，介齐、鲁之郊；后为齐所并，子孙以国为氏。牟氏望出荥阳、巨鹿，见《通志·氏族略》与牟氏族谱（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "邾人、牟人、葛人来朝。",
+            "source_type": "一手文献",
+            "citation": "《春秋》桓公十五年"
+          },
+          {
+            "text": "牟氏，子爵，祝融之后，望出荥阳、巨鹿。",
+            "source_type": "谱载·待考",
+            "citation": "《通志·氏族略》及牟氏族谱"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《春秋》",
+            "volume": "桓公十五年",
+            "source_type": "一手文献",
+            "summary": "记牟人来朝于鲁，为牟国见于经传之始。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "以国为氏",
+            "source_type": "谱载·待考",
+            "summary": "记牟氏为子爵之国、以国为氏、望出荥阳，属姓氏书追叙。"
+          }
+        ],
+        "boundary": "史实边界：牟人来朝于鲁，见《春秋》桓十五年（一手文献）；牟为小国、后并于齐，见《左传》与杜注。牟氏以国为氏、望出荥阳，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mou_act2_anqiu",
+      "title": "幕二 · 安丘传经",
+      "era": "汉明帝永平四年",
+      "year": 61,
+      "yearLabel": "永平四年（61）",
+      "event": "牟融以尚书入为司隶校尉，后为大司空，录尚书事",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "安丘",
+      "template_id": "qinhan_academy",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_officer",
+        "qinhan_child_han",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：融少习《尚书》，教授门徒数百人，名闻北海。",
+        "夏：明帝征为司隶校尉，多所举正，百僚敬惮。",
+        "秋：代伏恭为大司空，录尚书事，卒于官。"
+      ],
+      "routes": [
+        {
+          "id": "mou_chuanjing_anqiu",
+          "name": "传经安丘",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支为融公门下，习《尚书》、授生徒。谱牒与声望俱盛，号为「北海经门」；而党锢一起，门生多坐。"
+        },
+        {
+          "id": "mou_yiguan_anqiu",
+          "name": "役官安丘",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以明经为郡吏，掌狱讼、案牍。官声渐起；而吏道严峻，子孙多坐法。"
+        },
+        {
+          "id": "mou_zhidi_anqiu",
+          "name": "置产安丘",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预讲席，置田于潍水之侧，佃耕取租。田产渐厚，而岁有不登，租入常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "大司空之政既行，本支既无经可传、无籍可通，又不肯置产自赡；融公既没，他族署名，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷二十六《牟融传》载：牟融字子优，北海安丘人也；少博学，以大夏侯《尚书》教授门徒数百人，名称州里。明帝时征为司隶校尉，多所举正，百僚敬惮；后为大司空，录尚书事，卒于官。",
+        "quotes": [
+          {
+            "text": "牟融字子优，北海安丘人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十六《牟融传》"
+          },
+          {
+            "text": "（融）少博学，以大夏侯《尚书》教授门徒数百人。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷二十六（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷二十六《牟融传》",
+            "source_type": "正史",
+            "summary": "记牟融籍贯安丘、以《尚书》教授、官司隶校尉与大司空。"
+          },
+          {
+            "title": "《东观汉记》",
+            "volume": "牟融传",
+            "source_type": "正史",
+            "summary": "东汉当代史书，可与范书互证。"
+          }
+        ],
+        "boundary": "史实边界：牟融籍贯北海安丘、以《尚书》教授、官司隶校尉与大司空，见《后汉书》卷二六（正史）。安丘牟氏与牟国之世系关系，仅见族谱（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mou_act3_jingyan",
+      "title": "幕三 · 井研入蜀",
+      "era": "宋理宗淳祐十年",
+      "year": 1250,
+      "yearLabel": "淳祐十年（1250）",
+      "event": "牟子才以史馆校勘直谏，出知太平州，蜀中牟氏以文学显",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "井研",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_official_song",
+        "songyuan_child_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：子才以进士入史馆，上书言边事，直斥时相。",
+        "夏：出知太平州，修圩田、赈流民，州人德之。",
+        "秋：蜀中兵起，井研牟氏携书避地，文学之传不绝。"
+      ],
+      "routes": [
+        {
+          "id": "mou_zhushu_jingyan",
+          "name": "著书井研",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为子才公校书、录奏议，聚子弟讲学。谱牒与声望俱盛，号为「井研牟氏」；而蜀中兵火，书多散亡。"
+        },
+        {
+          "id": "mou_binan_jingyan",
+          "name": "避乱井研",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预文事，先期奉母出蜀，侨居嘉、眉之间。丁口得全，谱牒随行；而侨籍无田，生计日窘。"
+        },
+        {
+          "id": "mou_yiguan_jingyan",
+          "name": "役官井研",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支以门荫为县吏，掌户版、狱讼。官声渐起；而蜀中赋重，吏多陷罪。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "蜀中兵起，本支既无书可校、无籍可通，又不肯避地；蒙古兵至，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百一十一《牟子才传》载：牟子才字存叟，其先井研人；嘉定十六年进士，历史馆校勘、著作郎，屡上书言边事，直斥时相；出知太平州，修圩田、赈流民。蜀中牟氏自唐以来以文学显，宋末避兵，散居嘉、眉、湖、秀之间。",
+        "quotes": [
+          {
+            "text": "牟子才字存叟，其先井研人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十一《牟子才传》"
+          },
+          {
+            "text": "（子才）出知太平州，修圩田、赈流民，州人德之。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百一十一（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百一十一《牟子才传》",
+            "source_type": "正史",
+            "summary": "记牟子才先世井研、历官史馆与知太平州之政。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百七十九《西蜀孟氏世家》",
+            "source_type": "正史",
+            "summary": "记蜀中之乱与士民流徙，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：牟子才先世井研、嘉定进士、历史馆与知太平州，见《宋史》卷四一一（正史）。宋末蜀中牟氏避兵散居，见族谱与方志（谱载·待考）。本幕取淳祐十年（1250）为节。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mou_act4_huzhou",
+      "title": "幕四 · 吴兴寓公",
+      "era": "元世祖至元二十七年",
+      "year": 1290,
+      "yearLabel": "至元二十七年（1290）",
+      "event": "牟巘自蜀寓居湖州，与子应龙、应奎父子讲学，称「陵阳先生」",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "湖州",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_neo_confucian",
+        "songyuan_lady_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：巘自蜀避兵，寓居湖州，筑室于弁山之阳。",
+        "夏：与子应龙、应奎讲学，以《春秋》名家，学者称「陵阳先生」。",
+        "秋：元初征辟，巘以疾辞，闭门著书，不复出。",
+        "冬：湖州牟氏遂为著姓，立祠于州学之侧。"
+      ],
+      "routes": [
+        {
+          "id": "mou_jiangxue_huzhou",
+          "name": "讲学湖州",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为陵阳之门，习《春秋》、授生徒。谱牒与声望俱盛，号为「吴兴牟氏」；而元初学田不足，束脩微薄。"
+        },
+        {
+          "id": "mou_cangshu_huzhou",
+          "name": "藏书湖州",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预讲席，筑楼聚书，收蜀中旧籍。谱牒与家学俱存；而书楼岁费不赀，田租常绌。"
+        },
+        {
+          "id": "mou_shanglv_huzhou",
+          "name": "商旅湖州",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不学，营太湖之舟运，贩米、丝于苏、常。商资渐丰，而湖盗出没，舟货屡失。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "陵阳之门既开，本支既无经可授、无书可藏，又不肯通商自赡；元初括户，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "牟巘（1227—1311），字献之，其先井研人，宋末寓居湖州；以《春秋》名家，宋亡不仕，与子应龙、应奎讲学于弁山之阳，学者称「陵阳先生」。著有《陵阳集》。其父子事迹见《宋元学案》与《湖州府志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "牟巘，字献之，其先井研人，宋末寓居湖州，以《春秋》名家。",
+            "source_type": "谱载·待考",
+            "citation": "《宋元学案》及《湖州府志》"
+          },
+          {
+            "text": "巘宋亡不仕，与子应龙、应奎讲学于弁山之阳，学者称陵阳先生。",
+            "source_type": "谱载·待考",
+            "citation": "《湖州府志·儒林》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋元学案》",
+            "volume": "陵阳学案",
+            "source_type": "谱载·待考",
+            "summary": "记牟巘父子之学与讲学湖州，属学案体晚出之书。"
+          },
+          {
+            "title": "《湖州府志》",
+            "volume": "儒林、寓贤卷",
+            "source_type": "谱载·待考",
+            "summary": "记牟氏寓居湖州、立祠州学，属方志口径。"
+          }
+        ],
+        "boundary": "史实边界：牟巘先世井研、宋末寓湖州、以《春秋》名家、宋亡不仕，见《宋元学案》与《湖州府志》（谱载·待考），无正史专传。本幕取至元二十七年（1290）寓湖讲学之时为节。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "mou_act5_qixia",
+      "title": "幕五 · 栖霞耕读",
+      "era": "明孝宗弘治十三年",
+      "year": 1500,
+      "yearLabel": "弘治十三年（1500）",
+      "event": "牟氏一支自湖州北归，落籍登州栖霞，耕读传家，立「荥阳」堂号",
+      "cd": 3,
+      "period": "ming",
+      "place": "栖霞",
+      "template_id": "ming_village",
+      "figures": [
+        "ming_farmer_ming",
+        "ming_clan_head",
+        "ming_scholar_ming",
+        "ming_village_woman_ming"
+      ],
+      "season_events": [
+        "春：牟氏一支自两浙北归，浮海至登州，落籍栖霞。",
+        "夏：垦山田、植柞蚕，立庄于艾山之阳。",
+        "秋：立祠、置谱，以「荥阳」为堂号，岁一祭。"
+      ],
+      "routes": [
+        {
+          "id": "mou_gengdu_qixia",
+          "name": "耕读栖霞",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支落籍栖霞，垦山田、植柞蚕，课子弟读书。田产与谱牒俱立，号为「荥阳牟氏」；而山田瘠薄，岁入常不足。"
+        },
+        {
+          "id": "mou_lisi_qixia",
+          "name": "立祠栖霞",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不专耕殖，先立宗祠、置祭田，收族人散者。声望大起，而祠产之争，亦启族人讼端。"
+        },
+        {
+          "id": "mou_shanglv_qixia",
+          "name": "商旅栖霞",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不落农籍，营登、莱之海运，贩豆、布于辽东。商资渐丰，而海禁乍严，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "北归之路既启，本支既无田可垦、无祠可立，又不肯通商自赡；里甲编户，本支无籍，遂除名。"
+      },
+      "history": {
+        "narrative": "明中叶，山东登、莱诸府户口渐复，两浙北归之族多落籍其间。牟氏一支自湖州浮海至登州，居栖霞，垦山田、植柞蚕，立「荥阳」堂号，以牟融、牟子才为远祖。此事见《栖霞牟氏家谱》与《登州府志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "牟氏自两浙北归，浮海至登州，落籍栖霞，以「荥阳」为堂号。",
+            "source_type": "谱载·待考",
+            "citation": "《栖霞牟氏家谱·迁徙》"
+          },
+          {
+            "text": "登、莱之民，多植柞蚕，岁出山绸，贩于辽东。",
+            "source_type": "谱载·待考",
+            "citation": "《登州府志·物产》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《栖霞牟氏家谱》",
+            "volume": "迁徙、堂号卷",
+            "source_type": "谱载·待考",
+            "summary": "记牟氏北归落籍栖霞、堂号与远祖之序，属族谱口径。"
+          },
+          {
+            "title": "《登州府志》",
+            "volume": "物产、风俗卷",
+            "source_type": "谱载·待考",
+            "summary": "记登莱柞蚕山绸之利，可与族谱互证生计。"
+          }
+        ],
+        "boundary": "史实边界：明中叶登、莱户口渐复、柞蚕山绸为地方之利，见方志（谱载·待考）；牟氏北归栖霞之细节，仅见族谱，无官修文献可证。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

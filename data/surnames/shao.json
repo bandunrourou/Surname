@@ -1,0 +1,759 @@
+{
+  "meta": {
+    "id": "shao",
+    "version": "1.0.0",
+    "surname": "邵",
+    "reading": "Shào",
+    "era": "周—清",
+    "place": "洛阳",
+    "default_surname": "shao",
+    "title": "召公五幕",
+    "subtitle": "寻姓：九州迁徙录 · 邵姓篇",
+    "anchorRange": [
+      -1040,
+      1780
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "shao_xiupu_kuaiji",
+      "origin": "长安",
+      "places": [
+        "北京",
+        "寿春",
+        "洛阳",
+        "无锡",
+        "会稽"
+      ],
+      "stay": [
+        "shao_shoutian_ji",
+        "shao_zhidi_luoyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "召公遗绪 · 会稽修谱",
+    "text": "五幕已终。自燕蓟受封、寿春循吏、伊洛讲学、无锡守礼，至会稽修谱，召公邵氏一支的每一次去留都系于德政与学统。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "shao_act1_ji",
+      "title": "幕一 · 燕蓟受封",
+      "era": "周成王时",
+      "year": -1040,
+      "yearLabel": "成王时（约前1040）",
+      "event": "召公奭与周同姓，佐武王灭纣，封于北燕，留相王室，巡行听政于甘棠之下",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "北京",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_shi"
+      ],
+      "season_events": [
+        "春：召公与周同姓，佐武王伐纣，功在王室。",
+        "夏：武王封召公于北燕，治蓟，以镇东北。",
+        "秋：召公留相成王，自陕以西召公主之，巡行听政。",
+        "冬：国人思其德，歌《甘棠》之诗，戒勿剪伐其树。"
+      ],
+      "routes": [
+        {
+          "id": "shao_shoutian_ji",
+          "name": "受田蓟北",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留燕，受田于蓟之北鄙，修沟洫、艺黍稷，岁输于公室。田产与谱牒俱立，乡里号为「召氏旧门」；而燕僻在东北，山戎屡侵。"
+        },
+        {
+          "id": "shao_yiguan_ji",
+          "name": "役官蓟城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支入为燕之小吏，掌户籍、通辞令，周旋于齐、晋之间。官声由是而起；而燕弱而近戎，使者多危。"
+        },
+        {
+          "id": "shao_tongshang_ji",
+          "name": "通商蓟城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不守田，营渤海鱼盐、贩于辽东。商资渐丰，而道远多盗，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "燕既受封，本支既无田可守、无籍可通，又不肯通商自赡；山戎南下，宗人星散，谱牒亡于兵，本支除名。"
+      },
+      "history": {
+        "narrative": "《史记》卷三十四《燕召公世家》载：「召公奭与周同姓，姓姬氏。周武王之灭纣，封召公于北燕。」召公留相王室，巡行听政于甘棠之下，国人思之，作《甘棠》之诗。邵氏以召公为祖，召、邵古通，见《通志·氏族略》与邵氏族谱（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "召公奭与周同姓，姓姬氏。周武王之灭纣，封召公于北燕。",
+            "source_type": "正史",
+            "citation": "《史记》卷三十四《燕召公世家》"
+          },
+          {
+            "text": "蔽芾甘棠，勿剪勿伐，召伯所茇。",
+            "source_type": "一手文献",
+            "citation": "《诗经·召南·甘棠》"
+          },
+          {
+            "text": "邵氏出召公奭之后，召、邵古通用，望出博陵、洛阳。",
+            "source_type": "谱载·待考",
+            "citation": "《通志·氏族略》及邵氏族谱"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《史记》",
+            "volume": "卷三十四《燕召公世家》",
+            "source_type": "正史",
+            "summary": "记召公与周同姓、封于北燕、留相王室。"
+          },
+          {
+            "title": "《诗经》",
+            "volume": "召南·甘棠",
+            "source_type": "一手文献",
+            "summary": "国人思召伯之德而戒伐其树，为召公听政之最早歌咏。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "以国为氏",
+            "source_type": "谱载·待考",
+            "summary": "记邵氏出召公奭之后、召邵古通、望出博陵洛阳，属姓氏书追叙。"
+          }
+        ],
+        "boundary": "史实边界：召公与周同姓、封北燕、留相王室，见《史记》卷三四（正史）；《甘棠》之诗见《诗经》（一手文献）。邵氏出召公、召邵通用，见姓氏书与族谱（谱载·待考）。本支为燕之旁支的设定属本包假定。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "shao_act2_shouchun",
+      "title": "幕二 · 寿春循吏",
+      "era": "汉成帝时",
+      "year": -30,
+      "yearLabel": "成帝时（约前30）",
+      "event": "召信臣为南阳太守，开沟渎、立均水约束，民号「召父」",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "寿春",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_farmer_daitian",
+        "qinhan_clan_elder",
+        "qinhan_scholar"
+      ],
+      "season_events": [
+        "春：信臣为南阳太守，行视郡中水泉，开通沟渎。",
+        "夏：起水门提阏数十处，灌田三万顷，立均水约束。",
+        "秋：郡中翕然，民号「召父」，吏民亲爱之。"
+      ],
+      "routes": [
+        {
+          "id": "shao_shuili_shouchun",
+          "name": "兴利寿春",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支为信臣公掌渠堰、书算亩数，立均水之约。田产与声望俱盛，郡人称为「召父之门」；而豪右侵渠，讼端不绝。"
+        },
+        {
+          "id": "shao_yiguan_shouchun",
+          "name": "役官寿春",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以明经入郡署，掌狱讼、案牍。官声渐起，谱牒因之而显；而吏道严酷，子孙多坐法。"
+        },
+        {
+          "id": "shao_zhidi_shouchun",
+          "name": "置产寿春",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预水利，置田于芍陂之侧，佃耕取租。田产渐厚，而岁有不登，租入常绌。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "郡开沟渎，本支既无渠可掌、无籍可通，又不肯置产；水利既成而他族主之，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷八十九《循吏传》载：召信臣字翁卿，九江寿春人也；以明经甲科为郎，迁南阳太守。信臣好为民兴利，行视郡中水泉，开通沟渎，起水门提阏凡数十处，以广溉灌，岁岁增加，多至三万顷；为民作均水约束，刻石立于田畔，以防分争。吏民亲爱之，号曰「召父」。",
+        "quotes": [
+          {
+            "text": "召信臣字翁卿，九江寿春人也。",
+            "source_type": "正史",
+            "citation": "《汉书》卷八十九《循吏传》"
+          },
+          {
+            "text": "（信臣）开通沟渎，起水门提阏凡数十处，以广溉灌，岁岁增加，多至三万顷。",
+            "source_type": "正史",
+            "citation": "《汉书》卷八十九《循吏传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷八十九《循吏传》",
+            "source_type": "正史",
+            "summary": "记召信臣籍贯、南阳兴水利、均水约束与「召父」之称。"
+          },
+          {
+            "title": "《后汉书》",
+            "volume": "卷一百六《循吏传》",
+            "source_type": "正史",
+            "summary": "追述召信臣之政，可与《汉书》互证。"
+          }
+        ],
+        "boundary": "史实边界：召信臣籍贯寿春、南阳兴水利、「召父」之称，见《汉书》卷八九（正史）。信臣所任之年，本传未系确年，本包取成帝时（约前30）为约指。本支为召氏南支的设定属本包假定。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "shao_act3_luoyang",
+      "title": "幕三 · 伊洛讲学",
+      "era": "宋神宗熙宁十年",
+      "year": 1077,
+      "yearLabel": "熙宁十年（1077）",
+      "event": "邵雍卒于洛阳，所著《皇极经世》与「安乐窝」之学传于后世",
+      "cd": 3,
+      "period": "songyuan",
+      "place": "洛阳",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_neo_confucian",
+        "songyuan_scholar_song",
+        "songyuan_clan_head_song",
+        "songyuan_child_song"
+      ],
+      "season_events": [
+        "春：雍居洛阳三十年，名其居曰「安乐窝」，讲学不辍。",
+        "夏：司马光、吕公著诸公过从，洛中士人从游者众。",
+        "秋：雍病卒，赠秘书省著作郎，元祐中赐谥康节。"
+      ],
+      "routes": [
+        {
+          "id": "shao_jiangxue_luoyang",
+          "name": "讲学洛阳",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支为安乐窝供薪米、抄《皇极经世》诸书。谱牒与声望俱盛，洛中称「邵氏之学」；而象数之学，议者以为近于术。"
+        },
+        {
+          "id": "shao_shoushu_luoyang",
+          "name": "守书洛阳",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预讲席，护雍公手稿、图数，闭门校雠。谱牒得存，而家计日窘，赖友人馈遗。"
+        },
+        {
+          "id": "shao_zhidi_luoyang",
+          "name": "置邸洛阳",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支营洛中邸店、通漕运、贩薪炭。商资大进，而士论以「市井」少之。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "安乐窝既开，本支既无书可抄、无稿可护，又不肯置邸自赡；雍公既没，本支无与于学，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百二十七《道学传》载：邵雍字尧夫，其先范阳人，父古徙衡漳，又徙共城；雍年三十游河南，葬其亲于伊水上，遂为河南人。居洛阳三十年，名所居曰「安乐窝」，讲学不辍，富弼、司马光、吕公著诸人皆与之游，人称「康节先生」。著《皇极经世》《击壤集》。",
+        "quotes": [
+          {
+            "text": "邵雍字尧夫。其先范阳人，父古徙衡漳，又徙共城。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》"
+          },
+          {
+            "text": "（雍）居洛阳三十年，名所居曰安乐窝。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百二十七《道学传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百二十七《道学传·邵雍》",
+            "source_type": "正史",
+            "summary": "记邵雍先世迁徙、居洛阳安乐窝、讲学与所著书。"
+          },
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十三《儒林传·邵伯温》",
+            "source_type": "正史",
+            "summary": "记邵伯温承家学、南渡后入蜀，可与本传互证邵氏之传。"
+          }
+        ],
+        "boundary": "史实边界：邵雍先世迁徙、居洛阳安乐窝、讲学，见《宋史》卷四二七（正史）。邵氏出召公之说，见姓氏书与族谱（谱载·待考），与范阳邵氏之实籍并不矛盾。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "shao_act4_wuxi",
+      "title": "幕四 · 无锡守礼",
+      "era": "明武宗正德年间",
+      "year": 1510,
+      "yearLabel": "正德五年（1510）",
+      "event": "邵宝以礼部尚书致仕归无锡，讲学二泉书院，学者称「二泉先生」",
+      "cd": 4,
+      "period": "ming",
+      "place": "无锡",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：宝以忤刘瑾去官，归无锡，筑二泉书院。",
+        "夏：讲《大学》《中庸》，以「勿以利诱」训门人。",
+        "秋：置义田、立乡约，赈锡山之饥。",
+        "冬：朝廷复召，宝辞不起，讲学终老。"
+      ],
+      "routes": [
+        {
+          "id": "shao_jiangxue_wuxi",
+          "name": "讲学无锡",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为二泉书院供膳舍、抄经义，助宝公授徒。谱牒与声望俱盛，锡山士人称「二泉之学」；而书院田租常绌，赖族人输粟。"
+        },
+        {
+          "id": "shao_yizhuang_wuxi",
+          "name": "义庄无锡",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支置义田、立义庄，赡族中孤寡、助婚丧。声望大起，而义庄规约既严，族人有怨其偏者。"
+        },
+        {
+          "id": "shao_shanglv_wuxi",
+          "name": "商旅无锡",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预讲席，营运河米布之运，通苏、常、润三州。商资大进，而漕役繁重，舟人常逃。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "二泉讲席既开，本支既无义田可置、无书可抄，又不肯通商自赡；宝公致仕而他族主院，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《明史》卷二八二《儒林传》载：邵宝，字国贤，无锡人；成化二十年进士，历许州知州、江西提学副使，以忤刘瑾去官。瑾诛，起为礼部尚书，恳辞；归筑二泉书院，讲学以终，学者称「二泉先生」。宝之学以「勿以利诱」为主，著有《简端录》《容春堂集》。",
+        "quotes": [
+          {
+            "text": "邵宝，字国贤，无锡人。",
+            "source_type": "正史",
+            "citation": "《明史》卷二八二《儒林传》"
+          },
+          {
+            "text": "（宝）筑二泉书院，讲学以终，学者称二泉先生。",
+            "source_type": "正史",
+            "citation": "《明史》卷二八二《儒林传》（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷二八二《儒林传·邵宝》",
+            "source_type": "正史",
+            "summary": "记邵宝籍贯、历官、忤刘瑾去官与二泉书院讲学。"
+          },
+          {
+            "title": "《明史》",
+            "volume": "卷一八四《顾璘传》",
+            "source_type": "正史",
+            "summary": "记锡山讲学之风与邵宝门人，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：邵宝籍贯无锡、忤刘瑾去官、筑二泉书院讲学，见《明史》卷二八二（正史）。讲学年份本传未系确年，本包取正德五年（1510）为约指。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "shao_act5_kuaiji",
+      "title": "幕五 · 会稽修谱",
+      "era": "清高宗乾隆四十五年",
+      "year": 1780,
+      "yearLabel": "乾隆四十五年（1780）",
+      "event": "邵氏合洛阳、无锡、余姚诸支修通谱，定「召公—康节—二泉」三世系",
+      "cd": 3,
+      "period": "ming",
+      "place": "会稽",
+      "template_id": "ming_genealogy_hall",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_clan_head",
+        "ming_official_ming",
+        "ming_farmer_ming"
+      ],
+      "season_events": [
+        "春：余姚邵氏以邵晋涵贵，合诸支议修通谱。",
+        "夏：取洛阳《皇极经世》世系、无锡二泉旧牒，参以方志。",
+        "秋：谱成，立「召公—康节—二泉」三世系，置谱箱于宗祠。"
+      ],
+      "routes": [
+        {
+          "id": "shao_xiupu_kuaiji",
+          "name": "修谱会稽",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支主谱事，考世系、定字辈、置义学。谱牒与声望俱盛，浙东邵氏遂有统绪；而谱费浩繁，各支分摊不均。"
+        },
+        {
+          "id": "shao_cangshu_kuaiji",
+          "name": "藏书会稽",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预谱事，筑楼聚书，收康节、二泉遗著。谱牒与家学俱存，号为「邵氏书楼」；而书楼岁费不赀，田租常绌。"
+        },
+        {
+          "id": "shao_shanglv_kuaiji",
+          "name": "商旅会稽",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支营浙东盐、茶、海舶之利，通于宁波、乍浦。商资大进，而海禁乍弛乍严，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "通谱之议既起，本支既无旧牒可献、无书可藏，又不肯通商自赡；谱成而他支主之，本支无与，谱牒削名。"
+      },
+      "history": {
+        "narrative": "清乾隆间，浙东诸族竞修通谱。余姚邵氏以邵晋涵治史有名，合洛阳、无锡诸支修谱，上溯召公，中列邵雍，下系邵宝，立为三世系。此事见《余姚邵氏宗谱》与绍兴、无锡各支旧牒（谱载·待考）；邵晋涵事迹见《清史稿》卷四八一《儒林传》。",
+        "quotes": [
+          {
+            "text": "邵晋涵，字与桐，余姚人。",
+            "source_type": "正史",
+            "citation": "《清史稿》卷四百八十一《儒林传》"
+          },
+          {
+            "text": "邵氏合洛阳、无锡、余姚诸支修通谱，立召公、康节、二泉三世系。",
+            "source_type": "谱载·待考",
+            "citation": "《余姚邵氏宗谱》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《清史稿》",
+            "volume": "卷四百八十一《儒林传·邵晋涵》",
+            "source_type": "正史",
+            "summary": "记邵晋涵籍贯余姚、治史学与所著书。"
+          },
+          {
+            "title": "《余姚邵氏宗谱》",
+            "volume": "乾隆间修本，世系与序跋卷",
+            "source_type": "谱载·待考",
+            "summary": "记诸支合谱、三世系之立与字辈，属族谱口径。"
+          }
+        ],
+        "boundary": "史实边界：邵晋涵籍贯余姚、治史，见《清史稿》卷四八一（正史）；诸支合修通谱、立三世系，见族谱（谱载·待考）。谱中所列先秦世系多出追叙，不可尽考。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

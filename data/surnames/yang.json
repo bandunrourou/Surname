@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "yang",
+    "version": "1.0.0",
+    "surname": "杨",
+    "reading": "Yáng",
+    "era": "春秋—明",
+    "place": "洛阳",
+    "default_surname": "yang",
+    "title": "弘农五幕",
+    "subtitle": "寻姓：九州迁徙录 · 杨姓篇",
+    "anchorRange": [
+      -700,
+      1559
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "yang_zhexue_chengdu",
+      "origin": "河东",
+      "places": [
+        "河东",
+        "洛阳",
+        "长安",
+        "庐陵",
+        "成都"
+      ],
+      "stay": [
+        "yang_shouyi_he",
+        "yang_zhidi_luoyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "弘农遗绪 · 滇南谪居",
+    "text": "五幕已终。自杨侯失国、弘农四知、开皇定鼎、庐陵吟诗，至滇南著书，杨氏一支的每一次去留都系于名节与文统。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "yang_act1_he",
+      "title": "幕一 · 杨侯失国",
+      "era": "周桓王二十年",
+      "year": -700,
+      "yearLabel": "桓王二十年（前700）",
+      "event": "杨为姬姓之国，在河、汾之间，后灭于晋，子孙以国为氏",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "河东",
+      "template_id": "shangzhou_royal_domain",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_archer"
+      ],
+      "season_events": [
+        "春：杨为姬姓之国，封于河、汾之间，奉周之贡。",
+        "夏：晋献公并诸姬姓小国，杨与霍、耿、魏俱灭。",
+        "秋：杨之子孙以国为氏，散居河东、华阴之间。",
+        "冬：晋以杨为羊舌氏之邑，杨氏遂为晋之世族。"
+      ],
+      "routes": [
+        {
+          "id": "yang_shouyi_he",
+          "name": "守邑河东",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留杨之故地，守社稷、奉先祀，附于晋。谱牒与声望俱立，乡里号为「杨氏旧国」；而晋政苛细，赋役日增。"
+        },
+        {
+          "id": "yang_gengtian_he",
+          "name": "耕田河东",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支不守社稷，耕汾浍之田，艺黍稷。田产与丁口渐进，声望平平，而为宗族所倚。"
+        },
+        {
+          "id": "yang_tongshang_he",
+          "name": "通商河东",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不守田，营河东盐、贩于秦、晋。商资渐丰，而道远多盗，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "杨既入于晋，本支既无国可守、无田可耕，又不肯通商自赡；晋人括户，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《左传》襄公二十九年载叔侯之言：「虞、虢、焦、滑、霍、扬、韩、魏，皆姬姓也，晋是以大。若非侵小，将何所取？」「扬」即杨，姬姓之国，在河、汾之间，后灭于晋。杨氏出周宣王子尚父封于杨之说，见《通志·氏族略》（谱载·待考）；望出弘农，自汉杨震始。",
+        "quotes": [
+          {
+            "text": "虞、虢、焦、滑、霍、扬、韩、魏，皆姬姓也，晋是以大。",
+            "source_type": "一手文献",
+            "citation": "《左传》襄公二十九年"
+          },
+          {
+            "text": "杨氏，周宣王子尚父封于杨，号曰杨侯，后并于晋，因为氏。",
+            "source_type": "谱载·待考",
+            "citation": "《通志·氏族略》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《左传》",
+            "volume": "襄公二十九年",
+            "source_type": "一手文献",
+            "summary": "记杨为姬姓之国、为晋所并。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "以国为氏",
+            "source_type": "谱载·待考",
+            "summary": "记杨氏出周宣王子尚父、望出弘农，属姓氏书追叙。"
+          }
+        ],
+        "boundary": "史实边界：杨为姬姓之国、为晋所并，见《左传》襄二九年（一手文献）。杨氏出尚父之说、望出弘农，见姓氏书（谱载·待考）。灭国之年无确载，本包约取前700年。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "yang_act2_luoyang",
+      "title": "幕二 · 弘农四知",
+      "era": "汉安帝永初四年",
+      "year": 110,
+      "yearLabel": "永初四年（110）",
+      "event": "杨震为东莱太守，道经昌邑，故所举王密夜怀金十斤遗之，震曰「天知，神知，我知，子知」",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "洛阳",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_magistrate",
+        "qinhan_officer",
+        "qinhan_scholar",
+        "qinhan_child_han"
+      ],
+      "season_events": [
+        "春：震少好学，明经博览，诸儒称「关西孔子杨伯起」。",
+        "夏：为东莱太守，道经昌邑，王密夜怀金十斤遗之，震却之曰「四知」。",
+        "秋：为太尉，数上疏谏安帝宠任中常侍，忤旨，饮鸩而死。"
+      ],
+      "routes": [
+        {
+          "id": "yang_sizhi_luoyang",
+          "name": "守节洛阳",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随震公为吏，守「四知」之训，不受私谒。官声与谱牒俱盛，号为「弘农杨氏」；而震公既死，门生故吏皆禁锢。"
+        },
+        {
+          "id": "yang_yiguan_luoyang",
+          "name": "役官洛阳",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支以明经为郎，掌文书、案牍。官声渐起；而中常侍用事，正士多陷。"
+        },
+        {
+          "id": "yang_shoushu_luoyang",
+          "name": "守书洛阳",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预官署，护震公奏议、家训。谱牒与家学俱存，而家计清苦。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "四知之训既立，本支既无节可守、无籍可通，又不肯守书自赡；党锢之祸起，宗人骈死，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《后汉书》卷五十四《杨震传》载：杨震字伯起，弘农华阴人也；少好学，受《欧阳尚书》于太常桓郁，明经博览，无不穷究，诸儒为之语曰「关西孔子杨伯起」。年五十乃始仕州郡，四迁荆州刺史、东莱太守；道经昌邑，故所举荆州茂才王密为昌邑令，夜怀金十斤以遗震，震曰「故人知君，君不知故人，何也？」密曰「暮夜无知者」，震曰「天知，神知，我知，子知。何谓无知！」密愧而出。后为太尉，忤中常侍，饮鸩死。",
+        "quotes": [
+          {
+            "text": "杨震字伯起，弘农华阴人也。",
+            "source_type": "正史",
+            "citation": "《后汉书》卷五十四《杨震传》"
+          },
+          {
+            "text": "天知，神知，我知，子知。何谓无知！",
+            "source_type": "正史",
+            "citation": "《后汉书》卷五十四《杨震传》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《后汉书》",
+            "volume": "卷五十四《杨震传》",
+            "source_type": "正史",
+            "summary": "记杨震籍贯、关西孔子之称、四知却金与忤宦官死。"
+          },
+          {
+            "title": "《后汉书》",
+            "volume": "卷六十七《党锢传》",
+            "source_type": "正史",
+            "summary": "记党锢之祸，可与本传互证杨氏之厄。"
+          }
+        ],
+        "boundary": "史实边界：杨震籍贯弘农华阴、四知却金、为太尉忤宦官而死，见《后汉书》卷五四（正史）。本幕取永初四年（110）为节。弘农杨氏之望自此始。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "yang_act3_changan",
+      "title": "幕三 · 开皇定鼎",
+      "era": "隋文帝开皇元年",
+      "year": 581,
+      "yearLabel": "开皇元年（581）",
+      "event": "杨坚受周禅，建隋，改元开皇，废九品中正、行科举之渐，统一南北",
+      "cd": 3,
+      "period": "weijin",
+      "place": "长安",
+      "template_id": "suitang_capital_court",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_general_mingguang",
+        "weijin_scholar_wei",
+        "weijin_river_merchant"
+      ],
+      "season_events": [
+        "春：坚以隋国公受周禅，建隋，改元开皇，大赦天下。",
+        "夏：废周六官，立三省六部，定《开皇律》，减死罪之条。",
+        "秋：开皇九年平陈，南北复为一统，天下户至七百余万。"
+      ],
+      "routes": [
+        {
+          "id": "yang_yiguan_changan",
+          "name": "役官长安",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以门荫入三省，掌章奏、案牍。官声与谱牒俱盛，号为「弘农相门」；而炀帝之世，台省之官多死。"
+        },
+        {
+          "id": "yang_congjun_changan",
+          "name": "从军长安",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支入府兵之籍，从平陈、御突厥。武备与官声俱起；而征辽之役，十不还一。"
+        },
+        {
+          "id": "yang_zhidi_changan",
+          "name": "置邸长安",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不戍，置邸西市，通漕运、贩绢帛于河北。商资大进，而隋末之乱，货与仓俱焚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "开皇之政既行，本支既无籍可通、无军可从，又不肯置邸自赡；隋末群雄起，宗人散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《隋书》卷一《高祖纪》载：「高祖文皇帝姓杨氏，讳坚，弘农郡华阴人也。」周静帝时以隋国公辅政，大定元年（581）受禅，建隋，改元开皇。废周六官，立三省六部，定《开皇律》；开皇九年平陈，南北一统，天下户七百余万。又罢九品中正，行考试取士之法，为科举之渐。",
+        "quotes": [
+          {
+            "text": "高祖文皇帝姓杨氏，讳坚，弘农郡华阴人也。",
+            "source_type": "正史",
+            "citation": "《隋书》卷一《高祖纪》"
+          },
+          {
+            "text": "（开皇九年）陈国平，南北一统，天下户七百余万。",
+            "source_type": "正史",
+            "citation": "《隋书》卷二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《隋书》",
+            "volume": "卷一、卷二《高祖纪》",
+            "source_type": "正史",
+            "summary": "记杨坚籍贯弘农华阴、受禅建隋、平陈一统与开皇之政。"
+          },
+          {
+            "title": "《北史》",
+            "volume": "卷十一《隋本纪》",
+            "source_type": "正史",
+            "summary": "所记与《隋书》互见。"
+          }
+        ],
+        "boundary": "史实边界：杨坚籍贯弘农华阴、受禅建隋、平陈一统、定《开皇律》，见《隋书》卷一、卷二（正史）。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "yang_act4_luling",
+      "title": "幕四 · 庐陵吟诗",
+      "era": "宋宁宗庆元六年",
+      "year": 1200,
+      "yearLabel": "庆元六年（1200）",
+      "event": "杨万里致仕归吉水，号「诚斋」，创「诚斋体」，与陆游、范成大、尤袤并称中兴四大家",
+      "cd": 4,
+      "period": "songyuan",
+      "place": "庐陵",
+      "template_id": "songyuan_academy",
+      "figures": [
+        "songyuan_scholar_song",
+        "songyuan_storyteller_song",
+        "songyuan_child_song",
+        "songyuan_farmer_song"
+      ],
+      "season_events": [
+        "春：万里为江东转运副使，以忤韩侂胄去官，归吉水。",
+        "夏：筑「诚斋」，日课一诗，创「活法」为诗，号「诚斋体」。",
+        "秋：与陆游、范成大、尤袤并称「中兴四大家」，诗名满天下。",
+        "冬：闻韩侂胄用兵，忧愤而卒，家无余财。"
+      ],
+      "routes": [
+        {
+          "id": "yang_yinshi_luling",
+          "name": "吟诗庐陵",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为诚斋门人，习诗、编《诚斋集》。谱牒与声望俱盛，号为「庐陵杨氏」；而诗家清贫，家计常窘。"
+        },
+        {
+          "id": "yang_yiguan_luling",
+          "name": "役官庐陵",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以进士为州县官，掌学校、赈济。官声渐起；而韩侂胄当国，异己者多黜。"
+        },
+        {
+          "id": "yang_zhidi_luling",
+          "name": "置邸庐陵",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预诗事，置邸于赣江之侧，通漕运、贩木、茶。商资渐丰，而滩险水急，舟多覆没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "诚斋之门既开，本支既无诗可习、无籍可通，又不肯置邸自赡；开禧北伐败，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《宋史》卷四百三十三《儒林传》载：「杨万里字廷秀，吉州吉水人。」绍兴二十四年进士，历零陵丞、国子博士、江东转运副使；以忤韩侂胄去官，归吉水，筑「诚斋」，自号「诚斋野客」。诗主「活法」，自成一体，号「诚斋体」，与陆游、范成大、尤袤并称「中兴四大家」。闻开禧用兵，忧愤而卒。",
+        "quotes": [
+          {
+            "text": "杨万里字廷秀，吉州吉水人。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十三《儒林传》"
+          },
+          {
+            "text": "（万里）以忤韩侂胄去官，筑诚斋，诗自成一体。",
+            "source_type": "正史",
+            "citation": "《宋史》卷四百三十三（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋史》",
+            "volume": "卷四百三十三《儒林传·杨万里》",
+            "source_type": "正史",
+            "summary": "记杨万里籍贯吉水、历官、忤韩侂胄去官与诗体之成。"
+          },
+          {
+            "title": "《诚斋集》",
+            "volume": "诗集、序跋",
+            "source_type": "一手文献",
+            "summary": "杨万里自撰，见其「活法」为诗之旨。"
+          }
+        ],
+        "boundary": "史实边界：杨万里籍贯吉州吉水、忤韩侂胄去官、诗自成一体，见《宋史》卷四三三（正史）。吉水属吉州庐陵郡，本幕取庐陵为站。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "yang_act5_chengdu",
+      "title": "幕五 · 滇南著书",
+      "era": "明世宗嘉靖三十八年",
+      "year": 1559,
+      "yearLabel": "嘉靖三十八年（1559）",
+      "event": "杨慎谪戍云南永昌，三十余年著书四百余种，为明代博学第一",
+      "cd": 3,
+      "period": "ming",
+      "place": "成都",
+      "template_id": "ming_academy",
+      "figures": [
+        "ming_scholar_ming",
+        "ming_official_ming",
+        "ming_daopao_scholar",
+        "ming_child_ming"
+      ],
+      "season_events": [
+        "春：慎以「大礼议」廷杖，谪戍云南永昌卫。",
+        "夏：居滇三十余年，遍游诸郡，著《升庵集》《丹铅总录》。",
+        "秋：卒于戍所，年七十二，滇人立祠祀之。"
+      ],
+      "routes": [
+        {
+          "id": "yang_zhexue_chengdu",
+          "name": "著书成都",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支随慎公入滇，掌钞书、校勘，往来成都、永昌之间。谱牒与声望俱盛，号为「新都杨氏」；而谪籍在边，子弟不得应举。"
+        },
+        {
+          "id": "yang_yiguan_chengdu",
+          "name": "役官成都",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支以门荫为蜀之州县吏，掌学校、驿传。官声渐起；而世宗之世，议礼之党多陷。"
+        },
+        {
+          "id": "yang_shanglv_chengdu",
+          "name": "商旅成都",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支营川滇之马帮，贩茶、盐、药材于滇黔。商资渐丰，而山道险远，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谪戍之命既下，本支既无书可钞、无籍可通，又不肯通商自赡；滇中瘴疠，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《明史》卷一百九十二《杨慎传》载：杨慎，字用修，新都人，大学士杨廷和之子；正德六年殿试第一。嘉靖三年「大礼议」起，慎率群臣伏左顺门撼门大哭，廷杖谪戍云南永昌卫。居滇三十余年，著书四百余种，有《升庵集》《丹铅总录》，推为明代博学第一。",
+        "quotes": [
+          {
+            "text": "杨慎，字用修，新都人。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十二《杨慎传》"
+          },
+          {
+            "text": "（慎）以议礼廷杖，谪戍云南永昌卫，著书四百余种。",
+            "source_type": "正史",
+            "citation": "《明史》卷一百九十二（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《明史》",
+            "volume": "卷一百九十二《杨慎传》",
+            "source_type": "正史",
+            "summary": "记杨慎籍贯新都、大礼议廷杖谪戍与著书之富。"
+          },
+          {
+            "title": "《升庵集》",
+            "volume": "文集、诗话",
+            "source_type": "一手文献",
+            "summary": "杨慎自撰，见其博洽之实。"
+          }
+        ],
+        "boundary": "史实边界：杨慎籍贯新都、大礼议廷杖、谪戍永昌、著书四百余种，见《明史》卷一九二（正史）。新都属成都府，本幕取成都为站。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    }
+  ]
+}

@@ -53,7 +53,7 @@ const S = {
   storage: null,
   atlas: null,
   screen: "home", // home | game
-  homePage: 0, // 卷首页：0 卷首（首屏）| 1 攻略（特点/四步）| 2 择姓（十四姓列谱 + 随姓幕次年表）
+  homePage: 0, // 卷首页：0 卷首（首屏）| 1 攻略（特点/四步）| 2 择姓（三十五姓列谱 + 随姓幕次年表）
   surnamePick: "chen",
   tab: "neidi",
   figView: {},
@@ -167,7 +167,7 @@ export const HOME_STEPS = [
   },
 ];
 
-// —— 可选姓氏：十四姓谱牒俱已校订，幕次史事与出处齐备，皆可展卷 ——
+// —— 可选姓氏：三十五姓谱牒俱已校订，幕次史事与出处齐备，皆可展卷 ——
 export const SURNAMES = [
   { id: "chen", surname: "陈", xianwang: "颍川", tanghao: "义门", era: "北宋 · 淳化—嘉祐", route: "江州德安 → 入闽开基 → 奉诏分庄", status: "open", tone: "zhu" },
   { id: "wang", surname: "王", xianwang: "太原 · 琅琊", tanghao: "三槐", era: "两晋—南宋", route: "衣冠南渡，侨置江左，三槐南迁", status: "open", tone: "qing" },
@@ -183,6 +183,27 @@ export const SURNAMES = [
   { id: "wu32", surname: "伍", xianwang: "安定 · 武陵", tanghao: "椒邑", era: "春秋—明", route: "郢都直谏，昭关夜遁，柏举入郢，松滋平叛", status: "open", tone: "mo" },
   { id: "wu1", surname: "邬", xianwang: "太原", tanghao: "颍川", era: "春秋—明", route: "邬田入周，邬邑得氏，望出南昌，汀州卜居", status: "open", tone: "jin" },
   { id: "wu4", surname: "毋", xianwang: "河东", tanghao: "河东", era: "汉—宋", route: "兰陵持法，寿春举义，成都刻书，开封上板", status: "open", tone: "qing" },
+  { id: "sa", surname: "撒", xianwang: "西域 · 安定", tanghao: "安定", era: "汉—清", route: "康居通使，长安入贡，云南屯戍，宁夏立坊", status: "open", tone: "jin" },
+  { id: "yan", surname: "颜", xianwang: "琅琊", tanghao: "琅琊", era: "春秋—唐", route: "陋巷受学，临淄抗礼，邺下传家，蔡州殉节", status: "open", tone: "zhu" },
+  { id: "shao", surname: "邵", xianwang: "博陵 · 洛阳", tanghao: "安乐", era: "周—清", route: "燕蓟受封，寿春循吏，伊洛讲学，无锡守礼", status: "open", tone: "mo" },
+  { id: "chai", surname: "柴", xianwang: "平阳", tanghao: "平阳", era: "春秋—明", route: "阙里受学，晋阳从义，汴京开国，洛阳奉祀", status: "open", tone: "qing" },
+  { id: "cao", surname: "曹", xianwang: "沛国", tanghao: "谯国", era: "周—明", route: "陶丘受封，沛上从龙，许都定鼎，汴梁平蜀", status: "open", tone: "jin" },
+  { id: "zhao", surname: "赵", xianwang: "天水", tanghao: "天水", era: "周—元", route: "赵城受封，晋阳分晋，阏与破秦，陈桥受禅", status: "open", tone: "zhu" },
+  { id: "ma", surname: "马", xianwang: "扶风", tanghao: "扶风", era: "战国—明", route: "马服受号，伏波定边，东观注经，汝州御淮", status: "open", tone: "mo" },
+  { id: "hou", surname: "侯", xianwang: "上谷", tanghao: "上谷", era: "战国—清", route: "夷门抱关，密县循吏，长安开边，汀州南迁", status: "open", tone: "qing" },
+  { id: "niu", surname: "牛", xianwang: "陇西", tanghao: "陇西", era: "春秋—明", route: "长丘御狄，开皇定乐，东都秉政，汝州抗金", status: "open", tone: "jin" },
+  { id: "mou", surname: "牟", xianwang: "荥阳", tanghao: "荥阳", era: "春秋—明", route: "牟娄守国，安丘传经，井研入蜀，栖霞耕读", status: "open", tone: "zhu" },
+  { id: "mu", surname: "穆", xianwang: "河南", tanghao: "河南", era: "春秋—明", route: "宋公让国，楚元守节，河内持法，郓州倡文", status: "open", tone: "mo" },
+  { id: "ximen", surname: "西门", xianwang: "邺郡", tanghao: "邺郡", era: "战国—清", route: "漳水投巫，长安论谶，唐宋分派，河南守祠", status: "open", tone: "qing" },
+  { id: "zhuge", surname: "诸葛", xianwang: "琅琊", tanghao: "琅琊", era: "汉—明", route: "琅琊持节，隆中耕读，建康辅政，兰溪聚族", status: "open", tone: "jin" },
+  { id: "ouyang", surname: "欧阳", xianwang: "渤海", tanghao: "渤海", era: "汉—明", route: "千乘传书，长安定楷，兰台继业，庐陵倡文", status: "open", tone: "zhu" },
+  { id: "feng", surname: "冯", xianwang: "始平", tanghao: "始平", era: "战国—宋", route: "薛邑弹铗，代北持节，西域立功，五朝历相", status: "open", tone: "mo" },
+  { id: "wei", surname: "魏", xianwang: "巨鹿", tanghao: "巨鹿", era: "春秋—清", route: "魏城受封，大梁徙都，巨鹿直谏，蒲江讲学", status: "open", tone: "qing" },
+  { id: "wei2", surname: "卫", xianwang: "河东", tanghao: "河东", era: "周—明", route: "康叔封卫，楚丘中兴，朔方立功，尚书持衡", status: "open", tone: "jin" },
+  { id: "han", surname: "韩", xianwang: "颍川", tanghao: "颍川", era: "春秋—宋", route: "韩原受封，三分晋地，淮阴用兵，昌黎倡文", status: "open", tone: "zhu" },
+  { id: "yang", surname: "杨", xianwang: "弘农", tanghao: "弘农", era: "春秋—明", route: "杨侯失国，弘农四知，开皇定鼎，庐陵吟诗", status: "open", tone: "mo" },
+  { id: "liu2", surname: "柳", xianwang: "河东", tanghao: "河东", era: "春秋—明", route: "柳下三黜，襄阳将略，永州谪居，长安笔谏", status: "open", tone: "qing" },
+  { id: "ai", surname: "艾", xianwang: "天水", tanghao: "天水", era: "夏—清", route: "女艾谍浇，艾陵争盟，豫章立社，陕北垦荒", status: "open", tone: "jin" },
 ];
 
 export function findSurname(id) {
@@ -302,7 +323,7 @@ function homeTimelineHtml(pack, pick) {
 
 /**
  * 卷首三页内容（纯字符串，供首屏与测试复用）；三页独立成屏，仅由右上角页签「卷首／攻略／择姓」导航
- * info.page: 0 = 卷首（标题、开篇九句、入谱）；1 = 攻略（游戏特点、四步玩法）；2 = 择姓（十四姓列谱 + 随所选姓氏更新的幕次年表）
+ * info.page: 0 = 卷首（标题、开篇九句、入谱）；1 = 攻略（游戏特点、四步玩法）；2 = 择姓（三十五姓列谱 + 随所选姓氏更新的幕次年表）
  */
 export function homeInnerHtml(pack, info = {}) {
   const meta = (pack && pack.meta) || {};
@@ -374,7 +395,7 @@ export function homeInnerHtml(pack, info = {}) {
         <span class="teaser-chip"><b>七期舆图</b>写实山河 · 可缩可拖</span>
       </div>
     </section>
-    <p class="home-page-footnote">十四姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑 · 朱 · 吴 · 武 · 伍 · 邬 · 毋　｜　可于右上「择姓」页择姓展卷</p>
+    <p class="home-page-footnote">三十五姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑 · 朱 · 吴 · 武 · 伍 · 邬 · 毋 · 撒 · 颜 · 邵 · 柴 · 曹 · 赵 · 马 · 侯 · 牛 · 牟 · 穆 · 西门 · 诸葛 · 欧阳 · 冯 · 魏 · 卫 · 韩 · 杨 · 柳 · 艾｜可于右上「择姓」页择姓展卷</p>
   </div>`;
   }
 
@@ -421,7 +442,7 @@ export function homeInnerHtml(pack, info = {}) {
   </div>`;
   }
 
-  // 第三页：择姓（十四姓列谱 + 随所选姓氏更新的幕次年表）
+  // 第三页：择姓（三十五姓列谱 + 随所选姓氏更新的幕次年表）
   const pickFootTitle =
     pick.status === "open"
       ? `择姓 · ${pick.surname}姓${meta.title || `${pick.tanghao}五幕`}`
@@ -434,7 +455,7 @@ export function homeInnerHtml(pack, info = {}) {
   <div class="home-scroll home-page is-page-3" data-home-page="2" data-home-page-active="1">
     ${pagerHtml(2)}
     <section class="home-block home-surname-block" data-home-surnames aria-label="选择姓氏">
-      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>十四姓列谱 · 十四姓俱可展卷，择一姓即启其幕次</span></div>
+      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>三十五姓列谱 · 三十五姓俱可展卷，择一姓即启其幕次</span></div>
       <div class="surname-grid" role="group" aria-label="可选姓氏">${surnameCards}</div>
       <div class="surname-pick-bar" data-surname-pick-bar data-surname-current="${esc(pick.id)}">
         <span class="surname-pick-seal" data-tone="${pick.tone}" aria-hidden="true">${esc(pick.surname)}</span>

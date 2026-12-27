@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "zhuge",
+    "version": "1.0.0",
+    "surname": "诸葛",
+    "reading": "Zhūgě",
+    "era": "汉—明",
+    "place": "临沂",
+    "default_surname": "zhuge",
+    "title": "琅琊五幕",
+    "subtitle": "寻姓：九州迁徙录 · 诸葛姓篇",
+    "anchorRange": [
+      -20,
+      1500
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "zhuge_jucun_lanxi",
+      "origin": "琅琊",
+      "places": [
+        "临沂",
+        "襄阳",
+        "建康",
+        "建康",
+        "兰溪"
+      ],
+      "stay": [
+        "zhuge_shouli_langya",
+        "zhuge_zhidi_xiangyang"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "琅琊遗绪 · 兰溪八卦村",
+    "text": "五幕已终。自琅琊持节、襄阳隆中、建康辅政、江左守文，至兰溪聚族，诸葛氏一支的每一次去留都系于名节与世运。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "zhuge_act1_langya",
+      "title": "幕一 · 琅琊持节",
+      "era": "汉成帝鸿嘉年间",
+      "year": -20,
+      "yearLabel": "鸿嘉间（约前20）",
+      "event": "诸葛丰为司隶校尉，举刺无所避，京师语曰「间何阔，逢诸葛」",
+      "cd": 4,
+      "period": "qinhan",
+      "place": "临沂",
+      "template_id": "qinhan_commandery_registry",
+      "figures": [
+        "qinhan_officer",
+        "qinhan_magistrate",
+        "qinhan_scholar",
+        "qinhan_farmer_daitian"
+      ],
+      "season_events": [
+        "春：丰以明经为郡吏，举孝廉，迁御史，执法不避贵戚。",
+        "夏：为司隶校尉，举刺无所避，京师语曰「间何阔，逢诸葛」。",
+        "秋：忤外戚许氏，坐徙城门校尉，复上书言事，免官。",
+        "冬：归琅琊，教授乡里，诸子以「诸葛」为氏，琅琊之望始此。"
+      ],
+      "routes": [
+        {
+          "id": "zhuge_shouli_langya",
+          "name": "守礼琅琊",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支留琅琊，守丰公之庐与礼法，教授乡里。谱牒与声望俱立，号为「诸葛氏清门」；而汉末大乱，琅琊为战场。"
+        },
+        {
+          "id": "zhuge_yiguan_langya",
+          "name": "役官琅琊",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以明经为郡吏，掌狱讼、案牍。官声渐起；而吏道严峻，坐法者众。"
+        },
+        {
+          "id": "zhuge_shoushu_langya",
+          "name": "守书琅琊",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预政事，护丰公奏议、律令旧牍。谱牒与家学俱存，而家计清苦。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "司隶之节既解，本支既无庐可守、无籍可通，又不肯守书自赡；黄巾一起，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《汉书》卷七十七《诸葛丰传》载：诸葛丰字少季，琅邪人也；以明经为郡文学，举侍御史，元帝时擢为司隶校尉，刺举无所避，京师为之语曰「间何阔，逢诸葛」。后忤外戚许章，徙城门校尉，上书告章，坐免官。诸葛氏为琅邪诸县之族，其先葛氏，后徙诸县，因合为复姓（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "诸葛丰字少季，琅邪人也。",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十七《诸葛丰传》"
+          },
+          {
+            "text": "京师为之语曰：「间何阔，逢诸葛。」",
+            "source_type": "正史",
+            "citation": "《汉书》卷七十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《汉书》",
+            "volume": "卷七十七《诸葛丰传》",
+            "source_type": "正史",
+            "summary": "记诸葛丰籍贯琅邪、为司隶校尉、举刺无所避与免官。"
+          },
+          {
+            "title": "《通志·氏族略》",
+            "volume": "复姓·诸葛",
+            "source_type": "谱载·待考",
+            "summary": "记诸葛氏出葛氏徙诸县、合为复姓之说。"
+          }
+        ],
+        "boundary": "史实边界：诸葛丰籍贯琅邪、为司隶校尉、举刺无所避、免官，见《汉书》卷七七（正史）。诸葛氏出葛氏、徙诸县合为复姓，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "zhuge_act2_xiangyang",
+      "title": "幕二 · 隆中耕读",
+      "era": "汉献帝建安十二年",
+      "year": 207,
+      "yearLabel": "建安十二年（207）",
+      "event": "诸葛亮躬耕隆中，刘备三顾，遂出佐之，定三分之策",
+      "cd": 3,
+      "period": "qinhan",
+      "place": "襄阳",
+      "template_id": "qinhan_fields_cottage",
+      "figures": [
+        "qinhan_scholar",
+        "qinhan_recluse",
+        "qinhan_farmer_daitian",
+        "qinhan_swordsman"
+      ],
+      "season_events": [
+        "春：亮随叔父玄避乱荆州，玄卒，遂躬耕陇亩于隆中。",
+        "夏：刘备三顾草庐，亮为陈「跨有荆益、西和诸戎」之策。",
+        "秋：亮出佐刘备，收荆南，督零陵、桂阳、长沙三郡。"
+      ],
+      "routes": [
+        {
+          "id": "zhuge_gengdu_xiangyang",
+          "name": "耕读襄阳",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支留隆中，守草庐、耕陇亩，教乡里子弟。谱牒与声望俱立，号为「隆中旧隐」；而曹军南下，襄阳先破。"
+        },
+        {
+          "id": "zhuge_congjun_xiangyang",
+          "name": "从军襄阳",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支随亮公入蜀，掌军簿、运粮。武备与官声俱起；而街亭之败，部曲多坐。"
+        },
+        {
+          "id": "zhuge_zhidi_xiangyang",
+          "name": "置邸襄阳",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不仕不耕，置邸于襄阳之市，通南北之货。商资渐丰，而兵兴则道梗，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "三顾之礼既至，本支既无庐可守、无军可从，又不肯置邸自赡；曹军南下，襄阳既没，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷三十五《诸葛亮传》载：「诸葛亮字孔明，琅邪阳都人也。汉司隶校尉诸葛丰后也。父珪，太山郡丞。亮早孤，从父玄为袁术所署豫章太守……玄卒，亮躬耕陇亩，好为《梁父吟》。」刘备屯新野，三顾草庐，亮为陈天下三分之策，遂出佐之。",
+        "quotes": [
+          {
+            "text": "诸葛亮字孔明，琅邪阳都人也。汉司隶校尉诸葛丰后也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十五《诸葛亮传》"
+          },
+          {
+            "text": "（亮）躬耕陇亩，好为《梁父吟》。",
+            "source_type": "正史",
+            "citation": "《三国志》卷三十五（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷三十五《诸葛亮传》",
+            "source_type": "正史",
+            "summary": "记诸葛亮籍贯、世系出诸葛丰、躬耕隆中与三顾之遇。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷三十二《先主传》",
+            "source_type": "正史",
+            "summary": "记刘备三顾草庐，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：诸葛亮籍贯琅邪阳都、出诸葛丰之后、躬耕陇亩、三顾之遇，见《三国志》卷三五（正史）。隆中属襄阳，本幕取襄阳为站。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "zhuge_act3_jiankang",
+      "title": "幕三 · 建康辅政",
+      "era": "吴会稽王建兴二年",
+      "year": 253,
+      "yearLabel": "建兴二年（253）",
+      "event": "诸葛恪受遗诏辅吴主，锐意北伐，新城之役大败，为孙峻所诛",
+      "cd": 3,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_court_hall",
+      "figures": [
+        "weijin_official_longguan",
+        "weijin_general_mingguang",
+        "weijin_scholar_wei",
+        "weijin_soldier_kuzhe"
+      ],
+      "season_events": [
+        "春：吴主权崩，恪受遗诏辅政，罢一切苛政，众望翕然。",
+        "夏：恪违众议，大发兵二十万围魏之新城，攻之三月不克。",
+        "秋：暑疫大作，死者涂地，恪引军还，怨声盈路，为孙峻所杀。"
+      ],
+      "routes": [
+        {
+          "id": "zhuge_fuzheng_jiankang",
+          "name": "辅政建康",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随恪公入台省，掌章奏、文书。官声与谱牒俱起，号为「诸葛氏相门」；而恪败，门人多坐。"
+        },
+        {
+          "id": "zhuge_biju_jiankang",
+          "name": "避地建康",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预台省，先期避地吴郡，匿姓名、事耕稼。丁口得全，谱牒随行；而避事之名，乡论不免。"
+        },
+        {
+          "id": "zhuge_zhidi_jiankang",
+          "name": "置邸建康",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不避，置邸秦淮之侧，通江、淮之货。商资渐丰，而吴政苛敛，货多折阅。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "辅政之诏既下，本支既无籍可通、无地可避，又不肯置邸自赡；恪诛而钩党及门，本支除名。"
+      },
+      "history": {
+        "narrative": "《三国志》卷六十四《诸葛恪传》载：诸葛恪字元逊，瑾长子也；少有才名，孙权奇之。权崩，恪与孙峻等受遗诏辅政，罢苛政、除关税，众望翕然。建兴二年大发兵围魏新城，攻之三月不克，暑疫死者涂地，引军还，怨声盈路；孙峻因众怨，伏兵杀之，夷三族。",
+        "quotes": [
+          {
+            "text": "诸葛恪字元逊，瑾长子也。",
+            "source_type": "正史",
+            "citation": "《三国志》卷六十四《诸葛恪传》"
+          },
+          {
+            "text": "（恪）大发兵围新城，攻之三月不克，暑疫死者涂地。",
+            "source_type": "正史",
+            "citation": "《三国志》卷六十四（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《三国志》",
+            "volume": "卷六十四《诸葛恪传》",
+            "source_type": "正史",
+            "summary": "记恪受遗诏辅政、新城之败与为孙峻所杀。"
+          },
+          {
+            "title": "《三国志》",
+            "volume": "卷五十二《诸葛瑾传》",
+            "source_type": "正史",
+            "summary": "记诸葛瑾自琅邪避乱入吴，为恪之父，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：诸葛恪受遗诏辅吴、新城之败、为孙峻所杀，见《三国志》卷六四（正史）。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "zhuge_act4_jiangzuo",
+      "title": "幕四 · 江左守文",
+      "era": "晋穆帝永和六年",
+      "year": 350,
+      "yearLabel": "永和六年（350）",
+      "event": "诸葛恢为会稽太守，以「政在清静」为治，琅邪诸葛氏遂为江左著姓",
+      "cd": 4,
+      "period": "weijin",
+      "place": "建康",
+      "template_id": "weijin_clan_manor",
+      "figures": [
+        "weijin_clan_head",
+        "weijin_south_scholar",
+        "weijin_official_longguan",
+        "weijin_lady_ruqun"
+      ],
+      "season_events": [
+        "春：恢渡江，为元帝所重，与王导、庾亮并称「中兴名臣」。",
+        "夏：为会稽太守，政在清静，不事苛细，郡人安之。",
+        "秋：立家学、置义田，琅邪诸葛氏遂为江左著姓。",
+        "冬：卒于官，赠太常，谥曰「敬」。"
+      ],
+      "routes": [
+        {
+          "id": "zhuge_shouwen_jiankang",
+          "name": "守文建康",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支随恢公渡江，掌文书、家学。谱牒与声望俱盛，号为「江左诸葛」；而侨籍之争，吴姓士族常加排抑。"
+        },
+        {
+          "id": "zhuge_yizhuang_jiankang",
+          "name": "义庄建康",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预官署，置义田、立家塾，赡族中孤寡。声望大起，而义田之租，常为豪右所侵。"
+        },
+        {
+          "id": "zhuge_shanglv_jiankang",
+          "name": "商旅建康",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支营江、淮舟运，贩米、布于京口、广陵。商资渐丰，而侨人商税倍于土著。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "渡江之族既众，本支既无籍可通、无田可置，又不肯通商自赡；土断之令下，本支无籍，遂除名。"
+      },
+      "history": {
+        "narrative": "《晋书》卷七十七《诸葛恢传》载：诸葛恢字道明，琅邪阳都人也；渡江后为元帝所重，与王导、庾亮并称中兴名臣。历会稽太守、侍中、尚书令，政在清静，不事苛细。琅邪诸葛氏自汉魏以来为江左著姓，与王氏并称「王葛」。",
+        "quotes": [
+          {
+            "text": "诸葛恢字道明，琅邪阳都人也。",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七《诸葛恢传》"
+          },
+          {
+            "text": "（恢）为会稽太守，政在清静，不事苛细，郡人安之。",
+            "source_type": "正史",
+            "citation": "《晋书》卷七十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《晋书》",
+            "volume": "卷七十七《诸葛恢传》",
+            "source_type": "正史",
+            "summary": "记诸葛恢籍贯、渡江历官与为会稽太守之政。"
+          },
+          {
+            "title": "《晋书》",
+            "volume": "卷六十五《王导传》",
+            "source_type": "正史",
+            "summary": "记「王葛」并称之目，可与本传互证。"
+          }
+        ],
+        "boundary": "史实边界：诸葛恢籍贯琅邪阳都、渡江历官、为会稽太守，见《晋书》卷七七（正史）。「王葛」并称见《晋书》王导传。本幕取永和六年（350）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "zhuge_act5_lanxi",
+      "title": "幕五 · 兰溪聚族",
+      "era": "明孝宗弘治十三年",
+      "year": 1500,
+      "yearLabel": "弘治十三年（1500）",
+      "event": "诸葛氏一支自寿昌徙兰溪，依八阵图式营村，世称「诸葛八卦村」",
+      "cd": 3,
+      "period": "ming",
+      "place": "兰溪",
+      "template_id": "ming_village",
+      "figures": [
+        "ming_clan_head",
+        "ming_farmer_ming",
+        "ming_scholar_ming",
+        "ming_village_woman_ming"
+      ],
+      "season_events": [
+        "春：诸葛氏一支自寿昌徙兰溪，卜居于高隆冈之阳。",
+        "夏：依八阵图式营村，中为钟池，八巷放射，环以水圳。",
+        "秋：立祠、置谱，奉诸葛亮为祖，以「大公堂」为议事之所。"
+      ],
+      "routes": [
+        {
+          "id": "zhuge_jucun_lanxi",
+          "name": "聚族兰溪",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支主村事，依八阵图式营居、立祠、置谱。谱牒与声望俱盛，号为「八卦村诸葛」；而村规既严，族人亦有怨其苛者。"
+        },
+        {
+          "id": "zhuge_gengdu_lanxi",
+          "name": "耕读兰溪",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预村事，耕山田、课子弟，以医药济乡里。田产与丁口渐进，声望平平，而为村所倚。"
+        },
+        {
+          "id": "zhuge_shanglv_lanxi",
+          "name": "商旅兰溪",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不落农籍，营兰江之舟运，贩药材、棉布于杭、严。商资渐丰，而滩险水急，舟多覆没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "卜居之议既成，本支既无村可营、无田可耕，又不肯通商自赡；里甲编户，本支无籍，遂除名。"
+      },
+      "history": {
+        "narrative": "兰溪诸葛村在今浙江兰溪市西，元明之际诸葛氏一支自寿昌徙此，依八阵图式营村，中为钟池，八条巷道放射，环以水圳，号称「八卦村」。村中立大公堂、丞相祠堂，奉诸葛亮为祖。此事见《诸葛氏宗谱》与《兰溪县志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "诸葛氏自寿昌徙兰溪高隆冈，依八阵图式营村，中为钟池，八巷放射。",
+            "source_type": "谱载·待考",
+            "citation": "《诸葛氏宗谱·村记》"
+          },
+          {
+            "text": "村立大公堂，奉忠武侯为祖，岁时祭之。",
+            "source_type": "谱载·待考",
+            "citation": "《兰溪县志·祠祀》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《诸葛氏宗谱》",
+            "volume": "村记、世系卷",
+            "source_type": "谱载·待考",
+            "summary": "记诸葛村营建、八阵图式与大公堂之祀，属族谱口径。"
+          },
+          {
+            "title": "《兰溪县志》",
+            "volume": "祠祀、山川卷",
+            "source_type": "谱载·待考",
+            "summary": "记诸葛村与丞相祠堂，可与族谱互证。"
+          }
+        ],
+        "boundary": "史实边界：兰溪诸葛村之营建与宗祠，见《诸葛氏宗谱》与《兰溪县志》（谱载·待考）；村之始建年代，谱称元明之际，本幕取弘治十三年（1500）为盛时之节。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}

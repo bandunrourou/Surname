@@ -1,0 +1,748 @@
+{
+  "meta": {
+    "id": "liu2",
+    "version": "1.0.0",
+    "surname": "柳",
+    "reading": "Liǔ",
+    "era": "春秋—明",
+    "place": "永州",
+    "default_surname": "liu2",
+    "title": "河东五幕",
+    "subtitle": "寻姓：九州迁徙录 · 柳姓篇",
+    "anchorRange": [
+      -500,
+      1500
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "liu2_rumin_quanzhou",
+      "origin": "河东",
+      "places": [
+        "邹城",
+        "襄阳",
+        "永州",
+        "长安",
+        "泉州"
+      ],
+      "stay": [
+        "liu2_shouli_zoucheng",
+        "liu2_zhidi_yongzhou"
+      ],
+      "showActs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "initial_state": {
+    "field": 2,
+    "trade": 1,
+    "office": 2,
+    "arms": 1,
+    "pop": 5,
+    "prest": 3,
+    "arch": 3,
+    "susp": 2,
+    "lean": null
+  },
+  "budget": 5,
+  "max_per_action": 3,
+  "clamp": [
+    0,
+    12
+  ],
+  "actions": [
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
+  ],
+  "suspicion_clues": [
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "官府无异词，乡里但输赋役。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "州帖屡下，诘问丁口与田产。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "上司移文，令州县核实族产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "台省遣人过访，族老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "朝使已在道上，阖族屏息。"
+    }
+  ],
+  "ending": {
+    "title": "河东遗绪 · 入闽开基",
+    "text": "五幕已终。自柳下三黜、襄阳将略、永州谪居、长安笔谏，至泉州入闽，柳氏一支的每一次去留都系于气节与文事。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实房支的定论。"
+  },
+  "acts": [
+    {
+      "id": "liu2_act1_zoucheng",
+      "title": "幕一 · 柳下三黜",
+      "era": "周敬王二十年",
+      "year": -500,
+      "yearLabel": "敬王二十年（前500）",
+      "event": "柳下惠为鲁士师，三黜而不去，曰「直道而事人，焉往而不三黜」",
+      "cd": 4,
+      "period": "shangzhou",
+      "place": "邹城",
+      "template_id": "shangzhou_school",
+      "figures": [
+        "shangzhou_shi",
+        "shangzhou_minister",
+        "shangzhou_field_farmer",
+        "shangzhou_child_student"
+      ],
+      "season_events": [
+        "春：展禽居柳下，为鲁之士师，以直道事人。",
+        "夏：三黜而不去，人问之，曰「直道而事人，焉往而不三黜」。",
+        "秋：齐人伐鲁，展禽以辞说齐侯，齐师乃还，鲁人德之。",
+        "冬：卒，门人诔之，谥曰「惠」，世称「柳下惠」。"
+      ],
+      "routes": [
+        {
+          "id": "liu2_shouli_zoucheng",
+          "name": "守礼邹城",
+          "min_text": "田产 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支居鲁，守展禽之庐与礼法，教授乡里。谱牒与声望俱立，号为「柳下之门」；而鲁弱役重，田租常绌。"
+        },
+        {
+          "id": "liu2_yiguan_zoucheng",
+          "name": "役官邹城",
+          "min_text": "商资 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支以礼学为鲁之吏，掌狱讼、辞令。官声由是而起；而直道事人，屡黜不迁。"
+        },
+        {
+          "id": "liu2_gengtian_zoucheng",
+          "name": "耕田邹城",
+          "min_text": "官声 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支不预讲席，耕柳下之田，艺黍稷、莳桑麻。田产与丁口渐进，声望平平，而为宗族所倚。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "展禽既没，本支既无庐可守、无官可效，又不肯耕田自赡；齐人伐鲁，宗人星散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《论语·微子》载：「柳下惠为士师，三黜。人曰：『子未可以去乎？』曰：『直道而事人，焉往而不三黜？枉道而事人，何必去父母之邦？』」《孟子·万章下》称「柳下惠，圣之和者也」。柳下惠姓展名禽，居柳下，谥曰惠；柳氏以邑为氏，见《通志·氏族略》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "柳下惠为士师，三黜。",
+            "source_type": "一手文献",
+            "citation": "《论语·微子》"
+          },
+          {
+            "text": "柳下惠，圣之和者也。",
+            "source_type": "一手文献",
+            "citation": "《孟子·万章下》"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《论语》",
+            "volume": "微子篇",
+            "source_type": "一手文献",
+            "summary": "记柳下惠为士师三黜与「直道事人」之语。"
+          },
+          {
+            "title": "《孟子》",
+            "volume": "万章下",
+            "source_type": "一手文献",
+            "summary": "称柳下惠为「圣之和者」，见其气象。"
+          }
+        ],
+        "boundary": "史实边界：柳下惠为鲁士师、三黜、被称为「圣之和者」，见《论语》《孟子》（一手文献）。柳氏出柳下邑、以邑为氏，见姓氏书（谱载·待考）。本幕三条路线及其效果属推演。"
+      }
+    },
+    {
+      "id": "liu2_act2_xiangyang",
+      "title": "幕二 · 襄阳将略",
+      "era": "宋文帝元嘉二十七年",
+      "year": 450,
+      "yearLabel": "元嘉二十七年（450）",
+      "event": "柳元景为建威将军，自襄阳北伐，克弘农、陕城，关中震动",
+      "cd": 3,
+      "period": "weijin",
+      "place": "襄阳",
+      "template_id": "weijin_army_camp",
+      "figures": [
+        "weijin_general_mingguang",
+        "weijin_soldier_kuzhe",
+        "weijin_official_longguan",
+        "weijin_river_merchant"
+      ],
+      "season_events": [
+        "春：元景为雍州刺史，镇襄阳，练卒积谷。",
+        "夏：宋大举北伐，元景自襄阳出，克弘农、陕城，关中豪右多应之。",
+        "秋：以粮尽还师，后为尚书令，预废立之事，坐诛。"
+      ],
+      "routes": [
+        {
+          "id": "liu2_congjun_xiangyang",
+          "name": "从军襄阳",
+          "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
+          "outcome": "本支随元景北伐，掌斥候、粮运。武备与官声俱起，号为「襄阳柳氏军门」；而元景后坐废立，部曲多累。"
+        },
+        {
+          "id": "liu2_yiguan_xiangyang",
+          "name": "役官襄阳",
+          "min_text": "田产 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
+          "outcome": "本支为雍州之吏，掌户版、狱讼。官声渐起；而南朝政变无常，吏多坐死。"
+        },
+        {
+          "id": "liu2_zhidi_xiangyang",
+          "name": "置邸襄阳",
+          "min_text": "官声 ≥ 5",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
+          "outcome": "本支不预兵事，置邸于汉水之侧，通南北之货。商资渐丰，而兵兴则道梗。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "北伐之役既发，本支既无军可从、无籍可通，又不肯置邸自赡；元景坐诛，钩党及门，本支除名。"
+      },
+      "history": {
+        "narrative": "《宋书》卷七十七《柳元景传》载：柳元景字孝仁，河东解人也；元嘉中为雍州刺史，镇襄阳。元嘉二十七年宋大举北伐，元景自襄阳出，克弘农、陕城，关中豪右多应之，以粮尽还师。后为尚书令，预废立之事，前废帝时坐诛。",
+        "quotes": [
+          {
+            "text": "柳元景字孝仁，河东解人也。",
+            "source_type": "正史",
+            "citation": "《宋书》卷七十七《柳元景传》"
+          },
+          {
+            "text": "（元景）自襄阳出，克弘农、陕城，关中豪右多应之。",
+            "source_type": "正史",
+            "citation": "《宋书》卷七十七（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《宋书》",
+            "volume": "卷七十七《柳元景传》",
+            "source_type": "正史",
+            "summary": "记柳元景籍贯河东解、镇襄阳、北伐克弘农陕城与后坐诛。"
+          },
+          {
+            "title": "《南史》",
+            "volume": "卷三十八《柳元景传》",
+            "source_type": "正史",
+            "summary": "所记与《宋书》互见。"
+          }
+        ],
+        "boundary": "史实边界：柳元景籍贯河东解、镇襄阳、北伐克弘农陕城、后坐诛，见《宋书》卷七七（正史）。本幕取元嘉二十七年（450）北伐之时。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "liu2_act3_yongzhou",
+      "title": "幕三 · 永州谪居",
+      "era": "唐宪宗元和十年",
+      "year": 815,
+      "yearLabel": "元和十年（815）",
+      "event": "柳宗元贬永州司马，作《永州八记》《捕蛇者说》，为古文大家",
+      "cd": 3,
+      "period": "suitang",
+      "place": "永州",
+      "template_id": "suitang_local_yamen",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_fei",
+        "suitang_farmer_tang",
+        "suitang_child_tang"
+      ],
+      "season_events": [
+        "春：宗元以王叔文党贬邵州刺史，再贬永州司马。",
+        "夏：居龙兴寺，游西山，作《永州八记》，文名益重。",
+        "秋：作《捕蛇者说》《封建论》，论政之得失，士林传诵。"
+      ],
+      "routes": [
+        {
+          "id": "liu2_zhushu_yongzhou",
+          "name": "著书永州",
+          "min_text": "官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支随宗元谪居，掌钞书、校文，游山水以自遣。谱牒与声望俱盛，号为「河东柳氏」；而谪籍在边，子弟不得应举。"
+        },
+        {
+          "id": "liu2_yiguan_yongzhou",
+          "name": "役官永州",
+          "min_text": "武备 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "martial",
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
+          "outcome": "本支为州之司户、司法，掌户籍、狱讼。官声渐起；而南荒瘴疠，吏多病没。"
+        },
+        {
+          "id": "liu2_zhidi_yongzhou",
+          "name": "置邸永州",
+          "min_text": "商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
+          "outcome": "本支不仕不文，置邸于湘水之侧，贩木、茶于岭表。商资渐丰，而滩险水急，舟多覆没。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "谪居之命既下，本支既无书可钞、无籍可通，又不肯置邸自赡；元和之末，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十《柳宗元传》载：「柳宗元字子厚，河东人。」贞元九年进士，为监察御史里行，与刘禹锡善，同入王叔文党；叔文败，贬邵州刺史，再贬永州司马。居永十年，作《永州八记》《捕蛇者说》《封建论》诸篇，与韩愈并称「韩柳」，为唐宋八大家之一。",
+        "quotes": [
+          {
+            "text": "柳宗元字子厚，河东人。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十《柳宗元传》"
+          },
+          {
+            "text": "（宗元）贬邵州刺史，再贬永州司马，居永十年。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十《柳宗元传》",
+            "source_type": "正史",
+            "summary": "记柳宗元籍贯河东、入王叔文党、贬永州与所著文。"
+          },
+          {
+            "title": "《柳河东集》",
+            "volume": "永州八记、捕蛇者说",
+            "source_type": "一手文献",
+            "summary": "柳宗元自撰，见其谪居之文。"
+          }
+        ],
+        "boundary": "史实边界：柳宗元籍贯河东、贬永州司马、居永十年、著《永州八记》诸篇，见《旧唐书》卷一六〇（正史）。本幕取元和十年（815）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "liu2_act4_changan",
+      "title": "幕四 · 长安笔谏",
+      "era": "唐懿宗咸通六年",
+      "year": 865,
+      "yearLabel": "咸通六年（865）",
+      "event": "柳公权以「心正则笔正」谏穆宗，楷法自成一家，与颜真卿并称「颜筋柳骨」",
+      "cd": 4,
+      "period": "suitang",
+      "place": "长安",
+      "template_id": "suitang_imperial_library",
+      "figures": [
+        "suitang_scholar_jinshi",
+        "suitang_official_qing",
+        "suitang_child_tang",
+        "suitang_maid_tang"
+      ],
+      "season_events": [
+        "春：公权以进士入翰林，为侍书学士，历仕七朝。",
+        "夏：穆宗问用笔之法，对曰「用笔在心，心正则笔正」，帝改容。",
+        "秋：书《玄秘塔碑》《神策军碑》，楷法严劲，世称「柳骨」。",
+        "冬：卒，赠太子太师，与颜真卿并称「颜筋柳骨」。"
+      ],
+      "routes": [
+        {
+          "id": "liu2_bijian_changan",
+          "name": "笔谏长安",
+          "min_text": "官声 ≥ 7 且 商资 ≥ 7",
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
+          "lean": "official",
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支为公权磨墨、拓碑、摹帖，聚碑版数百种。谱牒与声望俱盛，号为「柳氏书堂」；而摹拓之役，寒暑不辍。"
+        },
+        {
+          "id": "liu2_yiguan_changan",
+          "name": "役官长安",
+          "min_text": "田产 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
+          "outcome": "本支以门荫入弘文馆，掌典籍、侍书。官声渐起；而唐末党争，翰林之官多黜。"
+        },
+        {
+          "id": "liu2_zhidi_changan",
+          "name": "置邸长安",
+          "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
+          "outcome": "本支不预书事，置邸东市，贩纸、墨、碑拓于诸道。商资渐丰，而士论以「市贾」少之。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "侍书之职既授，本支既无帖可摹、无籍可通，又不肯置邸自赡；黄巢入长安，宗人散，谱牒亡，本支除名。"
+      },
+      "history": {
+        "narrative": "《旧唐书》卷一百六十五《柳公权传》载：柳公权字诚悬，京兆华原人也；元和初进士，历穆、敬、文、武、宣诸朝，官至太子少师。穆宗问用笔之法，对曰「用笔在心，心正则笔正」，帝为之改容。楷法严劲，自成一家，与颜真卿并称「颜筋柳骨」，所书《玄秘塔碑》《神策军碑》为世所宗。",
+        "quotes": [
+          {
+            "text": "柳公权字诚悬，京兆华原人也。",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十五《柳公权传》"
+          },
+          {
+            "text": "（公权）对曰：「用笔在心，心正则笔正。」",
+            "source_type": "正史",
+            "citation": "《旧唐书》卷一百六十五（节引）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《旧唐书》",
+            "volume": "卷一百六十五《柳公权传》",
+            "source_type": "正史",
+            "summary": "记柳公权籍贯华原、历仕七朝、「心正则笔正」之对与书法。"
+          },
+          {
+            "title": "《新唐书》",
+            "volume": "卷一百六十三《柳公权传》",
+            "source_type": "正史",
+            "summary": "所记与《旧唐书》互见。"
+          }
+        ],
+        "boundary": "史实边界：柳公权籍贯京兆华原、「心正则笔正」之对、楷法自成一家，见《旧唐书》卷一六五（正史）。本幕取咸通六年（865）为节。本幕三条路线及其效果属推演。；谱载细节与文献口径互有出入，本包不专主一说。"
+      }
+    },
+    {
+      "id": "liu2_act5_quanzhou",
+      "title": "幕五 · 入闽开基",
+      "era": "明孝宗弘治十三年",
+      "year": 1500,
+      "yearLabel": "弘治十三年（1500）",
+      "event": "柳氏一支自河东入闽，居泉州之南，以海舶、儒业并立，立「河东」堂号",
+      "cd": 3,
+      "period": "ming",
+      "place": "泉州",
+      "template_id": "ming_seaport_hall",
+      "figures": [
+        "ming_merchant_ming",
+        "ming_clan_head",
+        "ming_scholar_ming",
+        "ming_navy_ming"
+      ],
+      "season_events": [
+        "春：柳氏一支自河东南下，度仙霞岭，入闽，居泉州之南。",
+        "夏：以海舶通贩于吕宋、暹罗，兼课子弟读书。",
+        "秋：立祠、置谱，以「河东」为堂号，奉柳下惠、柳宗元为远祖。"
+      ],
+      "routes": [
+        {
+          "id": "liu2_rumin_quanzhou",
+          "name": "入闽泉州",
+          "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "merchant",
+          "effect": {},
+          "outcome": "本支落籍泉州，营海舶、置市廛，兼课子弟。商资与谱牒俱盛，号为「河东柳氏」；而海禁乍严，舶货屡没。"
+        },
+        {
+          "id": "liu2_rushi_quanzhou",
+          "name": "儒业泉州",
+          "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
+            ]
+          },
+          "lean": "farm",
+          "effect": {},
+          "outcome": "本支不预舶事，立塾讲学、应举于乡。声望渐起，而闽中科名拥挤，屡试不第。"
+        },
+        {
+          "id": "liu2_yizhuang_quanzhou",
+          "name": "义庄泉州",
+          "min_text": "田产 ≥ 6 且 商资 ≥ 6",
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
+          "lean": "archive",
+          "effect": {},
+          "outcome": "本支不营舶、不预举，置义田、立义仓，赡族人。声望大起，而义仓之粟，常为吏所借。"
+        }
+      ],
+      "failure": {
+        "title": "本支除名",
+        "outcome": "入闽之族既众，本支既无舶可营、无塾可立，又不肯置义自赡；海禁一行，宗人散，谱牒削名。"
+      },
+      "history": {
+        "narrative": "明中叶，闽南海上贸易盛，中原诸族多有入泉州者。柳氏一支自河东度仙霞岭入闽，居泉州之南，以海舶通贩吕宋、暹罗，兼课子弟读书，立「河东」堂号，奉柳下惠、柳宗元为远祖。此事见《泉州柳氏族谱》与《泉州府志》（谱载·待考）。",
+        "quotes": [
+          {
+            "text": "柳氏自河东入闽，居泉州之南，以「河东」为堂号，奉柳下惠、柳宗元为远祖。",
+            "source_type": "谱载·待考",
+            "citation": "《泉州柳氏族谱·迁徙》"
+          },
+          {
+            "text": "泉之南，民多以海舶通贩吕宋、暹罗，岁出颇丰。",
+            "source_type": "谱载·待考",
+            "citation": "《泉州府志·风俗》（方志）"
+          }
+        ],
+        "sources": [
+          {
+            "title": "《泉州柳氏族谱》",
+            "volume": "迁徙、堂号卷",
+            "source_type": "谱载·待考",
+            "summary": "记柳氏入闽、落籍泉州与远祖之序，属族谱口径。"
+          },
+          {
+            "title": "《泉州府志》",
+            "volume": "风俗、海防卷",
+            "source_type": "谱载·待考",
+            "summary": "记泉州海舶通贩之状，可与族谱互证生计。"
+          }
+        ],
+        "boundary": "史实边界：明中叶闽南海舶通贩之盛，见《泉州府志》（谱载·待考）；柳氏入闽之细节，仅见族谱，无官修文献可证。本幕三条路线及其效果属推演。"
+      }
+    }
+  ]
+}
