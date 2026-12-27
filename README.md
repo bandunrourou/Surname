@@ -60,13 +60,13 @@ python -m http.server 6060 --bind 127.0.0.1
 
 ### GitHub Pages
 
-仓库 `bandunrourou/Surname` 已按「根目录发布」整理：`Settings → Pages → Source: Deploy from a branch → Branch: main / (root)`，保存后访问
+仓库 `bandunrourou/Surname` 已按「根目录发布」整理：`Settings → Pages → Source: GitHub Actions`（仓库内 `.github/workflows/pages.yml` 负责打包根目录并发布；若改回分支模式则选 `main` / `(root)`，`.nojekyll` 已就位以免带下划线的资产被 Jekyll 过滤）。访问
 
 ```
 https://bandunrourou.github.io/Surname/
 ```
 
-即直接开卷（根目录 `index.html` 为入口，`.nojekyll` 关闭 Jekyll 以免带下划线的资产被过滤）。之后每次 `git push` 到 `main`，Pages 约 1 分钟内自动重建。
+即直接开卷（根目录 `index.html` 为入口）。之后每次 `git push` 到 `main`，工作流约 1 分钟内自动重建。
 
 ---
 
