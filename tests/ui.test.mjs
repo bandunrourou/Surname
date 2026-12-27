@@ -127,9 +127,9 @@ test("T-014c 迁徙连线：已迁段红色虚线、未迁段浅青绿虚线，�
   });
   assert.match(early, /data-migration-strength="dashed"/);
   assert.match(early, /data-migration-occurred="0"/);
-  assert.deepEqual(ringStops(early), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  assert.deepEqual(ringStops(early), [{ order: 1, place: "宛丘" }, { order: 2, place: "江州德安" }]);
   assert.equal(pendingStops(early), 3);
-  // 先世祖源地（颍川）→ 本贯（江州德安）一段为赭金细虚线，与朱砂「本支已历」相区别
+  // 先世祖源地（宛丘）→ 本贯（江州德安）一段为赭金细虚线，与朱砂「本支已历」相区别
   const ancLine = early.match(/<path [^>]*data-migration-ancient="1"[^>]*>/)[0];
   assert.match(ancLine, new RegExp(`stroke="${PALETTE.gold}"`));
   assert.match(ancLine, /stroke-dasharray="12 6"/);
@@ -167,7 +167,7 @@ test("T-014c 迁徙连线：已迁段红色虚线、未迁段浅青绿虚线，�
   });
   assert.match(stayHtml, /data-stay-mark="1"/);
   assert.match(stayHtml, /data-migration-strength="dashed"/);
-  assert.deepEqual(ringStops(stayHtml), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  assert.deepEqual(ringStops(stayHtml), [{ order: 1, place: "宛丘" }, { order: 2, place: "江州德安" }]);
   assert.equal(pendingStops(stayHtml), 3);
 });
 
@@ -203,7 +203,7 @@ test("T-014m 宗族所历城市：空心朱砂圆圈按先后次序编号，不�
     assetBase: "../assets/",
   });
   assert.ok(!/data-clan-now=|data-clan-dot=|map-clan-now/.test(html), "宗族实心红点已清简");
-  assert.deepEqual(ringStops(html), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  assert.deepEqual(ringStops(html), [{ order: 1, place: "宛丘" }, { order: 2, place: "江州德安" }]);
   const rings = [...html.matchAll(/<circle data-mig-ring="1"[^>]*>/g)].map((m) => m[0]);
   assert.equal(rings.length, 2);
   for (const r of rings) {
@@ -214,14 +214,14 @@ test("T-014m 宗族所历城市：空心朱砂圆圈按先后次序编号，不�
   const g2 = html.match(/<g data-migration-stop="1"[^>]*>/)[0];
   assert.ok(g2.includes(`translate(${de.x.toFixed(1)} ${de.y.toFixed(1)})`), "本贯站圈落在德安坐标");
   assert.match(html, /第 2 站 · 江州德安/);
-  // 先世祖源地单独标示：一号圈为颍川，带赭金虚环与「先世祖源」题注
+  // 先世祖源地单独标示：一号圈为宛丘，带赭金虚环与「先世祖源」题注
   const g1 = html.match(/<g data-migration-stop="0"[^>]*>/)[0];
   assert.match(g1, /data-mig-ancestor="1"/);
-  assert.match(html, /先世祖源 · 颍川/);
-  const ancCoord = project(113.85, 34.04);
-  assert.ok(g1.includes(`translate(${ancCoord.x.toFixed(1)} ${ancCoord.y.toFixed(1)})`), "祖源圈落在颍川坐标");
+  assert.match(html, /先世祖源 · 宛丘/);
+  const ancCoord = project(114.88, 33.73);
+  assert.ok(g1.includes(`translate(${ancCoord.x.toFixed(1)} ${ancCoord.y.toFixed(1)})`), "祖源圈落在宛丘坐标");
 
-  // 入闽发生后：颍川→德安→邵武→兴化→泉州 依次编为 1—5，末站即今址泉州
+  // 入闽发生后：宛丘→德安→邵武→兴化→泉州 依次编为 1—5，末站即今址泉州
   const movedHtml = renderMap(state, 4, {
     pack,
     run: { unlocked: 5, routeIds: ["rumin_kaiji"], eligible: [], chosen: null },
@@ -229,7 +229,7 @@ test("T-014m 宗族所历城市：空心朱砂圆圈按先后次序编号，不�
   });
   assert.deepEqual(
     ringStops(movedHtml).map((r) => `${r.order}:${r.place}`),
-    ["1:颍川", "2:江州德安", "3:邵武", "4:兴化", "5:泉州"]
+    ["1:宛丘", "2:江州德安", "3:邵武", "4:兴化", "5:泉州"]
   );
   assert.equal(pendingStops(movedHtml), 0, "已发生路线不再留待至小圈");
   const orders = [...movedHtml.matchAll(/data-mig-order="(\d+)"[^>]*>\s*<title>(?:第 \d+ 站|先世祖源)/g)];
@@ -242,12 +242,12 @@ test("T-014n 择姓页五幕年表随所选姓氏更新：八姓俱开放，各�
   const chen = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePick: "chen" });
   assert.match(chen, /data-home-acts data-act-surname="chen" data-act-state="open"/);
   assert.match(chen, /<h2>陈姓 · 义门五幕<\/h2>/);
-  assert.match(chen, /北宋 990—1062 · 锚点固定，存亡由你/);
+  assert.match(chen, /周—宋 前1046—1062 · 锚点固定，存亡由你/);
   assert.equal((chen.match(/data-home-act="/g) || []).length, 5);
   assert.equal((chen.match(/class="tl-item[ "]/g) || []).length, 5);
   assert.equal((chen.match(/data-act-pending="1"/g) || []).length, 0);
   assert.match(chen, /data-act-note="open"/);
-  assert.match(chen, /江州德安 → 入闽开基 → 奉诏分庄/);
+  assert.match(chen, /宛丘受封 → 义门同居 → 奉诏分庄/);
   assert.match(chen, /data-surname-foot-title>择姓 · 陈姓义门五幕</);
   assert.match(chen, /data-surname-foot-note>已择此姓/);
 
@@ -256,26 +256,26 @@ test("T-014n 择姓页五幕年表随所选姓氏更新：八姓俱开放，各�
   const wang = homeInnerHtml(wangPack, { hasSave: false, logs: 0, page: 2, surnamePick: "wang" });
   assert.match(wang, /data-home-acts data-act-surname="wang" data-act-state="open"/);
   assert.match(wang, /<h2>王姓 · 三槐五幕<\/h2>/);
-  assert.match(wang, /两晋—南宋 318—1129 · 锚点固定，存亡由你/);
+  assert.match(wang, /周—南宋 前550—1129 · 锚点固定，存亡由你/);
   assert.equal((wang.match(/data-home-act="/g) || []).length, 5);
   assert.equal((wang.match(/data-act-pending="1"/g) || []).length, 0);
   assert.match(wang, /data-act-note="open"/);
-  assert.match(wang, /衣冠南渡 → 侨置江左 → 三槐南迁/);
-  assert.match(wang, /王与马，共天下|庚戌土断|三槐应期/);
+  assert.match(wang, /太子晋谏 → 衣冠南渡 → 三槐南迁/);
+  assert.match(wang, /太子晋谏|王与马，共天下|三槐应期/);
   assert.match(wang, /data-surname-foot-title>择姓 · 王姓三槐五幕</);
   assert.match(wang, /data-surname-foot-note>已择此姓/);
-  assert.ok(!/淳化元年（990）|嘉祐七年（1062）|<h2>陈姓/.test(wang), "不把陈姓五幕误植到王姓");
+  assert.ok(!/约前1046年|嘉祐七年（1062）|<h2>陈姓/.test(wang), "不把陈姓五幕误植到王姓");
 
   // 缺配保护：择王姓却误传陈姓 pack（或无 pack）时，宁可以「待启」占位，也不张冠李戴
   const mismatch = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2, surnamePick: "wang" });
   assert.match(mismatch, /data-home-acts data-act-surname="wang" data-act-state="soon"/);
   assert.match(mismatch, /<h2>王姓 · 三槐五幕<\/h2>/);
-  assert.match(mismatch, /太原 · 琅琊 · 两晋—南宋 · 谱牒编纂中，五幕待启/);
+  assert.match(mismatch, /太原 · 琅琊 · 周—南宋 · 谱牒编纂中，五幕待启/);
   assert.match(mismatch, /class="home-timeline is-pending" data-act-pending="1"/);
   assert.equal((mismatch.match(/class="tl-item is-pending"/g) || []).length, 5);
   assert.equal((mismatch.match(/data-act-pending="1"/g) || []).length, 6, "容器 + 五张待启卡");
   assert.match(mismatch, /data-act-note="soon"/);
-  assert.match(mismatch, /衣冠南渡 → 侨置江左 → 三槐南迁/);
+  assert.match(mismatch, /太子晋谏 → 衣冠南渡 → 三槐南迁/);
   assert.match(mismatch, /王姓谱牒编纂中：五幕史事、系年、人物与出处待考订后开放/);
   assert.ok(!/淳化元年（990）|嘉祐七年（1062）|<h2>陈姓/.test(mismatch), "不把陈姓五幕误植到王姓");
 
@@ -405,7 +405,7 @@ test("T-014h 卷首三页各自独立：卷首开篇、攻略（特点/四步）
   assert.equal((p1.match(/class="home-pager-btn"/g) || []).length, 3);
   assert.equal((p1.match(/data-home-page-go="/g) || []).length, 3, "攻略页经右上页签往返，页内无第二套导航");
   assert.ok(!/回卷首|回攻略|择姓 · 谁家谱牒|攻略 · 陈姓/.test(p1));
-  assert.ok(!/淳化元年（990）|嘉祐七年（1062）/.test(p1), "年表不再混入攻略页");
+  assert.ok(!/约前1046年|嘉祐七年（1062）/.test(p1), "年表不再混入攻略页");
 
   // 第三页择姓：八姓列谱 + 随所选姓氏更新的五幕年表（默认陈姓展示真实五幕），不含攻略内容
   const p2 = homeInnerHtml(pack, { hasSave: false, logs: 0, page: 2 });
@@ -425,11 +425,11 @@ test("T-014h 卷首三页各自独立：卷首开篇、攻略（特点/四步）
   assert.match(p2, /<section class="home-block home-acts-block" data-home-acts data-act-surname="chen" data-act-state="open"/);
   assert.equal((p2.match(/data-home-act="/g) || []).length, 5);
   assert.match(p2, /<h2>陈姓 · 义门五幕<\/h2>/);
-  assert.match(p2, /北宋 990—1062 · 锚点固定，存亡由你/);
-  assert.match(p2, /淳化元年（990）/);
+  assert.match(p2, /周—宋 前1046—1062 · 锚点固定，存亡由你/);
+  assert.match(p2, /约前1046年/);
   assert.match(p2, /嘉祐七年（1062）/);
   assert.match(p2, /data-act-note="open"/);
-  assert.match(p2, /江州德安 → 入闽开基 → 奉诏分庄/);
+  assert.match(p2, /宛丘受封 → 义门同居 → 奉诏分庄/);
   assert.match(p2, /data-surname-foot-title>择姓 · 陈姓义门五幕</);
   // 年表排在择姓列谱之后、页脚之前
   assert.ok(p2.indexOf("data-home-surnames") < p2.indexOf("data-home-acts") && p2.indexOf("data-home-acts") < p2.indexOf("class=\"home-foot\""));
@@ -548,7 +548,7 @@ test("T-014k 舆图视口：满幅铺展可滚轮缩放拖动并限位，不设�
   assert.match(html, /data-map-world/);
   assert.match(html, /style="--map-w:2600px;--map-h:1831px;/);
   assert.match(html, /class="map-svg" width="2600" height="1831" viewBox="0 0 2600 1831"/);
-  assert.match(html, /href="\.\.\/assets\/maps\/songyuan_clean\.svg"/);
+  assert.match(html, /href="\.\.\/assets\/maps\/shangzhou_clean\.svg"/, "陈姓幕一（前1046）应载商周写实底图");
   assert.match(html, /data-layer="map-labels"/);
   assert.match(html, /data-layer="detail"/);
   assert.match(html, /data-layer="hud-markers"/);
@@ -594,8 +594,11 @@ test("T-014l 舆图按当前年代自动切换时期：七时期边界、底图�
   for (const [y, id] of cases) assert.equal(periodForYear(y), id, `年份 ${y} 应属 ${id}`);
   assert.equal(periodForYear(undefined), "songyuan");
   assert.equal(periodForYear("abc"), "songyuan");
-  // 陈姓五幕（990—1062）全属宋元：自动选宋元底图
-  for (let i = 0; i < pack.acts.length; i++) assert.equal(mapPeriodFor(pack, i), "songyuan");
+  // 陈姓五幕（前1046—1062）跨周宋两期：幕一载商周底图，其后为宋元底图
+  assert.deepEqual(
+    pack.acts.map((_, i) => mapPeriodFor(pack, i)),
+    ["shangzhou", "songyuan", "songyuan", "songyuan", "songyuan"]
+  );
   // 合成跨代参数包：以幕次年份自动择期，不写死底图
   const synth = {
     meta: { surname: "陈", place: "江州德安", era: "历代" },
@@ -798,8 +801,12 @@ test("T-014q 断代地名：族谱地名按幕次当年称谓、域外古城按�
     const p = readPack(id);
     for (let i = 0; i < p.acts.length; i++) {
       const list = eraPlacesFor(p, i);
-      assert.ok(list.filter((x) => x.scope === "genealogy").length >= 7, `${id} 幕${i + 1} 族谱地名不足`);
-      assert.ok(list.filter((x) => x.scope === "foreign").length >= 8, `${id} 幕${i + 1} 域外古城不足`);
+      // 先秦断代地名存世有限：商周/上古幕按可得下限校验（族谱≥1、域外≥3），秦汉以后仍按≥7/≥8
+      const early = ["shanggu", "shangzhou"].includes(mapPeriodFor(p, i));
+      const gNeed = early ? 1 : 7;
+      const fNeed = early ? 3 : 8;
+      assert.ok(list.filter((x) => x.scope === "genealogy").length >= gNeed, `${id} 幕${i + 1} 族谱地名不足`);
+      assert.ok(list.filter((x) => x.scope === "foreign").length >= fNeed, `${id} 幕${i + 1} 域外古城不足`);
       const clanSites = ERA_PLACES.sites.filter((s) => s.scope === "genealogy" && s.clans.includes(id) && eraPlaceName(s, p.acts[i].year));
       for (const s of clanSites) assert.ok(list.some((x) => x.id === s.id), `${id} 幕${i + 1} 漏标本姓地名 ${s.id}`);
       for (const x of list) {
@@ -810,13 +817,17 @@ test("T-014q 断代地名：族谱地名按幕次当年称谓、域外古城按�
     }
   }
   // 舆图渲染：断代地名层与幕次称谓同步，仅用六色板
-  const chen990 = renderMap(pack.initial_state, 0, { pack, run: { routeIds: [], chosen: null }, assetBase: "../assets/" });
+  const chen990 = renderMap(pack.initial_state, 1, { pack, run: { routeIds: [], chosen: null }, assetBase: "../assets/" });
   assert.match(chen990, /data-layer="eratoponyms"/);
   assert.match(chen990, /data-era-name="江州德安"/);
   assert.match(chen990, /data-era-name="东京开封府（汴梁）"/);
   assert.match(chen990, /data-era-name="刺桐城·泉州"/);
   assert.match(chen990, /data-era-name="高丽开京（松都）"/);
   assert.ok(!/map-cartouche/.test(chen990), "图题签浮层已移除");
+  // 幕一（前1046）载商周称谓：宛丘成周等先秦地名，且不出现后世城名
+  const chen1046 = renderMap(pack.initial_state, 0, { pack, run: { routeIds: [], chosen: null }, assetBase: "../assets/" });
+  assert.match(chen1046, /data-era-name="宛丘"/);
+  assert.ok(!/data-era-name="江州德安"/.test(chen1046), "前1046 不得出现宋代德安县名");
   const huang = readPack("huang");
   const huang1662 = renderMap(huang.initial_state, 4, { pack: huang, run: { routeIds: [], chosen: null }, assetBase: "../assets/" });
   assert.match(huang1662, /data-era-name="承天府（东都）"/);

@@ -55,13 +55,13 @@
     "中国社会科学院考古研究所《何以中国》系列（双槐树、陶寺、新砦、二里头、良渚等早期都邑）"
   ],
   "counts": {
-    "total": 282,
+    "total": 288,
     "settlements": 75,
     "landmarks": 19,
     "islands": 6,
     "southSeaFeatures": 8,
-    "eraPlaces": 69,
-    "eraGenealogy": 49,
+    "eraPlaces": 75,
+    "eraGenealogy": 55,
     "eraForeign": 16,
     "routes": 5,
     "rivers": 26,
@@ -2499,6 +2499,23 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_xianyang",
+      "name": "渭城",
+      "kind": "era_place",
+      "lon": 108.71,
+      "lat": 34.33,
+      "scope": "genealogy",
+      "modern": "陕西咸阳市区",
+      "source": "《汉书·地理志》右扶风渭城县，秦咸阳故地",
+      "years": [
+        -205,
+        588
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_yingtianfu",
       "name": "睢阳",
       "kind": "era_place",
@@ -2958,6 +2975,23 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_changlin",
+      "name": "汲县",
+      "kind": "era_place",
+      "lon": 114.06,
+      "lat": 35.3,
+      "scope": "genealogy",
+      "modern": "河南卫辉市",
+      "source": "《汉书·地理志》河内郡汲县",
+      "years": [
+        -221,
+        906
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_dean",
       "name": "柴桑",
       "kind": "era_place",
@@ -2992,6 +3026,40 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_huangchuan",
+      "name": "弋阳",
+      "kind": "era_place",
+      "lon": 115.05,
+      "lat": 32.13,
+      "scope": "genealogy",
+      "modern": "河南潢川县",
+      "source": "《汉书·地理志》汝南郡弋阳县",
+      "years": [
+        -647,
+        588
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_huaxian",
+      "name": "郑县",
+      "kind": "era_place",
+      "lon": 109.76,
+      "lat": 34.51,
+      "scope": "genealogy",
+      "modern": "陕西渭南华州区",
+      "source": "《汉书·地理志》京兆尹郑县，秦武公十一年县之",
+      "years": [
+        -686,
+        588
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_kunshan",
       "name": "昆山县",
       "kind": "era_place",
@@ -3003,6 +3071,40 @@
       "years": [
         280,
         1367
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_kuxian",
+      "name": "谷阳",
+      "kind": "era_place",
+      "lon": 115.49,
+      "lat": 33.86,
+      "scope": "genealogy",
+      "modern": "河南鹿邑县",
+      "source": "《汉书·地理志》淮阳国苦县，晋改谷阳",
+      "years": [
+        -221,
+        588
+      ],
+      "period": "weijin",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_lushan",
+      "name": "鲁阳",
+      "kind": "era_place",
+      "lon": 112.91,
+      "lat": 33.74,
+      "scope": "genealogy",
+      "modern": "河南鲁山县",
+      "source": "《汉书·地理志》南阳郡鲁阳县",
+      "years": [
+        -221,
+        588
       ],
       "period": "weijin",
       "layer": "eratoponyms",

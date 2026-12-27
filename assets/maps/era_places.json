@@ -60,8 +60,8 @@
     "ming": "明朝"
   },
   "counts": {
-    "total": 121,
-    "genealogy": 87,
+    "total": 127,
+    "genealogy": 93,
     "silkroad": 4,
     "foreign": 30
   },
@@ -1944,12 +1944,23 @@
       "modern": "河南洛阳市",
       "kind": "capital",
       "clans": [
-        "huang"
+        "huang",
+        "wang"
       ],
       "mentions": [
-        "京师"
+        "京师",
+        "洛汭"
       ],
       "names": [
+        {
+          "name": "成周·王城",
+          "from": -1046,
+          "to": -222,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《国语》卷三《周语下》谷洛斗将毁王宫、《史记》卷四《周本纪》成周"
+        },
         {
           "name": "洛阳",
           "from": -221,
@@ -3131,12 +3142,24 @@
       "modern": "河南淮阳区",
       "kind": "city",
       "clans": [
-        "liu"
+        "liu",
+        "chen"
       ],
       "mentions": [
-        "陈"
+        "陈",
+        "宛丘",
+        "淮阳"
       ],
       "names": [
+        {
+          "name": "宛丘",
+          "from": -1046,
+          "to": -222,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《史记》卷三十六《陈杞世家》陈胡公都宛丘"
+        },
         {
           "name": "陈县·淮阳",
           "from": -221,
@@ -3622,6 +3645,319 @@
         }
       ],
       "note": "谱载林禄历任合浦太守"
+    },
+    {
+      "id": "gp_kuxian",
+      "scope": "genealogy",
+      "lon": 115.49,
+      "lat": 33.86,
+      "modern": "河南鹿邑县",
+      "kind": "county",
+      "clans": [
+        "li"
+      ],
+      "mentions": [
+        "苦县",
+        "厉乡曲仁里"
+      ],
+      "names": [
+        {
+          "name": "苦县·厉乡",
+          "from": -571,
+          "to": -222,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《史记》卷六十三《老子韩非列传》楚苦县厉乡曲仁里"
+        },
+        {
+          "name": "谷阳",
+          "from": -221,
+          "to": 588,
+          "periods": [
+            "qinhan",
+            "weijin"
+          ],
+          "source": "《汉书·地理志》淮阳国苦县，晋改谷阳"
+        },
+        {
+          "name": "真源",
+          "from": 589,
+          "to": 906,
+          "periods": [
+            "suitang"
+          ],
+          "source": "《旧唐书·地理志》乾封元年改真源县"
+        },
+        {
+          "name": "卫真·鹿邑",
+          "from": 907,
+          "to": 1644,
+          "periods": [
+            "songyuan",
+            "ming"
+          ],
+          "source": "《宋史·地理志》卫真县、《明史·地理志》鹿邑县"
+        }
+      ],
+      "note": "李耳（老子）故里，李姓早期祖源地"
+    },
+    {
+      "id": "gp_lushan",
+      "scope": "genealogy",
+      "lon": 112.91,
+      "lat": 33.74,
+      "modern": "河南鲁山县",
+      "kind": "county",
+      "clans": [
+        "liu"
+      ],
+      "mentions": [
+        "鲁县",
+        "鲁山"
+      ],
+      "names": [
+        {
+          "name": "鲁县",
+          "from": -2070,
+          "to": -222,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《左传》昭公二十九年刘累迁于鲁县"
+        },
+        {
+          "name": "鲁阳",
+          "from": -221,
+          "to": 588,
+          "periods": [
+            "qinhan",
+            "weijin"
+          ],
+          "source": "《汉书·地理志》南阳郡鲁阳县"
+        },
+        {
+          "name": "鲁山",
+          "from": 589,
+          "to": 1644,
+          "periods": [
+            "suitang",
+            "songyuan",
+            "ming"
+          ],
+          "source": "《旧唐书·地理志》《宋史·地理志》鲁山县"
+        }
+      ],
+      "note": "刘累迁鲁县，御龙氏受氏后所居"
+    },
+    {
+      "id": "gp_changlin",
+      "scope": "genealogy",
+      "lon": 114.06,
+      "lat": 35.3,
+      "modern": "河南卫辉市",
+      "kind": "county",
+      "clans": [
+        "lin"
+      ],
+      "mentions": [
+        "长林"
+      ],
+      "names": [
+        {
+          "name": "长林",
+          "from": -1046,
+          "to": -222,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《元和姓纂》比干子坚避难于长林，因氏焉"
+        },
+        {
+          "name": "汲县",
+          "from": -221,
+          "to": 906,
+          "periods": [
+            "qinhan",
+            "weijin",
+            "suitang"
+          ],
+          "source": "《汉书·地理志》河内郡汲县"
+        },
+        {
+          "name": "卫州·汲县",
+          "from": 907,
+          "to": 1367,
+          "periods": [
+            "songyuan"
+          ],
+          "source": "《宋史·地理志》卫州汲县"
+        },
+        {
+          "name": "卫辉府",
+          "from": 1368,
+          "to": 1644,
+          "periods": [
+            "ming"
+          ],
+          "source": "《明史·地理志》卫辉府"
+        }
+      ],
+      "note": "林坚避居长林受姓处（谱载·待考），西河林氏祖源"
+    },
+    {
+      "id": "gp_huaxian",
+      "scope": "genealogy",
+      "lon": 109.76,
+      "lat": 34.51,
+      "modern": "陕西渭南华州区",
+      "kind": "county",
+      "clans": [
+        "zheng"
+      ],
+      "mentions": [
+        "郑",
+        "棫林"
+      ],
+      "names": [
+        {
+          "name": "郑",
+          "from": -806,
+          "to": -687,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《史记》卷四十二《郑世家》宣王二十二年友初封于郑"
+        },
+        {
+          "name": "郑县",
+          "from": -686,
+          "to": 588,
+          "periods": [
+            "shangzhou",
+            "qinhan",
+            "weijin"
+          ],
+          "source": "《汉书·地理志》京兆尹郑县，秦武公十一年县之"
+        },
+        {
+          "name": "华州",
+          "from": 589,
+          "to": 1644,
+          "periods": [
+            "suitang",
+            "songyuan",
+            "ming"
+          ],
+          "source": "《隋书·地理志》《宋史·地理志》《明史·地理志》华州"
+        }
+      ],
+      "note": "郑桓公初封之郑（后称郑县、华州），荥阳郑氏远源"
+    },
+    {
+      "id": "gp_xianyang",
+      "scope": "genealogy",
+      "lon": 108.71,
+      "lat": 34.33,
+      "modern": "陕西咸阳市区",
+      "kind": "capital",
+      "clans": [
+        "zhang"
+      ],
+      "mentions": [
+        "咸阳"
+      ],
+      "names": [
+        {
+          "name": "咸阳",
+          "from": -350,
+          "to": -206,
+          "periods": [
+            "shangzhou",
+            "qinhan"
+          ],
+          "source": "《史记》卷五《秦本纪》秦孝公十二年徙都咸阳"
+        },
+        {
+          "name": "渭城",
+          "from": -205,
+          "to": 588,
+          "periods": [
+            "qinhan",
+            "weijin"
+          ],
+          "source": "《汉书·地理志》右扶风渭城县，秦咸阳故地"
+        },
+        {
+          "name": "咸阳县",
+          "from": 589,
+          "to": 1644,
+          "periods": [
+            "suitang",
+            "songyuan",
+            "ming"
+          ],
+          "source": "《隋书·地理志》《宋史·地理志》《明史·地理志》京兆府咸阳县"
+        }
+      ],
+      "note": "张仪入秦为相、说连横之都"
+    },
+    {
+      "id": "gp_huangchuan",
+      "scope": "genealogy",
+      "lon": 115.05,
+      "lat": 32.13,
+      "modern": "河南潢川县",
+      "kind": "county",
+      "clans": [
+        "huang"
+      ],
+      "mentions": [
+        "潢川",
+        "黄国"
+      ],
+      "names": [
+        {
+          "name": "黄国",
+          "from": -1100,
+          "to": -648,
+          "periods": [
+            "shangzhou"
+          ],
+          "source": "《左传》僖公十二年楚灭黄；黄为嬴姓之国"
+        },
+        {
+          "name": "弋阳",
+          "from": -647,
+          "to": 588,
+          "periods": [
+            "shangzhou",
+            "qinhan",
+            "weijin"
+          ],
+          "source": "《汉书·地理志》汝南郡弋阳县"
+        },
+        {
+          "name": "光州",
+          "from": 589,
+          "to": 1367,
+          "periods": [
+            "suitang",
+            "songyuan"
+          ],
+          "source": "《隋书·地理志》《宋史·地理志》光州"
+        },
+        {
+          "name": "光州·潢川",
+          "from": 1368,
+          "to": 1644,
+          "periods": [
+            "ming"
+          ],
+          "source": "《明史·地理志》光州潢川县"
+        }
+      ],
+      "note": "黄国故地，江夏黄氏以国为氏之源"
     },
     {
       "id": "sr_kashgar",

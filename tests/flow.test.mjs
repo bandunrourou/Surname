@@ -21,7 +21,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 
 // 经搜索验证的固定通关计划（随机分配 + 随机择路搜索所得，可复现）
 const WIN_PLAN = [
-  { allocs: [{ t: 1, b: 1, o: 0, w: 3 }, { t: 3, b: 1, o: 1, w: 0 }, { t: 1, b: 1, o: 1, w: 2 }, { t: 3, b: 1, o: 1, w: 0 }], route: "shoucheng_nasu" },
+  { allocs: [{ t: 1, b: 1, o: 0, w: 3 }, { t: 3, b: 1, o: 1, w: 0 }, { t: 1, b: 1, o: 1, w: 2 }, { t: 3, b: 1, o: 1, w: 0 }], route: "chen_wanqiu_farm" },
   { allocs: [{ t: 2, b: 0, o: 2, w: 1 }, { t: 1, b: 1, o: 1, w: 2 }, { t: 1, b: 2, o: 0, w: 2 }], route: "anxu_fenzao" },
   { allocs: [{ t: 1, b: 1, o: 1, w: 2 }, { t: 2, b: 0, o: 3, w: 0 }, { t: 0, b: 2, o: 1, w: 2 }], route: "wuhu_zhuangjie" },
   { allocs: [{ t: 3, b: 0, o: 0, w: 2 }, { t: 1, b: 0, o: 1, w: 3 }, { t: 0, b: 0, o: 2, w: 3 }], route: "gushou_zuzhuang" },
@@ -77,7 +77,7 @@ function assertScrollComplete(html, act, { failed = false } = {}) {
 test("T-001 倒计时驱动：幕一 4 季，第 4 季末才触发判定，年份不可改写", () => {
   const run = new Run(pack);
   assert.equal(run.actIdx, 0);
-  assert.equal(run.act.year, 990);
+  assert.equal(run.act.year, -1046);
   assert.equal(run.act.cd, 4);
   assert.equal(run.left, 4);
   assert.equal(run.phase, "planning");
@@ -88,7 +88,7 @@ test("T-001 倒计时驱动：幕一 4 季，第 4 季末才触发判定，年�
     assert.equal(res.phase, "planning");
     assert.equal(run.phase, "planning");
     assert.equal(run.actIdx, 0);
-    assert.equal(run.act.year, 990);
+    assert.equal(run.act.year, -1046);
     assert.equal(run.chosen, null);
   }
   const last = run.advance(alloc);
@@ -96,7 +96,7 @@ test("T-001 倒计时驱动：幕一 4 季，第 4 季末才触发判定，年�
   assert.equal(last.phase, "choosing");
   assert.equal(run.phase, "choosing");
   assert.equal(run.actIdx, 0);
-  assert.equal(run.act.year, 990, "倒计时归零不得改变史实锚点年份");
+  assert.equal(run.act.year, -1046, "倒计时归零不得改变史实锚点年份");
   assert.deepEqual(run.act.event, pack.acts[0].event);
   assert.ok(run.eligible.length > 0);
   assert.ok(run.eligible.every((r) => pack.acts[0].routes.some((x) => x.id === r.id)));
@@ -220,7 +220,7 @@ test("T-009 全不达标 → 本支除名失败卷轴 → 重开回幕一初值�
   assert.ok(html.includes("本支除名"));
   assert.equal(Number(html.match(/data-reveal="susp">(\d+)</)[1]), run.state.susp);
   // 失败时不可择路
-  assert.throws(() => run.choose("shoucheng_nasu"), (e) => e.code === "E-003");
+  assert.throws(() => run.choose("chen_wanqiu_farm"), (e) => e.code === "E-003");
   const c = run.concludeScroll();
   assert.equal(c.ended, true);
   assert.equal(c.failed, true);
@@ -312,7 +312,7 @@ test("T-016 考据页签：按已解锁幕次累积，未解锁不剧透，条�
   assert.equal(run.actIdx, 2);
   const html = renderCodex(pack.acts, run.unlocked);
   assert.equal((html.match(/data-codex-act="/g) || []).length, 2);
-  assert.ok(html.includes('data-codex-act="act1_suiqian"'));
+  assert.ok(html.includes('data-codex-act="act0_wanqiu"'));
   assert.ok(html.includes('data-codex-act="act2_zhigong"'));
   for (const act of pack.acts.slice(2)) {
     assert.ok(!html.includes(`data-codex-act="${act.id}"`), `未解锁幕不应出现：${act.id}`);

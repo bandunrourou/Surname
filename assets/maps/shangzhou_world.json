@@ -55,13 +55,13 @@
     "中国社会科学院考古研究所《何以中国》系列（双槐树、陶寺、新砦、二里头、良渚等早期都邑）"
   ],
   "counts": {
-    "total": 164,
+    "total": 172,
     "settlements": 32,
     "landmarks": 9,
     "islands": 6,
     "southSeaFeatures": 8,
-    "eraPlaces": 6,
-    "eraGenealogy": 3,
+    "eraPlaces": 14,
+    "eraGenealogy": 11,
     "eraForeign": 3,
     "routes": 3,
     "rivers": 27,
@@ -1794,6 +1794,125 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_luoyang",
+      "name": "成周·王城",
+      "kind": "era_place",
+      "lon": 112.45,
+      "lat": 34.62,
+      "scope": "genealogy",
+      "modern": "河南洛阳市",
+      "source": "《国语》卷三《周语下》谷洛斗将毁王宫、《史记》卷四《周本纪》成周",
+      "years": [
+        -1046,
+        -222
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_xianyang",
+      "name": "咸阳",
+      "kind": "era_place",
+      "lon": 108.71,
+      "lat": 34.33,
+      "scope": "genealogy",
+      "modern": "陕西咸阳市区",
+      "source": "《史记》卷五《秦本纪》秦孝公十二年徙都咸阳",
+      "years": [
+        -350,
+        -206
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_changlin",
+      "name": "长林",
+      "kind": "era_place",
+      "lon": 114.06,
+      "lat": 35.3,
+      "scope": "genealogy",
+      "modern": "河南卫辉市",
+      "source": "《元和姓纂》比干子坚避难于长林，因氏焉",
+      "years": [
+        -1046,
+        -222
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_huangchuan",
+      "name": "黄国",
+      "kind": "era_place",
+      "lon": 115.05,
+      "lat": 32.13,
+      "scope": "genealogy",
+      "modern": "河南潢川县",
+      "source": "《左传》僖公十二年楚灭黄；黄为嬴姓之国",
+      "years": [
+        -1100,
+        -648
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_huaxian",
+      "name": "郑县",
+      "kind": "era_place",
+      "lon": 109.76,
+      "lat": 34.51,
+      "scope": "genealogy",
+      "modern": "陕西渭南华州区",
+      "source": "《汉书·地理志》京兆尹郑县，秦武公十一年县之",
+      "years": [
+        -686,
+        588
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_kuxian",
+      "name": "苦县·厉乡",
+      "kind": "era_place",
+      "lon": 115.49,
+      "lat": 33.86,
+      "scope": "genealogy",
+      "modern": "河南鹿邑县",
+      "source": "《史记》卷六十三《老子韩非列传》楚苦县厉乡曲仁里",
+      "years": [
+        -571,
+        -222
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_lushan",
+      "name": "鲁县",
+      "kind": "era_place",
+      "lon": 112.91,
+      "lat": 33.74,
+      "scope": "genealogy",
+      "modern": "河南鲁山县",
+      "source": "《左传》昭公二十九年刘累迁于鲁县",
+      "years": [
+        -2070,
+        -222
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_xinxian",
       "name": "有莘",
       "kind": "era_place",
@@ -1804,6 +1923,23 @@
       "source": "《史记·殷本纪》伊尹耕于有莘之野（古国名）",
       "years": [
         -2070,
+        -222
+      ],
+      "period": "shangzhou",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_chenhuaiyang",
+      "name": "宛丘",
+      "kind": "era_place",
+      "lon": 114.88,
+      "lat": 33.73,
+      "scope": "genealogy",
+      "modern": "河南淮阳区",
+      "source": "《史记》卷三十六《陈杞世家》陈胡公都宛丘",
+      "years": [
+        -1046,
         -222
       ],
       "period": "shangzhou",

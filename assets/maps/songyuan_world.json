@@ -55,13 +55,13 @@
     "中国社会科学院考古研究所《何以中国》系列（双槐树、陶寺、新砦、二里头、良渚等早期都邑）"
   ],
   "counts": {
-    "total": 380,
+    "total": 386,
     "settlements": 99,
     "landmarks": 43,
     "islands": 6,
     "southSeaFeatures": 8,
-    "eraPlaces": 113,
-    "eraGenealogy": 80,
+    "eraPlaces": 119,
+    "eraGenealogy": 86,
     "eraForeign": 29,
     "routes": 7,
     "rivers": 29,
@@ -3127,6 +3127,23 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_xianyang",
+      "name": "咸阳县",
+      "kind": "era_place",
+      "lon": 108.71,
+      "lat": 34.33,
+      "scope": "genealogy",
+      "modern": "陕西咸阳市区",
+      "source": "《隋书·地理志》《宋史·地理志》《明史·地理志》京兆府咸阳县",
+      "years": [
+        589,
+        1644
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_yingtianfu",
       "name": "应天府（南京）",
       "kind": "era_place",
@@ -3705,6 +3722,23 @@
       "interactive": true
     },
     {
+      "id": "ep_gp_changlin",
+      "name": "卫州·汲县",
+      "kind": "era_place",
+      "lon": 114.06,
+      "lat": 35.3,
+      "scope": "genealogy",
+      "modern": "河南卫辉市",
+      "source": "《宋史·地理志》卫州汲县",
+      "years": [
+        907,
+        1367
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
       "id": "ep_gp_dean",
       "name": "江州德安",
       "kind": "era_place",
@@ -3730,6 +3764,40 @@
       "scope": "genealogy",
       "modern": "河南固始县",
       "source": "《旧唐书·地理志》《宋史·地理志》",
+      "years": [
+        589,
+        1644
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_huangchuan",
+      "name": "光州",
+      "kind": "era_place",
+      "lon": 115.05,
+      "lat": 32.13,
+      "scope": "genealogy",
+      "modern": "河南潢川县",
+      "source": "《隋书·地理志》《宋史·地理志》光州",
+      "years": [
+        589,
+        1367
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_huaxian",
+      "name": "华州",
+      "kind": "era_place",
+      "lon": 109.76,
+      "lat": 34.51,
+      "scope": "genealogy",
+      "modern": "陕西渭南华州区",
+      "source": "《隋书·地理志》《宋史·地理志》《明史·地理志》华州",
       "years": [
         589,
         1644
@@ -3784,6 +3852,40 @@
       "years": [
         280,
         1367
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_kuxian",
+      "name": "卫真·鹿邑",
+      "kind": "era_place",
+      "lon": 115.49,
+      "lat": 33.86,
+      "scope": "genealogy",
+      "modern": "河南鹿邑县",
+      "source": "《宋史·地理志》卫真县、《明史·地理志》鹿邑县",
+      "years": [
+        907,
+        1644
+      ],
+      "period": "songyuan",
+      "layer": "eratoponyms",
+      "interactive": true
+    },
+    {
+      "id": "ep_gp_lushan",
+      "name": "鲁山",
+      "kind": "era_place",
+      "lon": 112.91,
+      "lat": 33.74,
+      "scope": "genealogy",
+      "modern": "河南鲁山县",
+      "source": "《旧唐书·地理志》《宋史·地理志》鲁山县",
+      "years": [
+        589,
+        1644
       ],
       "period": "songyuan",
       "layer": "eratoponyms",

@@ -35,15 +35,15 @@ test("条件 DSL 白名单：all/any/gte/lte/eq，未知字段抛 E-002", () => 
 
 test("T-007 幕一门槛边界：田≥4 / 商≥4 / 官≥4，仅展示达标路线", () => {
   // 恰好临界
-  assert.deepEqual(evaluateGates(mkState({ field: 4, trade: 1, office: 2 }), act1).map((r) => r.id), ["shoucheng_nasu"]);
-  assert.deepEqual(evaluateGates(mkState({ field: 2, trade: 4, office: 2 }), act1).map((r) => r.id), ["tongshang_poifang"]);
-  assert.deepEqual(evaluateGates(mkState({ field: 2, trade: 1, office: 4 }), act1).map((r) => r.id), ["quanshou_guansu"]);
+  assert.deepEqual(evaluateGates(mkState({ field: 4, trade: 1, office: 2 }), act1).map((r) => r.id), ["chen_wanqiu_farm"]);
+  assert.deepEqual(evaluateGates(mkState({ field: 2, trade: 4, office: 2 }), act1).map((r) => r.id), ["chen_wanqiu_merchant"]);
+  assert.deepEqual(evaluateGates(mkState({ field: 2, trade: 1, office: 4 }), act1).map((r) => r.id), ["chen_wanqiu_official"]);
   // 差一点全部不达标
   assert.deepEqual(evaluateGates(mkState({ field: 3, trade: 3, office: 3 }), act1), []);
   // 多路同时达标则按声明顺序全部返回
   assert.deepEqual(
     evaluateGates(mkState({ field: 4, trade: 4, office: 4 }), act1).map((r) => r.id),
-    ["shoucheng_nasu", "tongshang_poifang", "quanshou_guansu"]
+    ["chen_wanqiu_farm", "chen_wanqiu_merchant", "chen_wanqiu_official"]
   );
 });
 
@@ -83,22 +83,22 @@ test("resolveRoute 应用效果与族运倾向；非法路线抛 E-003 且不污
   const s = mkState({ field: 4, trade: 1, office: 2, susp: 2, prest: 3 });
   const snap = JSON.parse(JSON.stringify(s));
   // 未达标路线
-  assert.throws(() => resolveRoute(s, "tongshang_poifang", act1), (e) => e.code === "E-003");
+  assert.throws(() => resolveRoute(s, "chen_wanqiu_merchant", act1), (e) => e.code === "E-003");
   // 不存在路线
   assert.throws(() => resolveRoute(s, "no_such_route", act1), (e) => e.code === "E-003");
   // 达标路线：守成纳粟 → 望+1、忌−1、lean=farm
-  const next = resolveRoute(s, "shoucheng_nasu", act1);
+  const next = resolveRoute(s, "chen_wanqiu_farm", act1);
   assert.equal(next.prest, 4);
   assert.equal(next.susp, 1);
   assert.equal(next.lean, "farm");
   assert.equal(next.field, 4);
   assert.deepEqual(s, snap, "resolveRoute 不得修改入参");
   // 效果截断在 0..12
-  const r = resolveRoute(mkState({ office: 4, susp: 12 }), "quanshou_guansu", act1);
+  const r = resolveRoute(mkState({ office: 4, susp: 12 }), "chen_wanqiu_official", act1);
   assert.equal(r.office, 5);
   assert.equal(r.susp, 12, "susp +1 后仍截断为 12");
   assert.equal(r.lean, "official");
-  assert.equal(findRoute(act1, "quanshou_guansu").name, "全受官粟");
+  assert.equal(findRoute(act1, "chen_wanqiu_official").name, "入朝宾士");
   assert.equal(findRoute(act1, "missing"), null);
 });
 
@@ -118,7 +118,7 @@ test("T-006 结算揭示的忌惮与状态机记录一致", () => {
   const s = mkState({ field: 5, trade: 2, office: 6, arms: 2, pop: 6, prest: 4, arch: 4, susp: 9 });
   const eligible = evaluateGates(s, act1);
   assert.equal(eligible.length, 2);
-  const next = resolveRoute(s, "shoucheng_nasu", act1);
-  assert.equal(next.susp, 8, "守成纳粟使忌惮 9→8");
+  const next = resolveRoute(s, "chen_wanqiu_farm", act1);
+  assert.equal(next.susp, 8, "受封定疆使忌惮 9→8");
   assert.equal(next.prest, 5);
 });

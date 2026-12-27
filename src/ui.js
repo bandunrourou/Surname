@@ -169,14 +169,14 @@ export const HOME_STEPS = [
 
 // —— 可选姓氏：一百一十四姓谱牒俱已校订，幕次史事与出处齐备，皆可展卷 ——
 export const SURNAMES = [
-  { id: "chen", surname: "陈", xianwang: "颍川", tanghao: "义门", era: "北宋 · 淳化—嘉祐", route: "江州德安 → 入闽开基 → 奉诏分庄", status: "open", tone: "zhu" },
-  { id: "wang", surname: "王", xianwang: "太原 · 琅琊", tanghao: "三槐", era: "两晋—南宋", route: "衣冠南渡，侨置江左，三槐南迁", status: "open", tone: "qing" },
-  { id: "li", surname: "李", xianwang: "陇西", tanghao: "陇西", era: "唐—宋", route: "江王出藩，靖康持节，火德开基上杭", status: "open", tone: "jin" },
-  { id: "zhang", surname: "张", xianwang: "清河", tanghao: "清河", era: "唐—宋", route: "百忍同居，率耆入泉，化孙开基上杭", status: "open", tone: "mo" },
-  { id: "liu", surname: "刘", xianwang: "彭城", tanghao: "彭城", era: "汉—宋", route: "彭城立国，避乱入闽，开七入粤", status: "open", tone: "qing" },
-  { id: "huang", surname: "黄", xianwang: "江夏", tanghao: "江夏", era: "汉—明", route: "江夏黄童，舍宅开元，闽南渡台", status: "open", tone: "jin" },
-  { id: "lin", surname: "林", xianwang: "西河", tanghao: "西河", era: "东晋—明", route: "晋安开闽，九牧开宗，疏陈省俭，江防驰疏", status: "open", tone: "zhu" },
-  { id: "zheng", surname: "郑", xianwang: "荥阳", tanghao: "荥阳", era: "梁陈—明", route: "南湖开莆，夹漈通志，渡海复台", status: "open", tone: "mo" },
+  { id: "chen", surname: "陈", xianwang: "颍川", tanghao: "义门", era: "周—宋 · 宛丘—嘉祐", route: "宛丘受封 → 义门同居 → 奉诏分庄", status: "open", tone: "zhu" },
+  { id: "wang", surname: "王", xianwang: "太原 · 琅琊", tanghao: "三槐", era: "周—南宋", route: "太子晋谏，衣冠南渡，三槐南迁", status: "open", tone: "qing" },
+  { id: "li", surname: "李", xianwang: "陇西", tanghao: "陇西", era: "周—宋", route: "苦县立言，江王出藩，火德开基上杭", status: "open", tone: "jin" },
+  { id: "zhang", surname: "张", xianwang: "清河", tanghao: "清河", era: "战国—宋", route: "连横相秦，百忍同居，化孙开基上杭", status: "open", tone: "mo" },
+  { id: "liu", surname: "刘", xianwang: "彭城", tanghao: "彭城", era: "夏—宋", route: "御龙受氏，彭城立国，开七入粤", status: "open", tone: "qing" },
+  { id: "huang", surname: "黄", xianwang: "江夏", tanghao: "江夏", era: "周—明", route: "黄国不祀，江夏黄童，闽南渡台", status: "open", tone: "jin" },
+  { id: "lin", surname: "林", xianwang: "西河", tanghao: "西河", era: "周—明", route: "长林受姓，晋安开闽，疏陈省俭，江防驰疏", status: "open", tone: "zhu" },
+  { id: "zheng", surname: "郑", xianwang: "荥阳", tanghao: "荥阳", era: "周—明", route: "桓公受封，南湖开莆，渡海复台", status: "open", tone: "mo" },
   { id: "zhu", surname: "朱", xianwang: "沛国", tanghao: "紫阳", era: "东汉—明", route: "会稽募兵，江陵拒魏，考亭守学，永乐迁都", status: "open", tone: "jin" },
   { id: "wu2", surname: "吴", xianwang: "延陵 · 渤海", tanghao: "延陵", era: "春秋—明", route: "姑苏去国，成都定蜀，汴州修史，崇仁讲学", status: "open", tone: "qing" },
   { id: "wu31", surname: "武", xianwang: "太原", tanghao: "文水", era: "商—唐", route: "殷都辅治，临淄说齐，文水起兵，洛阳革命", status: "open", tone: "zhu" },
@@ -364,7 +364,8 @@ function homeTimelineHtml(pack, pick) {
 
   if (open) {
     const range = Array.isArray(meta.anchorRange) ? meta.anchorRange : [];
-    const years = range.length === 2 ? `${range[0]}—${range[1]}` : "千年";
+    const yl = (y) => (Number(y) < 0 ? `前${-y}` : String(y));
+const years = range.length === 2 ? `${yl(range[0])}—${yl(range[1])}` : "千年";
     const timeline = acts
       .map((a, i) => {
         const isFirst = i === 0;

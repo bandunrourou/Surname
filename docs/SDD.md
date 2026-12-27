@@ -476,6 +476,27 @@
   - AC-3：`balance.mjs --pack` 七十九包各 15/15 可达，各幕失败率落在 [2%, 30%]；`node --test` 53/53。
   - AC-4：真机 1280×720 择姓页可滚动检阅 114 张姓卡，新姓展卷后幕注、迁徙线、地名标注均正常。
 
+### R-043 陈王李张刘黄林郑八姓前置早期祖源幕：史事跨度扩至一千五百年以上（CR-038）
+
+- 状态：`[已确认]`　来源：用户（2026-12-27，原话「更新陈王李张刘黄林郑json，历史不少于1500年，并根据重要历史节点设计关卡，关卡不少于5个，不设上限。先不要推送。」）
+- 优先级：P1
+- 描述：八姓原有五幕虽为「五幕」，但最早一幕仅到汉晋之间（陈 990），跨度不足一千五百年。本轮为每姓**前置一幕早期祖源幕**并把原第 1 幕顺延为第 2 幕，删去原第 2 幕，原第 3／4／5 幕原位保留——每姓仍五幕（幕数未减、季数与门禁档序未变），史事起点推至先秦（或夏代），跨度全部逾一千五百年、最长达 3035 年：
+  - 陈 `chen`：前 1046 宛丘受封（《史记》卷三十六《陈杞世家》「周武王克殷纣，乃复求舜后，得妫满，封之于陈」）→ 993 义门同居 → 1006 → 1025 → 1062，跨度 2108 年，`meta.era` 改「周—宋」。
+  - 王 `wang`：前 550 太子晋谏（《国语》卷三《周语下》「晋闻古之长民者……将以饰宫」）→ 318 王与马共天下 → 886 光启入闽 → 1006 → 1129，跨度 1679 年，era「周—南宋」。
+  - 李 `li`：前 571 苦县立言（《史记》卷六十三《老子韩非列传》「老子者，楚苦县厉乡曲仁里人也」）→ 637 江王出藩 → 1126 → 1127 → 1226，跨度 1797 年，era「周—宋」。
+  - 张 `zhang`：前 328 咸阳连横（《史记》卷七十《张仪列传》「张仪者，魏人也……西游说秦」）→ 665 百忍同居 → 1028 → 1202 → 1279，跨度 1607 年，era「战国—宋」。
+  - 刘 `liu`：约前 1800 豢龙受氏（《左传》昭公二十九年「有陶唐氏既衰，其后有刘累，学扰龙于豢龙氏」）→ 前 201 楚都彭城 → 992 汀州立庙 → 1215 → 1235，跨度 3035 年，era「夏—宋」。
+  - 黄 `huang`：前 648 黄国不祀（《左传》僖公十二年「黄人恃诸侯之睦于齐也，不共楚职」）→ 106 江夏黄童 → 951 → 1138 → 1662，跨度 2310 年，era「周—明」。
+  - 林 `lin`：前 1046 长林受姓（《史记》卷三《殷本纪》比干之后、「林氏」谱系见《元和姓纂》）→ 325 晋安开闽 → 1123 → 1492 → 1564，跨度 2610 年，era「周—明」。
+  - 郑 `zheng`：前 806 桓公受封（《史记》卷四十二《郑世家》「宣王立二十二年，友初封于郑」）→ 558 舍宅金仙 → 1149 → 1633 → 1662，跨度 2468 年，era「周—明」。
+- **为何不扩为六／七幕**：实测按 `GATES` 顺延（6 幕／7 幕）会使失败率跌破 2% 或冲高至 42%（李姓七幕幕三 0.14%、幕五 42%），无法过 `[2%, 30%]` 门禁。改取**结构等价重构**：幕序与季数（`cd`）序列不变，路线条件的 `cond/effect/min_text` 仍由 `GATES[幕序]` 供给，故平衡结论与幕数不变，仅史事向前延伸。
+- 工程侧：`tools/packs/{wang,li,zhang,liu,huang,lin,zheng}.mjs` 重构并重编译；手写包 `data/surnames/chen.json` 同步五幕与 `meta.migration`（`origin=宛丘`、`places=江州德安→邵武→兴化→泉州`、`showActs=[4]`）；`tools/build_packs.mjs` 支持 `gate` 字段显式指定门禁档位；`src/map.js` `PLACE_COORDS` 补 宛丘／苦县／鲁山／长林／华县 五处；`tools/build_era_places.py` 扩 `gp_chenhuaiyang`／`gp_luoyang` 并新增 `gp_kuxian`／`gp_lushan`／`gp_changlin`／`gp_huaxian`／`gp_xianyang`／`gp_huangchuan`，重生成 `era_places.json`／`src/era_places.js`／`src/world_cities.js` 与七期 `*_world.svg/.json`；`src/ui.js` `SURNAMES` 八条 era／route 文案改首幕新事，年表头年份格式支持公元前（`前1046`）；`tools/check_sources.py` `AUTHORITY` 首项改 `act0_wanqiu`。
+- 验收标准：
+  - AC-1：八包各 5 幕 / 15 条路线，`meta.anchorRange` 跨度均 > 1500 年（陈 2108／王 1679／李 1797／张 1607／刘 3035／黄 2310／林 2610／郑 2468）。
+  - AC-2：`check_sources.py --pack` 八包各 5 幕全过；`check_compliance.py` 121 组全过；`check_characters.py` 0 错 0 警。
+  - AC-3：`balance.mjs --pack` 八包各 15/15 可达，各幕失败率落在 [2%, 30%]；`node --test` 53/53。
+  - AC-4：真机 1280×720 择姓页八姓年表显示「周—宋 前1046—1062」等新跨度；展卷后幕一载商周写实底图与「先世祖源 · 宛丘」站圈，幕注为「迁徙线：宛丘→江州德安 ｜ 今在江州德安 ｜ 幕1 · 宛丘受封」。
+
 ### R-039 朱姓「沛国七幕」参数包：幕次可多于五幕（CR-034）
 
 - 来源：用户原话「你去网上查找 朱姓不少于1000年的可靠历史，生成zhu.json，并根据重要历史节点设计关卡，关卡不少于5个，不设上限」（2026-12-27）。
@@ -552,6 +573,7 @@
 | CR-036 | 2026-12-27 | 二十一姓五幕参数包落地（不推送）：新增 `tools/packs/{sa,yan,shao,chai,cao,zhao,ma,hou,niu,mou,mu,ximen,zhuge,ouyang,feng,wei,wei2,han,yang,liu2,ai}.mjs`（各五幕三路，合计 315 条路线）→ 同名 JSON；`build_packs.mjs` `IDS` 扩至三十五姓（516 路线）；`map.js` `PLACE_COORDS` 补二十二处地名（共 122 处）；`ui.js` `SURNAMES` 加二十一姓、文案「十四姓」→「三十五姓」；`tests/ui.test.mjs` 姓数 14→35 | R-041, R-022, R-019, M-01, M-05, M-06, §10.4 | 是 |
 
 | CR-037 | 2026-12-27 | 七十九姓五幕参数包落地（不推送）：以生成器 `.workbuddy/gen/gen.mjs` + `a/b/c/d.mjs` 数据表批量生成 `tools/packs/<79 id>.mjs`（各五幕三路，合计 1185 条路线）→ `data/surnames/*.json`；`build_packs.mjs` `IDS` 扩至一百一十四姓（1701 路线）；`map.js` `PLACE_COORDS` 补 182 处（共 304 处）；`ui.js` `SURNAMES` 加七十九姓、文案「三十五姓」→「一百一十四姓」、页脚改「共一百一十四姓谱牒俱备」；`theme.css` `.surname-grid` 限高 430px 滚动；`tests/ui.test.mjs` 姓数 35→114 | R-042, R-022, R-019, M-01, M-05, M-06, §10.4 | 是 |
+| CR-038 | 2026-12-27 | 八姓前置早期祖源幕（不推送）：`tools/packs/{wang,li,zhang,liu,huang,lin,zheng}.mjs` 重构（新幕一＝先秦／夏代祖源，原幕一顺延为幕二并换首条路线为谱牒类 `archive`，删原幕二，原幕三／四／五原位），`data/surnames/chen.json` 同步（前 1046 宛丘受封、删 990 岁歉乏食、`meta.migration` 改宛丘起）、`build_packs.mjs` 支持 `gate` 字段；`map.js` `PLACE_COORDS` 补 宛丘／苦县／鲁山／长林／华县（共 309 处）；`build_era_places.py` 扩 2 站新增 6 站并重生成 `era_places.json`／`src/era_places.js`／`src/world_cities.js`／七期 `*_world.svg`；`ui.js` 八姓 era／route 文案与年表头公元前年份；`check_sources.py` `AUTHORITY` 首项改 `act0_wanqiu`；`tests/{flow,gates,pack,ui}.test.mjs` 同步。八姓跨度 1607—3035 年，幕数仍 5 | R-043, R-022, R-023, R-030, M-01, M-05, §10.30 | 是 |
 ## 3. 工具链证据与技术栈决策
 
 ### 3.1 本机工具链证据表
@@ -1544,6 +1566,17 @@ D:\wbSpace\寻姓：九州迁徙录/
 - 编译与周边同步：`lin.mjs` 经 `buildPack()` 编译并仅覆盖 `data/surnames/lin.json`（其余七包文件不改动），全局 120 条路线 id 唯一；`src/ui.js` 的 `SURNAMES` 林姓卡片改为「东晋—明」「晋安开闽，九牧开宗，疏陈省俭，江防驰疏」；`PLACE_COORDS` 增「武昌」精确坐标，`build_era_places.py` 将武昌（鄂州）、建康两处的断代地名对林姓显示，重跑后输出 `era_places.json` 与前端模块。SDD §10.20 林姓权威表与汇总行已按新包自动重算更新。
 - 陈姓包意外恢复说明：本轮执行中发现 `chen.json` 于 22:49 被外部操作移入回收站（非本任务脚本所为），已从 `D://$Recycle.Bin` 按内容指纹找回原 29922 字节版本复制回 `data/surnames/chen.json`，恢复后 `check_sources.py --pack chen.json` 与八姓测试全过。
 - 核验：`check_sources.py` 八姓 40 幕全部通过；林姓 `balance.mjs --samples 200000` 15/15 路线可达、各幕条件失败率分别为 8.33%／12.45%／2.76%／14.59%／38.43%（到达中口径），占全样本门禁口径 8.33%／11.41%／2.22%／11.38%／25.62% ∈ [2%, 30%] PASS；`check_compliance.py` 15 组通过；单测新增 R-023 林姓跨度断言后 **50/50 PASS**；无头 Edge CDP 原有端到端 **103/103 PASS**，另实测真实点击择姓页林姓卡片后年表显示「东晋—明 325—1564」五个新幕、展卷后幕一为 325 年魏晋舆图。截图 `.workbuddy/shots/13-lin-home-timeline.png` 已复核。结论：**0 BLOCK，R-030 验收通过**。
+### 10.30 八姓前置早期祖源幕、史事跨度扩至千年以上（R-043 / CR-038）实现与核验记录
+
+- 来源与目标：用户要求「更新陈王李张刘黄林郑 json，历史不少于 1500 年，关卡不少于 5 个、不设上限」。原八姓最早一幕多在汉晋唐宋之间（陈 990、王 318、李 637、张 665、刘 -201、黄 106、林 325、郑 558），跨度不足或刚过千年。
+- 方案取舍（实测）：按 `GATES` 顺延为六／七幕会使失败率跌破 2% 或冲高至 42%（李姓七幕幕三 0.14%、幕五 42%），无法过 `[2%, 30%]` 门禁；故采**结构等价重构**——每姓新前置一幕早期祖源幕（占第 1 幕，门禁档 0），原第 1 幕顺延为第 2 幕（`cd` 收为 3、季事裁为 3 条、首条路线换成谱牒类 `archive`，余两条沿用原 id 与文案），删原第 2 幕，原第 3／4／5 幕原位保留。幕序与 `cd` 序列不变，路线 `cond/effect/min_text` 仍由 `GATES[幕序]` 供给，故平衡结论不变。
+- 八姓新幕一节点与跨度：陈 前 1046 宛丘受封（2108 年，周—宋）、王 前 550 太子晋谏（1679 年，周—南宋）、李 前 571 苦县立言（1797 年，周—宋）、张 前 328 咸阳连横（1607 年，战国—宋）、刘 约前 1800 豢龙受氏（3035 年，夏—宋）、黄 前 648 黄国不祀（2310 年，周—明）、林 前 1046 长林受姓（2610 年，周—明）、郑 前 806 桓公受封（2468 年，周—明）；各幕书证、出处与「史实边界」齐备，先秦幕一律取正史／编年原文。
+- 数据与资产：`src/map.js` `PLACE_COORDS` 新增 宛丘[114.88,33.73]／苦县[115.49,33.86]／鲁山[112.91,33.74]／长林[114.06,35.30]／华县[109.76,34.51]；`tools/build_era_places.py` 扩 `gp_chenhuaiyang`（加 chen、宛丘淮阳称谓）与 `gp_luoyang`（加 wang、洛汭称谓），新增 `gp_kuxian`／`gp_lushan`／`gp_changlin`／`gp_huaxian`／`gp_xianyang`／`gp_huangchuan`，重生成 `assets/maps/era_places.json`（127 处：族谱 93／西域 4／域外 30）与七期 `*_world.svg/.json`（商周断代地名 14＝族谱 11／域外 3）。
+- 界面：`src/ui.js` 八条 `SURNAMES` 的 era 与「祖源—锚点」文案改首幕新事（陈「周—宋 · 宛丘—嘉祐」＋「宛丘受封 → 义门同居 → 奉诏分庄」等）；年表头年份格式新增公元前渲染（`前1046`），故陈姓显示「周—宋 前1046—1062 · 锚点固定，存亡由你」。
+- 校验与测试：`tools/check_sources.py` `AUTHORITY` 首项改 `act0_wanqiu`（前 1046、`cd` 4、正史两级书证）；`tests/flow`／`gates`／`pack`／`ui` 同步新幕次、新地名与商周底图（陈姓幕一载 `shangzhou_clean.svg`、分期序列 `["shangzhou","songyuan","songyuan","songyuan","songyuan"]`）；Liú 迁徙链 `places` 由「宁化石壁」改「宁化」以与 1215 幕地名对齐。
+- 核验：`node --test tests/*.test.mjs` **53/53 PASS**（`ui.test.mjs` 单文件 22/22）；`check_sources.py --pack` 八包各 5 幕全过；`check_compliance.py` **121 组全过**；`check_characters.py` 0 错 0 警（142 人物／284 精灵）；`balance.mjs --pack` 八包各 15/15 可达、各幕失败率 ∈ [2%, 30%]。结论：**0 BLOCK，R-043 验收通过**。
+
 | D-LOG-32 | 2026-12-27 | 五姓落地（不推送）：按 lin.mjs 体例撰写 `wu2`（延陵五幕）、`wu31`（文水五幕）、`wu32`（椒邑五幕）、`wu1`（邬邑五幕）、`wu4`（河东五幕），每幕 3 路线、2–3 条书证与同数出处，并逐幕写「史实边界」（毋昭裔刻《九经》与蜀石经之关系明标存疑，毋丘氏省文为毋氏标谱载·待考）；`build_packs.mjs` `IDS` 扩至十四姓（201 路线）；`map.js` 补十九处地名；`ui.js` 五姓入 `SURNAMES`、文案「十四姓」；`tests/ui.test.mjs` 姓数 9→14。结果：`node --test` 53/53、`check_sources --pack` 五包各 5 幕全过、`check_compliance` 21 组全过、`check_characters` 0 错 0 警、`balance --pack` 五包各 15/15 可达 |
 | D-LOG-33 | 2026-12-27 | 二十一姓落地（不推送）：按 wu2.mjs 体例撰写 `sa`「撒马儿罕五幕」、`yan`「琅琊五幕」、`shao`「召公五幕」、`chai`「平阳五幕」、`cao`「沛国五幕」、`zhao`「天水五幕」、`ma`「扶风五幕」、`hou`「上谷五幕」、`niu`「陇西五幕」、`mou`「荥阳五幕」、`mu`「河南五幕」、`ximen`「邺郡五幕」、`zhuge`「琅琊五幕」、`ouyang`「渤海五幕」、`feng`「始平五幕」、`wei`「巨鹿五幕」、`wei2`「河东五幕」、`han`「颍川五幕」、`yang`「弘农五幕」、`liu2`「河东五幕」、`ai`「天水五幕」，各 5 幕 3 路、书证 ≥2 且附卷次，并逐幕写「史实边界」（西门、牟、侯、艾等唐宋以后材料稀薄者末几幕明标谱载·待考）；`build_packs.mjs` `IDS` 扩至三十五姓（516 路线）；`map.js` 补二十二处地名；`ui.js` 二十一姓入 `SURNAMES`、文案「三十五姓」；`tests/ui.test.mjs` 姓数 14→35。踩坑与修法：幕三取 4 季会使失败率跌破 2% 门禁（yang、wei2 收为 3 季）；`qinhan_official`／`qinhan_child_student`／`ming_village_elder`／`songyuan_poet` 非合法 figs，已改为 `qinhan_officer`／`qinhan_child_han`／`ming_clan_head`／`songyuan_storyteller_song`；边界句须显式含「谱载」或「文献口径」。结果：`node --test` 53/53、`check_sources --pack` 二十一包各 5 幕全过、`check_compliance` 42 组全过、`check_characters` 0 错 0 警、`balance --pack` 二十一包各 15/15 可达 |
 | D-LOG-34 | 2026-12-27 | 七十九姓落地（不推送）：`ids.json` 列七十九 id，`.workbuddy/gen/{a,b,c,d}.mjs` 存紧凑史事表（id／姓／拼音／郡望／时代／五幕年份·地名·幕名·史事／受姓书证原文与出处／书证分级），生成器按时期轮转合法 `tpl` 与 `figs`、按幕次套五套季事与三套路线键序，输出标准编纂稿后统一 `build_packs` 编译。踩坑与修法：① `qinhan_merchant_silk` 非合法人物 id，正确为 `qinhan_silk_merchant`（19 包幕二报错）；② `FIG.shanggu` 误用商周图集 id，改取 `shanggu_chief/shaman/rice_farmer/boy` 等原生图集（龙、夏、薛 幕一报错）；③ 七十九包地名初报 182 处未解析，整块补入 `PLACE_COORDS` 后 0 缺失；④ 一百一十四卡在 720 高下溢出，`.surname-grid` 限高滚动。结果：`node --test` 53/53、`check_sources --pack` 七十九包全过、`check_compliance` 121 组全过、`check_characters` 0 错 0 警 |
+| D-LOG-35 | 2026-12-27 | 八姓前置早期祖源幕（不推送）：陈／王／李／张／刘／黄／林／郑各前置一幕先秦（刘为夏代）祖源幕，原幕一顺延为幕二并换首条路线为谱牒类 archive、删原幕二，原幕三／四／五原位保留；新幕一为 陈 前1046 宛丘受封、王 前550 太子晋谏、李 前571 苦县立言、张 前328 咸阳连横、刘 约前1800 豢龙受氏、黄 前648 黄国不祀、林 前1046 长林受姓、郑 前806 桓公受封，八姓跨度 1607—3035 年、幕数仍 5；`build_packs.mjs` 支持 `gate` 字段；`map.js` 补 5 处地名；`build_era_places.py` 扩 2 站新增 6 站并重生成 `era_places.json`／七期底图；`ui.js` 八条文案与公元前年份格式；`check_sources.py` `AUTHORITY` 改 `act0_wanqiu`。踩坑与修法：① 6／7 幕顺延 `GATES` 无法过 [2%,30%] 门禁（李姓幕三 0.14%、幕五 42%），改结构等价重构；② 商周幕族谱地名仅 1—2 处、域外 3 处，`T-014q` 阈值改为先秦 ≥1／≥3、秦汉后仍 ≥7／≥8；③ 陈姓幕一底图由宋元改商周，`T-014k`／`T-014l` 断言同步。结果：`node --test` 53/53、`check_sources --pack` 八包各 5 幕全过、`check_compliance` 121 组全过、`check_characters` 0 错 0 警、`balance --pack` 八包各 15/15 可达 |

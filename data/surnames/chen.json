@@ -4,13 +4,33 @@
     "version": "1.0.0",
     "surname": "陈",
     "reading": "Chén",
-    "era": "北宋",
+    "era": "周—宋",
     "place": "江州德安",
     "default_surname": "chen",
     "title": "义门五幕",
     "subtitle": "寻姓：九州迁徙录 · 陈姓篇",
-    "anchorRange": [990, 1062],
-    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。"
+    "anchorRange": [
+      -1046,
+      1062
+    ],
+    "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
+    "migration": {
+      "route": "rumin_kaiji",
+      "origin": "宛丘",
+      "places": [
+        "江州德安",
+        "邵武",
+        "兴化",
+        "泉州"
+      ],
+      "stay": [
+        "shouyimen_jiuzhuang",
+        "fenzhuang_zili"
+      ],
+      "showActs": [
+        4
+      ]
+    }
   },
   "initial_state": {
     "field": 2,
@@ -25,115 +45,195 @@
   },
   "budget": 5,
   "max_per_action": 3,
-  "clamp": [0, 12],
+  "clamp": [
+    0,
+    12
+  ],
   "actions": [
-    { "key": "t", "name": "屯田", "short": "田", "field": "field", "glyph": "禾", "desc": "开垦田畴、修圩筑岸、积贮仓廪" },
-    { "key": "b", "name": "经商", "short": "商", "field": "trade", "glyph": "商", "desc": "市肆贩运、交子质库、酒坊课利" },
-    { "key": "o", "name": "从政", "short": "官", "field": "office", "glyph": "仕", "desc": "科举仕进、交结州县、修明家法" },
-    { "key": "w", "name": "从军", "short": "武", "field": "arms", "glyph": "武", "desc": "团练乡兵、立寨护庄、护送纲运" }
+    {
+      "key": "t",
+      "name": "屯田",
+      "short": "田",
+      "field": "field",
+      "glyph": "禾",
+      "desc": "开垦田畴、修圩筑岸、积贮仓廪"
+    },
+    {
+      "key": "b",
+      "name": "经商",
+      "short": "商",
+      "field": "trade",
+      "glyph": "商",
+      "desc": "市肆贩运、交子质库、酒坊课利"
+    },
+    {
+      "key": "o",
+      "name": "从政",
+      "short": "官",
+      "field": "office",
+      "glyph": "仕",
+      "desc": "科举仕进、交结州县、修明家法"
+    },
+    {
+      "key": "w",
+      "name": "从军",
+      "short": "武",
+      "field": "arms",
+      "glyph": "武",
+      "desc": "团练乡兵、立寨护庄、护送纲运"
+    }
   ],
   "suspicion_clues": [
-    { "min": 0, "max": 2, "label": "晏然", "text": "县衙无异词，里正但催夏税。" },
-    { "min": 3, "max": 4, "label": "微察", "text": "府帖屡下，诘问庄客名籍与田亩。" },
-    { "min": 5, "max": 6, "label": "移文", "text": "漕司移文，令州县核实义门庄产。" },
-    { "min": 7, "max": 8, "label": "遣使", "text": "提刑遣人过访，父老窃有忧色。" },
-    { "min": 9, "max": 12, "label": "诏使", "text": "诏使已在道上，阖族屏息。" }
+    {
+      "min": 0,
+      "max": 2,
+      "label": "晏然",
+      "text": "县衙无异词，里正但催夏税。"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "label": "微察",
+      "text": "府帖屡下，诘问庄客名籍与田亩。"
+    },
+    {
+      "min": 5,
+      "max": 6,
+      "label": "移文",
+      "text": "漕司移文，令州县核实义门庄产。"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "label": "遣使",
+      "text": "提刑遣人过访，父老窃有忧色。"
+    },
+    {
+      "min": 9,
+      "max": 12,
+      "label": "诏使",
+      "text": "诏使已在道上，阖族屏息。"
+    }
   ],
   "ending": {
     "title": "分庄之后 · 各支绵延",
-    "text": "五幕已终。嘉祐七年分庄的诏书并未斩断血脉：一庄一谱，各奉先祠，义门之名随迁徙散向四方。本支所择之路，只决定这一支在两宋之际的处境与去向，不等于任何真实支派的定论。"
+    "text": "五幕已终。自武王封妫满于宛丘以奉舜祀，历至公无私、庄田讼案、因仕寄庄，至嘉祐七年奉诏分庄，义门陈氏一支跨越两千余年的去留，系于宗法、田产与朝命之间。本支所择之路，只决定这一支在史事之间的处境与去向，不等于任何真实支派的定论。"
   },
   "acts": [
     {
-      "id": "act1_suiqian",
-      "title": "幕一 · 岁歉乏食",
-      "era": "宋太宗淳化元年",
-      "year": 990,
-      "yearLabel": "淳化元年（990）",
-      "event": "诏岁贷江州德安义门陈氏官米二千石",
+      "id": "act0_wanqiu",
+      "title": "幕一 · 宛丘受封",
+      "era": "周武王克殷之后",
+      "year": -1046,
+      "yearLabel": "约前1046年",
+      "event": "周武王封舜后妫满于陈，都宛丘，是为陈胡公",
       "cd": 4,
-      "period": "songyuan",
-      "template_id": "songyuan_granary_relief",
-      "figures": ["songyuan_clan_head_song", "songyuan_farmer_song", "songyuan_lady_song", "songyuan_child_song"],
+      "period": "shangzhou",
+      "template_id": "shangzhou_enfeoffment",
+      "figures": [
+        "shangzhou_lord",
+        "shangzhou_shi",
+        "shangzhou_field_farmer",
+        "shangzhou_diviner"
+      ],
       "season_events": [
-        "春荒：仓廪仅支月余，庄客望官粟不至。",
-        "夏税并催：里正登门点丁，人心浮动。",
-        "秋成在望：田租将收，须筹划还粟之资。",
-        "冬雪封庄：官粟久候未至，族议纷纷。"
+        "春：武王克商，天下初定，求先圣之后以奉祭祀。",
+        "夏：妫满受封于陈，都宛丘，妻以元女大姬。",
+        "秋：正经界、定疆理，陈之田赋始有籍。",
+        "冬：立宗庙、陈彝器，以奉帝舜之祀。"
       ],
       "routes": [
         {
-          "id": "shoucheng_nasu",
-          "name": "守成纳粟",
+          "id": "chen_wanqiu_farm",
+          "name": "受封定疆",
           "min_text": "田产 ≥ 4",
-          "cond": { "all": [{ "field": "field", "gte": 4 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 4
+              }
+            ]
+          },
           "lean": "farm",
-          "effect": { "prest": 1, "susp": -1 },
-          "outcome": "本支不倚官仓，开私廪、督庄客深耕，秋成仓廪自足。乡评称其「能守先业」，州府也少了催还官粟的烦恼。"
+          "effect": {
+            "prest": 1,
+            "susp": -1
+          },
+          "outcome": "本支随胡公就国，正经界、垦宛丘之田，仓廪渐实。田产既立，乡里归心，邻封亦渐注目于陈之富。"
         },
         {
-          "id": "tongshang_poifang",
-          "name": "破法通商",
+          "id": "chen_wanqiu_merchant",
+          "name": "宛丘通商",
           "min_text": "商资 ≥ 4",
-          "cond": { "all": [{ "field": "trade", "gte": 4 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 4
+              }
+            ]
+          },
           "lean": "merchant",
-          "effect": { "trade": 1, "prest": -1 },
-          "outcome": "本支暗遣子弟贩茶米于江州、洪州之间，货殖渐丰；族中却有「逐末忘本」之议，声望小损。"
+          "effect": {
+            "trade": 1,
+            "prest": -1
+          },
+          "outcome": "本支据宛丘四达之会，贩粟帛于宋、郑之间，商资渐丰。族议有「公族逐末」之讥，声望略损。"
         },
         {
-          "id": "quanshou_guansu",
-          "name": "全受官粟",
+          "id": "chen_wanqiu_official",
+          "name": "入朝宾士",
           "min_text": "官声 ≥ 4",
-          "cond": { "all": [{ "field": "office", "gte": 4 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 4
+              }
+            ]
+          },
           "lean": "official",
-          "effect": { "office": 1, "susp": 1 },
-          "outcome": "本支倚官仓贷粟，又遣子弟交结州县。仓廪虽充、官声渐显，朝廷对义门的目光，也随诏书落到了账册上。"
+          "effect": {
+            "office": 1,
+            "susp": 1
+          },
+          "outcome": "本支以舜后之贵，入周王庭助祭、交结王朝卿士，官声日显。恩礼既厚，朝中之忌惮亦随名望而生。"
         }
       ],
       "failure": {
         "title": "本支除名",
-        "outcome": "秋成已过，本支田中无粟、仓中无资、州府无人为之言；官粟贷不到，私债又逼门。族老叹曰：「无田以养口，无官以持家，是自绝也。」本支谱系自此从义门总谱中抽去。"
+        "outcome": "受封既定，本支既无田可垦、无货可通，又无子弟可列于王庭；封内之民散于他邑，谱牒不立。本支自此除名。"
       },
       "history": {
-        "narrative": "淳化元年（990）春，江州上报：德安县民陈兢一家十四世同居，老幼一千二百余口，常苦食不足。朝廷诏令本州每年贷给官米二千石，秋收后归还。据知州康戬《贷粟疏》，他因公至陈家，见其家众三千余口、日用粮三十余石，田畴不广，别无他资，遂上奏请借官粟。族谱所引至道二年牒文则称，官粟「一斗只纳一斗」，不取利息。此后陈兢卒，从父弟陈旭继任家长，每岁只受贷粟之半。",
+        "narrative": "周武王克商，求虞舜之后，得妫满，封之于陈，都宛丘（今河南淮阳），妻以元女大姬，以奉帝舜之祀，是为陈胡公。《史记·陈杞世家》称「陈胡公满者，虞帝舜之后也」；《汉书·地理志》亦载「周武王封舜后妫满于陈，是为胡公，妻以元女大姬」。陈为周初诸侯，历春秋至战国初为楚所灭，子孙以国为氏，是为陈姓之源。",
         "quotes": [
           {
-            "text": "癸丑，江州言德安县民陈兢十四世同居，老幼千二百馀口，常苦食不足。令岁贷官米二千石。",
-            "source_type": "编年",
-            "citation": "《续资治通鉴长编》卷三一，淳化元年四月癸丑条"
-          },
-          {
-            "text": "淳化元年，知州康戬又上言兢家常苦食不足，诏本州每岁贷粟二千石。",
+            "text": "陈胡公满者，虞帝舜之后也。……周武王克殷纣，乃复求舜后，得妫满，封之于陈，以奉帝舜祀，是为胡公。",
             "source_type": "正史",
-            "citation": "《宋史》卷四五六《孝义·陈兢传》"
+            "citation": "《史记》卷三十六《陈杞世家》"
           },
           {
-            "text": "今春臣往管下德安县相度村落、墟市、酒坊税务课利，路经义门陈兢家，自唐以来，家众义聚三千余口，舍宇可逾千间，且每日用粮三十余石，日渐粮缺。臣仔细问得缘由，众称其祖训世业耕读，向以家法不令弟侄外行谋财，恐伤义气，只重农桑，别无它资。",
-            "source_type": "奏状",
-            "citation": "康戬《贷粟疏》（淳化元年），转见陈月海《义门陈文史考》第154–155页、陈国灿《唐代江州的陈氏家族》引述"
+            "text": "陈国，今淮阳之地。……周武王封舜后妫满于陈，是为胡公，妻以元女大姬。",
+            "source_type": "正史",
+            "citation": "《汉书》卷二十八下《地理志下》"
           }
         ],
         "sources": [
           {
-            "title": "《宋史》",
-            "volume": "卷四五六《孝义·陈兢传》",
+            "title": "《史记》",
+            "volume": "卷三十六《陈杞世家》",
             "source_type": "正史",
-            "summary": "记陈兢至陈泰世系，以及淳化元年知州康戬上言、诏本州每岁贷粟二千石；并载陈旭受贷粟之半、守义不粜事。"
+            "summary": "记陈胡公为舜后、受封于陈以奉舜祀，及陈国世次。"
           },
           {
-            "title": "《续资治通鉴长编》",
-            "volume": "卷三一，淳化元年四月癸丑条",
-            "source_type": "编年",
-            "summary": "编年体官修长编：江州言德安县民陈兢十四世同居、老幼千二百馀口，诏岁贷官米二千石。"
-          },
-          {
-            "title": "康戬《贷粟疏》",
-            "volume": "淳化元年（990），《义门陈文史考》第154–155页",
-            "source_type": "奏状",
-            "summary": "江州守臣康戬奏疏：亲至义门见家众三千余口、日用粮三十余石、别无它资，为奏请贷粟的直接书证。"
+            "title": "《汉书》",
+            "volume": "卷二十八下《地理志下》",
+            "source_type": "正史",
+            "summary": "记陈国地理沿革与胡公受封、妻以元女大姬。"
           }
         ],
-        "boundary": "史实边界：淳化元年诏贷官粟二千石、康戬上言见正史、编年与奏状；「一斗只纳一斗」见至道二年牒文转引，诸书所记人口（千二百余口与三千余口）不一，并存待考，谱载异说未升作正史原文。本幕四季经营、四业数值及「守成纳粟／破法通商／全受官粟」三条结局，均属本支虚构推演，不是义门陈氏的真实账目。"
+        "boundary": "史实边界：胡公受封于陈、都宛丘、妻以元女大姬，见《史记》卷三六《陈杞世家》与《汉书》卷二八下《地理志》（正史）；陈亡之年与世次以《史记》编年为据。「陈氏出于妫满、以国为氏」之说并见《元和姓纂》等姓氏书，谱牒所载世系与正史互有出入，标为谱载口径。本幕「受封定疆／宛丘通商／入朝宾士」及其数值效果属本支推演。"
       }
     },
     {
@@ -146,7 +246,12 @@
       "cd": 3,
       "period": "songyuan",
       "template_id": "songyuan_clan_ritual",
-      "figures": ["songyuan_clan_head_song", "songyuan_official_song", "songyuan_scholar_song", "songyuan_lady_song"],
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_lady_song"
+      ],
       "season_events": [
         "春：朝命将下，族中议修家法以应天问。",
         "夏：州县遣人录家法三十三条，子弟多赴举。",
@@ -157,27 +262,63 @@
           "id": "shouyi_gong",
           "name": "以公守义",
           "min_text": "谱牒 ≥ 3 且 声望 ≥ 4",
-          "cond": { "all": [{ "field": "arch", "gte": 3 }, { "field": "prest", "gte": 4 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 3
+              },
+              {
+                "field": "prest",
+                "gte": 4
+              }
+            ]
+          },
           "lean": "archive",
-          "effect": { "prest": 1, "susp": 1, "arch": 1 },
+          "effect": {
+            "prest": 1,
+            "susp": 1,
+            "arch": 1
+          },
           "outcome": "本支续修家法、增置学田，以「至公无私」四字训诫子弟。清名更盛，也引来州府更多稽核。"
         },
         {
           "id": "anxu_fenzao",
           "name": "暗许分灶",
           "min_text": "田产 ≥ 5",
-          "cond": { "all": [{ "field": "field", "gte": 5 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 5
+              }
+            ]
+          },
           "lean": "farm",
-          "effect": { "pop": 1, "prest": -1, "susp": -1 },
+          "effect": {
+            "pop": 1,
+            "prest": -1,
+            "susp": -1
+          },
           "outcome": "本支默许数房近支别置小灶、私蓄口粮，丁口渐增，公账却不再像从前那样一清二白；外人议论「义门渐弛」。"
         },
         {
           "id": "jiena_moushi",
           "name": "结纳谋仕",
           "min_text": "官声 ≥ 5",
-          "cond": { "all": [{ "field": "office", "gte": 5 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 5
+              }
+            ]
+          },
           "lean": "official",
-          "effect": { "office": 1, "susp": -1 },
+          "effect": {
+            "office": 1,
+            "susp": -1
+          },
           "outcome": "本支以书院声名交结州县，子弟得荐举之路，官声上扬；「公」字仍是门匾，只是门内开始议起前程。"
         }
       ],
@@ -226,7 +367,12 @@
       "cd": 3,
       "period": "songyuan",
       "template_id": "songyuan_land_dispute",
-      "figures": ["songyuan_clan_head_song", "songyuan_official_song", "songyuan_general_song", "songyuan_merchant_song"],
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_general_song",
+        "songyuan_merchant_song"
+      ],
       "season_events": [
         "春：外庄卑幼私典田产事发，乡里哗然。",
         "夏：州县差吏勾勘，典契盈案。",
@@ -237,27 +383,59 @@
           "id": "chifa_zhuotian",
           "name": "持法追田",
           "min_text": "官声 ≥ 6",
-          "cond": { "all": [{ "field": "office", "gte": 6 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
           "lean": "official",
-          "effect": { "office": 1, "prest": 1, "susp": 1 },
+          "effect": {
+            "office": 1,
+            "prest": 1,
+            "susp": 1
+          },
           "outcome": "本支援敕状陈情，请官府按格追断，典田尽还本主。法理得直，官声大张，却也把陈家推到了州府公堂的灯下。"
         },
         {
           "id": "wuhu_zhuangjie",
           "name": "武护庄界",
           "min_text": "武备 ≥ 6",
-          "cond": { "all": [{ "field": "arms", "gte": 6 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "arms",
+                "gte": 6
+              }
+            ]
+          },
           "lean": "martial",
-          "effect": { "arms": 1, "susp": 1 },
+          "effect": {
+            "arms": 1,
+            "susp": 1
+          },
           "outcome": "本支集庄客、立寨栅，护住田界，豪民不敢再犯。武备既立，乡里侧目，朝廷对「聚众」二字也记了一笔。"
         },
         {
           "id": "xisong_rangtian",
           "name": "息讼让田",
           "min_text": "商资 ≥ 6",
-          "cond": { "all": [{ "field": "trade", "gte": 6 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "trade",
+                "gte": 6
+              }
+            ]
+          },
           "lean": "merchant",
-          "effect": { "trade": -1, "susp": -1, "prest": 1 },
+          "effect": {
+            "trade": -1,
+            "susp": -1,
+            "prest": 1
+          },
           "outcome": "本支不争田界，折价赎回典田，宁愿商本受损。讼息之后，乡里称其「能让」，州府的簿册上也少了一桩案子。"
         }
       ],
@@ -306,7 +484,12 @@
       "cd": 3,
       "period": "songyuan",
       "template_id": "songyuan_official_estate",
-      "figures": ["songyuan_clan_head_song", "songyuan_official_song", "songyuan_scholar_song", "songyuan_merchant_song"],
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_official_song",
+        "songyuan_scholar_song",
+        "songyuan_merchant_song"
+      ],
       "season_events": [
         "春：敕许置产的消息传到德安，各房争言外庄之利。",
         "夏：东佳书堂延师课士，举子将赴秋闱。",
@@ -317,27 +500,67 @@
           "id": "waiguan_zhizhuang",
           "name": "外官置庄",
           "min_text": "官声 ≥ 7 且 商资 ≥ 7",
-          "cond": { "all": [{ "field": "office", "gte": 7 }, { "field": "trade", "gte": 7 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "trade",
+                "gte": 7
+              }
+            ]
+          },
           "lean": "official",
-          "effect": { "trade": 1, "office": 1, "susp": 1 },
+          "effect": {
+            "trade": 1,
+            "office": 1,
+            "susp": 1
+          },
           "outcome": "本支凭敕从便置产，在江南、楚地诸州县增设外庄，仕宦与货殖相济；外庄既多，义门之名也随田契散向四方。"
         },
         {
           "id": "gushou_zuzhuang",
           "name": "固守祖庄",
           "min_text": "田产 ≥ 6",
-          "cond": { "all": [{ "field": "field", "gte": 6 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "field",
+                "gte": 6
+              }
+            ]
+          },
           "lean": "farm",
-          "effect": { "field": 1, "prest": 1, "susp": 1 },
+          "effect": {
+            "field": 1,
+            "prest": 1,
+            "susp": 1
+          },
           "outcome": "本支不事远拓，专力德安祖庄，修圩岸、增仓廪，田产益固。家业厚实，声势也随之壮大。"
         },
         {
           "id": "shuyuan_qushi",
           "name": "书院取士",
           "min_text": "谱牒 ≥ 5 且 官声 ≥ 6",
-          "cond": { "all": [{ "field": "arch", "gte": 5 }, { "field": "office", "gte": 6 }] },
+          "cond": {
+            "all": [
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "office",
+                "gte": 6
+              }
+            ]
+          },
           "lean": "archive",
-          "effect": { "arch": 1, "prest": 1 },
+          "effect": {
+            "arch": 1,
+            "prest": 1
+          },
           "outcome": "本支重修东佳书堂，聚书延师，子弟登科者渐多。谱牒与清名俱进，义门气象为之一新。"
         }
       ],
@@ -403,7 +626,12 @@
       "cd": 4,
       "period": "songyuan",
       "template_id": "songyuan_dispersion",
-      "figures": ["songyuan_clan_head_song", "songyuan_merchant_song", "songyuan_lady_song", "songyuan_child_song"],
+      "figures": [
+        "songyuan_clan_head_song",
+        "songyuan_merchant_song",
+        "songyuan_lady_song",
+        "songyuan_child_song"
+      ],
       "season_events": [
         "七月：诏书与监分官将到，总宅哭声渐起。",
         "八月：各房清点田契、谱牒与丁口，议去留。",
@@ -417,10 +645,22 @@
           "min_text": "商资 ≥ 8、武备 ≥ 6、谱牒 ≥ 5、丁口 ≥ 3",
           "cond": {
             "all": [
-              { "field": "trade", "gte": 8 },
-              { "field": "arms", "gte": 6 },
-              { "field": "arch", "gte": 5 },
-              { "field": "pop", "gte": 3 }
+              {
+                "field": "trade",
+                "gte": 8
+              },
+              {
+                "field": "arms",
+                "gte": 6
+              },
+              {
+                "field": "arch",
+                "gte": 5
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
             ]
           },
           "lean": "merchant",
@@ -433,10 +673,22 @@
           "min_text": "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3",
           "cond": {
             "all": [
-              { "field": "field", "gte": 7 },
-              { "field": "office", "gte": 7 },
-              { "field": "susp", "lte": 8 },
-              { "field": "pop", "gte": 3 }
+              {
+                "field": "field",
+                "gte": 7
+              },
+              {
+                "field": "office",
+                "gte": 7
+              },
+              {
+                "field": "susp",
+                "lte": 8
+              },
+              {
+                "field": "pop",
+                "gte": 3
+              }
             ]
           },
           "lean": "farm",
@@ -449,8 +701,14 @@
           "min_text": "田产 ≥ 6 且 商资 ≥ 6",
           "cond": {
             "all": [
-              { "field": "field", "gte": 6 },
-              { "field": "trade", "gte": 6 }
+              {
+                "field": "field",
+                "gte": 6
+              },
+              {
+                "field": "trade",
+                "gte": 6
+              }
             ]
           },
           "lean": "archive",

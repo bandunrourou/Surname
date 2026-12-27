@@ -32,17 +32,17 @@ test("T-013 陈姓五幕权威参数：年份／倒计时／路线与 §10.4 一
   assert.equal(pack.budget, 5);
   assert.equal(pack.max_per_action, 3);
   assert.equal(pack.acts.length, 5);
-  assert.deepEqual(pack.acts.map((a) => a.year), [990, 993, 1006, 1025, 1062]);
+  assert.deepEqual(pack.acts.map((a) => a.year), [-1046, 993, 1006, 1025, 1062]);
   assert.deepEqual(pack.acts.map((a) => a.cd), [4, 3, 3, 3, 4]);
   const expected = [
-    [["守成纳粟", "farm"], ["破法通商", "merchant"], ["全受官粟", "official"]],
+    [["受封定疆", "farm"], ["宛丘通商", "merchant"], ["入朝宾士", "official"]],
     [["以公守义", "archive"], ["暗许分灶", "farm"], ["结纳谋仕", "official"]],
     [["持法追田", "official"], ["武护庄界", "martial"], ["息讼让田", "merchant"]],
     [["外官置庄", "official"], ["固守祖庄", "farm"], ["书院取士", "archive"]],
     [["入闽开基", "merchant"], ["守义门旧庄", "farm"], ["分庄自立", "archive"]],
   ];
   pack.acts.forEach((act, i) => {
-    assert.equal(act.period, "songyuan");
+    assert.equal(act.period, i === 0 ? "shangzhou" : "songyuan");
     assert.equal(act.routes.length, 3);
     assert.deepEqual(act.routes.map((r) => [r.name, r.lean]), expected[i]);
     for (const r of act.routes) {
@@ -77,9 +77,10 @@ test("T-013 出处分级：至公无私与 1006 讼案不得误标为《宋史·
   assert.ok(act3.history.quotes.every((q) => !q.citation.includes("宋史")));
   assert.ok(act3.history.quotes.some((q) => q.citation.includes("回义门累朝事迹状")));
   assert.ok(act3.history.boundary.includes("不见于《宋史·陈兢传》"));
-  // 幕一：正史／编年／奏状三证齐全
-  assert.deepEqual(new Set(pack.acts[0].history.quotes.map((q) => q.source_type)), new Set(["正史", "编年", "奏状"]));
-  assert.ok(pack.acts[0].history.quotes.some((q) => q.citation.includes("续资治通鉴长编")));
+  // 幕一：受封于陈，正史二证（《史记·陈杞世家》《汉书·地理志》）
+  assert.deepEqual(new Set(pack.acts[0].history.quotes.map((q) => q.source_type)), new Set(["正史"]));
+  assert.ok(pack.acts[0].history.quotes.some((q) => q.citation.includes("陈杞世家")));
+  assert.ok(pack.acts[0].history.quotes.some((q) => q.citation.includes("地理志")));
   // 幕四：正史／奏状／一手文献／谱载·待考
   const act4types = new Set(pack.acts[3].history.sources.map((s) => s.source_type));
   for (const t of ["正史", "奏状", "一手文献", "谱载·待考"]) assert.ok(act4types.has(t), t);
@@ -196,7 +197,7 @@ test("T-012 零机制改动复用：替换姓氏元信息与幕次名称后全�
       run.advance(allocs[k++]);
     } else if (run.phase === "choosing") {
       // 用陈姓通关计划中对应的路线名索引（lin 仅改了少数 id，其余沿用）
-      const picks = ["shoucheng_nasu", "anxu_fenzao", "wuhu_zhuangjie", "gushou_zuzhuang", "fenzhuang_zili"];
+      const picks = ["chen_wanqiu_farm", "anxu_fenzao", "wuhu_zhuangjie", "gushou_zuzhuang", "fenzhuang_zili"];
       const want = picks[run.actIdx];
       const r = run.eligible.find((x) => x.id === want || x.id === "lin_shoucheng" || x.id === "lin_rumin");
       run.choose(r ? r.id : run.eligible[0].id);
@@ -286,14 +287,14 @@ test("R-023 林姓参数包重构：时间跨度超过 1000 年，选取五个�
   assert.equal(lin.meta.id, "lin");
   assert.equal(lin.meta.surname, "林");
   assert.equal(lin.acts.length, 5);
-  assert.deepEqual(lin.acts.map((a) => a.year), [325, 791, 1123, 1492, 1564]);
+  assert.deepEqual(lin.acts.map((a) => a.year), [-1046, 325, 1123, 1492, 1564]);
   const span = lin.meta.anchorRange[1] - lin.meta.anchorRange[0];
-  assert.ok(span > 1000, `林姓时间跨度应超过 1000 年，实际 ${span} 年`);
-  assert.deepEqual(lin.meta.anchorRange, [325, 1564]);
-  assert.deepEqual(lin.acts.map((a) => a.period), ["weijin", "suitang", "songyuan", "ming", "ming"]);
+  assert.ok(span > 1500, `林姓时间跨度应超过 1500 年，实际 ${span} 年`);
+  assert.deepEqual(lin.meta.anchorRange, [-1046, 1564]);
+  assert.deepEqual(lin.acts.map((a) => a.period), ["shangzhou", "weijin", "songyuan", "ming", "ming"]);
   // 首尾两幕与新增明幕的关键史事要素
-  assert.match(lin.acts[0].title, /晋安开闽/);
-  assert.match(lin.acts[1].title, /九牧开宗/);
+  assert.match(lin.acts[0].title, /长林受姓/);
+  assert.match(lin.acts[1].title, /晋安开闽/);
   assert.match(lin.acts[2].title, /顺济/);
   assert.match(lin.acts[3].history.narrative, /林俊/);
   assert.match(lin.acts[3].history.quotes.map((q) => q.text).join(""), /工役浩繁/);

@@ -25,12 +25,12 @@ SOURCE_TYPES = ["正史", "编年", "奏状", "一手文献", "宋人方志", "�
 # §10.4 陈姓五幕权威参数表（年份／倒计时／路线）
 AUTHORITY = [
     {
-        "id": "act1_suiqian",
-        "year": 990,
+        "id": "act0_wanqiu",
+        "year": -1046,
         "cd": 4,
-        "routes": ["shoucheng_nasu", "tongshang_poifang", "quanshou_guansu"],
-        "need_types": {"正史", "编年", "奏状"},
-        "need_sources": ["《宋史》", "《续资治通鉴长编》", "康戬《贷粟疏》"],
+        "routes": ["chen_wanqiu_farm", "chen_wanqiu_merchant", "chen_wanqiu_official"],
+        "need_types": {"正史"},
+        "need_sources": ["《史记》", "《汉书》"],
     },
     {
         "id": "act2_zhigong",

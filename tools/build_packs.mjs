@@ -95,7 +95,9 @@ export function buildPack(src) {
     if (a.routes.length !== 3) throw new Error(`${m.id} 幕${idx + 1} 路线须 3 条`);
     if (a.seasons.length !== a.cd) throw new Error(`${m.id} 幕${idx + 1} 岁事须 ${a.cd} 条`);
     const routes = a.routes.map(([id, name, outcome], ri) => {
-      const row = GATES[idx] || GATES[GATES.length - 1];
+      // 门禁档位：默认按幕次取 GATES[idx]；编纂稿可用 gate 显式指定档位（多幕包按难度重排用）
+      const gi = Number.isInteger(a.gate) ? a.gate : idx;
+      const row = GATES[gi] || GATES[GATES.length - 1];
       const g = row[ri];
       return { id, name, min_text: g.min, cond: g.cond, lean: g.lean, effect: g.effect, outcome };
     });
