@@ -347,8 +347,8 @@ def check_pack_generic(pack, char_ids):
         if not nonempty(meta.get(k)):
             fail(f"meta.{k} 须为非空字符串")
     acts = pack.get("acts", [])
-    if len(acts) != 5:
-        fail(f"幕数应为 5，实际 {len(acts)}")
+    if len(acts) < 5:
+        fail(f"幕数不得少于 5，实际 {len(acts)}")
     if meta.get("default_surname") != meta.get("id"):
         fail("meta.default_surname 须与 meta.id 一致")
     seen_ids, seen_route_ids = set(), set()
@@ -361,10 +361,10 @@ def check_pack_generic(pack, char_ids):
         check_act_generic(act, i, char_ids, seen_route_ids)
         if isinstance(act.get("year"), int):
             years.append(act["year"])
-    if len(years) == 5 and years != sorted(years):
-        fail(f"五幕年份须按时间递增，实际 {years}")
+    if len(years) >= 2 and years != sorted(years):
+        fail(f"各幕年份须按时间递增，实际 {years}")
     ar = meta.get("anchorRange")
-    if isinstance(ar, list) and len(ar) == 2 and len(years) == 5 and ar != [years[0], years[-1]]:
+    if isinstance(ar, list) and len(ar) == 2 and len(years) >= 2 and ar != [years[0], years[-1]]:
         fail(f"meta.anchorRange 应为 [首幕年份, 末幕年份] = {[years[0], years[-1]]}，实际 {ar}")
     # 同一年份/文献在不同幕中以不同分级重复出现，须人工复核（提示级）
     type_by_text = {}

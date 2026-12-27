@@ -177,6 +177,7 @@ export const SURNAMES = [
   { id: "huang", surname: "黄", xianwang: "江夏", tanghao: "江夏", era: "汉—明", route: "江夏黄童，舍宅开元，闽南渡台", status: "open", tone: "jin" },
   { id: "lin", surname: "林", xianwang: "西河", tanghao: "西河", era: "东晋—明", route: "晋安开闽，九牧开宗，疏陈省俭，江防驰疏", status: "open", tone: "zhu" },
   { id: "zheng", surname: "郑", xianwang: "荥阳", tanghao: "荥阳", era: "梁陈—明", route: "南湖开莆，夹漈通志，渡海复台", status: "open", tone: "mo" },
+  { id: "zhu", surname: "朱", xianwang: "沛国", tanghao: "紫阳", era: "东汉—明", route: "会稽募兵，江陵拒魏，考亭守学，永乐迁都", status: "open", tone: "jin" },
 ];
 
 export function findSurname(id) {
@@ -270,10 +271,10 @@ function homeTimelineHtml(pack, pick) {
       </div>`;
       })
       .join("");
-    return `<section class="home-block home-acts-block" data-home-acts data-act-surname="${esc(pick.id)}" data-act-state="open" aria-label="${esc(pick.surname)}姓五幕年表">
+    return `<section class="home-block home-acts-block" data-home-acts data-act-surname="${esc(pick.id)}" data-act-state="open" aria-label="${esc(pick.surname)}姓${acts.length}幕年表">
       <div class="home-block-head"><h2>${esc(meta.surname || pick.surname)}姓 · ${esc(meta.title || `${pick.tanghao}五幕`)}</h2><span>${esc(meta.era || pick.era)} ${esc(years)} · 锚点固定，存亡由你</span></div>
       <div class="home-timeline">${timeline}</div>
-      <p class="home-acts-note" data-act-note="open"><b>谱系脉络</b><span class="han-route">${esc(chain)}</span><span class="han-sep" aria-hidden="true">◆</span><span>${esc(pick.surname)}姓五幕皆锚定真实史事，年代与人物有据；每幕收卷附出处表。</span></p>
+      <p class="home-acts-note" data-act-note="open"><b>谱系脉络</b><span class="han-route">${esc(chain)}</span><span class="han-sep" aria-hidden="true">◆</span><span>${esc(pick.surname)}姓${acts.length}幕皆锚定真实史事，年代与人物有据；每幕收卷附出处表。</span></p>
     </section>`;
   }
 
@@ -333,7 +334,7 @@ export function homeInnerHtml(pack, info = {}) {
             <span class="home-title-sub">九州迁徙录</span>
             <span class="home-stamp" aria-hidden="true"><span>一</span><span>姓</span><span>一</span><span>谱</span></span>
           </h1>
-          <p class="home-tagline">一姓一谱，五幕择路；执空册行于舆图，让史官为你落笔。</p>
+          <p class="home-tagline">一姓一谱，幕幕择路；执空册行于舆图，让史官为你落笔。</p>
           ${saveChip}
           <div class="home-stats" data-home-stats aria-label="七项宗族状态">${stats}</div>
           ${homeCtasHtml(info, "home-ctas-hero")}
@@ -368,7 +369,7 @@ export function homeInnerHtml(pack, info = {}) {
         <span class="teaser-chip"><b>七期舆图</b>写实山河 · 可缩可拖</span>
       </div>
     </section>
-    <p class="home-page-footnote">八姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑　｜　可于右上「择姓」页择姓展卷</p>
+    <p class="home-page-footnote">九姓谱牒俱备：陈 · 王 · 李 · 张 · 刘 · 黄 · 林 · 郑 · 朱　｜　可于右上「择姓」页择姓展卷</p>
   </div>`;
   }
 
@@ -386,7 +387,7 @@ export function homeInnerHtml(pack, info = {}) {
   const surnameCards = SURNAMES.map((s) => surnameCardHtml(s, pick.id)).join("");
   const pickLine =
     pick.status === "open"
-      ? `已择 <b>${esc(pick.surname)}姓</b> · ${esc(pick.xianwang)}${esc(pick.tanghao)}：五幕史实与典籍出处齐备，可即展卷。`
+      ? `已择 <b>${esc(pick.surname)}姓</b> · ${esc(pick.xianwang)}${esc(pick.tanghao)}：幕次史实与典籍出处齐备，可即展卷。`
       : `已择 <b>${esc(pick.surname)}姓</b> · ${esc(pick.xianwang)}${esc(pick.tanghao)}：谱牒尚在编纂；可另择已开放之姓展卷，此择已记于此机。`;
 
   // 第二页：攻略（游戏特点 + 四步玩法；五幕年表归择姓页）
@@ -422,13 +423,13 @@ export function homeInnerHtml(pack, info = {}) {
       : `择姓 · ${pick.surname}姓${pick.tanghao}五幕`;
   const pickFootNote =
     pick.status === "open"
-      ? "已择此姓：五幕史实、系年与出处齐备，展卷入谱即可自幕一启程。"
+      ? "已择此姓：幕次史实、系年与出处齐备，展卷入谱即可自幕一启程。"
       : `${pick.surname}姓谱牒编纂中：此择已记于此机，可另择已开放之姓展卷。`;
   return `
   <div class="home-scroll home-page is-page-3" data-home-page="2" data-home-page-active="1">
     ${pagerHtml(2)}
     <section class="home-block home-surname-block" data-home-surnames aria-label="选择姓氏">
-      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>八姓列谱 · 八姓俱可展卷，择一姓即启其五幕</span></div>
+      <div class="home-block-head"><h2>择姓 · 谁家谱牒</h2><span>九姓列谱 · 九姓俱可展卷，择一姓即启其幕次</span></div>
       <div class="surname-grid" role="group" aria-label="可选姓氏">${surnameCards}</div>
       <div class="surname-pick-bar" data-surname-pick-bar data-surname-current="${esc(pick.id)}">
         <span class="surname-pick-seal" data-tone="${pick.tone}" aria-hidden="true">${esc(pick.surname)}</span>

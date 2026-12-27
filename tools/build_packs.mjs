@@ -10,7 +10,7 @@ import { periodForYear } from "../src/map.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const outDir = path.join(root, "data/surnames");
-const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng"];
+const IDS = ["wang", "li", "zhang", "liu", "huang", "lin", "zheng", "zhu"];
 
 export const ACTIONS = [
   { key: "t", name: "屯田", short: "田", field: "field", glyph: "禾", desc: "开垦田畴、修圩筑岸、积贮仓廪" },
@@ -56,6 +56,18 @@ const GATES = [
     { min: "田产 ≥ 7、官声 ≥ 7、忌惮 ≤ 8、丁口 ≥ 3", cond: { all: [{ field: "field", gte: 7 }, { field: "office", gte: 7 }, { field: "susp", lte: 8 }, { field: "pop", gte: 3 }] }, lean: "farm", effect: {} },
     { min: "田产 ≥ 6 且 商资 ≥ 6", cond: { all: [{ field: "field", gte: 6 }, { field: "trade", gte: 6 }] }, lean: "archive", effect: {} },
   ],
+  // 幕六（第七姓起可多于五幕，如朱姓七幕：开国）
+  [
+    { min: "官声 ≥ 10、声望 ≥ 10、谱牒 ≥ 7", cond: { all: [{ field: "office", gte: 10 }, { field: "prest", gte: 10 }, { field: "arch", gte: 7 }] }, lean: "official", effect: { office: 1, prest: 1 } },
+    { min: "武备 ≥ 10、丁口 ≥ 5、商资 ≥ 8", cond: { all: [{ field: "arms", gte: 10 }, { field: "pop", gte: 5 }, { field: "trade", gte: 8 }] }, lean: "martial", effect: { arms: 1, pop: 1, susp: 1 } },
+    { min: "田产 ≥ 10、商资 ≥ 10、官声 ≥ 8", cond: { all: [{ field: "field", gte: 10 }, { field: "trade", gte: 10 }, { field: "office", gte: 8 }] }, lean: "farm", effect: { field: 1, trade: 1, susp: -1 } },
+  ],
+  // 幕七（收束：迁都定鼎）
+  [
+    { min: "官声 ≥ 10、谱牒 ≥ 8、忌惮 ≤ 9", cond: { all: [{ field: "office", gte: 10 }, { field: "arch", gte: 8 }, { field: "susp", lte: 9 }] }, lean: "official", effect: { office: 1, prest: 1 } },
+    { min: "商资 ≥ 10、武备 ≥ 7、丁口 ≥ 5", cond: { all: [{ field: "trade", gte: 10 }, { field: "arms", gte: 7 }, { field: "pop", gte: 5 }] }, lean: "merchant", effect: { trade: 1, susp: 1 } },
+    { min: "田产 ≥ 9 且 声望 ≥ 10", cond: { all: [{ field: "field", gte: 9 }, { field: "prest", gte: 10 }] }, lean: "farm", effect: { field: 1, arch: 1 } },
+  ],
 ];
 
 export function buildPack(src) {
@@ -78,7 +90,8 @@ export function buildPack(src) {
     if (a.routes.length !== 3) throw new Error(`${m.id} 幕${idx + 1} 路线须 3 条`);
     if (a.seasons.length !== a.cd) throw new Error(`${m.id} 幕${idx + 1} 岁事须 ${a.cd} 条`);
     const routes = a.routes.map(([id, name, outcome], ri) => {
-      const g = GATES[idx][ri];
+      const row = GATES[idx] || GATES[GATES.length - 1];
+      const g = row[ri];
       return { id, name, min_text: g.min, cond: g.cond, lean: g.lean, effect: g.effect, outcome };
     });
     const period = periodForYear(a.year);
@@ -146,7 +159,7 @@ async function main() {
     console.log(`[OK] ${id} ${pack.acts.length} 幕 · 路线 ${pack.acts.reduce((n, a) => n + a.routes.length, 0)} 条 → ${path.relative(root, file)}`);
   }
   if (bad) process.exit(1);
-  console.log(`[build_packs] 七姓参数包共 ${allRouteIds.size} 条路线 id，全部合法且不重复`);
+  console.log(`[build_packs] 诸姓参数包共 ${allRouteIds.size} 条路线 id，全部合法且不重复`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
