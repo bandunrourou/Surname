@@ -6,7 +6,7 @@ export default {
     era: "汉—宋",
     place: "彭城",
     title: "彭城五幕",
-    migration: { route: "liu_kaiqi_ruyue", places: ["宁化石壁", "梅州", "兴宁"], stay: ["liu_guangzong_yaozu", "liu_lidiao_shoupu"], showActs: [3, 4] },
+    migration: { route: "liu_kaiqi_ruyue", origin: "沛", places: ["宁化石壁", "梅州", "兴宁"], stay: ["liu_guangzong_yaozu", "liu_lidiao_shoupu"], showActs: [3, 4] },
   },
   ending: {
     title: "彭城遗脉 · 客家刘氏",

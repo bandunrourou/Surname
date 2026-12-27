@@ -6,7 +6,7 @@ export default {
     era: "唐—宋",
     place: "清河",
     title: "清河五幕",
-    migration: { route: "zhang_huasun_shanghang", places: ["宁化", "上杭"], stay: ["zhang_keju_shizong", "zhang_xiupu_lianzong"], showActs: [3] },
+    migration: { route: "zhang_huasun_shanghang", origin: "太原", places: ["宁化", "上杭"], stay: ["zhang_keju_shizong", "zhang_xiupu_lianzong"], showActs: [3] },
   },
   ending: {
     title: "百忍家风 · 支分富盛",

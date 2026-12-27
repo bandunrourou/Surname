@@ -6,7 +6,7 @@ export default {
     era: "梁陈—明",
     place: "莆田",
     title: "荥阳五幕",
-    migration: { route: "zheng_futai_kaituo", places: ["南安", "澎湖", "台南"], stay: ["zheng_shou_nanan", "zheng_bieji_fenxi"], showActs: [4] },
+    migration: { route: "zheng_futai_kaituo", origin: "荥阳", places: ["南安", "澎湖", "台南"], stay: ["zheng_shou_nanan", "zheng_bieji_fenxi"], showActs: [4] },
   },
   ending: {
     title: "荥阳遗绪 · 南湖开台",

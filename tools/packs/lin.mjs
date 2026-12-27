@@ -8,6 +8,7 @@ export default {
     title: "西河五幕",
     migration: {
       route: "lin_jiupu_kaizong",
+      origin: "固始",
       places: ["福州", "莆田", "湄洲"],
       stay: ["lin_zhichan_yuzu", "lin_dengke_rumu"],
       showActs: [0, 1],

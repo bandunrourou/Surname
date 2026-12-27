@@ -197,13 +197,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-width: 1.1ch;
   text-align: center;
 }
-.res-pill.is-bump { animation: bump 0.5s ease; }
-@keyframes bump {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.16); box-shadow: 0 0 0 3px var(--gold-45); }
-  100% { transform: scale(1); }
-}
-
 .hud-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
 .clue-pill {
   display: inline-flex;
@@ -491,9 +484,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .route-lean { font-size: 12px; color: var(--ink-70); white-space: nowrap; }
 .route-min { margin-top: 2px; font-size: 12.5px; color: var(--ink-80); }
 .route-min b { color: var(--cinnabar); font-weight: 400; }
-.route-cond { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; color: var(--ink-80); }
-.route-cond .ok { color: var(--teal); }
-.route-cond .no { color: var(--ink-40); }
 .route-outcome { margin-top: 5px; font-size: 12.5px; line-height: 1.65; color: var(--ink-80); }
 .route-foot { margin-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .route-effect { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -507,7 +497,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .effect-chip.up { border-color: var(--red-45); color: var(--cinnabar); }
 .effect-chip.down { border-color: var(--teal-45); color: var(--teal); }
-.route-hint { margin-top: 4px; font-size: 11.5px; color: var(--ink-55); }
 
 .btn {
   display: inline-flex;
@@ -579,7 +568,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .log-item.is-success { border-left: 3px solid var(--teal); }
 .log-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-family: var(--font-title); font-size: 14.5px; }
 .log-head span { font-family: var(--font-body); font-size: 11.5px; color: var(--ink-55); white-space: nowrap; }
-.log-alloc { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 2px 0; font-size: 12px; color: var(--ink-80); }
 .log-notes { font-size: 12px; color: var(--ink-70); line-height: 1.6; }
 .empty-note { padding: 12px; border: 1px dashed var(--gold-75); border-radius: 6px; font-size: 12.5px; line-height: 1.7; color: var(--ink-70); text-align: center; }
 .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -1931,7 +1919,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: var(--map-w, 2600px);
   height: var(--map-h, 1831px);
   transform-origin: 0 0;
+  /* 拖动平滑：提升为独立合成层；缩放后的栅格由浏览器按当前比例重取，矢量化底图不至于糊 */
   will-change: transform;
+  contain: layout style;
 }
 .map-world .map-svg {
   display: block;
@@ -1950,7 +1940,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* 舆图前景细节笔触 */
-.map-hill-mark, .map-bird { pointer-events: none; }
+.map-hill-mark { pointer-events: none; }
+
+/* ————————————————— 舆图分级显示（全域→州域→府路→城邑→山川） ————————————————— */
+/* 全域／州域两档只留地形大势，近景皴笔待放大后再显，避免缩小时笔触碎成麻点 */
+.map-scene [data-layer="detail"] { opacity: 0; transition: opacity 0.28s ease; }
+.map-scene[data-lod="2"] [data-layer="detail"],
+.map-scene[data-lod="3"] [data-layer="detail"],
+.map-scene[data-lod="4"] [data-layer="detail"] { opacity: 1; }
+/* 山川注记随档位浮现，收笔更轻，不与城邑争主次 */
+.map-terrain-label { transition: opacity 0.24s ease; }
+.map-terrain-label .map-terrain-name { letter-spacing: 0.5px; }
+/* 底图换为内联矢量后：全局／州域档把地形区淡下去，城邑与水系先行；放大后恢复地貌细节 */
+.map-base-vector [data-layer="terrain"] { transition: opacity 0.3s ease; }
+.map-scene[data-lod="0"] .map-base-vector [data-layer="terrain"] { opacity: 0.62; }
+.map-scene[data-lod="1"] .map-base-vector [data-layer="terrain"] { opacity: 0.82; }
+@media (prefers-reduced-motion: reduce) {
+  .map-scene [data-layer="detail"], .map-terrain-label { transition: none; }
+}
 
 /* ————————————————— 全站可交互与重要信息强调（R-017） ————————————————— */
 :where(button, [tabindex="0"], summary, a):focus-visible {

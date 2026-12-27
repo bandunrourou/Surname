@@ -17,10 +17,13 @@ import {
   zoomMapViewAt,
   mapPeriodFor,
   MAP_PERIODS,
-  worldMapHref,
   cleanMapHref,
   computeMapLabelsFor,
   labelItemsMarkup,
+  mapLodFor,
+  MAP_LODS,
+  MAP_MAX_REL,
+  migrationStopParts,
 } from "./map.js";
 import { GameError } from "./errors.js";
 
@@ -819,10 +822,54 @@ function renderMapPane() {
     renderMap(run.state, run.actIdx, { pack, run, assetBase: ASSET_BASE, period, prevPeriod, view: S.mapView }) +
     `<div class="map-caption" data-map-caption title="${esc(capText)}">${esc(capText)}</div>`;
   refreshMapLabels();
+  hydrateMapBase();
   if (eraChanged) {
     const pm = MAP_PERIODS[period];
     toast(`年代更迭 · 舆图已自动切换为${pm ? pm.name : period}时期`, "good");
   }
+}
+
+// ————————————————— 底图矢量化：内联无字底图，深放大仍为矢量 —————————————————
+// 底图先以 <image> 直出（首屏快、file:// 亦可用），随后取回同一份 _clean.svg 就地换成同坐标系的
+// 内联矢量图层：放大到「山川」档时山形水势不再被位图拉伸糊掉，也便于按档位调节地形浓淡。
+const baseVecCache = new Map();
+const baseVecJobs = new Map();
+
+function hydrateMapBase() {
+  const nodes = mapViewportEls();
+  if (!nodes) return;
+  const img = nodes.world.querySelector('image[data-clean="1"]');
+  if (!img) return;
+  const href = img.getAttribute("href") || img.getAttribute("xlink:href");
+  if (!href) return;
+  const cached = baseVecCache.get(href);
+  if (cached) {
+    img.replaceWith(cached);
+    return;
+  }
+  if (baseVecJobs.has(href) || typeof fetch !== "function" || typeof DOMParser === "undefined") return;
+  const job = fetch(href)
+    .then((res) => (res.ok ? res.text() : Promise.reject(new Error(String(res.status)))))
+    .then((text) => {
+      const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+      const root = doc && doc.documentElement;
+      if (!root || String(root.nodeName).toLowerCase() !== "svg") throw new Error("底图解析失败");
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "map-base-vector");
+      g.setAttribute("data-map-vector", "1");
+      g.setAttribute("data-world-period", img.getAttribute("data-world-period") || "");
+      while (root.firstChild) g.appendChild(root.firstChild);
+      baseVecCache.set(href, g);
+      return g;
+    })
+    .catch(() => null)
+    .finally(() => baseVecJobs.delete(href));
+  baseVecJobs.set(href, job);
+  job.then((g) => {
+    if (!g) return;
+    const cur = nodes.world.querySelector('image[data-clean="1"]');
+    if (cur && (cur.getAttribute("href") || "") === href) cur.replaceWith(g);
+  });
 }
 
 /** 预载本册各幕将用到的时期底图，年代切换时即时换图 */
@@ -840,8 +887,7 @@ function preloadWorldMaps() {
   }
 }
 
-// ————————————————— 舆图视口：平铺整幅 · 缩放 · 拖动 · 复位 —————————————————
-const MAP_MAX_REL = 4;
+// ————————————————— 舆图视口：平铺整幅 · 分级缩放 · 拖动 · 复位 —————————————————
 
 function mapViewportEls() {
   if (!S.els || !S.els.mapPane) return null;
@@ -869,6 +915,15 @@ function applyMapView() {
     scene.dataset.panX = String(Math.round(v.x));
     scene.dataset.panY = String(Math.round(v.y));
   }
+  // 分级显示：档位随缩放切换（全域→州域→府路→城邑→山川），样式与注记密度随档位调整
+  const lod = mapLodFor(v.k / v.fit);
+  v.lod = lod.level;
+  vp.dataset.lod = String(lod.level);
+  vp.dataset.lodName = lod.name;
+  if (scene) {
+    scene.dataset.lod = String(lod.level);
+    scene.dataset.lodName = lod.name;
+  }
   refreshMapLabels();
 }
 
@@ -889,6 +944,7 @@ function refreshMapLabels() {
   for (const el of nodes.world.querySelectorAll("[data-comp-scale]")) {
     el.setAttribute("transform", `scale(${(1 / k).toFixed(6)})`);
   }
+  refreshMapStops(k);
   const view = { k, x: Number.isFinite(v.x) ? v.x : 0, y: Number.isFinite(v.y) ? v.y : 0, pw, ph, fit };
   const capEl = nodes.world.parentElement && nodes.world.parentElement.querySelector("[data-map-caption]");
   if (capEl && getComputedStyle(capEl).display !== "none") {
@@ -904,6 +960,25 @@ function refreshMapLabels() {
   S.lastLabelSig = sig;
   layer.innerHTML = labelItemsMarkup(items, k);
   layer.dataset.labelCount = String(items.length);
+}
+
+/**
+ * 站圈随缩放重算：编号圈屏幕尺寸恒定，同城群的散开距离也按屏幕像素计算，
+ * 故缩放跨档时在原图层内就地重绘（只在 k 变化超过 6% 时动手）。
+ */
+let lastStopsK = 0;
+function refreshMapStops(k) {
+  const nodes = mapViewportEls();
+  if (!nodes || !S.pack || !S.run) return;
+  const layer = nodes.world.querySelector('[data-layer="hud-stops"]');
+  if (!layer) return;
+  if (lastStopsK > 0 && Math.abs(k - lastStopsK) / lastStopsK < 0.06) return;
+  lastStopsK = k;
+  const parts = migrationStopParts(S.run.actIdx, S.run, S.pack, k);
+  layer.innerHTML = parts ? parts.inner : "";
+  layer.dataset.stopCount = String(parts ? parts.count : 0);
+  layer.dataset.pendingCount = String(parts ? parts.pending : 0);
+  layer.dataset.stopsK = k.toFixed(4);
 }
 
 function measureMapView(reset = false) {
@@ -966,8 +1041,21 @@ function zoomMapBy(factor, cx, cy) {
   applyMapView();
 }
 
-function panMapBy(dx, dy) {
+/** 分级缩放：一次跃进一个档位边界（双击／键盘 +−），与常见地图的分级读图节奏一致 */
+function zoomToLod(dir, cx, cy) {
   const v = S.mapView;
+  if (!(v.fit > 0) || !v.pw || !v.ph) return;
+  const rel = v.k / v.fit;
+  const bounds = MAP_LODS.map((l) => l.minRel);
+  const target =
+    dir > 0
+      ? bounds.find((b) => b > rel + 0.02) ?? MAP_MAX_REL
+      : [...bounds].reverse().find((b) => b < rel - 0.02) ?? 1;
+  if (Math.abs(target - rel) < 0.005) return;
+  zoomMapBy(target / rel, cx, cy);
+}
+
+function panMapBy(dx, dy) {  const v = S.mapView;
   if (!(v.fit > 0) || !v.pw || !v.ph) return;
   const nv = clampMapView({ k: v.k, x: v.x + dx, y: v.y + dy }, v.pw, v.ph, v.fit, v.fit * MAP_MAX_REL);
   v.k = nv.k;
@@ -1069,16 +1157,16 @@ function mountMapView() {
   vp.addEventListener("dblclick", (ev) => {
     if (ev.target && ev.target.closest && ev.target.closest("button")) return;
     const rect = vp.getBoundingClientRect();
-    zoomMapBy(1.6, ev.clientX - rect.left, ev.clientY - rect.top);
+    zoomToLod(1, ev.clientX - rect.left, ev.clientY - rect.top);
   });
 
   vp.addEventListener("keydown", (ev) => {
     const k = ev.key;
     if (k === "+" || k === "=") {
-      zoomMapBy(1.25);
+      zoomToLod(1);
       ev.preventDefault();
     } else if (k === "-" || k === "_") {
-      zoomMapBy(1 / 1.25);
+      zoomToLod(-1);
       ev.preventDefault();
     } else if (k === "0") {
       resetMapView();

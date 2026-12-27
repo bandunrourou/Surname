@@ -6,7 +6,7 @@ export default {
     era: "汉—明",
     place: "江夏安陆",
     title: "江夏五幕",
-    migration: { route: "huang_dutai_kaiken", places: ["泉州", "澎湖", "台南"], stay: ["huang_shou_minnan", "huang_bieji_fenkai"], showActs: [4] },
+    migration: { route: "huang_dutai_kaiken", origin: "潢川", places: ["泉州", "澎湖", "台南"], stay: ["huang_shou_minnan", "huang_bieji_fenkai"], showActs: [4] },
   },
   ending: {
     title: "江夏流芳 · 五安开台",

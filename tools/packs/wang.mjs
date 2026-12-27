@@ -6,7 +6,7 @@ export default {
     era: "两晋—南宋",
     place: "建康",
     title: "三槐五幕",
-    migration: { route: "wang_jianyan_nandu", places: ["汴梁", "苏州", "荻扁"], stay: ["wang_shou_jiuzhuang", "wang_fenfang_lizong"], showActs: [3, 4] },
+    migration: { route: "wang_jianyan_nandu", origin: "琅琊", places: ["汴梁", "苏州", "荻扁"], stay: ["wang_shou_jiuzhuang", "wang_fenfang_lizong"], showActs: [3, 4] },
   },
   ending: {
     title: "三槐南渡 · 三沙衍派",

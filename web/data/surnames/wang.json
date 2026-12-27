@@ -16,6 +16,7 @@
     "note": "历史锚点（年份、事件、倒计时）固定；玩家只决定本支存亡与去向。",
     "migration": {
       "route": "wang_jianyan_nandu",
+      "origin": "琅琊",
       "places": [
         "汴梁",
         "苏州",

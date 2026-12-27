@@ -27,6 +27,12 @@ import {
   periodForYear,
   mapPeriodFor,
   worldMapHref,
+  MAP_LODS,
+  mapLodFor,
+  MAP_MAX_REL,
+  migrationSegments,
+  migrationConfig,
+  mapCaption,
 } from "../web/src/map.js";
 import {
   filterNotes,
@@ -46,6 +52,13 @@ const pack = JSON.parse(
 const readPack = (id) =>
   JSON.parse(readFileSync(new URL(`../web/data/surnames/${id}.json`, import.meta.url), "utf8"));
 const ALL_IDS = ["chen", "wang", "li", "zhang", "liu", "huang", "lin", "zheng"];
+// 迁徙站标：空心朱砂圆圈 + 圈内序号（按宗族所历城市的先后顺序编号）
+const ringStops = (html) =>
+  [...html.matchAll(/data-mig-order="(\d+)" data-mig-place="([^"]*)"/g)].map((m) => ({
+    order: Number(m[1]),
+    place: m[2],
+  }));
+const pendingStops = (html) => (html.match(/data-migration-future-stop="1"/g) || []).length;
 
 test("T-014a 舆图投影（兰勃特等角圆锥）与满幅写实大地图同基准：东亚居中、域外四至入画", () => {
   const de = project(...PLACE_COORDS["江州德安"]);
@@ -82,9 +95,10 @@ test("T-014b 舆图不叠加幕次数字徽章与时期铭牌：仅保留本贯�
   assert.equal((html.match(/data-act-node=/g) || []).length, 0);
   assert.ok(!/data-map-period-badge|data-period-dot|class="map-period"/.test(html), "不应再渲染时期铭牌与七期轨点");
   assert.ok(!/data-act-node/.test(html), "不应再渲染幕次数字庄点");
-  // 本贯庄堡、四业令牌、丁口点阵与左上角图例已按要求移除，部曲阵势仍在
+  // 本贯庄堡、四业令牌、丁口点阵、部曲小旗与宗族红点已按要求清简，只留迁徙线与编号站圈
   assert.ok(!/data-estate=|data-place-node="seat"|map-seat|map-estate-token|data-pop=/.test(html), "本贯庄堡与四业令牌已移除");
-  assert.match(html, /data-troop-count=/);
+  assert.ok(!/data-troop-count=|map-troops|data-clan-now=|map-clan-now/.test(html), "部曲小旗与宗族红点已清简");
+  assert.equal(ringStops(html)[0].order, 1, "宗族所历城市以空心红圈自 1 起编号");
   assert.ok(!/data-map-legend|map-legend|legend-item/.test(html), "左上角迁徙图例已移除");
   // 水墨示意舆图不含行政边界／国界图层或标注
   assert.ok(!/行政边界|国界|疆界|争议地区图/.test(html.replace(/不绘[^"<]*/g, "")), "舆图正文不得出现禁绘图层字样");
@@ -106,19 +120,24 @@ test("T-014c 迁徙连线：已迁段红色虚线、未迁段浅青绿虚线，�
   const stay = migrationState(4, { routeIds: ["shouyimen_jiuzhuang"], eligible: [], chosen: null });
   assert.equal(stay.stay, true);
 
-  // 幕一尚未迁徙：未发生段为浅青绿（teal）虚线，带方向箭头
+  // 幕一尚未迁徙：已历本贯与先世祖源各一号空心红圈，未至三城为待至小圈；先世段赭金虚线
   const early = renderMap(state, 0, {
     pack,
     run: { unlocked: 0, routeIds: [], eligible: [], chosen: null },
   });
   assert.match(early, /data-migration-strength="dashed"/);
   assert.match(early, /data-migration-occurred="0"/);
-  assert.equal((early.match(/data-migration-stop=/g) || []).length, 3);
-  assert.equal((early.match(/data-migration-arrow=/g) || []).length, 3);
-  const earlyLine = early.match(/<path data-migration-line="1"[^>]*>/)[0];
-  assert.match(earlyLine, new RegExp(`stroke="${PALETTE.teal}"`));
-  assert.match(earlyLine, /stroke-dasharray="11 8"/);
-  assert.match(early, /data-migration-arrow="2"[^>]*rotate\(/);
+  assert.deepEqual(ringStops(early), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  assert.equal(pendingStops(early), 3);
+  // 先世祖源地（颍川）→ 本贯（江州德安）一段为赭金细虚线，与朱砂「本支已历」相区别
+  const ancLine = early.match(/<path [^>]*data-migration-ancient="1"[^>]*>/)[0];
+  assert.match(ancLine, new RegExp(`stroke="${PALETTE.gold}"`));
+  assert.match(ancLine, /stroke-dasharray="12 6"/);
+  const futLine = early.match(/<path [^>]*data-line-kind="future-green-dashed"[^>]*>/)[0];
+  assert.match(futLine, new RegExp(`stroke="${PALETTE.teal}"`));
+  assert.match(futLine, /stroke-dasharray="11 8"/);
+  assert.equal((early.match(/data-migration-arrow=/g) || []).length, 3, "先世一段＋德安—邵武—兴化各一枚，短途（兴化—泉州）不叠箭头");
+  assert.match(early, /data-migration-arrow="1"[^>]*rotate\(/);
 
   // 幕五预览仍未发生：保持浅青绿虚线
   const dashed = renderMap(state, 4, {
@@ -148,10 +167,11 @@ test("T-014c 迁徙连线：已迁段红色虚线、未迁段浅青绿虚线，�
   });
   assert.match(stayHtml, /data-stay-mark="1"/);
   assert.match(stayHtml, /data-migration-strength="dashed"/);
-  assert.equal((stayHtml.match(/data-migration-stop=/g) || []).length, 3);
+  assert.deepEqual(ringStops(stayHtml), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  assert.equal(pendingStops(stayHtml), 3);
 });
 
-test("T-014m 宗族当前所在地：主图以实心红点标示，未迁在德安、入闽后移至泉州", () => {
+test("T-014m 宗族所历城市：空心朱砂圆圈按先后次序编号，不再画实心今址红点", () => {
   const state = { ...pack.initial_state };
   const baseGeo = { lon: 115.9, lat: 29.33, name: "江州德安" };
   // 未发生迁徙：今址在江州本贯
@@ -176,36 +196,45 @@ test("T-014m 宗族当前所在地：主图以实心红点标示，未迁在德�
     assert.equal(moved.lat, 24.87);
   }
 
-  // 渲染：未迁时德安处一个实心朱砂红点（无箭头、无虚饰），带宗族今址提示
+  // 渲染：全图不再有实心红点，德安处为一号空心朱砂圆圈
   const html = renderMap(state, 0, {
     pack,
     run: { unlocked: 0, routeIds: [], eligible: [], chosen: null },
     assetBase: "../assets/",
   });
-  const g0 = html.match(/<g class="map-clan-now"[^>]*>/)[0];
-  assert.match(g0, /data-clan-now="1"/);
-  assert.match(g0, /data-clan-place="江州德安"/);
-  assert.match(g0, /data-clan-moved="0"/);
-  const dot0 = html.match(/<circle data-clan-dot="1"[^>]*>/)[0];
-  assert.match(dot0, new RegExp(`fill="${PALETTE.cinnabar}"`), "今址点应为实心朱砂红点");
-  assert.match(dot0, /stroke="#F6E7C1"/, "红点外一圈宣纸描边以衬底");
+  assert.ok(!/data-clan-now=|data-clan-dot=|map-clan-now/.test(html), "宗族实心红点已清简");
+  assert.deepEqual(ringStops(html), [{ order: 1, place: "颍川" }, { order: 2, place: "江州德安" }]);
+  const rings = [...html.matchAll(/<circle data-mig-ring="1"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(rings.length, 2);
+  for (const r of rings) {
+    assert.match(r, /fill="none"/, "站圈应为空心圆");
+    assert.match(r, new RegExp(`stroke="${PALETTE.cinnabar}"`), "站圈为朱砂红描边");
+  }
   const de = project(115.9, 29.33);
-  assert.ok(g0.includes(`translate(${de.x.toFixed(1)} ${de.y.toFixed(1)})`), "今址点落在德安坐标");
-  assert.match(html, /宗族当前所在地 · 江州德安/);
+  const g2 = html.match(/<g data-migration-stop="1"[^>]*>/)[0];
+  assert.ok(g2.includes(`translate(${de.x.toFixed(1)} ${de.y.toFixed(1)})`), "本贯站圈落在德安坐标");
+  assert.match(html, /第 2 站 · 江州德安/);
+  // 先世祖源地单独标示：一号圈为颍川，带赭金虚环与「先世祖源」题注
+  const g1 = html.match(/<g data-migration-stop="0"[^>]*>/)[0];
+  assert.match(g1, /data-mig-ancestor="1"/);
+  assert.match(html, /先世祖源 · 颍川/);
+  const ancCoord = project(113.85, 34.04);
+  assert.ok(g1.includes(`translate(${ancCoord.x.toFixed(1)} ${ancCoord.y.toFixed(1)})`), "祖源圈落在颍川坐标");
 
-  // 入闽发生后：红点移至泉州终点，house 本贯仍在德安
+  // 入闽发生后：颍川→德安→邵武→兴化→泉州 依次编为 1—5，末站即今址泉州
   const movedHtml = renderMap(state, 4, {
     pack,
     run: { unlocked: 5, routeIds: ["rumin_kaiji"], eligible: [], chosen: null },
     assetBase: "../assets/",
   });
-  const g1 = movedHtml.match(/<g class="map-clan-now"[^>]*>/)[0];
-  assert.match(g1, /data-clan-place="泉州"/);
-  assert.match(g1, /data-clan-moved="1"/);
-  const qz = project(118.68, 24.87);
-  assert.ok(g1.includes(`translate(${qz.x.toFixed(1)} ${qz.y.toFixed(1)})`), "红点移至泉州坐标");
-  assert.ok(!/data-place-node="seat"/.test(movedHtml), "本贯庄堡已移除，仅留今址红点");
-  assert.equal((movedHtml.match(/data-clan-now=/g) || []).length, 1, "全图仅一个宗族今址红点");
+  assert.deepEqual(
+    ringStops(movedHtml).map((r) => `${r.order}:${r.place}`),
+    ["1:颍川", "2:江州德安", "3:邵武", "4:兴化", "5:泉州"]
+  );
+  assert.equal(pendingStops(movedHtml), 0, "已发生路线不再留待至小圈");
+  const orders = [...movedHtml.matchAll(/data-mig-order="(\d+)"[^>]*>\s*<title>(?:第 \d+ 站|先世祖源)/g)];
+  assert.deepEqual(orders.map((m) => m[1]), ["1", "2", "3", "4", "5"], "序号与站次自洽");
+  assert.ok(!/data-place-node="seat"/.test(movedHtml), "本贯庄堡已移除，仅留编号站圈");
 });
 
 test("T-014n 择姓页五幕年表随所选姓氏更新：八姓俱开放，各列本姓真实五幕与迁徙脉络", () => {
@@ -272,14 +301,16 @@ test("T-014n 择姓页五幕年表随所选姓氏更新：八姓俱开放，各�
   assert.ok(!/<script/i.test(wang + chen + mismatch));
 });
 
-test("T-014d 部曲阵势随武备数值变化，本贯庄堡与四业令牌不再绘出", () => {
+test("T-014d 部曲小旗与四业令牌不再绘出，舆图只留地形、迁徙线与编号站圈", () => {
   const state = { ...pack.initial_state, field: 6, trade: 4, office: 5, arms: 8, pop: 7 };
   const html = renderMap(state, 0, {
     pack,
     run: { unlocked: 0, routeIds: [], eligible: [], chosen: null },
   });
-  assert.match(html, /data-troop-count="8"/);
+  assert.ok(!/data-troop-count=|map-troops/.test(html), "部曲阵势不随武备数值绘出");
   assert.ok(!/data-pop=|data-estate=|data-place-node="seat"/.test(html), "四业令牌与庄堡已移除");
+  assert.equal(ringStops(html).length, 2, "以一号先世祖源圈与二号本贯圈标出宗族所自来");
+  assert.match(html, /data-mig-ancestor="1"/, "先世祖源地以赭金虚环单标");
 });
 
 test("T-014e 倒计时牌：季数圆牌与余季一致", () => {
@@ -642,7 +673,14 @@ test("T-014o 七姓舆图迁徙线：按参数包声明绘线，择定主路后�
       assert.equal(migrationState(hidden, { routeIds: [] }, p).show, true, `${id} 幕${hidden + 1} 亦应展示迁徙路线`);
       assert.equal(migrationState(hidden, { routeIds: [] }, p).strength, "dashed");
       const h = renderMap({ ...p.initial_state }, hidden, { pack: p, run: { unlocked: hidden + 1, routeIds: [], eligible: [], chosen: null }, assetBase: "../assets/" });
-      assert.ok(/data-migration-strength="dashed"/.test(h) && (h.match(/data-migration-stop=/g) || []).length === cfg.places.length - 1, `${id} 未发生迁徙应以虚线显示`);
+      const hRings = ringStops(h);
+      assert.ok(
+        /data-migration-strength="dashed"/.test(h) &&
+          hRings.length >= 1 &&
+          hRings.every((r, i) => r.order === i + 1) &&
+          pendingStops(h) >= 1,
+        `${id} 未发生迁徙应以虚线显示，已历城市编号成圈、未至之城留待至小圈`
+      );
     }
     const before = migrationState(showIdx, { routeIds: [], chosen: null }, p);
     assert.equal(before.show, true, `${id} 末幕应展示迁徙线`);
@@ -661,7 +699,7 @@ test("T-014o 七姓舆图迁徙线：按参数包声明绘线，择定主路后�
     const moved = clanNow(base, { routeIds: [cfg.route] }, p);
     assert.equal(moved.moved, true, `${id} 择定主路后今址应迁移`);
     assert.equal(moved.name, endName, `${id} 今址应落在线末`);
-    // 舆图输出：本包路线 id、唯一红点、落于线末地名、仅用六色板
+    // 舆图输出：本包路线 id、按先后次序编号的空心红圈（末圈即今址）、仅用六色板
     const html = renderMap(
       { ...p.initial_state },
       showIdx,
@@ -669,10 +707,19 @@ test("T-014o 七姓舆图迁徙线：按参数包声明绘线，择定主路后�
     );
     assert.match(html, new RegExp(`data-migration-route="${cfg.route}"`));
     assert.match(html, /data-migration-strength="solid"/);
-    assert.equal((html.match(/data-migration-stop=/g) || []).length, after.places.length - 1, `${id} 迁徙线站数不符（起点为本贯庄堡，余站各有停靠圈）`);
-    assert.ok((html.match(/data-migration-arrow=/g) || []).length >= 1, `${id} 迁徙线须有方向箭头`);
-    assert.equal((html.match(/data-clan-now=/g) || []).length, 1, `${id} 全图仅一个宗族今址红点`);
-    assert.match(html, new RegExp(`data-clan-place="${endName}"`));
+    const rings = ringStops(html);
+    const chainEnd = migrationSegments(showIdx, { routeIds: [cfg.route], chosen: null }, p).occurred.slice(-1)[0].name;
+    assert.deepEqual(rings.map((r) => r.order), rings.map((_, i) => i + 1), `${id} 站圈须按先后次序 1…n 连续编号`);
+    assert.equal(rings[rings.length - 1].place, chainEnd, `${id} 末号圈应落在线末`);
+    assert.ok(rings.length >= 2, `${id} 迁徙线至少两站编号`);
+    assert.match(html, /<circle data-mig-ring="1"[^>]*fill="none"/, `${id} 站圈应为空心圆`);
+    const chainPts = migrationSegments(showIdx, { routeIds: [cfg.route], chosen: null }, p).occurred.map((q) => project(q.lon, q.lat));
+    const hasLongHop = chainPts.some((q, i) => i > 0 && Math.hypot(q.x - chainPts[i - 1].x, q.y - chainPts[i - 1].y) >= 30);
+    const arrowCount = (html.match(/data-migration-arrow=/g) || []).length;
+    if (hasLongHop) assert.ok(arrowCount >= 1, `${id} 迁徙线须有方向箭头`);
+    else assert.equal(arrowCount, 0, `${id} 同城群短途不叠箭头，方向由序号表达`);
+    assert.ok(!/data-clan-now=|data-clan-dot=/.test(html), `${id} 不再单绘宗族红点（由站圈末号表示）`);
+    assert.equal(pendingStops(html), 0, `${id} 已择定主路后不再留待至小圈`);
     const hexes = new Set((html.match(/#[0-9a-fA-F]{6}/g) || []).map((h) => h.toUpperCase()));
     for (const h of hexes) assert.ok(Object.values(PALETTE).includes(h), `${id} 非色板颜色 ${h}`);
   }
@@ -866,8 +913,80 @@ test("T-014r 舆图标注：放大字号不变、缩小时只显示重要城市�
   }
 });
 
-test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，未发生段为浅青绿虚线", async () => {
-  const { migrationSegments } = await import("../web/src/map.js");
+test("T-014t 分级缩放与分级显示：五档位逐级加注，山川之名只在深层档出现", () => {
+  // 档位单调递增、共五档，末档仍在最大缩放的余量之内
+  assert.equal(MAP_LODS.length, 5);
+  assert.deepEqual(MAP_LODS.map((l) => l.name), ["全域", "州域", "府路", "城邑", "山川"]);
+  for (let i = 1; i < MAP_LODS.length; i++) assert.ok(MAP_LODS[i].minRel > MAP_LODS[i - 1].minRel);
+  assert.ok(MAP_MAX_REL > MAP_LODS[MAP_LODS.length - 1].minRel, "末档之后仍留可读余量");
+  // 按相对缩放落到对应档位
+  const at = (rel) => mapLodFor(rel);
+  assert.equal(at(1).level, 0);
+  assert.equal(at(1.44).level, 0);
+  assert.equal(at(1.45).level, 1);
+  assert.equal(at(2.2).level, 2);
+  assert.equal(at(3.2).level, 3);
+  assert.equal(at(4.4).level, 4);
+  assert.equal(at(9).level, 4);
+
+  const viewAt = (rel) => {
+    const pw = 1280, ph = 600;
+    const fit = fitMapScale(pw, ph);
+    const basePt = project(...(PLACE_COORDS[pack.meta.place] || [115.9, 29.33]));
+    const init = clampMapView({ k: fit, x: NaN, y: NaN }, pw, ph, fit, fit * MAP_MAX_REL);
+    const ax = Math.min(pw - 1, Math.max(1, basePt.x * fit + init.x));
+    const ay = Math.min(ph - 1, Math.max(1, basePt.y * fit + init.y));
+    const z = zoomMapViewAt({ ...init, fit }, pw, ph, fit, fit * MAP_MAX_REL, rel, ax, ay);
+    return { k: z.k, fit, pw, ph, x: z.x, y: z.y };
+  };
+  const run = { unlocked: 0, routeIds: [], eligible: [], chosen: null };
+  const tiersOf = (items) => new Set(items.map((it) => it.tier));
+
+  const shallow = computeMapLabelsFor(pack, 0, undefined, viewAt(1), run);
+  assert.ok(!shallow.some((it) => it.scope === "terrain"), "全域档不应出现山川注记");
+  assert.ok([...tiersOf(shallow)].every((t) => t <= 1));
+
+  const middle = computeMapLabelsFor(pack, 0, undefined, viewAt(2.2), run);
+  assert.ok(middle.some((it) => it.tier === 3), "府路档应显城池县邑");
+
+  // 山川档：显出山川湖泊名与寺观遗址，字号仍在屏幕恒定档位内，且互不遮挡
+  const view = viewAt(4.6);
+  const deep = computeMapLabelsFor(pack, 0, undefined, view, run);
+  const terrain = deep.filter((it) => it.scope === "terrain");
+  assert.ok(terrain.length >= 4, `山川档应显山川湖泊之名（实际 ${terrain.length}）`);
+  assert.ok(terrain.every((it) => it.marker === false), "山川注记不另设点符");
+  assert.ok(terrain.every((it) => ["mountain", "river", "lake", "canal"].includes(it.kind)));
+  const markup = labelItemsMarkup(deep, view.k);
+  const fsList = [...markup.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1]));
+  for (const fs of fsList) assert.ok([13, 13.5, 14, 15].includes(fs), `非屏幕恒定字号 ${fs}`);
+  assert.match(markup, /class="map-label-item map-terrain-label"[^>]*data-terrain-kind="mountain"/);
+  const wOf = (it) => {
+    let w = 0;
+    for (const ch of it.name) w += ch.charCodeAt(0) > 255 ? it.fs : it.fs * 0.56;
+    return { w: w + 8, h: it.fs * 1.3 + 4 };
+  };
+  const boxes = deep.map((it) => {
+    const { w, h } = wOf(it);
+    const ax = it.px * view.k + view.x + it.ox;
+    const ay = it.py * view.k + view.y + it.oy;
+    return [ax - w / 2, ay - h * 0.62, ax + w / 2, ay + h * 0.38];
+  });
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      assert.ok(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3], `山川档标签重叠：${deep[i].name} 与 ${deep[j].name}`);
+    }
+  }
+
+  // 幕次数据属性与 CSS 档位样式：近景皴笔在全域／州域两档收起
+  const html = renderMap(pack.initial_state, 0, { pack, run, assetBase: "../assets/", view });
+  assert.match(html, /data-lod="4" data-lod-name="山川"/);
+  const css = readFileSync(new URL("../web/styles/theme.css", import.meta.url), "utf8");
+  assert.match(css, /\[data-lod="2"\] \[data-layer="detail"\]/);
+  assert.match(css, /\.map-scene \[data-layer="detail"\] \{ opacity: 0;/, "默认（全域／州域）应收起近景皴笔");
+});
+
+test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，未发生段为浅青绿虚线", async () => {  const { migrationSegments } = await import("../web/src/map.js");
   const close = (a, b, tol = 0.35) => Math.abs(a.lon - b.lon) < tol && Math.abs(a.lat - b.lat) < tol;
   for (const id of ALL_IDS) {
     const p = readPack(id);
@@ -878,7 +997,14 @@ test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，�
       const html = renderMap(p.initial_state, i, { pack: p, run, assetBase: "../assets/" });
       assert.ok(close(seg.occurred[seg.occurred.length - 1], seg.current), `${id} 已迁段终点应落在当前宗族位置`);
       if (seg.future.length >= 2) assert.ok(close(seg.future[0], seg.current), `${id} 未迁段应从当前宗族位置接续`);
-      if (seg.occurred.length >= 2) {
+      // 先世祖源一段单绘赭金虚线；本支已历（含本贯）另绘朱砂虚线
+      const bodyLen = seg.occurred.length - (seg.ancestor ? 1 : 0);
+      if (seg.ancestor) {
+        const ma = html.match(/<path [^>]*data-migration-ancient="1"[^>]*>/);
+        assert.ok(ma, `${id} 幕${i + 1} 应绘出先世祖源一段`);
+        assert.match(ma[0], new RegExp(`stroke="${PALETTE.gold}"`), `${id} 先世段应为赭金`);
+      }
+      if (bodyLen >= 2) {
         const m = html.match(/<path [^>]*data-migration-occurred-line="1"[^>]*>/);
         assert.ok(m, `${id} 幕${i + 1} 应绘出已迁路线`);
         assert.match(m[0], new RegExp(`stroke="${PALETTE.cinnabar}"`), `${id} 已迁路线应为红色`);
@@ -896,7 +1022,7 @@ test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，�
       assert.equal(seg2.future.length, 0);
       const h2 = renderMap(p.initial_state, i, { pack: p, run: pickedRun, assetBase: "../assets/" });
       assert.ok(!/data-line-kind="future-green-dashed"/.test(h2), `${id} 主路已迁后图上不应再有未迁虚线`);
-      if (seg2.occurred.length >= 2) {
+      if (seg2.occurred.length - (seg2.ancestor ? 1 : 0) >= 2) {
         const mo = h2.match(/<path [^>]*data-migration-occurred-line="1"[^>]*>/)[0];
         assert.match(mo, new RegExp(`stroke="${PALETTE.cinnabar}"`));
       }
@@ -904,3 +1030,65 @@ test("T-014s 已迁徙路线：自最初位置至当前位置为红色虚线，�
   }
 });
 
+test("T-014u 迁徙主线一条线到底：不折返打结、以声明终点收束，幕注只列已发生路线、今在地与当幕名目", async () => {
+  for (const id of ALL_IDS) {
+    const p = readPack(id);
+    const cfg = migrationConfig(p);
+    // 声明主线按 0.2° 邻距去连续重复点（如王氏荻扁紧邻苏州）
+    const lineNames = cfg.places
+      .filter((pt, i) => {
+        if (i === 0) return true;
+        const prev = cfg.places[i - 1];
+        return Math.abs(pt.lon - prev.lon) >= 0.2 || Math.abs(pt.lat - prev.lat) >= 0.2;
+      })
+      .map((x) => x.name);
+    const lineText = cfg.places.map((x) => x.name).join(" → ");
+    for (let i = 0; i < p.acts.length; i++) {
+      const run = { routeIds: [cfg.route], chosen: null };
+      const seg = migrationSegments(i, run, p);
+      const names = seg.occurred.map((x) => x.name);
+      assert.equal(seg.future.length, 0, `${id} 幕${i + 1} 主线已发生后不应再有未迁段`);
+      // 不折返：同一地点不在链上重复出现（绕行段已折叠）
+      assert.equal(new Set(names).size, names.length, `${id} 幕${i + 1} 主线不应折返打结：${names.join("→")}`);
+      // 声明主线整体作为链上有序子序列保留，且以声明终点收束
+      let at = -1;
+      for (const n of lineNames) {
+        const hit = names.indexOf(n, at + 1);
+        assert.ok(hit > at, `${id} 幕${i + 1} 主线站序缺失或倒置：${n}（${names.join("→")}）`);
+        at = hit;
+      }
+      assert.equal(names[names.length - 1], lineNames[lineNames.length - 1], `${id} 幕${i + 1} 应以声明终点收束`);
+      // 幕注（舆图左上提示）：只列已发生的「先世祖源地 → 当前所在地」一段，再书今在地与当幕名目
+      const cap = mapCaption(p, run, i);
+      assert.ok(cap.startsWith("迁徙线："), `${id} 幕${i + 1} 幕注应以「迁徙线：」起句：${cap}`);
+      assert.ok(cap.includes(names.join(" → ")), `${id} 幕${i + 1} 幕注应按序连写已发生路线：${cap}`);
+      const nowName = clanNow(baseCoord(p, i), run, p).name;
+      assert.ok(cap.includes(`｜ 今在${nowName}`), `${id} 幕${i + 1} 幕注应标明宗族今在地：${cap}`);
+      assert.ok(cap.endsWith(`｜ ${p.acts[i].title}`), `${id} 幕${i + 1} 幕注应以当幕名目收束：${cap}`);
+    }
+  }
+});
+
+test("T-014v 幕注口径：迁徙线只写祖源地至今在地的已发生一段，未发生目的地不入幕注", async () => {
+  for (const id of ALL_IDS) {
+    const p = readPack(id);
+    for (let i = 0; i < p.acts.length; i++) {
+      const run = { routeIds: [], chosen: null };
+      const seg = migrationSegments(i, run, p);
+      const nowName = clanNow(baseCoord(p, i), run, p).name;
+      const cap = mapCaption(p, run, i);
+      const occurredText = seg.occurred.map((x) => x.name).join(" → ");
+      // 三段式：迁徙线：<已发生路线> ｜ 今在X ｜ 幕N · 幕名
+      assert.equal(cap, `迁徙线：${occurredText} ｜ 今在${nowName} ｜ ${p.acts[i].title}`, `${id} 幕${i + 1} 幕注格式应为「迁徙线：… ｜ 今在X ｜ 幕名」`);
+      assert.ok(cap.includes(nowName), `${id} 幕${i + 1} 幕注应含今在地 ${nowName}`);
+      assert.ok(cap.includes(p.acts[i].title), `${id} 幕${i + 1} 幕注应含当幕名目`);
+      // 未发生的途经站不得出现在幕注里（图上仍以青绿虚线提示）
+      for (const f of seg.future.slice(1)) {
+        if (f.name === nowName) continue;
+        assert.ok(!cap.includes(f.name), `${id} 幕${i + 1} 幕注不应写入未发生之地 ${f.name}：${cap}`);
+      }
+      // 已发生段必以今在地收束
+      assert.equal(seg.occurred[seg.occurred.length - 1].name, nowName, `${id} 幕${i + 1} 已发生段应终于今在地`);
+    }
+  }
+});

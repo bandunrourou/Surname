@@ -6,7 +6,7 @@ export default {
     era: "唐—宋",
     place: "长安",
     title: "陇西五幕",
-    migration: { route: "li_huode_qianhang", places: ["宁化石壁", "上杭"], stay: ["li_shou_shibi", "li_bieji_zili"], showActs: [4] },
+    migration: { route: "li_huode_qianhang", origin: "陇西", places: ["宁化石壁", "上杭"], stay: ["li_shou_shibi", "li_bieji_zili"], showActs: [4] },
   },
   ending: {
     title: "陇西一脉 · 江王遗泽",

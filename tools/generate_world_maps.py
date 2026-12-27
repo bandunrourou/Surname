@@ -290,9 +290,12 @@ SEA_LABELS = [
 ]
 
 
-def draw_sea(pid):
+def draw_sea(pid, plain=False):
+    """海面。plain=True 为游戏内清简底图：只留海面深浅，不施鱼鳞波、不置帆船。"""
     o = []
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#sea-depth)" data-sea="1"/>')
+    if plain:
+        return "\n".join(o)
     o.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#pat-sea)" opacity="0.88"/>')
     rng = random.Random((sum(ord(c) for c in pid) * 17) ^ 0x51A7)
     placed = 0
@@ -476,7 +479,7 @@ def draw_mountains():
                 t = i / steps
                 dense.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
         dense.append(pts[-1])
-        h = {1: 5.0, 2: 8.0, 3: 11.5}[m["level"]]
+        h = {1: 4.2, 2: 6.4, 3: 8.8}[m["level"]]
         d_ridge = smooth(pts, tension=0.18)
         o.append(f'<g {attrs("mtn_" + m["id"], "mountain", m["name"], m["ridge"][0][0], m["ridge"][0][1])}>')
         o.append(f'<path d="{d_ridge}" fill="none" stroke="{C["ochre"]}" stroke-width="{f(h*2.0)}" stroke-linecap="round" opacity="0.28"/>')
@@ -495,7 +498,7 @@ def draw_mountains():
             )
             o.append(
                 f'<path d="M{f(x-ww+jx)} {f(y+hh*0.22+jy)} Q{f(x-ww*0.35+jx)} {f(y-hh*0.35+jy)} {f(x+jx)} {f(y-hh+jy)} '
-                f'Q{f(x+ww*0.35+jx)} {f(y-hh*0.4+jy)} {f(x+ww+jx)} {f(y+hh*0.22+jy)} Z" fill="{C["ochre"]}" stroke="{C["ink"]}" stroke-width="0.6" opacity="0.78"/>'
+                f'Q{f(x+ww*0.35+jx)} {f(y-hh*0.4+jy)} {f(x+ww+jx)} {f(y+hh*0.22+jy)} Z" fill="{C["ochre"]}" stroke="{C["ink"]}" stroke-width="0.5" opacity="0.62"/>'
             )
             o.append(
                 f'<path d="M{f(x+jx)} {f(y-hh+jy)} Q{f(x+ww*0.35+jx)} {f(y-hh*0.4+jy)} {f(x+ww+jx)} {f(y+hh*0.2+jy)} L{f(x+ww*0.18+jx)} {f(y+hh*0.2+jy)} '
@@ -662,7 +665,8 @@ def draw_lakes(pid):
 
 
 # ——————————————————————————————— 路线 ———————————————————————————————
-def draw_routes(pid):
+def draw_routes(pid, kinds=None):
+    """交通迁徙线。kinds 给定时只绘其中若干类（清简底图仅留运河，视同水系）。"""
     o = []
     style = {
         "road":      (C["cinnabar"], "7,4", 2.0, 0.74),
@@ -672,6 +676,8 @@ def draw_routes(pid):
     }
     for rt in DATA["routes"]:
         if rt["period"] != pid:
+            continue
+        if kinds is not None and rt["kind"] not in kinds:
             continue
         pts = [P(*c) for c in rt["path"]]
         col, dash, w, op = style[rt["kind"]]
@@ -1229,6 +1235,12 @@ def build_period(pid):
     clean_layers["settlements"] = ""
     clean_layers["landmarks"] = ""
     clean_layers["eratoponyms"] = ""
+    # 清简舆图：只留地形要素（海陆轮廓／地形区／山脉／河湖＋运河），
+    # 去经纬网、风物装饰（林木云气田畴芦苇飞鸟）、驿道与海路、帆船海波，底图更静以突出城邑与山川。
+    clean_layers["sea"] = draw_sea(pid, plain=True)
+    clean_layers["grid"] = ""
+    clean_layers["decor"] = ""
+    clean_layers["routes"] = draw_routes(pid, kinds=("canal",))
     clean_body = "\n".join(f'<g id="layer-{k}" data-layer="{k}">{strip_text(clean_layers[k])}</g>' for k in LAYER_ORDER)
     clean_svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
@@ -1240,7 +1252,7 @@ def build_period(pid):
         f'<desc>{esc(meta["note"])}；{esc(DATA["compliance"])}</desc>\n'
         f'{draw_defs()}\n'
         f'<rect width="{W}" height="{H}" fill="{C["paper"]}" id="paper-base"/>\n'
-        f'{clean_body}\n<g id="layer-frame" data-layer="frame">{strip_text(frame)}</g>\n</svg>\n'
+        f'{clean_body}\n<g id="layer-frame" data-layer="frame"></g>\n</svg>\n'
     )
     (MAPS / f"{pid}_clean.svg").write_text(clean_svg, encoding="utf-8")
     proj_out = dict(PROJ)

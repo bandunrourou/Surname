@@ -200,9 +200,3 @@ export function leanLabel(lean) {
   return lean ? LEAN_LABELS[lean] || lean : "未定";
 }
 
-/** 状态摘要（用于卷轴揭示与测试核对） */
-export function stateSummary(state) {
-  const parts = [];
-  for (const f of FIELDS) parts.push(`${FIELD_LABELS[f]} ${state[f]}`);
-  return parts.join(" · ");
-}

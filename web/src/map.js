@@ -5,6 +5,7 @@
 
 import { ERA_PLACES } from "./era_places.js";
 import { WORLD_CITIES } from "./world_cities.js";
+import { TERRAIN_COMMON, TERRAIN_RIVERS } from "./terrain_labels.js";
 
 export { ERA_PLACES, WORLD_CITIES };
 
@@ -252,6 +253,12 @@ export const PLACE_COORDS = {
   "彭城": [117.18, 34.26],
   "徐州": [117.18, 34.26],
   "荥阳": [113.38, 34.79],
+  // —— 郡望祖源地（各族先世所出） ——
+  "颍川": [113.85, 34.04],
+  "许昌": [113.85, 34.04],
+  "沛": [116.94, 34.72],
+  "沛县": [116.94, 34.72],
+  "潢川": [115.05, 32.13],
   "宁化": [116.66, 26.26],
   "石壁": [116.6, 26.2],
   "上杭": [116.42, 25.05],
@@ -297,6 +304,7 @@ export function baseCoord(pack, actIdx) {
 }
 
 const MIGRATION_DEFAULT_ROUTE = "rumin_kaiji";
+const MIGRATION_DEFAULT_ORIGIN = "颍川";
 const MIGRATION_DEFAULT_PLACES = ["江州德安", "邵武", "兴化", "泉州"];
 const MIGRATION_DEFAULT_STAY = ["shouyimen_jiuzhuang", "fenzhuang_zili"];
 
@@ -314,9 +322,12 @@ export function migrationConfig(pack) {
     const c = findPlace(name);
     return { name, lon: c[0], lat: c[1] };
   });
+  const originName = typeof m.origin === "string" && m.origin ? m.origin : MIGRATION_DEFAULT_ORIGIN;
+  const originCoord = findPlace(originName);
   return {
     route: typeof m.route === "string" && m.route ? m.route : MIGRATION_DEFAULT_ROUTE,
     places: pts,
+    ancestor: originCoord ? { name: originName, lon: originCoord[0], lat: originCoord[1] } : null,
     stay: Array.isArray(m.stay) && m.stay.length ? m.stay : MIGRATION_DEFAULT_STAY,
     showActs: Array.isArray(m.showActs) ? m.showActs : null,
     fromAct: Number.isInteger(m.fromAct) ? m.fromAct : 0,
@@ -391,7 +402,7 @@ function actText(pack, actIdx) {
   for (const ev of act.season_events || []) parts.push(typeof ev === "string" ? ev : (ev.text || ev.desc || ""));
   const meta = (pack && pack.meta) || {};
   const mig = meta.migration || {};
-  parts.push(meta.place || "", ...(Array.isArray(mig.places) ? mig.places : []));
+  parts.push(meta.place || "", ...(Array.isArray(mig.places) ? mig.places : []), typeof mig.origin === "string" ? mig.origin : "");
   return parts.join(" ");
 }
 
@@ -500,7 +511,8 @@ function inkFallbackLayer(assetBase, period = "songyuan") {
   </g>${img}`;
 }
 
-// —— 前景细节层：江州本贯与入闽沿线的手绘田畴、山石、芦荡、舟帆、飞鸟（写实底图之上的近景笔触；随新投影尺度缩小） ——
+// —— 前景细节层：只留本贯与入闽沿线的近景山脊皴笔（写实底图之上的近景笔触；随新投影尺度缩小） ——
+// 清简原则：舆图仅存城邑、河湖、山川与地形，不再置田畴、芦荡、舟帆、飞鸟等风物点景。
 function foregroundDetail() {
   const at = (lon, lat) => project(lon, lat);
   const K = 0.4;
@@ -520,80 +532,8 @@ function foregroundDetail() {
     const p = at(lon, lat);
     const s = s0 * K;
     parts.push(
-      `<path class="map-hill-mark" d="M${(p.x - 26 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x - 8 * s).toFixed(1)} ${(p.y - 12 * s).toFixed(1)} L${(p.x + 2 * s).toFixed(1)} ${(p.y - 2 * s).toFixed(1)} L${(p.x + 12 * s).toFixed(1)} ${(p.y - 16 * s).toFixed(1)} L${(p.x + 28 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)}" fill="none" stroke="${I}" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<path d="M${(p.x - 12 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x - 4 * s).toFixed(1)} ${(p.y - 2 * s).toFixed(1)} M${(p.x + 4 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x + 11 * s).toFixed(1)} ${(p.y - 3 * s).toFixed(1)}" fill="none" stroke="${TEAL}" stroke-opacity="0.32" stroke-width="1.2" stroke-linecap="round"/>`
-    );
-  }
-
-  // 田畴方格（德安本贯南北、邵武—兴化—泉州沿线）
-  const fields = [
-    [115.52, 29.06, 4, 3],
-    [116.34, 28.86, 4, 4],
-    [117.06, 27.72, 4, 3],
-    [117.86, 26.66, 5, 3],
-    [119.18, 25.62, 4, 4],
-    [118.34, 25.02, 4, 3],
-  ];
-  for (const [lon, lat, cols, rows] of fields) {
-    const p = at(lon, lat);
-    const cw = 15 * K;
-    const ch = 12 * K;
-    const x0 = p.x - (cols * cw) / 2;
-    const y0 = p.y - (rows * ch) / 2;
-    let grid = "";
-    for (let c = 0; c <= cols; c++) {
-      grid += `<line x1="${(x0 + c * cw).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(x0 + c * cw).toFixed(1)}" y2="${(y0 + rows * ch).toFixed(1)}"/>`;
-    }
-    for (let r = 0; r <= rows; r++) {
-      grid += `<line x1="${x0.toFixed(1)}" y1="${(y0 + r * ch).toFixed(1)}" x2="${(x0 + cols * cw).toFixed(1)}" y2="${(y0 + r * ch).toFixed(1)}"/>`;
-    }
-    parts.push(
-      `<rect x="${(x0 - 1.6).toFixed(1)}" y="${(y0 - 1.6).toFixed(1)}" width="${(cols * cw + 3.2).toFixed(1)}" height="${(rows * ch + 3.2).toFixed(1)}" rx="1.6" fill="${C.ochre}" fill-opacity="0.24" stroke="${GOLD}" stroke-opacity="0.5" stroke-width="0.9"/>` +
-        `<g fill="none" stroke="${TEAL}" stroke-opacity="0.34" stroke-width="0.8" stroke-linecap="round">${grid}</g>`
-    );
-  }
-
-  // 芦荡与松林点景
-  const reeds = [
-    [116.12, 29.14], [115.74, 29.02], [116.56, 29.22], [118.92, 25.1], [119.2, 25.34],
-  ];
-  for (const [lon, lat] of reeds) {
-    const p = at(lon, lat);
-    let blades = "";
-    for (let i = 0; i < 6; i++) {
-      const dx = (i - 2.5) * 6 * K;
-      blades += `<path d="M${(p.x + dx).toFixed(1)} ${p.y.toFixed(1)} q ${(i % 2 ? 4 : -4) * K} ${-10 * K} ${(i % 2 ? 7 : -7) * K} ${-16 * K}" fill="none" stroke="${TEAL}" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>`;
-    }
-    parts.push(`<g class="map-reeds">${blades}</g>`);
-  }
-
-  // 舟帆：鄱阳湖、长江、泉州湾
-  const sails = [
-    [116.16, 29.06, 0.9], [116.92, 29.86, 1.0], [118.78, 24.82, 0.86],
-  ];
-  for (const [lon, lat, s0] of sails) {
-    const p = at(lon, lat);
-    const s = s0 * K;
-    parts.push(
-      `<g class="map-sail" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${s.toFixed(3)})">` +
-        `<path d="M-14 8 Q0 15 14 8 Z" fill="${I}" fill-opacity="0.72"/>` +
-        `<line x1="0" y1="7" x2="0" y2="-16" stroke="${I}" stroke-opacity="0.75" stroke-width="2.2"/>` +
-        `<path d="M2 -15 L13 4 L2 4 Z" fill="${PAPER}" stroke="${I}" stroke-opacity="0.6" stroke-width="1.6"/>` +
-        `<path d="M-2 -10 L-11 4 L-2 4 Z" fill="${GOLD}" fill-opacity="0.75" stroke="${I}" stroke-opacity="0.5" stroke-width="1.4"/>` +
-        `<ellipse cx="0" cy="10" rx="20" ry="3.4" fill="none" stroke="${TEAL}" stroke-opacity="0.45" stroke-width="1.8"/>` +
-        `</g>`
-    );
-  }
-
-  // 飞鸟（云梦—江右—闽海上空）
-  const birds = [
-    [115.36, 30.18, 0.9], [116.72, 28.32, 0.8], [118.46, 26.86, 0.72], [119.46, 25.24, 0.7],
-  ];
-  for (const [lon, lat, s0] of birds) {
-    const p = at(lon, lat);
-    const s = s0 * K;
-    parts.push(
-      `<path class="map-bird" d="M${(p.x - 10 * s).toFixed(1)} ${p.y.toFixed(1)} q ${(5 * s).toFixed(1)} ${(-6 * s).toFixed(1)} ${(10 * s).toFixed(1)} 0 q ${(5 * s).toFixed(1)} ${(-6 * s).toFixed(1)} ${(10 * s).toFixed(1)} 0" fill="none" stroke="${I}" stroke-opacity="0.42" stroke-width="1" stroke-linecap="round"/>`
+      `<path class="map-hill-mark" d="M${(p.x - 26 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x - 8 * s).toFixed(1)} ${(p.y - 12 * s).toFixed(1)} L${(p.x + 2 * s).toFixed(1)} ${(p.y - 2 * s).toFixed(1)} L${(p.x + 12 * s).toFixed(1)} ${(p.y - 16 * s).toFixed(1)} L${(p.x + 28 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)}" fill="none" stroke="${I}" stroke-opacity="0.26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="M${(p.x - 12 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x - 4 * s).toFixed(1)} ${(p.y - 2 * s).toFixed(1)} M${(p.x + 4 * s).toFixed(1)} ${(p.y + 10 * s).toFixed(1)} L${(p.x + 11 * s).toFixed(1)} ${(p.y - 3 * s).toFixed(1)}" fill="none" stroke="${TEAL}" stroke-opacity="0.24" stroke-width="1.2" stroke-linecap="round"/>`
     );
   }
 
@@ -602,23 +542,6 @@ function foregroundDetail() {
 
 // HUD 符号随新版满幅画布等比放大以保证可读
 const UI_K = 1.3;
-
-// —— 部曲阵势（旗帜数随武备增列） ——
-function troopArray(state, base) {
-  const U = UI_K;
-  const n = Math.max(0, Math.min(12, Number(state.arms) || 0));
-  const x0 = base.x - 82 * U;
-  const y0 = base.y + 186 * U;
-  let flags = "";
-  for (let i = 0; i < n; i++) {
-    const fx = x0 + (i % 6) * 33 * U;
-    const fy = y0 + Math.floor(i / 6) * 40 * U;
-    flags += `
-      <line x1="${fx.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${fx.toFixed(1)}" y2="${(fy - 32 * U).toFixed(1)}" stroke="${I}" stroke-width="${(3 * U).toFixed(1)}"/>
-      <path d="M${fx.toFixed(1)} ${(fy - 33 * U).toFixed(1)} L${(fx + 21 * U).toFixed(1)} ${(fy - 26 * U).toFixed(1)} L${fx.toFixed(1)} ${(fy - 17 * U).toFixed(1)} Z" fill="${RED}" stroke="${I}" stroke-width="${(1.4 * U).toFixed(1)}"/>`;
-  }
-  return `<g class="map-troops" data-troop-count="${n}"><title>部曲阵势 · 武备 ${n}</title>${flags}</g>`;
-}
 
 // —— 迁徙连线（参数包声明的地点序列）：已发生画实线、未发生画虚线，每段附方向箭头 ——
 function nearPt(a, b, tol = 0.25) {
@@ -630,6 +553,23 @@ function dedupeChain(pts) {
   for (const p of pts) {
     if (!p || !Number.isFinite(p.lon) || !Number.isFinite(p.lat)) continue;
     if (!out.length || !nearPt(out[out.length - 1], p, 0.2)) out.push(p);
+  }
+  return out;
+}
+
+/**
+ * 去折返：链上出现「回到走过的地点」时，丢弃两次之间那段绕行（如林姓幕四守任武昌、幕五按视建康
+ * 后再回到莆田湄洲，联邦线不应在图上折返打结）。没有回头路的主线（李、刘、张等幕次即居地）原样保留。
+ */
+function collapseDetours(pts, tol = 0.12) {
+  const out = [];
+  for (const p of pts) {
+    const at = out.findIndex((q) => nearPt(q, p, tol));
+    if (at >= 0) {
+      out.length = at + 1;
+      continue;
+    }
+    out.push(p);
   }
   return out;
 }
@@ -650,8 +590,10 @@ export function migrationSegments(actIdx, run, pack) {
   };
   const originAct = placeAt(acts[0]) || cfg.places[0];
   const origin = { name: originAct.name, lon: originAct.lon, lat: originAct.lat };
+  // 先世祖源地（郡望所出）：与本贯同城时不另立一站
+  const anc = cfg.ancestor && !nearPt(cfg.ancestor, origin, 0.25) ? cfg.ancestor : null;
   const lastIdx = Number.isInteger(actIdx) ? actIdx : 0;
-  const visited = [origin];
+  const visited = anc ? [anc, origin] : [origin];
   for (let i = 0; i <= lastIdx && i < acts.length; i++) {
     const p = placeAt(acts[i]);
     if (p) visited.push(p);
@@ -659,15 +601,16 @@ export function migrationSegments(actIdx, run, pack) {
   const now = clanNow(baseCoord(pack, actIdx), run || {}, pack);
   const cur = { name: now.name, lon: now.lon, lat: now.lat };
   if (mig.occurred) {
-    // 已择定迁徙主路：从最初宗族位置经已历地点与迁徙主线沿途各站直至终点，全程实线
-    const chain = dedupeChain([...visited, ...cfg.places, cur]);
-    return { origin, current: chain[chain.length - 1] || cur, occurred: chain, future: [], full: chain };
+    // 已择定迁徙主路：各幕所历＋声明全程连成一条完整的迁徙路线，并去掉折返绕行段。
+    // 例：林姓 福州→莆田→(武昌)→(建康)→莆田→湄洲，去折返后即 福州→莆田→湄洲 一条线到底。
+    const chain = collapseDetours(dedupeChain([...visited, ...cfg.places, cur]));
+    return { origin, ancestor: anc, ancient: anc ? chain[0] : null, current: chain[chain.length - 1] || cur, occurred: chain, future: [], full: chain };
   }
   const occurred = dedupeChain([...visited, cur]);
   // 尚未走过的迁徙线途经站（已历地点不再重复画虚线回程，除当前位置本身外）
   const remaining = cfg.places.filter((p) => !occurred.some((o) => nearPt(o, p, 0.35)) && !nearPt(cur, p, 0.35));
   const future = dedupeChain([cur, ...remaining]);
-  return { origin, current: cur, occurred, future, full: dedupeChain([...occurred, ...future]) };
+  return { origin, ancestor: anc, ancient: anc ? occurred[0] : null, current: cur, occurred, future, full: dedupeChain([...occurred, ...future]) };
 }
 
 function migrationLayer(actIdx, run, base, pack, viewK) {
@@ -685,17 +628,27 @@ function migrationLayer(actIdx, run, base, pack, viewK) {
   const FUT_OP = 0.68;
   const casingFor = (d, dash) =>
     d
-      ? `<path data-migration-casing="1" d="${d}" fill="none" stroke="${PAPER}" stroke-opacity="0.78" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${dash}"/>`
+      ? `<path data-migration-casing="1" d="${d}" fill="none" stroke="${PAPER}" stroke-opacity="0.86" stroke-width="6.6" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${dash}"/>`
       : "";
 
   let casing = "";
   let lines = "";
-  const dOcc = seg.occurred.length >= 2 ? smoothPath(seg.occurred.map((p) => project(p.lon, p.lat))) : "";
+  // 先世一段（郡望祖源地 → 本贯）单独成段，赭金细虚线，与朱砂「本支已历」相区别
+  const occPts = seg.occurred;
+  const ancPts = seg.ancestor && occPts.length >= 2 && nearPt(occPts[0], seg.ancestor, 0.05) ? [occPts[0], occPts[1]] : null;
+  const restPts = ancPts ? occPts.slice(1) : occPts;
+  const ANC_DASH = "12 6";
+  const dAnc = ancPts ? smoothPath(ancPts.map((p) => project(p.lon, p.lat))) : "";
+  const dOcc = restPts.length >= 2 ? smoothPath(restPts.map((p) => project(p.lon, p.lat))) : "";
   const dFut = !mig.occurred && seg.future.length >= 2 ? smoothPath(seg.future.map((p) => project(p.lon, p.lat))) : "";
+  casing += dAnc ? casingFor(dAnc, ANC_DASH) : "";
   casing += casingFor(dOcc, OCC_DASH);
   casing += casingFor(dFut, FUT_DASH);
+  if (dAnc) {
+    lines += `<path data-migration-line="1" data-migration-ancient="1" data-line-kind="ancestor-gold-dashed" d="${dAnc}" fill="none" stroke="${GOLD}" stroke-opacity="0.95" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${ANC_DASH}"/>`;
+  }
   if (dOcc) {
-    lines += `<path data-migration-line="1" data-migration-occurred-line="1" data-line-kind="occurred-red-dashed" data-migration-state="${mig.strength}" d="${dOcc}" fill="none" stroke="${RED}" stroke-opacity="0.95" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${OCC_DASH}"/>`;
+    lines += `<path data-migration-line="1" data-migration-occurred-line="1" data-line-kind="occurred-red-dashed" data-migration-state="${mig.strength}" d="${dOcc}" fill="none" stroke="${RED}" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${OCC_DASH}"/>`;
   }
   if (dFut) {
     lines += `<path data-migration-line="1" data-line-kind="future-green-dashed" data-migration-state="dashed" d="${dFut}" fill="none" stroke="${TEAL}" stroke-opacity="${FUT_OP}" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="${FUT_DASH}"/>`;
@@ -705,15 +658,20 @@ function migrationLayer(actIdx, run, base, pack, viewK) {
   const occProj = seg.occurred.map((p) => project(p.lon, p.lat));
   const futProj = seg.future.map((p) => project(p.lon, p.lat));
   const segItems = [];
-  for (let i = 0; i < occProj.length - 1; i++) segItems.push({ a: occProj[i], b: occProj[i + 1], p0: occProj[Math.max(0, i - 1)], p3: occProj[Math.min(occProj.length - 1, i + 2)], col: RED, op: 0.95 });
+  for (let i = 0; i < occProj.length - 1; i++) {
+    const isAnc = Boolean(ancPts) && i === 0;
+    segItems.push({ a: occProj[i], b: occProj[i + 1], p0: occProj[Math.max(0, i - 1)], p3: occProj[Math.min(occProj.length - 1, i + 2)], col: isAnc ? GOLD : RED, op: isAnc ? 0.85 : 0.95 });
+  }
   for (let i = 0; i < futProj.length - 1; i++) {
     if (!dFut) break;
     segItems.push({ a: futProj[i], b: futProj[i + 1], p0: futProj[Math.max(0, i - 1)], p3: futProj[Math.min(futProj.length - 1, i + 2)], col: TEAL, op: 0.75 });
   }
   const arrows = [];
-  const len = 11.5;
-  const half = 5.8;
+  const len = 8.8;
+  const half = 4.4;
   segItems.forEach((s, i) => {
+    // 短途（同城群如福州—莆田—湄洲）不再叠箭头，避免箭头糊在站圈上，方向由序号表达
+    if (Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) < 30) return;
     const p0 = s.p0, p1 = s.a, p2 = s.b, p3 = s.p3;
     const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
     const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
@@ -730,39 +688,159 @@ function migrationLayer(actIdx, run, base, pack, viewK) {
   });
   const arrowsGroup = `<g class="map-migration-arrows">${arrows.join("")}</g>`;
 
-  const pts = mig.places.map((p) => project(p.lon, p.lat));
-  const placeNames = mig.places.map((p) => p.name);
-  const names = pts
-    .slice(1)
-    .map((p, i) => {
-      const mp = mig.places[i + 1];
-      const reached = seg.occurred.some((o) => nearPt(o, mp, 0.4)) && (!dFut || !seg.future.slice(1).some((f) => nearPt(f, mp, 0.35)));
-      const col = reached || mig.occurred ? RED : TEAL;
-      return `<g data-migration-stop="${i}" data-mig-place="${escapeXml(placeNames[i + 1])}" opacity="${mig.occurred || reached ? 1 : 0.82}" transform="translate(${p.x} ${p.y})"><g data-comp-scale="1" transform="scale(${invK})"><circle cx="0" cy="0" r="4.6" fill="${reached || mig.occurred ? RED : PAPER}" stroke="${col}" stroke-width="1.5"/></g></g>`;
-    })
-    .join("");
-
+  // —— 宗族所历城市：空心朱砂圆圈内标阿拉伯数字（1、2、3…按先后次序），由 migrationStops 画在标注层之上 ——
   const stayMark = mig.stay
     ? `<g data-stay-mark="1" class="map-stay-mark"><circle cx="${base.x}" cy="${base.y}" r="${(34 / k).toFixed(1)}" fill="none" stroke="${GOLD}" stroke-width="2.4" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/><g transform="translate(${base.x} ${base.y})"><g data-comp-scale="1" transform="scale(${invK})"><text x="0" y="52" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="13" font-weight="700" fill="${I}" stroke="${PAPER}" stroke-width="3.4" paint-order="stroke">本支留居旧庄</text></g></g></g>`
     : "";
-  return `<g data-layer="migration" data-migration-route="${escapeXml(mig.route)}" data-migration-strength="${mig.strength}" data-migration-occurred="${mig.occurred ? "1" : "0"}" data-occurred-count="${seg.occurred.length}" data-future-count="${seg.future.length}">${casing}${lines}${arrowsGroup}${names}${stayMark}</g>`;
+  return `<g data-layer="migration" data-migration-route="${escapeXml(mig.route)}" data-migration-strength="${mig.strength}" data-migration-occurred="${mig.occurred ? "1" : "0"}" data-occurred-count="${seg.occurred.length}" data-future-count="${seg.future.length}">${casing}${lines}${arrowsGroup}${stayMark}</g>`;
 }
 
-// —— 宗族当前所在地：实心红点（随迁徙主路由本贯移至线末终点） ——
-function clanNowMark(baseGeo, run, pack, viewK) {
-  const now = clanNow(baseGeo, run, pack);
-  const p = project(now.lon, now.lat);
-  const invK = (1 / (Number(viewK) > 0 ? Number(viewK) : 0.5)).toFixed(6);
-  return `<g class="map-clan-now" data-clan-now="1" data-clan-place="${escapeXml(now.name)}" data-clan-moved="${now.moved ? "1" : "0"}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">
-    <title>宗族当前所在地 · ${escapeXml(now.name)}</title>
-    <g data-comp-scale="1" transform="scale(${invK})"><circle cx="0" cy="0" r="6" fill="${PAPER}" fill-opacity="0.92"/><circle data-clan-dot="1" cx="0" cy="0" r="4.6" fill="${RED}" stroke="${PAPER}" stroke-width="1.4"/></g>
-  </g>`;
+/**
+ * 站圈布局：宗族所历城市按先后次序编号，同一屏上过近的圈以斥力散开（城池点不动，圈外移）。
+ * @returns {{points:Array<{order:number,name:string,pt:{x:number,y:number},pos:{x:number,y:number},fanned:boolean}>, seg:object, k:number, migrated:boolean}|null}
+ */
+function migrationStopLayout(actIdx, run, pack, viewK) {
+  const mig = migrationState(actIdx, run, pack);
+  if (!mig.show) return null;
+  const seg = migrationSegments(actIdx, run, pack);
+  const k = Number(viewK) > 0 ? Number(viewK) : 0.5;
+  const MIN_GAP = 17; // 屏上最小圆心间距
+  const numbered = [];
+  const items = [];
+  for (const p of seg.occurred) {
+    if (numbered.some((q) => Math.abs(q.lon - p.lon) < 0.12 && Math.abs(q.lat - p.lat) < 0.12)) continue;
+    numbered.push(p);
+    const pt = project(p.lon, p.lat);
+    items.push({ order: numbered.length, name: p.name || "", pt, lon: p.lon, lat: p.lat, sx: pt.x * k, sy: pt.y * k });
+  }
+  const placed = items.map((it) => ({ x: it.sx, y: it.sy, moved: false }));
+  for (let iter = 0; iter < 60; iter++) {
+    let moved = false;
+    for (let i = 0; i < placed.length; i++) {
+      for (let j = i + 1; j < placed.length; j++) {
+        const dx = placed[j].x - placed[i].x;
+        const dy = placed[j].y - placed[i].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist >= MIN_GAP) continue;
+        let ux;
+        let uy;
+        if (dist < 0.01) {
+          const a = (i * 2.399 + 0.7) % (2 * Math.PI);
+          ux = Math.cos(a);
+          uy = Math.sin(a);
+        } else {
+          ux = dx / dist;
+          uy = dy / dist;
+        }
+        const push = (MIN_GAP - Math.min(dist, MIN_GAP)) / 2 + 0.4;
+        placed[i].x -= ux * push;
+        placed[i].y -= uy * push;
+        placed[j].x += ux * push;
+        placed[j].y += uy * push;
+        placed[i].moved = true;
+        placed[j].moved = true;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const points = items.map((it, i) => ({
+    order: it.order,
+    name: it.name,
+    pt: it.pt,
+    pos: { x: placed[i].x / k, y: placed[i].y / k },
+    fanned: placed[i].moved && Math.hypot(placed[i].x - it.sx, placed[i].y - it.sy) > 0.8,
+    ancestor: Boolean(seg.ancestor) && nearPt({ lon: it.lon, lat: it.lat }, seg.ancestor, 0.25),
+  }));
+  return { points, seg, k, migrated: Boolean(mig.occurred) };
+}
+
+/** 站圈在画布坐标下的落点（供标注避让使用，保证地名不压序号） */
+export function migrationStopPoints(actIdx, run, pack, viewK) {
+  const lay = migrationStopLayout(actIdx, run, pack, viewK);
+  return lay ? lay.points : [];
+}
+
+/**
+ * 宗族所历城市站标：空心朱砂圆圈 + 圈内阿拉伯数字（1、2、3…按先后次序）。
+ * 单独成层压在城邑标注之上，保证圈与序号不被地名叠压；未发生的预定站仍以浅青绿小圈示。
+ */
+export function migrationStops(actIdx, run, pack, viewK) {
+  const parts = migrationStopParts(actIdx, run, pack, viewK);
+  if (!parts) return "";
+  const k = (Number(viewK) > 0 ? Number(viewK) : 0.5).toFixed(4);
+  return `<g data-layer="hud-stops" data-stop-count="${parts.count}" data-pending-count="${parts.pending}" data-stops-k="${k}">${parts.inner}</g>`;
+}
+
+/**
+ * 站圈图层的内层标记与计数（供缩放时在原图层内就地重绘，避免整图重渲染）。
+ * @returns {{inner:string,count:number,pending:number}|null}
+ */
+export function migrationStopParts(actIdx, run, pack, viewK) {
+  const lay = migrationStopLayout(actIdx, run, pack, viewK);
+  if (!lay) return null;
+  const { points, seg, k, migrated } = lay;
+  const invK = (1 / k).toFixed(6);
+  const RING_R = 7.6;
+  const stops = [];
+  points.forEach((it) => {
+    const pos = it.pos;
+    const fanned = it.fanned;
+    const name = escapeXml(it.name);
+    const leader = fanned
+      ? `<line x1="${it.pt.x.toFixed(1)}" y1="${it.pt.y.toFixed(1)}" x2="${pos.x.toFixed(1)}" y2="${pos.y.toFixed(1)}" stroke="${RED}" stroke-opacity="0.5" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`
+      : "";
+    stops.push(`
+    <g data-migration-stop="${it.order - 1}" data-mig-order="${it.order}" data-mig-place="${name}" data-mig-fanned="${fanned ? "1" : "0"}" data-mig-ancestor="${it.ancestor ? "1" : "0"}" transform="translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})">
+      <title>${it.ancestor ? "先世祖源" : `第 ${it.order} 站`} · ${name}</title>
+      ${leader}
+      <g data-comp-scale="1" transform="scale(${invK})">
+        ${it.ancestor ? `<circle cx="0" cy="0" r="${RING_R + 3.2}" fill="none" stroke="${GOLD}" stroke-width="1.7" stroke-opacity="0.95" stroke-dasharray="2.6 3.2"/>` : ""}
+        <circle cx="0" cy="0" r="${RING_R + 1.2}" fill="${PAPER}" fill-opacity="0.92"/>
+        <circle data-mig-ring="1" cx="0" cy="0" r="${RING_R}" fill="none" stroke="${RED}" stroke-width="1.6" stroke-opacity="0.96"/>
+        <text x="0" y="0.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" font-style="normal" letter-spacing="0" fill="${RED}">${it.order}</text>
+      </g>
+    </g>`);
+  });
+  let pending = 0;
+  if (!migrated) {
+    for (const f of seg.future.slice(1)) {
+      if (points.some((q) => nearPt(q.pt, f, 0.35) || nearPt(q.pos, f, 0.35))) continue;
+      const pt = project(f.lon, f.lat);
+      pending += 1;
+      stops.push(`<g data-migration-future-stop="1" data-mig-place="${escapeXml(f.name || "")}" opacity="0.8" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><g data-comp-scale="1" transform="scale(${invK})"><circle cx="0" cy="0" r="4" fill="${PAPER}" fill-opacity="0.9" stroke="${TEAL}" stroke-width="1.3"/></g></g>`);
+    }
+  }
+  return { inner: stops.join(""), count: points.length, pending };
 }
 
 // —— 统一城邑标注引擎：字号屏幕恒定、缩小时只显示重要城市、屏幕坐标碰撞检测杜绝叠字 ——
-// 重要度层级（tier）：0 本贯／幕次所涉／迁徙主线站（常显）；1 都城与重要岛屿（常显）；
-// 2 州府／港口／郡治（rel ≥ 1.22）；3 城池／县邑（rel ≥ 1.75）；4 山川寺观遗址等（rel ≥ 2.45）。
-export const LABEL_TIER_ZOOM = { 0: 1, 1: 1, 2: 1.22, 3: 1.75, 4: 2.45 };
+// 分级（LOD）与常见地图一致：以相对缩放 rel = k / fit 分档，逐档加注更细的要素，避免一屏塞满。
+// tier 0 本贯／幕次所涉／迁徙主线站（常显）；1 都城与重要岛屿（常显）；
+// 2 州府／港口／郡治；3 城池／县邑；4 山川寺观遗址等；5 大山大川之名；6 其余山川湖泊之名。
+export const MAP_LODS = [
+  { level: 0, name: "全域", minRel: 1, tiers: [0, 1], hint: "宗族本贯与都城" },
+  { level: 1, name: "州域", minRel: 1.45, tiers: [0, 1, 2], hint: "州府、港口、郡治" },
+  { level: 2, name: "府路", minRel: 2.2, tiers: [0, 1, 2, 3], hint: "城池与县邑" },
+  { level: 3, name: "城邑", minRel: 3.2, tiers: [0, 1, 2, 3, 4, 5], hint: "寺观遗址与大山大川" },
+  { level: 4, name: "山川", minRel: 4.4, tiers: [0, 1, 2, 3, 4, 5, 6], hint: "山川湖泊全名" },
+];
+
+export const LABEL_TIER_ZOOM = MAP_LODS.reduce((acc, lod) => {
+  for (const t of lod.tiers) if (acc[t] === undefined) acc[t] = lod.minRel;
+  return acc;
+}, {});
+
+/** 当前缩放档位（rel = k / fit）；供视口写 data-lod 与分级缩放取档位边界 */
+export function mapLodFor(rel) {
+  const r = Number(rel) > 0 ? Number(rel) : 1;
+  let out = MAP_LODS[0];
+  for (const lod of MAP_LODS) if (r + 1e-6 >= lod.minRel) out = lod;
+  return out;
+}
+
+/** 舆图最大相对缩放：末档「山川」之外仍留余量，便于看清山形水势 */
+export const MAP_MAX_REL = 5.5;
 
 function eraPlaceTier(p) {
   if (p.id === "gp_taiwan" || p.id === "gp_penghu") return 1;
@@ -808,6 +886,22 @@ export function mapLabelCandidates(pack, actIdx, period, run) {
   for (const c of WORLD_CITIES[pid] || []) {
     if (hasNear(c.lon, c.lat)) continue;
     items.push({ ...c, scope: "city", marker: true, priority: 2 });
+  }
+  // 山川河湖分级注记（tier 5 大山大川／tier 6 其余山川湖泊）：放大到府路以上才逐步显出，不与城邑争位
+  const terrain = TERRAIN_COMMON.concat((TERRAIN_RIVERS && TERRAIN_RIVERS[pid]) || []);
+  for (const tf of terrain) {
+    if (Array.isArray(tf.p) && tf.p.length && !tf.p.includes(pid)) continue;
+    items.push({
+      id: `ter_${tf.k}_${tf.n}`,
+      name: tf.n,
+      lon: tf.lon,
+      lat: tf.lat,
+      tier: tf.t,
+      marker: false,
+      scope: "terrain",
+      kind: tf.k,
+      priority: 5,
+    });
   }
   // 钓鱼岛及其附属岛屿标注（常显重要岛屿，确保位置与名称清晰）
   if (!hasNear(123.48, 25.75)) {
@@ -866,33 +960,33 @@ export function computeMapLabels(candidates, view, ctx = {}) {
     boxes.push([0, 0, Math.min(pw, 560), 32]);
   }
 
-  // 宗族今址红点保留区
-  try {
-    const pack = ctx.pack || null;
-    const actIdx = Number.isInteger(ctx.actIdx) ? ctx.actIdx : 0;
-    const run = ctx.run || {};
-    const baseGeo = ctx.baseGeo || baseCoord(pack, actIdx);
-    const now = clanNow(baseGeo, run, pack);
-    const np = project(now.lon, now.lat);
-    const r = 7;
-    mBoxes.push([np.x * k + vx - r, np.y * k + vy - r, np.x * k + vx + r, np.y * k + vy + r]);
-  } catch { /* 无参数包时跳过 */ }
-  // 迁徙线圆圈保留区（屏幕像素）
+  // 宗族所历城市编号站圈保留区（屏幕像素）：地名让开空心红圈，不压序号
   if (ctx.pack) {
-    const mig = migrationState(ctx.actIdx ?? 0, ctx.run || {}, ctx.pack);
+    const actIdx = Number.isInteger(ctx.actIdx) ? ctx.actIdx : 0;
+    for (const sp of migrationStopPoints(actIdx, ctx.run || {}, ctx.pack, k)) {
+      const r = 9;
+      const sx = sp.pos.x * k + vx;
+      const sy = sp.pos.y * k + vy;
+      mBoxes.push([sx - r, sy - r, sx + r, sy + r]);
+    }
+    const mig = migrationState(actIdx, ctx.run || {}, ctx.pack);
     if (mig.show) {
-      mig.places.slice(1).forEach((mp) => {
-        if (!mp) return;
+      // 未发生的待至小圈同样占位
+      const stopped = migrationStopLayout(actIdx, ctx.run || {}, ctx.pack, k);
+      const pts = stopped ? stopped.points.map((q) => q.pt) : [];
+      for (const mp of mig.places.slice(1)) {
+        if (!mp) continue;
+        if (pts.some((q) => nearPt(q, mp, 0.35))) continue;
         const mpj = project(mp.lon, mp.lat);
-        const r = 8;
+        const r = 6;
         mBoxes.push([mpj.x * k + vx - r, mpj.y * k + vy - r, mpj.x * k + vx + r, mpj.y * k + vy + r]);
-      });
+      }
     }
   }
 
   const placed = [];
   for (const v of visible) {
-    const fs = v.c.tier === 0 ? 15 : (v.c.tier === 1 ? 14 : (v.c.tier === 2 ? 13.5 : 13));
+    const fs = v.c.tier === 0 ? 15 : (v.c.tier === 1 ? 14 : (v.c.tier === 2 || v.c.tier === 5 ? 13.5 : 13));
     const mR = v.c.tier <= 1 ? 5 : 4.2;
     const bw = textWidthPx(v.c.name, fs);
     const bh = fs * 1.3 + 4;
@@ -943,19 +1037,20 @@ export function labelItemsMarkup(items, k) {
   const scale = Number(k) > 0 ? Number(k) : 0.5;
   const inv = (1 / scale).toFixed(6);
   const parts = items.map((it) => {
-    const col = it.tier === 0 ? RED : (it.scope === "foreign" ? TEAL : I);
+    const isTerrain = it.scope === "terrain";
+    const col = it.tier === 0 ? RED : (it.kind === "mountain" ? I : (it.scope === "foreign" || isTerrain ? TEAL : I));
     const fs = it.fs || 14;
     const dist = Math.hypot(it.ox, it.oy);
     const leader = dist > it.mR + 16
       ? `<line x1="0" y1="0" x2="${(it.ox).toFixed(1)}" y2="${(it.oy - (it.oy > 0 ? it.fs * 0.62 : -it.fs * 0.62)).toFixed(1)}" stroke="${col}" stroke-opacity="0.45" stroke-width="1"/>`
       : "";
     return (
-      `<g class="map-label-item" data-label-id="${escapeXml(it.id)}" data-label-tier="${it.tier}" transform="translate(${it.px.toFixed(1)} ${it.py.toFixed(1)})">` +
+      `<g class="map-label-item${isTerrain ? " map-terrain-label" : ""}" data-label-id="${escapeXml(it.id)}" data-label-tier="${it.tier}"${isTerrain ? ` data-terrain-kind="${escapeXml(it.kind)}"` : ""} transform="translate(${it.px.toFixed(1)} ${it.py.toFixed(1)})">` +
       `<g transform="scale(${inv})">` +
       `<title>${escapeXml(`${it.name}（${it.modern || ""}）`)}</title>` +
       labelMarkerSvg(it) +
       leader +
-      `<text class="map-era-label" data-era-label="${escapeXml(it.id)}" x="${it.ox.toFixed(1)}" y="${(it.oy + it.fs * 0.35).toFixed(1)}" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="${fs}" font-weight="${it.tier <= 1 ? "700" : "normal"}" fill="${col}" stroke="${PAPER}" stroke-width="3.4" paint-order="stroke">${escapeXml(it.name)}</text>` +
+      `<text class="map-era-label${isTerrain ? " map-terrain-name" : ""}" data-era-label="${escapeXml(it.id)}" x="${it.ox.toFixed(1)}" y="${(it.oy + it.fs * 0.35).toFixed(1)}" text-anchor="middle" font-family="STKaiti, KaiTi, SimSun, serif" font-size="${fs}" font-weight="${it.tier <= 1 ? "700" : "normal"}" fill="${col}" fill-opacity="${isTerrain ? "0.92" : "1"}" stroke="${PAPER}" stroke-width="${isTerrain ? "3" : "3.4"}" paint-order="stroke">${escapeXml(it.name)}</text>` +
       `</g></g>`
     );
   });
@@ -991,7 +1086,7 @@ function escapeXml(s) {
 }
 
 /**
- * 渲染主舆图：水墨大地图 + 幕次庄点 + 本贯庄堡 + 部曲阵势 + 迁徙连线
+ * 渲染主舆图：水墨大地图 + 迁徙连线 + 编号站圈（宗族所历城市按先后次序编号）
  * @param {object} state 当前族运状态
  * @param {number} actIdx 当前幕序号（0 起）
  * @param {{pack?:object, run?:object, assetBase?:string}} [ctx]
@@ -1021,18 +1116,17 @@ export function renderMap(state, actIdx, ctx = {}) {
   const initPh = (ctx.view && ctx.view.ph) || 600;
   const initFit = fitMapScale(initPw, initPh) || 0.5;
   const rawView = ctx.view && ctx.view.k > 0 ? ctx.view : { k: initFit, x: NaN, y: NaN };
-  const cv = clampMapView(rawView, initPw, initPh, rawView.k || initFit, initFit * 4);
+  const cv = clampMapView(rawView, initPw, initPh, rawView.k || initFit, initFit * MAP_MAX_REL);
   const view = { k: rawView.k || initFit, x: Number.isFinite(rawView.x) ? rawView.x : cv.x, y: Number.isFinite(rawView.y) ? rawView.y : cv.y, fit: rawView.fit || initFit, pw: initPw, ph: initPh };
+  const lod = mapLodFor(view.k / (view.fit || initFit));
 
   const overlay = `
         <g data-layer="hud-markers">
           ${migrationLayer(actIdx, run, base, pack, view.k)}
-          ${troopArray(state, base)}
-          ${clanNowMark(baseGeo, run, pack, view.k)}
         </g>`;
 
   return `
-<section class="map-scene" data-map="1" data-act-index="${actIdx}" data-base-place="${escapeXml(baseGeo.name)}" data-migration-route="${escapeXml(mig.route)}" data-migration-strength="${mig.strength}" data-map-flat="1" data-map-period="${period}" data-map-period-name="${escapeXml(pm.name)}" data-map-year="${escapeXml(yearAttr)}" data-era-change="${eraChanged ? "1" : "0"}">
+<section class="map-scene" data-map="1" data-act-index="${actIdx}" data-base-place="${escapeXml(baseGeo.name)}" data-migration-route="${escapeXml(mig.route)}" data-migration-strength="${mig.strength}" data-map-flat="1" data-map-period="${period}" data-map-period-name="${escapeXml(pm.name)}" data-map-year="${escapeXml(yearAttr)}" data-era-change="${eraChanged ? "1" : "0"}" data-lod="${lod.level}" data-lod-name="${escapeXml(lod.name)}">
   <div class="map-viewport" data-map-viewport tabindex="0" role="application" aria-label="${escapeXml(surname)}姓 ${escapeXml(baseGeo.name)} ${escapeXml(pm.full)}迁徙舆图：满幅铺展，滚轮缩放，按住拖动，双击放大，方向键微移，0 键复位">
     <div class="map-world" data-map-world style="--map-w:${MAP_W}px;--map-h:${MAP_H}px;transform:translate(0px,0px) scale(1)">
       <svg class="map-svg" width="${MAP_W}" height="${MAP_H}" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${escapeXml(surname)}姓 ${escapeXml(baseGeo.name)} ${escapeXml(pm.full)}迁徙写实舆图">
@@ -1041,6 +1135,7 @@ export function renderMap(state, actIdx, ctx = {}) {
         ${foregroundDetail()}
         ${overlay}
         ${mapLabelsLayerMarkup(pack, actIdx, period, view, run)}
+        ${migrationStops(actIdx, run, pack, view.k)}
       </svg>
     </div>
   </div>
@@ -1161,12 +1256,16 @@ export function renderFigure(atlas, period, charId, view = "front") {
     </figure>`;
 }
 
-/** 舆图快捷提示：当前幕庄点名与路线 */
+/**
+ * 舆图快捷提示：只列「先世祖源地 → 当前所在地」这段已发生的迁徙路线，再书今在地与当幕名目。
+ * 未发生的目的地不入幕注（图上仍以青绿虚线提示）。
+ */
 export function mapCaption(pack, run, actIdx) {
   const act = pack && pack.acts ? pack.acts[actIdx] : null;
   if (!act) return "";
-  const mig = migrationState(actIdx, run, pack);
-  if (mig.strength === "solid") return `迁徙线已发生：${mig.places.map((p) => p.name).join(" → ")}（实线）`;
-  if (mig.stay) return "本支留居旧庄，未启远迁（迁徙线仍为未发生虚线）";
-  return `${act.title} · ${act.event}`;
+  const seg = migrationSegments(actIdx, run, pack);
+  const now = clanNow(baseCoord(pack, actIdx), run || {}, pack).name;
+  const chain = seg.occurred && seg.occurred.length ? seg.occurred : [seg.current];
+  const line = chain.map((p) => p.name).join(" → ");
+  return `迁徙线：${line} ｜ 今在${now} ｜ ${act.title}`;
 }
